@@ -281,10 +281,8 @@ QString Skills::formatForPrompt(const QVector<Skill> &skills)
     if (skills.isEmpty())
         return QString();
 
-    // Model-facing text, kept in English on purpose (not translated).
-    // The skill tool (not read_file) loads a skill: it returns the
-    // instructions, the base directory and the accompanying files, so the
-    // list only needs name and description.
+    // Model-facing text, kept in English on purpose (not translated). The skill
+    // tool loads the full skill on demand, so the list only needs name and description.
     QStringList lines;
     lines << QStringLiteral("Skills provide specialized instructions and workflows for "
                             "specific tasks.")

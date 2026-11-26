@@ -37,12 +37,8 @@ using namespace Utils;
 namespace LlamaCpp {
 
 namespace {
-// The editor's font (family + size), scaled by the chat font zoom.  It is
-// used as the conversation's monospace (code) font, and its size drives the
-// proportional (prose) font so the two stay consistent.  Using the editor
-// font's size - instead of a fixed one - keeps the chat text the same size
-// as the code the user is writing, and lets Ctrl+mouse-wheel / the zoom
-// commands rescale it around that base.
+// The editor's font, scaled by the chat font zoom; it is the code font and
+// its size drives the prose font so both match the user's code.
 QFont editorFont()
 {
     QFont font = globalFontSettings().data().font();
@@ -93,10 +89,8 @@ MarkdownLabel::MarkdownLabel(QWidget *parent)
     setReadOnly(true);
     setOpenLinks(false);
 
-    // Code uses the editor font.  Prose keeps the platform's default
-    // (sans-serif) family but is sized to match the editor font, so the
-    // reading text stays proportional while still matching the size of the
-    // code the user is writing.
+    // Code uses the editor font; prose keeps the default family but is sized
+    // to match it.
     const QFont monoFont = editorFont();
     QFont baseFont = QApplication::font();
     baseFont.setPointSizeF(monoFont.pointSizeF());
@@ -109,11 +103,8 @@ MarkdownLabel::MarkdownLabel(QWidget *parent)
     // appears at the bottom, not split asymmetrically.
     setAlignment(Qt::AlignTop);
 
-    // Use Preferred/Preferred WITHOUT heightForWidth.  We manage heights
-    // explicitly via updateFixedHeight() connected to documentSizeChanged,
-    // so we don't need the layout system to query heightForWidth during
-    // construction (which fails because the document hasn't reflowed at
-    // the final viewport width yet).
+    // No heightForWidth: it is queried at construction before the document
+    // reflows. Heights are managed explicitly (updateFixedHeight()).
     setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
 
     setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -122,11 +113,8 @@ MarkdownLabel::MarkdownLabel(QWidget *parent)
     // Any change to the document that can change its height must invalidate
     // the height caches of the surrounding layouts; see notifyGeometryChanged().
     connect(document(), &QTextDocument::contentsChanged, this, &MarkdownLabel::notifyGeometryChanged);
-    // layoutChanged() does not exist in Qt 6; documentSizeChanged() is
-    // emitted whenever a re-layout changed the document size, which is
-    // exactly the set of events that can change the required row height
-    // (including QTextBlock::setVisible() from <details> toggling, which
-    // does not emit contentsChanged()).
+    // documentSizeChanged() (Qt 6 has no layoutChanged()) fires on every
+    // re-layout, including <details> toggling (no contentsChanged() there).
     connect(document()->documentLayout(), &QAbstractTextDocumentLayout::documentSizeChanged, this,
             &MarkdownLabel::notifyGeometryChanged);
 
@@ -205,32 +193,16 @@ void MarkdownLabel::resizeEvent(QResizeEvent *event)
     // they track the new column width (loadResource() is not called again
     // for URLs the document has already fetched).
     refreshSvgResources();
-    // Raster images (data: attachments, local files) were scaled at the old
-    // width too - they can have been first loaded while the widget was
-    // still hidden (200 px floor), which would keep them small after the
-    // window grows.
+    // Re-serve raster images too: they may have first loaded while hidden
+    // (200 px floor) and would stay small after the window grows.
     refreshDisplayImages();
     notifyGeometryChanged();                       // notify layout
 }
 
 void MarkdownLabel::notifyGeometryChanged()
 {
-    // The document height just changed. Invalidate the height-for-width
-    // state of this widget *and* of every ancestor that has a layout.
-    //
-    // Qt 6.11 caches HFW results in two places:
-    //  - QBoxLayoutPrivate::calcHfw() stores hfwWidth/hfwHeight and returns
-    //    the cached height for every repeated query at the same width until
-    //    the layout is invalidated (qboxlayout.cpp);
-    //  - QWidgetItemV2::heightForWidth() keeps a small per-item LRU cache of
-    //    (width, height) pairs that is only cleared by
-    //    QWidgetItemV2::invalidateSizeCache() (qlayoutitem.cpp).
-    //
-    // updateGeometry() only marks the item for re-layout but does NOT clear
-    // the HFW cache.  We must call layout()->invalidate() on every ancestor
-    // layout so that when a <details> section collapses, the cached (larger)
-    // height is cleared and the row shrinks properly instead of leaving
-    // white space.
+    // Invalidate the height-for-width cache of this widget and every ancestor
+    // layout: Qt 6.11 caches HFW results and updateGeometry() does not clear them.
     updateGeometry();
     for (QWidget *p = parentWidget(); p && p->layout(); p = p->parentWidget()) {
         p->layout()->invalidate();
@@ -240,31 +212,15 @@ void MarkdownLabel::notifyGeometryChanged()
 
 void MarkdownLabel::wheelEvent(QWheelEvent *event)
 {
-    // Never scroll the message internally: it is always sized to show the
-    // whole document, and the conversation view (ChatEditor's scroll area)
-    // owns the scrolling.  Ignoring the event makes it propagate up to the
-    // conversation view.
-    //
-    // The base implementation cannot be left in place: Qt 6 forwards every
-    // wheel event on a QAbstractScrollArea to its own scroll bars
-    // (QAbstractScrollArea::wheelEvent), and a scroll bar accepts the event
-    // as long as its value can still move - even when its policy is
-    // ScrollBarAlwaysOff, which only controls visibility.  A document that
-    // is a single pixel taller than the viewport (streaming, an in-flight
-    // height fix-up) is therefore enough to swallow the notch - and with
-    // Ctrl held, scrollByDelta() would even scroll the message by a whole
-    // page instead of letting the zoom handler in ChatEditor see the event.
+    // Ignore so the event reaches the conversation view, which owns scrolling:
+    // QAbstractScrollArea forwards it to the scroll bars, which stay active even when hidden.
     event->ignore();
 }
 
 int MarkdownLabel::heightForWidth(int w) const
 {
-    // heightForWidth is disabled for layout (setHeightForWidth(false)),
-    // but the layout system may still query it.  Heights are managed
-    // explicitly via ChatMessage::updateFixedHeight(), so just report the
-    // height at the *current* text width - without reflowing the document
-    // at the queried width (a side effect that produced inconsistent
-    // results across sizing passes).
+    // HFW is disabled but the layout may still query it: report the height at
+    // the current text width without reflowing (reflowing gave bad results).
     Q_UNUSED(w)
     return qRound(document()->size().height() + m_heightAdjustment);
 }
@@ -349,11 +305,8 @@ QVariant MarkdownLabel::loadResource(int type, const QUrl &name)
 
 QVariant MarkdownLabel::displayImageForUrl(const QUrl &name)
 {
-    // Scaled to the document width and rasterized at device resolution so
-    // it stays crisp on Retina.  Floor the DPR at 2x, like the SVG path:
-    // loadResource() is often first called while the widget is still hidden
-    // (devicePixelRatioF() == 1) and the raster is cached until the next
-    // resize.
+    // Scaled to the document width, rasterized at device resolution (floor 2x):
+    // loadResource() is often first called while hidden (DPR == 1); cached until resize.
     const auto scale = [this](const QImage &image) {
         return MarkdownRenderer::scaledImageForDisplay(image,
                                                        qMax(document()->textWidth(), 200.0),
@@ -403,10 +356,8 @@ QVariant MarkdownLabel::renderSvgResource(const QUrl &name)
         width = 600;
     double w = 0, h = 0;
     if (renderer.isValid()) {
-        // Mermaid emits the root as width="100%" without a height
-        // attribute, for which defaultSize() is unreliable (it can report
-        // 0x0 or Wx0, squashing the drawing to a wrong aspect ratio).
-        // The viewBox is the stable source of truth for it.
+        // Mermaid's root has width="100%" and no height, so defaultSize() is
+        // unreliable (0x0/Wx0); fall back to the viewBox for the size.
         const QSizeF defaultSize = renderer.defaultSize();
         w = defaultSize.width();
         h = defaultSize.height();
@@ -432,10 +383,8 @@ QVariant MarkdownLabel::renderSvgResource(const QUrl &name)
         h *= factor;
     }
 
-    // Render at device resolution so the picture stays crisp on HiDPI.
-    // Floor at 2x: loadResource() is often first called while the widget is
-    // still hidden (devicePixelRatioF() == 1), and the raster is cached
-    // until the next resize - a 1x raster then shows pixelated on Retina.
+    // Render at device resolution (floor 2x): loadResource() is often first
+    // called while hidden (DPR == 1), and the raster is cached until the next resize.
     const qreal dpr = qMax(devicePixelRatioF(), 2.0);
     QImage image(QSize(qCeil(w * dpr), qCeil(h * dpr)), QImage::Format_ARGB32_Premultiplied);
     image.fill(Qt::transparent); // QImage(size, format) leaves pixels uninitialized;

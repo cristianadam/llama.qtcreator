@@ -42,10 +42,7 @@ QString todoChecklistMarkdown(const QJsonArray &todos, int start, int end)
 }
 
 // Sliding window of toolPreviewLineCount() items around the in_progress
-// task, so long lists stay compact in the collapsed summary: the first
-// window at the start, the last window once everything is done, and the
-// current task always visible in between.  Short lists are shown in full,
-// since a window would only hide a single item.
+// task, so long lists stay compact; short lists are shown in full.
 QPair<int, int> todoSummaryWindow(const QJsonArray &todos)
 {
     const int n = todos.size();

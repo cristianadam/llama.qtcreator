@@ -71,19 +71,12 @@ ChatMessage::ChatMessage(const Message &msg,
     if (completed)
         renderMarkdown(m_msg.content, true);
     else
-        // Still streaming: render without finish()ing the label's streaming
-        // parser. A finish() (Flush) here would finalize this first chunk as
-        // a stable block; every later chunk then lands in the pending tail
-        // and is rendered as a new paragraph after it - a visible line
-        // break after the first streamed token (or a split code block when
-        // the first chunk already carries fence lines).
+        // Still streaming: do not finish() the parser, or the first chunk
+        // becomes a stable block and later chunks render as new paragraphs.
         renderMarkdown(m_msg.content, false);
 
-    // When the document size changes (details toggle, streaming), update our
-    // fixed height so the layout picks up the new size. Use a queued connection
-    // so the slot runs AFTER the document layout has finished recalculating
-    // sizes - otherwise doc->size() returns stale data and we set the wrong
-    // fixed height (causing jumps / white space on toggle).
+    // Update the fixed height on document size changes (details toggle,
+    // streaming); queued so the layout has recalculated before we read it.
     connect(m_markdownLabel->document()->documentLayout(),
             &QAbstractTextDocumentLayout::documentSizeChanged,
             this,
@@ -356,13 +349,8 @@ bool ChatMessage::shouldCollapse() const
         }
     }
 
-    // A tool-call-only assistant message carries no text of its own - the
-    // tool bubble below renders the call.  Hide the empty bubble so that
-    // when the streamed "Preparing ..." line is replaced by the tool
-    // bubble, the line appears in exactly the same spot (a plain in-place
-    // replacement) instead of an erase-then-insert transition.
-    // Note: while the message is still pending, the preparing suffix is part
-    // of m_msg.content, so it never collapses mid-stream.
+    // Hide a tool-call-only assistant bubble (no text of its own) so the tool
+    // bubble replaces the streamed line in place; it never collapses while pending.
     return hasToolCalls && m_msg.content.trimmed().isEmpty();
 }
 
@@ -540,10 +528,8 @@ QString ChatMessage::getToolUsageAndResult() const
     }
     const QString summary = statusIconHtml + "&nbsp;" + summaryText;
 
-    // Attached images (read_file on an image file) in the expanded view;
-    // MarkdownLabel::loadResource() decodes the data URLs.  The text part
-    // of such a result is already visible as the summary preview, so the
-    // details skip it and show only the picture.
+    // Attached images (read_file on an image) in the expanded view; the text
+    // part is already the summary preview, so the details show only the picture.
     QString details;
     if (imageUrls.isEmpty())
         details = tool->detailsMarkdown(args, functionResult,
@@ -692,12 +678,8 @@ void ChatMessage::recomputeFixedHeight()
         return;
 
     const int docH = qRound(doc->size().height());
-    // Contents margins (10px top+bottom for user bubbles, 0 for others)
-    // plus the stylesheet padding of the bubble (4px top+bottom for
-    // user/assistant bubbles - see applyStyleSheet(); the document size
-    // does not include it) plus the layout spacing between label and
-    // action row, plus the action row height.  Forgetting any of these
-    // clipped the bubble.
+    // Add contents margins, the bubble stylesheet padding (not in the document
+    // size), layout spacing and the action row height; missing any clipped it.
     const int lastCodeBlockAdj = 2;
     const int marginAdj = m_markdownLabel->contentsMargins().top()
             + m_markdownLabel->contentsMargins().bottom() + lastCodeBlockAdj;

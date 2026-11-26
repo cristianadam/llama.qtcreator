@@ -21,10 +21,8 @@ namespace LlamaCpp {
 
 namespace {
 
-//! Canonical form of a configured directory: skills are stored with their
-//! canonical file paths, so directory matching must canonicalize as well -
-//! otherwise a stored path that only textually differs (trailing slash,
-//! symlink, case) would group no skills under it.
+//! Canonical form of a configured directory: skills are stored with canonical
+//! paths, so matching must canonicalize (trailing slash, symlink, case would differ).
 QString canonicalDir(const QString &path)
 {
     const QString expanded = expandUserHome(path.trimmed());
@@ -115,10 +113,8 @@ SkillsSettingsWidget::SkillsSettingsWidget()
     filterLineEdit->setObjectName(QStringLiteral("filterLineEdit"));
     filterLineEdit->setFiltering(true);
 
-    // Layout: the tree with the Add/Remove buttons in a narrow column to
-    // its right (grouped with the tree, like the CMake tools settings
-    // page), the detail pane and the diagnostics label below, spanning the
-    // full width.
+    // Layout: the tree with the Add/Remove buttons in a column to its right,
+    // the detail pane and the diagnostics label below, spanning the full width.
     using namespace Layouting;
     Column{
         new QLabel(Tr::tr("Skill directories:")),
@@ -280,10 +276,7 @@ void SkillsSettingsWidget::showSkillDetails(const QModelIndex &current,
     m_detailEdit->setPlainText(parts.join(QLatin1Char('\n')));
 }
 
-/*
- * Recompute the check-state of every group row from the states of its
- * children (Checked / Unchecked / PartiallyChecked).
- */
+// Recompute the check-state of every group row from its children.
 void SkillsSettingsWidget::syncGroupStates()
 {
     const int groupCount = m_model->rowCount();

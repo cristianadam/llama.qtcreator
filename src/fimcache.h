@@ -18,24 +18,16 @@ extern const QString kContextSeparator;
 // characters), mirroring llama.vim s:chunk_sim.
 double chunkSim(const QStringList &c0, const QStringList &c1);
 
-// Compute the SHA-256 hashes of a local context (prefix/middle/suffix), including
-// variants with the first few lines of the prefix trimmed. Those variants match
-// completions for which the first few lines are missing, which happens when the
-// cursor has moved up a bit from where the original generation was done.
+// Compute the SHA-256 hashes of a local context (prefix/middle/suffix), including variants with
+// the first few prefix lines trimmed (they match completions when the cursor moved up a bit).
 QByteArrayList contextHashes(const QString &prefix, const QString &middle, const QString &suffix);
 
-// Split a raw /infill response into individual completion responses.
-// n_cmpl == 1 returns a single object {"content": ...}, n_cmpl > 1 an array
-// [{"content": ...}, ...]. Falls back to a list containing the raw response
-// when nothing could be parsed.
+// Split a raw /infill response into individual completion responses: n_cmpl == 1 is a single
+// object, n_cmpl > 1 an array. Falls back to a list with the raw response when nothing parses.
 QList<QByteArray> splitResponse(const QByteArray &raw);
 
-// A cache of completion responses, used to avoid re-computing the same completions
-// and to allow cycling through multiple completions generated for the same context.
-//
-// Each key maps to a ring buffer of up to nCmpl individual responses (responses with
-// the same content are not stored twice); the underlying QCache evicts the least
-// recently used keys once setMaxCost() is exceeded.
+// A cache of completion responses: avoids re-computing and lets you cycle through several for one
+// context. Each key is a ring buffer of up to nCmpl (deduplicated); QCache evicts LRU keys past setMaxCost().
 class ResultCache
 {
 public:

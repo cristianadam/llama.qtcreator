@@ -22,24 +22,17 @@ struct LocatorDiagnostic
     QString text; //!< e.g. "Clangd: no matching function for call to ..."
 };
 
-//! Replaces {selection}, {file}, {line}, {diagnostics} and {git_diff} in
-//! \a prompt with the corresponding values; placeholders without a value
-//! become an empty string. The replacement values are not scanned again for
-//! placeholders, so a selection containing e.g. "{file}" is safe.
+//! Replaces the {selection}, {file}, {line}, {diagnostics} and {git_diff} placeholders
+//! in \a prompt (empty when unset); values are not rescanned, so "{file}" in a selection is safe.
 QString applyLocatorPlaceholders(const QString &prompt, const LocatorPlaceholders &values);
 
-//! Assembles the {diagnostics} placeholder value from the diagnostic marks of
-//! a document, sorted by line and capped (with a "... and N more" note).
-//! Returns a "(no errors or warnings reported for this file)" hint when
-//! \a diagnostics is empty.
+//! Builds the {diagnostics} value from the document's marks, sorted by line and
+//! capped ("... and N more"); returns a "(no errors or warnings)" hint when empty.
 QString formatDiagnostics(const QList<LocatorDiagnostic> &diagnostics);
 
-//! Assembles the {git_diff} placeholder value from the outputs of
-//! `git status --porcelain` (\a status) and `git diff` (\a diff). Returns a
-//! "(no uncommitted changes)" hint for a clean repository, an error hint when
-//! \a gitFailed is true, and appends the list of untracked files (which a
-//! `git diff` does not show), capped with a "... and N more" note. Oversized
-//! diffs are truncated at a line boundary with a note.
+//! Builds the {git_diff} value from `git status --porcelain` and `git diff`: hints for a
+//! clean or failed repository, untracked files appended (git diff hides them), oversized
+//! diffs truncated at a line boundary.
 QString formatGitDiff(const QString &status, const QString &diff, bool gitFailed);
 
 } // namespace LlamaCpp

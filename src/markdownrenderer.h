@@ -61,13 +61,8 @@ public:
 
     static constexpr QChar ZeroWidthSpace = QChar(L'\u200b');
 
-    // A rendered diagram SVG (mermaid diagram, KaTeX math) persisted with
-    // the message that displayed it (a "diagram" entry in Message.extra),
-    // so that reopening a conversation does not pay the render cost again
-    // and the Markdown export can embed the picture. \a context holds the
-    // render parameters baked into the SVG (the mermaid theme; the KaTeX
-    // fill colour and font size): an entry is only reused when the context
-    // matches, otherwise the diagram is re-rendered and the entry updated.
+    // A rendered diagram SVG persisted with its message (Message.extra), so a
+    // reopen skips re-rendering. Reuse only when \a context matches.
     struct DiagramSvg
     {
         QByteArray svg;
@@ -87,11 +82,8 @@ public:
     // them.
     static QMap<QString, DiagramSvg> diagramSvgsFromExtra(const QList<QVariantMap> &extra);
 
-    // Embeds the persisted diagram SVGs into a Markdown export: ```mermaid
-    // blocks become <details> sections with the rendered picture in the
-    // header and the source in the body (mirroring the chat UI), and
-    // $...$ / $$...$$ spans become inline SVGs. Diagrams without a cached
-    // SVG are left untouched.
+    // Embeds persisted diagram SVGs into a Markdown export: mermaid blocks become
+    // <details> sections and math spans become inline SVGs; uncached ones stay as is.
     static QString embedDiagramSvgs(QString content, const QMap<QString, DiagramSvg> &diagrams);
 
     // Seeds the persistent diagram cache (from Message.extra). Entries are
@@ -127,12 +119,8 @@ public:
     // it into pixels.
     QByteArray svgContentForUrl(const QUrl &url) const;
 
-    //! Prepares \a image for inline display: scaled down to fit \a maxWidth
-    //! (smaller images keep their native size), height capped at 600 px
-    //! (like the SVG drawings), rasterized at \a devicePixelRatio so the
-    //! picture stays crisp on Retina.  Strong down-scales are done in
-    //! halving steps with a final smooth pass, which resamples noticeably
-    //! better than a single large scale.
+    //! Scales \a image to fit \a maxWidth (height capped at 600 px), rasterized
+    //! at \a devicePixelRatio; big down-scales use halving steps + a smooth pass.
     static QImage scaledImageForDisplay(const QImage &image, double maxWidth,
                                         qreal devicePixelRatio);
 
@@ -149,11 +137,8 @@ protected:
     void mousePressEvent(QMouseEvent *ev) override;
     void resizeEvent(QResizeEvent *event) override;
 
-    // Called whenever the rendered document changed in a way that can change
-    // its height (content edit, text-width change, <details> toggle). The
-    // base implementation just requests a re-layout of this widget;
-    // MarkdownLabel overrides it to also invalidate the height-for-width
-    // caches of every ancestor layout (see the .cpp for why that is needed).
+    // Called when a document change can alter its height. The base re-lays out
+    // this widget; MarkdownLabel also invalidates ancestor height-for-width caches.
     virtual void notifyGeometryChanged();
 
 private:
@@ -180,10 +165,8 @@ private:
     void renderInlines(const markus::Document &doc,
                        const std::pmr::vector<markus::InlineNodeId> &ids);
     void renderInline(const markus::Document &doc, markus::InlineNodeId id);
-    // Render a balanced inline-HTML element (e.g. <img .../> or <span>x</span>)
-    // with a single insertHtml so Qt keeps the element intact; reports the
-    // number of consumed nodes in outEnd. Returns false if it cannot be
-    // rendered atomically (the caller then falls back to per-node rendering).
+    // Render a balanced inline-HTML element with one insertHtml so Qt keeps it
+    // intact; sets \a outEnd to the nodes consumed. False means per-node fallback.
     bool renderInlineHtmlElement(const markus::Document &doc,
                                  const std::pmr::vector<markus::InlineNodeId> &ids,
                                  size_t start, size_t &outEnd);
@@ -206,30 +189,21 @@ private:
     // Renders a code block as (optionally highlighted) source text, i.e. the
     // regular code view.
     void renderCodeBlockText(const markus::CodeBlock &code);
-    // Renders a complete SVG code block as a <details> section: the rendered
-    // picture in the (collapsed by default) header, the source in the body.
-    // Returns false when the block should fall back to the regular code view
-    // (still streaming or invalid SVG).
+    // Render a complete SVG code block as a <details> section (picture in the
+    // header, source in the body). False falls back to the regular code view.
     bool renderSvgCodeBlock(const markus::CodeBlock &code);
     // Same for a complete ```mermaid code block, rendered through the
     // MermaidEngine (QuickJS + mermaid.js). Returns false while the block is
     // still streaming or when the diagram is invalid.
     bool renderMermaidCodeBlock(const markus::CodeBlock &code);
-    // Shared layout of renderSvgCodeBlock()/renderMermaidCodeBlock(): a
-    // <details> section with the picture (\a imageUrl, e.g. "llamasvg://..."
-    // or the "spinner://..." busy placeholder while a mermaid render is in
-    // flight) in the (collapsed by default) header and the source as a code
-    // block in the body. \a svg is the image content to serve from
-    // svgContentForUrl(); pass an empty one for the spinner placeholder.
-    // \a pendingKey (mermaid only) tags the picture block as in-flight.
+    // Shared <details> layout for SVG/mermaid blocks: picture in the collapsed
+    // header, source in the body. \a svg serves the image; \a pendingKey tags in-flight.
     bool renderDiagramAsDetails(const markus::CodeBlock &code, const QByteArray &svg,
                                 const QString &imageUrl, const QString &summaryText,
                                 const std::string &bodyInfoString = "xml",
                                 const QString &pendingKey = QString());
-    // The async render finished for the in-flight diagram \a key: \a svg is
-    // the rendered picture, or empty on failure. Swaps the spinner
-    // placeholder for the picture, or removes the placeholder line on
-    // failure (the source stays available in the details body).
+    // The async render finished for \a key: \a svg is the picture, or empty on
+    // failure. Swaps the spinner for the picture, or removes the placeholder.
     void onMermaidRendered(const QString &key, const QByteArray &svg);
     // The ordinal id of the next <details> section; tail sections get the
     // stable ids they will have once finalized, so user expand/collapse
@@ -255,12 +229,8 @@ private:
     void handleInlineCode();
     void handleLink(const markus::Link &link);
     void popCharFormat();
-    // The character format the running text is inserted with: the top of the
-    // inline-format stack (or a fresh format), always carrying the theme's
-    // text colour unless a more specific one is already set. Centralising it
-    // here is what keeps plain text between inline spans (code, links, ...)
-    // the same colour as the surrounding text, and makes the colour come from
-    // the palette rather than the widget palette (which the host can reset).
+    // The char format for running text: top of the inline-format stack (or a
+    // fresh one), always carrying the theme's text colour, not the widget palette.
     QTextCharFormat baseCharFormat() const;
 
     void createOverlayForCodeBlock(int blockId);
@@ -307,11 +277,8 @@ private:
 
     QHash<int, QFrame *> m_codeOverlays;
     int m_blockQuoteDepth = 0;
-    // Indent level of a <details> body that is not a block quote (tool-call
-    // output). Indents the body so it reads as sub-content, but paintEvent()
-    // only draws the vertical line for BlockQuoteLevel blocks, so there is no
-    // quote line, no muted text color, and code blocks keep their syntax
-    // highlighting.
+    // Indent level of a non-quote <details> body (tool output). paintEvent()
+    // draws no quote line for it, so code blocks keep their syntax highlighting.
     int m_detailsBodyDepth = 0;
     // Level of the heading currently being rendered (0 = none). While non-zero,
     // inline markup (e.g. `code`) inherits the heading's font instead of the
@@ -326,20 +293,15 @@ private:
     // ids they will have once finalized.
     int m_tailDetailsIndex = -1;
     int m_nextCodeBlockId = 0;
-    // True while renderPendingTail() is re-rendering the in-progress tail.
-    // Diagrams (mermaid) are only rendered for finalized blocks: rendering
-    // is comparatively expensive and the tail changes on every feed, so a
-    // streaming ```mermaid block shows its source and switches to the picture
-    // once the fence is closed.
+    // True while renderPendingTail() re-renders the tail. Mermaid diagrams render
+    // only for finalized blocks (expensive, and the tail changes on every feed).
     bool m_renderingTail = false;
     // SVG source for llamasvg:// image URLs, keyed by a hash of the content
     // (SVG blocks) or by the pending key (mermaid blocks, which get it as
     // soon as the async render finishes).
     QHash<QString, QByteArray> m_svgStore;
-    // Persistent diagram cache (mermaid + math), keyed by
-    // mermaidDiagramKey()/katexDiagramKey(). Seeded from Message.extra and
-    // grown as diagrams render; unlike m_svgStore it survives reset(), so a
-    // divergent re-feed does not lose the persisted SVGs.
+    // Persistent diagram cache (mermaid + math), keyed by mermaidDiagramKey()/
+    // katexDiagramKey(). Survives reset() (unlike m_svgStore), so re-feeds keep it.
     QHash<QString, DiagramSvg> m_diagramCache;
     // Ordinal counter for pending mermaid diagram keys ("mmd-<n>").
     int m_nextMermaidKey = 0;

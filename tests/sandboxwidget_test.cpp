@@ -1,11 +1,5 @@
-// Reproduction for the crash when opening the Sandbox settings page:
-// constructing the page and showing it (the way the options dialog does
-// when the tab becomes current) crashed in QWidget::setEnabled, called
-// from SandboxSettingsWidget::updateBackendWarning() during the
-// constructor's first showMxc() call - the backend check ran while the
-// widgets were not in a layout yet. The fix is to run the check after
-// the layout is attached; this test guards that the page can be
-// constructed and shown (and re-shown) without crashing.
+// Regression: showing the page during construction ran the backend check
+// before the layout was attached and crashed in QWidget::setEnabled.
 #include "../src/sandboxsettingswidget.h"
 
 #include <QApplication>

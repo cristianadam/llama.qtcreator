@@ -96,9 +96,7 @@ QString applyTextEdits(const QString &content,
         }
 
         // Pass 2: fuzzy, line-based match (tolerates trailing whitespace and
-        // unicode punctuation differences).  The old text must then consist
-        // of complete file lines; only those lines are replaced, unchanged
-        // lines keep their original bytes.
+        // unicode punctuation); the old text must be complete file lines.
         QStringList pattern = old.split(QLatin1Char('\n'), Qt::KeepEmptyParts);
         const QStringList lines = text.split(QLatin1Char('\n'), Qt::KeepEmptyParts);
 
@@ -335,10 +333,8 @@ QString EditFileTool::detailsMarkdown(const QJsonObject &args, const QString &re
 
 QString EditFileTool::summaryPreview(const QJsonObject &args, const QString &result, bool ok) const
 {
-    // The diff is the interesting part.
-    // On failure the X icon suffices in the collapsed view; the error text
-    // is only shown in the expanded details.  +1 for the opening fence line:
-    // the setting counts content lines, not fences.
+    // Show the diff truncated on success; on failure the X icon suffices in
+    // the collapsed view. +1 because the setting counts content lines, not fences.
     return ok ? truncatedPreview(detailsMarkdown(args, result, ok), toolPreviewLineCount() + 1)
               : QString();
 }
@@ -350,10 +346,8 @@ void EditFileTool::run(const QJsonObject &args,
     if (path.isEmpty())
         return done(Tr::tr("Tool error: \"path\" must be a non-empty string."), false);
 
-    // Tolerate small-model quirks in the arguments: "edits" may arrive as
-    // a JSON string, as a single edit object, or (legacy) as top-level
-    // "oldText"/"newText" fields next to "path".  Normalise all of them to
-    // the array form before validating.
+    // Tolerate small-model quirks: "edits" may arrive as a JSON string, a
+    // single object, or (legacy) top-level oldText/newText; normalise to an array.
     QJsonArray editsArray = args.value("edits").toArray();
     if (editsArray.isEmpty()) {
         const QJsonValue editsValue = args.value("edits");

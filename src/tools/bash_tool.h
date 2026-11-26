@@ -38,11 +38,8 @@ public:
                            bool ok) const override;
 
 private:
-    //! Shared implementation of run()/runLive(); @p onOutput (may be
-    //! empty) receives the output tail while the command runs.  Passed by
-    //! value: the command runs asynchronously, long after the caller of
-    //! runLive() has returned, so the tool must own its copy of the
-    //! handler (a pointer to the caller's local would dangle).
+    //! Shared impl of run()/runLive(); @p onOutput (may be empty) receives
+    //! the output tail while the command runs. Passed by value: it runs asynchronously, so the tool owns its copy.
     void runCommand(const QJsonObject &arguments,
                     std::function<void(const QString &output, bool ok)> done,
                     OutputHandler onOutput) const;

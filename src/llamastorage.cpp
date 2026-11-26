@@ -101,10 +101,8 @@ Storage::Storage()
                 "parent TEXT)"))
         qCCritical(llamaStorage) << "Failed to create table \"conversations\"" << q.lastError();
 
-    // Migrate older databases that predate the parent column (task / sub-agent
-    // conversations are nested under the conversation that spawned them).
-    // Inspect the schema with PRAGMA table_info so the check is based on the
-    // table definition itself, not on its contents.
+    // Migrate older databases that lack the parent column (task conversations
+    // nest under their spawner); check the schema via PRAGMA, not the contents.
     bool hasParentColumn = false;
     if (q.exec("PRAGMA table_info(conversations)")) {
         while (q.next()) {

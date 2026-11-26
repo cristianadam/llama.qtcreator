@@ -15,19 +15,14 @@ namespace LlamaCpp {
 //! (the first existing file in a directory wins).
 QStringList projectInstructionFileNames();
 
-//! Finds the project instructions file of the project rooted at \a projectDir:
-//! the candidate names are looked up in \a projectDir itself, then walked up
-//! to the git repository root (the first ancestor containing a \c .git file
-//! or directory), so a monorepo can keep a single instructions file for all
-//! of its projects. When no git root is found only \a projectDir is searched
-//! (walking further would pick up unrelated files such as
-//! \c $HOME/AGENTS.md). Empty path when no candidate file exists.
+//! Finds the project instructions file: candidate names are looked up in \a projectDir,
+//! then walked up to the git root (a monorepo can share one file); without a git root only
+//! \a projectDir is searched. Empty path when no candidate exists.
 Utils::FilePath findProjectInstructionsFile(const Utils::FilePath &projectDir);
 
-//! Loads the project instructions of \a projectDir as the text that is
-//! appended to the chat system message: a header naming the file followed by
-//! its content (BOM stripped, content larger than 32 KB truncated). Empty
-//! when no instructions file exists or it has no content.
+//! Loads the project instructions of \a projectDir as the text appended to the chat system
+//! message: a header naming the file plus its content (BOM stripped, over 32 KB truncated);
+//! empty when no file exists or it has no content.
 QString loadProjectInstructions(const Utils::FilePath &projectDir);
 
 //! True when the project instructions should be loaded for \a project: the

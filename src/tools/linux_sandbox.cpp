@@ -47,11 +47,8 @@ QString lastLine(const QString &text)
     return {};
 }
 
-// Turns a raw bwrap failure into an actionable message. The signatures are
-// the stable prefixes of bwrap's own error lines ("loopback:", "setting
-// up uid map"/"gid map", "Failed to unshare"), so the classification keeps
-// working across bwrap releases; anything unrecognized falls back to the
-// raw output.
+// Turns a raw bwrap failure into an actionable message, keyed on the stable
+// prefixes of bwrap's own error lines (so it survives bwrap releases).
 QString classifyProbeFailure(const QString &stderrText)
 {
     const QString text = stderrText.toLower();
@@ -59,10 +56,8 @@ QString classifyProbeFailure(const QString &stderrText)
     const QString detail = lastLine(stderrText);
     if (refused && (text.contains("loopback") || text.contains("uid map")
                     || text.contains("gid map"))) {
-        // The namespaces are created, but the kernel refuses to set them
-        // up: the signature of a restricted unprivileged user namespace,
-        // which Ubuntu 24.04 and newer enforce by default through AppArmor
-        // (kernel.apparmor_restrict_unprivileged_userns=1).
+        // Namespaces are created but the kernel refuses to set them up: a
+        // restricted unprivileged user namespace (Ubuntu 24.04+ AppArmor).
         return Tr::tr("bubblewrap (bwrap) is installed, but the kernel refuses "
                       "to set up its sandbox: %1. On Ubuntu 24.04 and newer "
                       "this is usually AppArmor's restriction of "
@@ -93,18 +88,8 @@ QString classifyProbeFailure(const QString &stderrText)
         .arg(detail.isEmpty() ? QStringLiteral("unknown error") : detail);
 }
 
-// Runs a minimal sandbox (the read-only root, fresh /dev and /proc, new
-// pid/ipc/uts and network namespaces) with a no-op payload, verifying that
-// bwrap can actually set up the sandbox on this host. The network
-// namespace is always part of the probe: it is the superset of the setup
-// work, so a passing probe covers both the network-off (default) and the
-// network-on configuration.
-//
-// The successful result is cached for the session (keyed by the
-// executable, as LLAMA_BWRAP may point elsewhere); a failure re-probes on
-// every call, so a fix applied while the editor is running (e.g. the
-// sysctl change in classifyProbeFailure()) takes effect with the next
-// command.
+// Runs a minimal sandbox with a no-op payload to verify bwrap can set up the
+// sandbox here (network ns included). Cached per executable; a failure re-probes.
 QString probeBwrap(const QString &exe)
 {
     static QHash<QString, bool> s_probed;
@@ -191,14 +176,8 @@ LinuxSandboxSpec linuxSandboxSpec(const QString &cwd)
     // writable cwd bind.
     if (!pathCovers(QStringLiteral("/tmp"), cwd))
         args << QStringLiteral("--tmpfs") << QStringLiteral("/tmp");
-    // The read-only root still exposes the host's Unix sockets (D-Bus
-    // session bus, ssh-agent, gpg-agent, docker.sock, Wayland/X11), which
-    // --unshare-net does not cover: mask the runtime directories with empty
-    // tmpfses. /var/run is normally a symlink to /run and then follows the
-    // mask. Skipped when the working directory is inside one of them (the
-    // later mount would wipe out the writable cwd bind). Name resolution
-    // (/etc/resolv.conf -> /run/...) breaks, so the masks are skipped when
-    // the network is allowed (the command needs DNS then).
+    // The read-only root still exposes the host's Unix sockets (D-Bus, agent,
+    // docker, Wayland/X11) that --unshare-net does not cover, so mask the runtime dirs.
     if (!sandboxAllowsNetwork()) {
         QStringList runtimeDirs = { QStringLiteral("/run") };
         if (!QFileInfo(QStringLiteral("/var/run")).isSymLink())
@@ -217,10 +196,8 @@ LinuxSandboxSpec linuxSandboxSpec(const QString &cwd)
         && !pathCovers(QStringLiteral("/run"), cwd))
         args << QStringLiteral("--ro-bind") << QStringLiteral("/run/current-system")
              << QStringLiteral("/run/current-system");
-    // Extra writable directories from the Sandbox settings page, bound on
-    // top of the read-only root (and after the fresh /tmp, so a writable
-    // directory inside /tmp survives). Only existing directories can be
-    // bound; the secret and protected mounts below still take precedence.
+    // Extra writable dirs from the Sandbox settings page, bound on top of the
+    // read-only root (after the fresh /tmp, so one inside /tmp survives).
     for (const QString &dir : sandboxWritableDirs())
         if (QFileInfo(dir).isDir())
             args << QStringLiteral("--bind") << dir << dir;
@@ -236,11 +213,8 @@ LinuxSandboxSpec linuxSandboxSpec(const QString &cwd)
         // A new session: no TIOCSTI injection into the controlling terminal.
         << QStringLiteral("--new-session")
         << QStringLiteral("--die-with-parent");
-    // Hide the credential locations plus the user-configured deny-read
-    // directories - the read equivalent of the macOS deny-read rules: empty
-    // tmpfses over the directories, /dev/null over the files. Skipped when
-    // the working directory is inside one of them, as the later mount would
-    // wipe out the writable cwd bind.
+    // Hide the credential locations plus the user-configured deny-read dirs
+    // (empty tmpfses over dirs, /dev/null over files). Skipped when the cwd is inside one.
     for (const SecretReadPath &secret : denyReadPaths()) {
         if (pathCovers(secret.path, cwd))
             continue;
@@ -250,10 +224,8 @@ LinuxSandboxSpec linuxSandboxSpec(const QString &cwd)
             args << QStringLiteral("--ro-bind") << QStringLiteral("/dev/null")
                  << secret.path;
     }
-    // The protected locations in the working directory (git hooks and
-    // config, Qt Creator's per-project settings) stay read-only: their
-    // content runs outside the sandbox. Last, so that they sit on top of
-    // the writable cwd bind.
+    // The protected locations in the cwd (git hooks/config, Qt Creator's
+    // per-project settings) stay read-only; last, so they sit on top of the writable cwd bind.
     for (const QString &path : protectedSubpaths(cwd))
         args << QStringLiteral("--ro-bind") << path << path;
     return { exe, args, {} };

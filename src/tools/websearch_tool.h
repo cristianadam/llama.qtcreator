@@ -55,10 +55,9 @@ struct WebSearchConfig
     bool isConfigured() const;
 };
 
-//! Extracts the LLM-friendly text from an MCP (JSON-RPC) tools/call
-//! response.  Handles both plain JSON and server-sent-events bodies
-//! (the first "data: " line carrying a "text" content item).
-//! Returns an empty string when no text content could be extracted.
+//! Extracts the LLM-friendly text from an MCP (JSON-RPC) tools/call response; handles both plain JSON and
+//! server-sent-events bodies (the first "data: " line carrying a "text" content item). Returns an empty
+//! string when no text content could be extracted.
 QString parseMcpSearchResponse(const QString &body);
 
 //! Parses the JSON of a Google Custom Search (customsearch/v1) response.

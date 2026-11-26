@@ -274,10 +274,8 @@ void LocatorFilter::acceptPrompt(const QString &prompt)
             values.diagnostics = formatDiagnostics(collectDiagnostics(editor->textDocument()));
     }
 
-    // The fence info string carries the file location (path + line range) so
-    // the model knows where the selection comes from; it degrades to just the
-    // language when there is no path. Without a selection the {selection}
-    // placeholder simply becomes an empty string.
+    // The fence info string tells the model where the selection comes from
+    // (path + line range); it degrades to just the language when there is no path.
     QString info = language;
     if (!path.isEmpty())
         info += QLatin1Char(' ') + path;
@@ -286,10 +284,8 @@ void LocatorFilter::acceptPrompt(const QString &prompt)
     if (!text.isEmpty())
         values.selection = QString("\n```%1\n%2\n```\n").arg(info, text);
 
-    // Without a text editor (or a file path) the {file}/{diagnostics}
-    // placeholders would become an empty string and the prompt would read
-    // "Fix the errors in ." - give the model an explicit hint instead (like
-    // {git_diff} does).
+    // Without a file the {file}/{diagnostics} placeholders would be empty and the
+    // prompt would read "Fix the errors in ." - give explicit hints instead.
     if (values.file.isEmpty() && prompt.contains(QLatin1String("{file}")))
         values.file = QStringLiteral("(no file is open)");
     if (values.diagnostics.isEmpty() && prompt.contains(QLatin1String("{diagnostics}")))
@@ -310,13 +306,9 @@ void LocatorFilter::acceptPrompt(const QString &prompt)
                                             [](qint64) {});
         openConversationEditor(c);
     } else {
-        // `git status`/`git diff` can take a while in large repositories, so
-        // the diff is collected in the background with a status bar progress
-        // bar (the same ProgressManager::addTask pattern as the CMake presets
-        // kit creation). The conversation is created up front so that clicking
-        // the progress bar can already open it; the message is sent - and the
-        // editor opened - once the diff is in, which is where the flow ends
-        // when the user does not click.
+        // `git status`/`git diff` can be slow in large repositories, so the diff is
+        // collected in the background with a progress bar; the conversation is created up
+        // front (clicking the bar opens it) and the message is sent when the diff is in.
         Conversation c = ChatManager::instance().createConversation(name);
         const QFuture<QString> future =
                 QtConcurrent::run([path] { return collectGitDiff(path); });

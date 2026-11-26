@@ -56,11 +56,8 @@ void truncateUtf8(QByteArray &data, int maxBytes)
     if (data.size() <= maxBytes)
         return;
     data.truncate(maxBytes);
-    // A cut inside a multi-byte sequence leaves a dangling leading byte
-    // followed by continuation bytes (10xxxxxx); drop the whole sequence.
-    // A trailing continuation byte can only belong to a complete sequence
-    // when the cut landed exactly on a character boundary, so the lead byte
-    // is only chopped when it is really a lead byte (110xxxxx / 1110xxxx).
+    // After the cut, drop trailing continuation bytes (10xxxxxx); drop the
+    // last byte as a dangling lead byte only when it really is one (110xxxxx/1110xxxx).
     while (!data.isEmpty() && (static_cast<uchar>(data.at(data.size() - 1)) & 0xC0) == 0x80)
         data.chop(1);
     if (!data.isEmpty() && (static_cast<uchar>(data.at(data.size() - 1)) & 0xC0) == 0xC0)

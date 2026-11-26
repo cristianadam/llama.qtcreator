@@ -69,22 +69,14 @@ public:
     // conversation titles and follow-up suggestions. Empty means: use the
     // active chat model.
     Utils::StringAspect utilityModel{this};
-    // "default" (the model's default), "off" (thinking disabled) or a
-    // concrete reasoning level - one the chat template honours (sent as the
-    // OAI "reasoning_effort" field) or a token-budget level
-    // (low/medium/high/max, sent as "thinking_budget_tokens") - same as the
-    // llama.cpp web UI.
+    // "default", "off" or a reasoning level (sent as reasoning_effort or
+    // thinking_budget_tokens), as in the llama.cpp web UI.
     Utils::StringAspect thinkingLevel{this};
-    // Size of the chat conversation font, as a percentage of the editor
-    // font size (100 = exactly the editor font size). The conversation uses
-    // the editor's font, so this only scales its size. Adjusted with
-    // Ctrl+mouse-wheel over the chat or the chat zoom commands; there is no
-    // options-page entry for it (like thinkingLevel).
+    // Chat font size as a percentage of the editor font (100 = editor size);
+    // adjusted with Ctrl+mouse-wheel or the zoom commands, no options entry.
     Utils::IntegerAspect chatFontZoom{this};
-    // The chat model selected in the chat status bar, remembered so a
-    // restart resumes with it (a router-mode server also re-loads it);
-    // shown on the Chat settings page, where changing it selects and
-    // loads the model there too.
+    // The chat model selected in the status bar, remembered so a restart
+    // resumes with it; the Chat page shows and changes it too.
     Utils::StringAspect lastSelectedModel{this};
 
     // Server (see the "Server" settings page): the llama.cpp runtime and how
@@ -108,32 +100,18 @@ public:
     // (they eat a lot of context); only the ones the user explicitly turned
     // on land in this list.
     Utils::StringListAspect enabledMcpToolsList{this};
-    // User-configured MCP servers (managed on the "Tools" settings page),
-    // stored as a JSON array of {name, url, headers} objects - see
-    // Tools::McpServerConfig. The builtin Qt Creator MCP server is not
-    // listed here; it is used automatically when available.
+    // User-configured MCP servers (Tools page) as a JSON array (see
+    // Tools::McpServerConfig); the builtin Qt Creator server is not listed.
     Utils::StringAspect mcpServersJson{this};
     Utils::BoolAspect toolsEnabled{this};
-    // Override for the directory the chat tools operate in. Empty means: the
-    // startup project's directory (or the default projects directory when no
-    // project is open). It can be changed on the "Tools" settings page or by
-    // clicking the working directory in the chat welcome screen.
+    // Directory the chat tools operate in; empty = startup project (or the
+    // default projects directory); changed on the Tools page or in the chat.
     Utils::StringAspect workingDirectory{this};
-    // Run the chat tools in a sandbox: bash commands in a platform sandbox
-    // (bubblewrap on Linux, sandbox-exec on macOS, a Microsoft MXC process
-    // container on Windows), and the file tools restricted to the project
-    // directory and the temporary locations. The details (extra directories,
-    // network policy) are managed on the "Sandbox" settings page.
+    // Run the chat tools in a sandbox (bash in a platform sandbox, file tools
+    // restricted to the project directory); details on the "Sandbox" page.
     Utils::BoolAspect sandboxCommands{this};
-    // Sandbox details (see the "Sandbox" settings page): directories the
-    // sandbox grants on top of the project directory and the temporary
-    // locations, and the network policy of the sandboxed commands.
-    //   sandboxWritableDirs - extra locations the tools may write to;
-    //   sandboxReadOnlyDirs - extra locations readable inside the sandbox
-    //                         (only the Windows container restricts reads);
-    //   sandboxDenyReadDirs - extra locations no tool may read, on top of
-    //                         the built-in credential locations;
-    //   sandboxAllowNetwork - let sandboxed bash use the network (default off).
+    // Sandbox details (Sandbox page): extra writable / read-only / deny-read
+    // directories and the network policy (off by default).
     Utils::StringListAspect sandboxWritableDirs{this};
     Utils::StringListAspect sandboxReadOnlyDirs{this};
     Utils::StringListAspect sandboxDenyReadDirs{this};
@@ -146,12 +124,8 @@ public:
     // tools. When empty, the one on the PATH is used, then the one
     // downloaded from the Tools settings page.
     Utils::FilePathAspect ripgrepPath{this};
-    // bash: the bash executable the bash tool runs (Windows only; the other
-    // platforms always use /bin/bash). Empty means: the default bash, Git
-    // Bash (a recognized bash on the PATH, then the one shipped with Git
-    // for Windows). "Reset to Git Bash" clears it, "Reset to niubash"
-    // points it at the downloaded niubash (the only bash that runs in the
-    // Windows sandbox, where Git Bash cannot).
+    // Bash executable for the bash tool (Windows only); empty = Git Bash.
+    // niubash is the only bash that runs in the Windows sandbox.
     Utils::FilePathAspect bashPath{this};
     // Load the project's instructions file (AGENTS.md, falling back to
     // CLAUDE.md) and append it to the chat system message.
@@ -159,19 +133,15 @@ public:
     // Runaway tool-loop guard: the maximum number of consecutive
     // tool-only turns before the calls are no longer executed (0 = no limit).
     Utils::IntegerAspect maxToolTurns{this};
-    // Number of lines of a tool's result that are shown in the collapsed
-    // tool-call summary, below the one-line description.  The same count is
-    // used by every tool and by the live output tail of a running call; the
-    // preview is additionally capped at 120 characters per line.
+    // Lines of a tool result shown in the collapsed summary and the live
+    // output tail; lines are capped at 120 characters.
     Utils::IntegerAspect toolPreviewLines{this};
 
     // Editable prompts (see the "Prompts" settings page)
     Utils::StringAspect titlePrompt{this};
     Utils::StringAspect followUpPrompt{this};
-    // Prompt used to write the handoff document when a conversation is
-    // continued in a new one (auto-handoff at the context threshold, or the
-    // manual "Continue in New Conversation" action).  The document seeds
-    // the first message of the continuation conversation.
+    // Prompt that writes the handoff document when a conversation is
+    // continued in a new one; the document seeds the first message.
     Utils::StringAspect handoffPrompt{this};
     // Toggled by the "Follow up" button in the chat status bar: when on,
     // follow-up question suggestions are generated after each complete reply.
@@ -187,11 +157,8 @@ public:
     // can be sent to llama.cpp with one of the prompts.
     Utils::BoolAspect selectionPromptButton{this};
 
-    // Auto-handoff: when the conversation approaches the model's context
-    // window, its history is summarized into a handoff document (task,
-    // current state, next steps), a new conversation seeded with it is
-    // created and opened, and the original conversation stays untouched.
-    // This lets a long task keep going on a model with a small context.
+    // Auto-handoff: near the context limit, summarize the history into a
+    // handoff document and continue in a new conversation seeded with it.
     Utils::BoolAspect autoHandoff{this};
     // Context-window usage (in percent of the model's n_ctx) at which the
     // auto-handoff kicks in.

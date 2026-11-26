@@ -159,11 +159,8 @@ bool coveredByAny(const QStringList &prefixes, const QString &path)
     return false;
 }
 
-// A directory entry from the Sandbox settings page, cleaned: trimmed, '~'
-// expanded, made absolute and cleaned to the platform separator. Empty
-// entries, relative paths (ambiguous without a project) and file system
-// roots (granting one would make the whole drive writable) are dropped.
-// The result has no duplicates.
+// Sandbox settings dir entries, cleaned: trimmed, '~' expanded, made absolute.
+// Drops empty entries, relative paths, filesystem roots, and duplicates.
 QStringList cleanSandboxDirs(const QStringList &raw)
 {
     QStringList result;
@@ -452,10 +449,8 @@ FilePath defaultToolsWorkingDirectory()
 
 void setToolsWorkingDirectory(const QString &dir)
 {
-    // Choosing the directory the tools already default to (the startup
-    // project's, or the default projects') clears the override instead of
-    // pinning a copy of it: a pinned copy of the current project's directory
-    // would keep pointing at the old project once a different one is opened.
+    // Choosing the directory the tools already default to clears the override
+    // instead of pinning a copy, so it keeps tracking project changes.
     if (cleanedPath(dir) == cleanedPath(defaultToolsWorkingDirectory().toFSPathString()))
         settings().workingDirectory.setValue(QString());
     else
@@ -466,10 +461,8 @@ void setToolsWorkingDirectory(const QString &dir)
 bool execWorkingDirectoryResetMenu(QWidget *parent, const QPoint &pos)
 {
     QMenu menu(parent);
-    // "Reset to Project Directory" clears the override: an empty value means
-    // the (startup) project's directory, which also keeps tracking the
-    // project when it changes.  "Reset to Default Projects Directory" pins
-    // the directory new projects are created in.
+    // "Reset to Project Directory" clears the override (empty = the startup
+    // project's dir, tracking changes); "Reset to Default Projects Directory" pins it.
     auto *resetToProject = new QAction(Tr::tr("Reset to Project Directory"), &menu);
     resetToProject->setToolTip(Tr::tr(
         "Clear the working directory override: the tools run in the startup "
@@ -498,10 +491,8 @@ bool execWorkingDirectoryResetMenu(QWidget *parent, const QPoint &pos)
 bool execBashResetMenu(QWidget *parent, const QPoint &pos)
 {
     QMenu menu(parent);
-    // "Reset to Git Bash" clears the setting: an empty value means the
-    // default bash (a recognized bash on the PATH, then the one shipped
-    // with Git for Windows).  "Reset to niubash" points the setting at the
-    // downloaded niubash, the only bash that runs in the Windows sandbox.
+    // "Reset to Git Bash" clears the setting (empty = the default bash, then
+    // Git for Windows); "Reset to niubash" pins the only bash that runs sandboxed.
     auto *resetToGitBash = new QAction(Tr::tr("Reset to Git Bash"), &menu);
     resetToGitBash->setToolTip(Tr::tr(
         "Clear the bash override: the bash tool uses the default bash, "
@@ -532,9 +523,7 @@ QString sandboxAccessError(const FilePath &path, bool isWrite)
         return {};
 
     // Both the lexical and the link-resolved spelling are checked: ".."
-    // segments must not walk out of an allowed location, and neither may a
-    // symlink or junction (e.g. one planted in the project by a sandboxed
-    // command).
+    // segments and symlinks/junctions must not walk out of an allowed location.
     const QString p = path.toFSPathString();
     const QString lexical = cleanedPath(p);
     const QString resolved = resolvedPath(lexical);

@@ -43,10 +43,8 @@ QString normalizeUnicode(QString s)
     return s;
 }
 
-//! True when the line is a patch section marker ("*** Add File:" etc.) or
-// the end marker. Only a full "*** " prefix counts, so that file content
-// such as "* comment" or "***bold***" inside an Add File section does not
-// terminate the section.
+//! True for patch section markers ("*** Add File:" etc.) and the end marker.
+// Only a full "*** " prefix counts, so file content like "***bold***" is not a marker.
 bool isSectionMarker(const QString &line)
 {
     return line == QStringLiteral("***") || line.startsWith(QStringLiteral("*** "));
@@ -216,11 +214,8 @@ QString parse(const QString &patchText, QVector<Hunk> &hunksOut)
             ++i;
             while (i < endIdx && !isSectionMarker(lines.at(i))) {
                 const QString contentLine = lines.at(i);
-                // Every line of an Add File section is file content. A '+'
-                // prefix is accepted and stripped, but its absence is
-                // tolerated instead of rejected: unlike opencode, a missing
-                // prefix does not silently drop the line, and unlike failing
-                // outright, the rest of the patch is not lost either.
+                // Every line is file content; a '+' prefix is stripped,
+                // but a missing prefix is tolerated, not rejected.
                 const QString content = contentLine.startsWith(QLatin1Char('+'))
                         ? contentLine.mid(1)
                         : contentLine;

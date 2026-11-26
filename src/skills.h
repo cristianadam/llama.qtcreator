@@ -6,10 +6,8 @@
 
 namespace LlamaCpp {
 
-/*! A single discovered skill, following the Agent Skills specification
-    (agentskills.io): a directory containing a SKILL.md file with YAML
-    frontmatter, or - at the root of a skill directory - a bare Markdown
-    file with a description in its frontmatter. */
+/*! A discovered Agent Skill (agentskills.io): a SKILL.md file with YAML
+    frontmatter, or a bare Markdown file at the root of a skill directory. */
 struct Skill
 {
     QString name; //!< frontmatter "name", falling back to the directory/file name
@@ -42,26 +40,16 @@ QString expandUserHome(const QString &path);
 class Skills
 {
 public:
-    //! Recursively scans \a directories for skills. Missing directories are
-    //! skipped. A directory containing SKILL.md is a skill root (no further
-    //! recursion into it); dot directories, node_modules and symlinked
-    //! directories (they could point outside the configured root) are
-    //! skipped.
+    //! Recursively scans \a directories for skills; a directory containing
+    //! SKILL.md is a skill root (no further recursion); symlinks are skipped.
     static SkillScanResult scan(const QStringList &directories);
 
-    //! All discovered skills, enabled or not. Cached per directory list;
-    //! the chat manager clears the cache at the start of every model turn
-    //! and the settings page after changes, so on-disk edits are picked up
-    //! with at most a one-turn delay. The skill tool uses this (rather than
-    //! a fresh scan) so it and the system message always agree on what
-    //! exists.
+    //! All discovered skills, enabled or not. Cached per directory list (cleared
+    //! every model turn); the skill tool uses this so it and the system message agree.
     static QVector<Skill> allSkills();
 
-    //! All discovered skills that are advertised to the model: the user did
-    //! not disable them (i.e. their SKILL.md path is not in the
-    //! DisabledSkillsList setting) and they do not set
-    //! "disable-model-invocation" in their frontmatter. The disabled list is
-    //! re-read on every call; only the scan is cached (see allSkills()).
+    //! Skills advertised to the model: not in the DisabledSkillsList setting and
+    //! not marked "disable-model-invocation". The disabled list is re-read on every call.
     static QVector<Skill> enabledSkills();
 
     //! Drops the scan cache.

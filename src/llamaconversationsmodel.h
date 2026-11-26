@@ -11,9 +11,7 @@
 namespace LlamaCpp {
 
 /**
- * Tree model of the conversations.  Task (sub-agent) conversations are
- * nested as children of the conversation that spawned them (via
- * Conversation::parentId).  Top-level conversations have an empty parentId.
+ * Tree model of conversations; task conversations nest under their parent (Conversation::parentId).
  */
 class ConversationsModel : public QAbstractItemModel
 {

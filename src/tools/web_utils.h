@@ -13,43 +13,26 @@ namespace LlamaCpp::Tools {
 using HttpResponseCallback
     = std::function<void(const QByteArray &body, const QString &contentType, const QString &error)>;
 
-/*! Performs an asynchronous HTTP GET with a transfer timeout and a
-    response-size cap.  \a done is called exactly once when the request
-    finishes: on success \a error is empty and \a body holds the response
-    (aborted when it exceeds \a maxResponseBytes), on failure \a body is
-    empty and \a error a human-readable message.
-
-    When \a replyOut is not null, it receives the QNetworkReply of the
-    in-flight request, so the caller can abort it (the reply is deleted
-    before \a done is called, so the caller must not use it afterwards). */
+/*! Asynchronous HTTP GET with a transfer timeout and response-size cap; \a done
+    is called exactly once (on failure \a body is empty, \a error a message). \a replyOut,
+    if set, takes the in-flight QNetworkReply for aborting (deleted before \a done). */
 void httpGet(const QString &url,
              int timeoutSeconds,
              qint64 maxResponseBytes,
              HttpResponseCallback done,
              QNetworkReply **replyOut = nullptr);
 
-//! A current desktop Firefox user agent for the host platform - browser-
-//! like clients are required by some endpoints (e.g. the DuckDuckGo HTML
-//! search) and are friendlier to general web fetches too.
+//! A current desktop Firefox user agent for the host platform; some endpoints
+//! (e.g. the DuckDuckGo HTML search) require browser-like clients.
 QString browserUserAgent();
 
-/*! True when \a address may be fetched on behalf of the model: not
-    loopback, link-local, private (RFC 1918, CGNAT 100.64/10, IPv6 ULA),
-    unspecified, multicast, broadcast or otherwise reserved, also when the
-    IPv4 address is embedded in an IPv6 one (IPv4-mapped, -compatible,
-    NAT64, 6to4). */
+/*! True when \a address is public and safe to fetch on behalf of the model:
+    not loopback, link-local, private, reserved, or an IPv4 embedded in IPv6. */
 bool isPublicAddress(const QHostAddress &address);
 
-/*! Like httpGet, but for untrusted (model-supplied) URLs, against
-    server-side request forgery: only http and https are allowed, and the
-    host is resolved and refused unless all of its addresses are public
-    (isPublicAddress()) - before the request and again for every redirect
-    target. Configured endpoints (llama-server, search providers) use
-    httpGet/httpPost and are not restricted.
-
-    Known limit: the network stack resolves the host once more for the
-    connection, so a DNS rebinding attack with a very short TTL can still
-    race the check. */
+/*! Like httpGet, but for untrusted (model-supplied) URLs, against SSRF: only
+    http(s) is allowed, and the host must resolve to public addresses before the
+    request and on every redirect. Limit: a short-TTL DNS rebinding can race it. */
 void httpGetPublic(const QString &url,
                    int timeoutSeconds,
                    qint64 maxResponseBytes,

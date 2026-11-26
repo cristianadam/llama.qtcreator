@@ -36,11 +36,8 @@ QString readPatchedLines(const QString &path)
     return QString::fromUtf8(readRes.value());
 }
 
-/**
- * Renders the update hunks as a unified diff. The line numbers in the
- * @@ headers are recovered by locating each hunk's new lines in the
- * (already patched) file; if that fails the header has no numbers.
- */
+/** Renders update hunks as a unified diff. Header line numbers come from
+ *  locating each hunk's new lines in the patched file; no numbers on failure. */
 QString unifiedDiffFor(const Patch::Hunk &hunk)
 {
     QStringList newLines;
@@ -307,9 +304,7 @@ QString ApplyPatchTool::summaryPreview(const QJsonObject &args, const QString &r
         return {};
 
     // Suppress the preview only when every added file is a diagram file
-    // (rendered as a picture, so the first lines would be redundant).  A
-    // mixed patch keeps the preview of its non-diagram files; edits/deletes
-    // never suppress (the diff is the interesting part).
+    // (rendered as a picture, so its first lines would be redundant).
     bool hasAdd = false;
     bool allAddsAreDiagrams = true;
     for (const Patch::Hunk &hunk : hunks) {
@@ -347,11 +342,8 @@ void ApplyPatchTool::run(const QJsonObject &args,
         QString display;  // path shown in the output
     };
     QVector<Op> ops;
-    // Content computed so far for paths that occur in several sections of the
-    // same patch (e.g. two "*** Update File:" sections for one file): each
-    // section is applied on top of the previous one instead of both being
-    // computed from the original file (the second write would then silently
-    // discard the first section's changes).
+    // Content accumulated per path for files with several sections in one
+    // patch, so each section is applied on top of the previous one.
     QHash<QString, QString> pendingContents;
 
     // Verification phase: resolve everything and compute all new contents
@@ -429,13 +421,8 @@ void ApplyPatchTool::run(const QJsonObject &args,
         }
         }
 
-        // Sandbox access checks, like the rest of the verification: no side
-        // effects when they fail. Reads apply to the source, writes to the
-        // target - except for deletes, which have no target and remove the
-        // source. Skipping the write check for in-place updates (target ==
-        // source) would allow modifying any readable file outside the
-        // project directory, and skipping it for deletes would allow
-        // deleting them.
+        // Sandbox checks run before any side effect: reads on the source, writes on the
+        // target (deletes have no target); the write check is never skipped, even in-place.
         if (const QString error = sandboxAccessError(op.source, /*isWrite=*/false);
                 !error.isEmpty())
             return done(QStringLiteral("apply_patch verification failed: %1").arg(error),

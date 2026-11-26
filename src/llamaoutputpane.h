@@ -8,11 +8,8 @@ class OutputWindow;
 
 namespace LlamaCpp {
 
-// The "llama.cpp" output pane (in the Output window, next to "General
-// Messages"): the managed server's terminal output (stdout and stderr) -
-// the start command line first, then the server's own log - filterable and
-// clearable. ANSI color escape sequences are decoded by the output window
-// (forced on for the server via LLAMA_ARG_LOG_COLORS).
+// The "llama.cpp" output pane: the managed server's terminal output (the start command line,
+// then the server's log), filterable and clearable. ANSI colors are decoded by the output window.
 class LlamaOutputPane : public Core::IOutputPane
 {
     Q_OBJECT

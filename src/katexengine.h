@@ -20,22 +20,8 @@ class QThread;
 
 namespace LlamaCpp {
 
-// Renders LaTeX math to a standalone SVG by running KaTeX (katex.min.js)
-// inside the QuickJS engine that Qt Creator ships (QtCreator::quickjsng) and
-// flattening KaTeX's HTML output to SVG (3rdparty/katex/katex2svg.js, in the
-// same context). Text measurement is bridged to Qt via a host function so
-// glyph widths use the real KaTeX font faces, which are bundled as resources
-// (3rdparty/katex/fonts/) and registered as application fonts.
-//
-// Like MermaidEngine, the QuickJS runtime is confined to a dedicated worker
-// thread: the one-time cost of evaluating the bundles (warmUp()) and every
-// render run there. render() can be called from any thread (typically the
-// GUI thread) and blocks until the worker finishes; KaTeX renders are fast
-// (a few ms), so math is rendered synchronously by the markdown renderer.
-// Call warmUp() early (plugin startup) so the first formula does not pay
-// the initialization cost.
-//
-// Results are cached per (source, display, color, size) tuple.
+// Runs KaTeX (katex.min.js) in QuickJS and flattens its HTML output to SVG;
+// text measurement is bridged to Qt so glyph widths use the real KaTeX fonts. QuickJS is not thread-safe, so work runs on a worker thread.
 class KaTeXEngine
 {
 public:
@@ -49,15 +35,8 @@ public:
         double baseline = 0; // px from the top of the image to the math baseline
     };
 
-    // Synchronously renders \a source (LaTeX, the content of a $...$ or
-    // $$...$$ span) to SVG. \a display selects display mode ($$...$$),
-    // \a color is the SVG fill colour (the surrounding text colour), \a
-    // fontSize the surrounding font size in px. Returns an empty svg (and
-    // logs a warning) when the math is invalid or the render times out;
-    // the caller should fall back to showing the source as plain text.
-    //
-    // Blocks the calling thread until the worker is done; renders are fast,
-    // and repeated feeds hit the cache.
+    // Synchronously renders \a source (LaTeX from a $...$ or $$...$$ span) to SVG, blocking until the worker
+    // is done. \a display/\a color/\a fontSize match the surrounding text; returns empty (and logs) on invalid/timeout.
     Rendered render(const QString &source, bool display, const QString &color, int fontSize);
 
     // Starts the worker thread and evaluates the bundles in the background.

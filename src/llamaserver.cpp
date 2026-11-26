@@ -135,10 +135,8 @@ QProcessEnvironment serverProcessEnvironment(const QString &apiKey)
     QProcessEnvironment environment = QProcessEnvironment::systemEnvironment();
     if (!apiKey.isEmpty())
         environment.insert(QStringLiteral("LLAMA_API_KEY"), apiKey);
-    // The server only colorizes its log when it detects a terminal
-    // (tty_can_use_colors() is an isatty check; CLICOLOR_FORCE & co. are not
-    // consulted), and it runs with piped output: force the colors on, the
-    // output pane decodes the ANSI sequences.
+    // The server colorizes its log only on a tty (isatty check) and we pipe
+    // its output, so force colors on; the output pane decodes the ANSI codes.
     environment.insert(QStringLiteral("LLAMA_ARG_LOG_COLORS"), QStringLiteral("on"));
     return environment;
 }

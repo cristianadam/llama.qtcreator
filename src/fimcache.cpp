@@ -16,10 +16,8 @@ const QString kContextSeparator = QStringLiteral("\u00CE");
 
 double chunkSim(const QStringList &c0, const QStringList &c1)
 {
-    // Token-based Sørensen-Dice similarity, mirroring llama.vim s:chunk_sim:
-    // the lines are joined and split into runs of word characters, and
-    // 'common' counts the tokens of the second chunk (with multiplicity) that
-    // occur in the first chunk. Two empty chunks are considered identical.
+    // Token-based Sørensen-Dice similarity (llama.vim s:chunk_sim): count the second chunk's word-run tokens
+    // (with multiplicity) that occur in the first. Two empty chunks are considered identical.
     static const QRegularExpression tokenRe(QStringLiteral("[A-Za-z0-9_]+"));
 
     const auto tokenize = [](const QStringList &lines) {

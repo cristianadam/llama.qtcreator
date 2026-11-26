@@ -215,10 +215,8 @@ void LlamaServerTest::versionTag_none()
 
 void LlamaServerTest::environment_colorForcing()
 {
-    // The server only colorizes its log when it detects a terminal
-    // (isatty), and it runs with piped output: the environment must force
-    // the colors on (LLAMA_ARG_LOG_COLORS; CLICOLOR_FORCE & co. are not
-    // consulted by llama.cpp).
+    // The server only colorizes its log when it detects a terminal, and it
+    // runs with piped output, so the environment must force colors on.
     const QProcessEnvironment env = serverProcessEnvironment(QString());
     QCOMPARE(env.value(QStringLiteral("LLAMA_ARG_LOG_COLORS")), QStringLiteral("on"));
     // The system environment is carried over (except the overridden keys).
@@ -295,10 +293,7 @@ void LlamaServerTest::installScript_tooLarge()
 
 void LlamaServerTest::managedDirectory_installScriptLocation()
 {
-    // The managed directory is where the official install scripts actually
-    // leave the binary: install.sh keeps it in ~/.llama-app (no "bin"
-    // subdirectory, plus a copy in ~/.local/bin); install.ps1 moves it to
-    // %LOCALAPPDATA%\Microsoft\WindowsApps and removes its scratch dir.
+    // The managed directory is where the official install scripts leave the binary.
     if (Utils::HostOsInfo::isWindowsHost())
     {
         QString localAppData = qEnvironmentVariable("LOCALAPPDATA");

@@ -141,10 +141,9 @@ bool WebSearchConfig::isConfigured() const
         return !braveApiKey.isEmpty();
     if (provider == QLatin1String("tavily"))
         return !tavilyApiKey.isEmpty();
-    // Exa. The hosted endpoint needs an API key; a *custom* endpoint
-    // (e.g. a local proxy) does not. The settings aspect pre-fills the hosted
-    // URL as its default, so only a URL differing from it counts as custom -
-    // otherwise the tool would be advertised to every keyless user.
+    // Exa: the hosted endpoint needs an API key; a custom endpoint (e.g. a local proxy) does not. The
+    // settings aspect pre-fills the hosted URL as its default, so only a URL differing from it counts as
+    // custom - otherwise the tool would be advertised to every keyless user.
     const bool customEndpoint = !exaUrl.isEmpty() && exaUrl != QLatin1String(kExaDefaultUrl);
     return customEndpoint || !exaApiKey.isEmpty();
 }
@@ -224,12 +223,9 @@ QVector<SearchResult> parseTavilyResults(const QJsonObject &response)
 
 QString duckDuckGoResultUrl(const QString &href)
 {
-    // Result links go through the DDG redirector
-    // ("//duckduckgo.com/l/?uddg=<percent-encoded target>&rut=..."); unwrap
-    // the percent-encoded target, fall back to the raw (resolved) link.
-    // The value is extracted manually - QUrlQuery's "Prettified" parsing
-    // decodes the %26/%3D escapes of the *outer* query and would split the
-    // encoded target at its (decoded) inner "&".
+    // Result links go through the DDG redirector ("//duckduckgo.com/l/?uddg=<percent-encoded target>");
+    // unwrap the percent-encoded target, falling back to the raw (resolved) link. The value is extracted manually:
+    // QUrlQuery's "Prettified" parsing decodes the outer %26/%3D escapes and would split the target at its inner "&".
     QString h = href;
     if (h.startsWith(QLatin1String("//")))
         h.prepend(QLatin1String("https:"));

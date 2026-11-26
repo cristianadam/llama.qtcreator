@@ -74,19 +74,13 @@ QList<ModelSseEvent> parseModelSseChunk(QString &buffer, const QByteArray &chunk
 // The done/total bytes of a download_progress event, summed over the urls of its "progress" map.
 void downloadProgressTotals(const QJsonObject &data, qint64 *done, qint64 *total);
 
-// The managed server's process environment: the system environment, the
-// chat API key (when set), and LLAMA_ARG_LOG_COLORS=on: the server only
-// colorizes its log when it detects a terminal (isatty), and it runs with
-// piped output, so the "auto" default would print uncolored text.
+// The server's process environment: system environment, the chat API key
+// (when set), and forced log colors (the server colorizes only on a tty).
 QProcessEnvironment serverProcessEnvironment(const QString &apiKey);
 
 // The llama-server process the plugin manages: it runs the binary found by
-// LlamaRuntime, watches /health until the server answers, and keeps a
-// rolling tail of the server's output. The whole output (the start command
-// line first, then the server's own log) is emitted to the "llama.cpp"
-// output pane, which decodes the ANSI color sequences (forced on via
-// LLAMA_ARG_LOG_COLORS). A set chat API key is passed as LLAMA_API_KEY, so
-// the server requires it.
+// LlamaRuntime, watches /health until it answers, and streams its output to the
+// "llama.cpp" pane; a set chat API key is passed as LLAMA_API_KEY.
 class LlamaServer : public QObject
 {
     Q_OBJECT

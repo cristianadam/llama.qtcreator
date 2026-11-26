@@ -17,29 +17,7 @@ class InfoLabel;
 namespace LlamaCpp {
 
 //! The "Sandbox" settings page: the master "Sandbox commands" toggle plus
-//! the details of the sandbox that the chat tools run in.
-//!
-//! Windows runtime - the Microsoft MXC runtime (wxc-exec) the Windows
-//! sandbox runs commands in, laid out like the terminal plugin's console
-//! host: a status line, a path chooser for a runtime of one's own, and an
-//! offer to download the pinned release (the group is shown on supported
-//! platforms only). It leads the details, as it is what makes the Windows
-//! sandbox usable in the first place.
-//!
-//! Filesystem - directories the sandbox grants on top of the project
-//! directory and the temporary locations:
-//!   - writable: the tools may write there (all platforms);
-//!   - read-only: readable inside the sandbox (only the Windows process
-//!     container restricts reads, so this takes effect on Windows);
-//!   - deny-read: no tool may read (or write to) there, on top of the
-//!     built-in credential locations, which are always protected.
-//!
-//! Network - whether sandboxed bash commands may use the network (off by
-//! default). The webfetch and websearch tools always run outside the
-//! sandbox and are not affected.
-//!
-//! The detail controls are disabled while the master toggle is off, since
-//! the details only apply to sandboxed tools.
+//! the sandbox details (directories, network policy, Windows MXC runtime).
 class SandboxSettingsWidget : public Core::IOptionsPageWidget
 {
     Q_OBJECT
@@ -65,10 +43,8 @@ private:
     void loadFromSettings();
     // Enable / disable the detail controls from the master toggle state.
     void applyMasterState();
-    // Show the warning and disable the master toggle (and, with it, the
-    // detail controls) while the sandbox backend of this host (bwrap,
-    // sandbox-exec, the MXC runtime) is missing; hide it again once the
-    // backend is available.
+    // Show the warning and disable the master toggle (and the details)
+    // while the sandbox backend is missing; hide it once it is available.
     void updateBackendWarning();
 
     // UI

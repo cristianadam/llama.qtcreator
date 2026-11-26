@@ -19,10 +19,8 @@ public:
 
     void setMarkdown(const QString &markdown, bool completed);
     void resizeEvent(QResizeEvent *event) override;
-    // The label never scrolls internally: it is always sized to show the
-    // whole document, and the conversation view (ChatEditor's scroll area)
-    // owns the scrolling.  See the .cpp for why the base implementation
-    // cannot be left in place.
+    // Never scrolls internally; the conversation view owns scrolling. The event
+    // is ignored so it propagates there (see the .cpp for the Qt quirk).
     void wheelEvent(QWheelEvent *event) override;
     int heightForWidth(int w) const override;
     void invalidate();

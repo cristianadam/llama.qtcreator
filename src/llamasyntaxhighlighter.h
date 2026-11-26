@@ -23,18 +23,12 @@ struct HighlightFragment
 // Look up a syntax definition by its Qt Creator name (e.g. "cpp", "python").
 KSyntaxHighlighting::Definition syntaxDefinitionForName(const QString &name);
 
-// The display names of a small set of commonly used syntax definitions that
-// are missing from the repository.  Qt Creator only ships a small,
-// license-clear subset of the KSyntaxHighlighting definitions; the rest
-// (C++, Python, JavaScript, ...) are downloaded on demand (the "Download
-// Definitions" button on the Text Editor settings page).  An empty list means
-// all the representative definitions are present.
+// Display names of common syntax definitions missing from the repository; Qt Creator
+// ships only a license-clear subset, the rest are downloaded on demand. Empty = all present.
 QStringList missingCommonSyntaxDefinitions();
 
-// Downloads the full KSyntaxHighlighting definition set - the same action as
-// the "Download Definitions" button on the Text Editor settings page.  The
-// repository is reloaded when the download finishes.  \a onFinished (optional)
-// is invoked on the main thread once, with a short status message.
+// Downloads the full KSyntaxHighlighting definition set (the "Download Definitions" action);
+// the repository is reloaded on finish. \a onFinished (optional) is invoked once on the main thread.
 void downloadSyntaxDefinitions(std::function<void(const QString &)> onFinished = {});
 
 class SyntaxHighlighter : public KSyntaxHighlighting::AbstractHighlighter

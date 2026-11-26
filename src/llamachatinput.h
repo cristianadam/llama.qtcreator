@@ -22,10 +22,8 @@ public:
 
     void updateMaximumHeight();
     QList<QVariantMap> getExtraFromAttachedFiles();
-    //! Attaches all local files referenced by \a mimeData (URLs, project
-    //! tree file nodes, folder and project nodes).  Shared by the input's
-    //! own drop handler and the conversation area's, so dropping a file
-    //! anywhere in the chat attaches it the same way.
+    //! Attaches local files from \a mimeData; shared by the input's and the
+    //! conversation area's drop handlers so dropping works anywhere in the chat.
     void addFilesFromMimeData(const QMimeData *mimeData);
 
     //! The message text edit (the ChatEditor moves the focus back to it

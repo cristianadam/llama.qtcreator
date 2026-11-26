@@ -14,24 +14,8 @@
 
 namespace LlamaCpp {
 
-/*!
- * Connects the chat tools to MCP servers.
- *
- * Supports the MCP server built into Qt Creator (the "mcpserver" plugin,
- * which exposes the IDE itself - building, running, opening and
- * inspecting projects - as MCP tools) in addition to arbitrary
- * user-configured servers (managed on the "Tools" settings page, stored
- * in the McpServers setting as Tools::McpServerConfig entries).
- *
- * The bridge watches Core::McpManager for the builtin server's URL, keeps
- * an McpClient per server and publishes their tools through the
- * ToolFactory (as a remote tool provider), so the rest of llama.qtcreator
- * treats them exactly like local tools.
- *
- * Tool names must be unique across servers: when two servers expose the
- * same tool name, the earlier server wins (the builtin server first, then
- * the configured servers in their stored order).
- */
+/*! Publishes the tools of the Qt Creator MCP server and the configured
+    servers as a remote tool provider; tool names are unique (the first server wins on a clash). */
 class McpBridge : public QObject, public RemoteToolProvider
 {
     Q_OBJECT

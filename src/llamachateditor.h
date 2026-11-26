@@ -56,12 +56,8 @@ public:
     void fixMessageHeights();
     void scrollToBottom();
 
-    // Font zoom for the conversation (see LlamaSettings::chatFontZoom).
-    // These act on every visible chat editor so all open conversations stay
-    // in sync; \a direction is +1 (zoom in) or -1 (zoom out).  A fading
-    // "Zoom: NN%" indicator (the same one the text editor shows) is displayed
-    // on \a indicatorWidget, or on the focused chat editor when it is null
-    // (the keyboard commands).
+    // Font zoom (LlamaSettings::chatFontZoom); applies to all open chat
+    // editors. \a indicatorWidget shows the "Zoom: NN%" indicator, or the focused editor when null.
     static void zoomFont(int direction, QWidget *indicatorWidget = nullptr);
     static void resetFontZoom(QWidget *indicatorWidget = nullptr);
     QWidget *displayServerProps();
@@ -114,25 +110,15 @@ private:
     // markdown browser do.
     static void showZoomIndicator(QWidget *widget, int zoom);
     void syncThinkingLevel();
-    // Rebuilds the thinking-level menu from the levels the active model
-    // offers (ChatManager::thinkingLevels()), enables the button only when
-    // a concrete level is offered, and shows it only when the model
-    // supports thinking.  Called from onServerPropsUpdated() and from the
-    // constructor (the props may have arrived before the editor was
-    // constructed).
+    // Rebuilds the thinking-level menu from the active model's levels; also
+    // called from the constructor (the props may arrive before the editor exists).
     void updateThinkingMenu();
     void updateModelCombo();
-    // Rebuilds the "You are connected to <model> in the <directory>" line of
-    // the welcome screen (the model name and the directory are links; see
-    // displayServerProps()).  The list's table width follows the message
-    // area's width, so this is also called on viewport resizes (see
-    // eventFilter()) and whenever the startup project or the
-    // working-directory override changes.
+    // Rebuilds the welcome screen's connection line (the model and directory
+    // are links); also called on resizes, since the table follows the area width.
     void updateConnectionLabel();
-    // Removes the welcome screen (m_propsWidget) if it is showing and clears
-    // the member references (the label is a child of the widget, and
-    // deleteLater() is asynchronous).  Restores the message layout's top
-    // alignment.  Call before adding a message.
+    // Removes the welcome screen and clears the member references (deleteLater()
+    // is asynchronous); restores the top alignment. Call before adding a message.
     void removePropsWidget();
     // Creates the welcome screen and shows it centred in the message area
     // (the layout is aligned to the centre while it is the only item).
@@ -146,10 +132,8 @@ private:
     void showModelDetails();
     // Opens a folder picker to change the working directory the tools run in.
     void changeWorkingDirectory();
-    // The context menu of the working directory link in the welcome screen
-    // (a regular click opens the folder picker): reset the directory to the
-    // (startup) project's, or to the default projects directory (the setting
-    // new projects are created in).
+    // Context menu of the welcome screen's working-directory link: reset the
+    // directory to the startup project's or the default projects directory.
     void showWorkingDirectoryResetMenu(const QPoint &globalPos);
     // Toggles the in-place edit button on all assistant message widgets
     // after the "Human Editor" endpoint was (de)selected.

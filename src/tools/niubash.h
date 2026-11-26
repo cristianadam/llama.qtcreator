@@ -4,12 +4,9 @@
 
 #include <utils/filepath.h>
 
-// The niubash shell (https://github.com/unixwin/niubash) the bash tool runs
-// on Windows. niubash is a native, MSYS2/Cygwin-free Bash, so - unlike Git
-// Bash, whose msys-2.0.dll cannot create its session object directory in an
-// AppContainer (microsoft/mxc#1061) - it initializes inside the Microsoft MXC
-// process container. A published release never changes, so the checksum
-// belongs to this version and no other.
+// The niubash shell (https://github.com/unixwin/niubash) the bash tool runs on Windows: a native,
+// MSYS2/Cygwin-free Bash that - unlike Git Bash, whose msys-2.0.dll cannot create its session object
+// directory in an AppContainer (microsoft/mxc#1061) - initializes inside the Microsoft MXC process container.
 namespace LlamaCpp::Tools::Niubash {
 
 // niubash ships a Windows build for x86-64 and arm64 only.

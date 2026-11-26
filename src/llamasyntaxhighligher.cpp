@@ -120,10 +120,8 @@ KSyntaxHighlighting::Definition syntaxDefinitionForName(const QString &name)
 
 namespace {
 
-// A few syntax definitions that are part of the full KSyntaxHighlighting set
-// but not of the small set Qt Creator ships (it only bundles a license-clear
-// subset).  If these are missing, the full set has not been downloaded yet.
-// The first two are named in the welcome-screen warning.
+// Syntax definitions in the full KSyntaxHighlighting set but not in the subset Qt Creator
+// ships; if missing, the full set has not been downloaded yet. First two are named in the warning.
 struct CommonSyntaxDefinition
 {
     const char *name;        // KSyntaxHighlighting name (case-insensitive)
@@ -177,22 +175,16 @@ void downloadSyntaxDefinitions(std::function<void(const QString &)> onFinished)
 
 SyntaxHighlighter::SyntaxHighlighter()
 {
-    // The color scheme is fetched lazily in setDefinition(): constructing
-    // the FontSettings singleton builds Utils aspects that need a
-    // QGuiApplication (a QPixmap), and the unit tests run without one, in
-    // which case the uncolored default format is fine.
+    // The color scheme is fetched lazily in setDefinition(): constructing the FontSettings
+    // singleton needs a QGuiApplication (a QPixmap), which the unit tests lack; uncolored default is fine.
 }
 
 void SyntaxHighlighter::setDefinition(const KSyntaxHighlighting::Definition &def)
 {
     AbstractHighlighter::setDefinition(def);
     m_definition = def;
-    // Highlighting is about to start: fetch the theme's color scheme now,
-    // once, instead of on every applyFormat() call. Only when running inside
-    // Qt Creator (ICore is initialized): constructing the FontSettings
-    // singleton builds Utils aspects that require a fully-initialized
-    // QGuiApplication (a QPixmap), which the unit tests don't provide, in
-    // which case the uncolored default format is fine.
+    // Fetch the theme's color scheme now, once, instead of on every applyFormat() call. Only inside
+    // Qt Creator: constructing the FontSettings singleton needs a QGuiApplication, which tests lack.
     if (def.isValid() && m_colorScheme.isEmpty()
         && QCoreApplication::instance()
         && ICore::instance())
@@ -203,13 +195,9 @@ void SyntaxHighlighter::applyFormat(int offset,
                                     int length,
                                     const KSyntaxHighlighting::Format &format)
 {
-    // Without a valid definition highlightLine() still reports a Normal
-    // format for every line; passing it through the colour scheme would tint
-    // the whole block with the editor scheme's text colour (olive on the
-    // "Dark (2024)" scheme, black-on-dark in the chat view on a scheme whose
-    // text colour is dark). Use the caller's (theme-aware) default format
-    // instead, and keep emitting the runs: the HTML exporter relies on the
-    // highlighter to produce the text.
+    // Without a valid definition, passing the Normal format through the colour scheme would tint the
+    // whole block with the editor's text colour. Use the caller's default instead, but keep emitting runs:
+    // the HTML exporter relies on the highlighter to produce the text.
     if (!m_definition.isValid()) {
         m_recordedFormats.append({offset, length, m_defaultFmt});
         return;

@@ -144,10 +144,8 @@ void FimCacheTest::contextHashes_values()
     QCOMPARE(hashes[2], sha256("c\n" + middle + Fim::kContextSeparator + suffix));
 }
 
-// The core use case: the user generated a completion with prefix "a\nb\nc\n" and
-// the cursor has since moved up one line, so the context is now "b\nc\n". The
-// full hash of the new context must be one of the hashes computed for the
-// original one.
+// The cursor moved up one line: the full hash of the trimmed context must
+// match one of the hashes computed for the original context.
 void FimCacheTest::contextHashes_trimmedPrefixMatchesFullContext()
 {
     const QString middle = "int x";

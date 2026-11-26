@@ -1054,10 +1054,8 @@ void LlamaToolsTest::tool_addFileInStartupProject()
 
 void LlamaToolsTest::absoluteWorkingPath_noGeneralDirFallback()
 {
-    // A relative path is resolved against the working directory (the
-    // startup project's directory when a project is open) and is never
-    // looked up in the default projects directory - even when the file
-    // exists only there.
+    // Relative paths resolve against the working dir (the open project's dir),
+    // never the default projects dir - even when the file exists only there.
     const Utils::FilePath projectDir = Utils::FilePath::fromString(gTempDir->filePath("fallbackproj"));
     QVERIFY(projectDir.ensureWritableDir());
     ProjectExplorer::ProjectManager::setStartupProject(projectDir.toFSPathString());
@@ -1112,10 +1110,8 @@ void LlamaToolsTest::tool_fullPatch()
 
 void LlamaToolsTest::tool_updateUnifiedHeader()
 {
-    // Regression: a model that emits a unified-diff-style header (line
-    // ranges, no trailing context) used to feed "-2,2 +2,2 @@" into the
-    // context lookup and fail with "Failed to find context ...". The
-    // ranges must be ignored - even when they are wrong.
+    // Regression: ignore unified-diff-style line ranges in the @@ header,
+    // even when they are wrong (they used to break context lookup).
     writeTextFile(gTempDir->filePath("unified.txt"), "a\nb\nc\n");
 
     const QString patchText = QStringLiteral(
@@ -1999,10 +1995,8 @@ void LlamaToolsTest::preview_defaultLineCount()
 
 void LlamaToolsTest::preview_diagramFilesHaveNoPreview()
 {
-    // SVG and mermaid files render as a picture in the chat view, so the
-    // first lines of the file would be redundant above the preview: no
-    // preview.  (The full source is still available by expanding the
-    // tool call.)
+    // SVG and mermaid files render as a picture, so no text preview
+    // (the full source is still available by expanding the tool call).
     const QString svg = QStringLiteral("<svg xmlns=\"http://www.w3.org/2000/svg\">\n"
                                        "  <rect width=\"10\" height=\"10\"/>\n"
                                        "</svg>");
@@ -2946,10 +2940,8 @@ void LlamaToolsTest::bash_sandbox()
         "sandbox-cwd-ok");
     args["workdir"] = workdir.path();
 
-    // On Windows the MXC runtime verifies its isolation with a live probe
-    // before the first sandboxed command: the call that starts the probe is
-    // refused with a retry hint (the probe is asynchronous and cached for
-    // the session), so the command is retried until the deferral is gone.
+    // On Windows the MXC runtime probes its isolation before the first
+    // sandboxed command: the first call is refused with a retry hint, so retry.
     auto [output, ok] = runBashTool(args);
     for (int i = 0; i < 120 && !ok && output.contains(QStringLiteral("verifying")); ++i)
         QTest::qWait(250);
@@ -2969,19 +2961,13 @@ void LlamaToolsTest::bash_sandbox()
     QVERIFY(!QFileInfo::exists(QStringLiteral("/usr/llama-sandbox-test")));
 }
 
-// The stub path in BashTool::run used to bypass the sandbox; this test
-// installs a fake process stub (a script that execs everything after its
-// "--" separator) via LLAMA_SHELL_STUB and verifies the sandbox still
-// applies.
+// The stub path in BashTool::run used to bypass the sandbox; install a fake
+// process stub via LLAMA_SHELL_STUB and verify the sandbox still applies.
 void LlamaToolsTest::bash_sandboxWithStub()
 {
 #if defined(Q_OS_WIN)
-    // The stub path on Windows runs the sandbox wrapper (wxc-exec) through
-    // the process stub, but the command does not complete inside the
-    // container (it exits silently with no output). The plain QProcess path
-    // (without the stub) works correctly, so the sandbox-through-stub path
-    // is only testable on platforms where the process stub and the sandbox
-    // both work together.
+    // On Windows the sandbox wrapper does not complete inside the container
+    // via the stub (it exits silently), so this path is only testable where both work together.
     QSKIP("the process stub and the MXC container do not work together on Windows");
 #elif defined(Q_OS_MACOS)
     if (QStandardPaths::findExecutable(QStringLiteral("sandbox-exec")).isEmpty())
@@ -3037,13 +3023,8 @@ void LlamaToolsTest::bash_sandboxDenyRead()
         QSKIP("bubblewrap (bwrap) is not installed");
 #endif
 
-    // On Windows the MXC container gets no host environment, so a fake
-    // $HOME would not exist inside it and the "cat" would fail without
-    // verifying the isolation: use the real user profile instead. The test
-    // writes only its own credential file and removes exactly that file
-    // again - the .ssh directory may hold the user's keys and must never be
-    // deleted. On Unix, point HOME at a temporary directory with a fake
-    // credential file so the test never touches the real user's ~/.ssh & co.
+    // On Windows use the real user profile (the container has no host env) and
+    // only touch the test's own credential file - never delete .ssh. On Unix point HOME at a temp dir.
 #if !defined(Q_OS_WIN)
     QTemporaryDir fakeHome;
     QVERIFY(fakeHome.isValid());
@@ -3088,10 +3069,8 @@ void LlamaToolsTest::bash_sandboxDenyRead()
     QVERIFY(!output.contains("llama-secret-key"));
 }
 
-// Sandboxed commands have no network access: a connection to a local
-// listener that succeeds without the sandbox must fail inside it. The
-// listener makes the test deterministic (a refused connection to a closed
-// port would fail with or without the sandbox).
+// Sandboxed commands have no network access: a connection to a local listener
+// succeeds without the sandbox but fails inside it (the listener keeps the test deterministic).
 void LlamaToolsTest::bash_sandboxNetwork()
 {
 #if defined(Q_OS_WIN)
@@ -3193,10 +3172,8 @@ void LlamaToolsTest::streamingToolCallAggregation()
         QCOMPARE(committed.size(), 1);
     }
 
-    // Two parallel calls with interleaved deltas; the first one completes
-    // while the second is still streaming (the old code removed the
-    // completed slot, which shifted the second call's index and lost its
-    // early argument chunks).
+    // Two parallel calls with interleaved deltas; the first completes while
+    // the second is still streaming (the old code shifted the second call's index and lost its early argument chunks).
     {
         LlamaCpp::StreamingToolCalls state;
         QList<QVariantMap> committed;
@@ -3282,10 +3259,8 @@ void LlamaToolsTest::streamingToolCallAggregation()
     }
 }
 
-// The tool results of a parallel batch are emitted in the assistant's
-// tool_calls order (ChatManager::orderedToolResults, used by
-// normalizeMsgsForAPI), regardless of the storage (completion) order, and
-// a result whose call id the model did not reference is still sent.
+// Tool results of a parallel batch are emitted in the assistant's tool_calls
+// order (ChatManager::orderedToolResults), regardless of completion order; an unreferenced result is still sent.
 void LlamaToolsTest::toolResultOrdering()
 {
     auto toolMsg = [](qint64 id, qint64 parent, const QString &callId) {
@@ -3528,10 +3503,8 @@ void LlamaToolsTest::bashLiveOutputHandlerLifetime()
     bool finished = false;
 
     {
-        // Deliberately scoped: it dies long before the command finishes.
-        // (readyRead events are only delivered in the loop below, so with a
-        // handler pointer into this scope the first delivery would touch a
-        // dead object.)
+        // Deliberately scoped: it dies before the command finishes (readyRead
+        // events are only delivered in the loop below, so a handler into this scope would touch a dead object).
         Tool::OutputHandler onOutput = [&liveTail](const QString &tail) {
             liveTail = tail;
         };
@@ -3567,15 +3540,8 @@ void LlamaToolsTest::bashLiveOutputHandlerLifetime()
 // project directory and the temporary locations.
 void LlamaToolsTest::sandboxFileTools()
 {
-    // The file tools run in-process and their path checks are platform
-    // independent, so this test runs on Windows as well.
-    //
-    // The credential locations are resolved from QDir::homePath() when the
-    // deny-read set is built. On Unix that follows $HOME, but on Windows it
-    // follows $USERPROFILE and cannot be redirected from a test, so the
-    // credential file is created in the real user profile and removed again
-    // on exit (only the test's own file is removed: the .ssh directory may
-    // hold the user's keys and must never be deleted by a test).
+    // File tools run in-process and are platform-independent, so this runs on Windows too.
+    // On Windows the credential dir can't be redirected, so the test only touches its own file.
     const QString realHome = QDir::homePath();
 #if defined(Q_OS_WIN)
     const QString homePath = realHome;
@@ -3662,11 +3628,9 @@ void LlamaToolsTest::sandboxFileTools()
     const auto okWriteRes = runTool<Tools::WriteTool>(okWriteArgs);
     QVERIFY(okWriteRes.second);
 
-    // apply_patch: an in-place update outside the project directory and the
-    // temporary locations is not allowed even though the file is readable
-    // (the write check must not be skipped when source == target). The
-    // fixture lives in the home directory: fakeHome is a temporary location
-    // and therefore writable by design.
+    // apply_patch: an in-place update outside the project dir and temp locations is refused even though
+    // the file is readable (the write check must not be skipped when source == target).
+    // The fixture is in the home dir, not a temp location (which is writable by design).
     const QString patchTarget =
         realHome + QStringLiteral("/llama-sandbox-patch-target.txt");
     {
@@ -3692,10 +3656,8 @@ void LlamaToolsTest::sandboxFileTools()
     }
     QVERIFY(QFile::remove(patchTarget));
 
-    // apply_patch: deleting a file outside the project directory and the
-    // temporary locations is not allowed. A delete has no target, so the
-    // source must be checked as a write, or any readable file could be
-    // removed.
+    // apply_patch: deleting a file outside the project dir and temp locations is not allowed;
+    // a delete has no target, so the source is checked as a write, or any readable file could be removed.
     const QString deleteTarget =
         realHome + QStringLiteral("/llama-sandbox-delete-target.txt");
     {
@@ -3714,11 +3676,8 @@ void LlamaToolsTest::sandboxFileTools()
     QVERIFY(QFile::exists(deleteTarget));
     QVERIFY(QFile::remove(deleteTarget));
 
-    // bash: a model-supplied workdir outside the project directory and the
-    // temporary locations would redefine the sandbox boundary, so it is
-    // refused (independent of the platform sandbox executable). On Windows
-    // the workdir must exist for the check to be reached, so the drive
-    // root is used (it is refused as a writable sandbox location).
+    // bash: a model-supplied workdir outside the project dir and temp locations would redefine the
+    // sandbox boundary, so it is refused; on Windows the workdir must exist (the drive root is used).
     QJsonObject workdirArgs;
     workdirArgs["command"] = QStringLiteral("echo sandbox-workdir-test");
 #if defined(Q_OS_WIN)
@@ -3771,11 +3730,8 @@ static QStringList jsonArrayStrings(const QJsonArray &array)
     return result;
 }
 
-// Writes a fake wxc-exec shell script: it answers `--probe` (failing when
-// WXC_FAKE_PROBE_FAIL is set) and, for `--config-base64 <b64>`, stores the
-// base64 configuration in the file named by WXC_FAKE_CONFIG_OUT (when
-// set), so the Windows wrapper construction can be exercised on any
-// platform. Returns the script path (executable).
+// Writes a fake wxc-exec shell script: answers `--probe` (failing when WXC_FAKE_PROBE_FAIL is set)
+// and stores the base64 config in the file named by WXC_FAKE_CONFIG_OUT, so the Windows wrapper can be exercised on any platform.
 static QString writeFakeWxcExec(const QString &dir)
 {
     const QString path = dir + QStringLiteral("/wxc-exec");
@@ -3801,11 +3757,8 @@ static QString writeFakeWxcExec(const QString &dir)
     return path;
 }
 
-// Writes a fake bwrap shell script: when BWRAP_FAKE_ERROR is set, it
-// prints that text to stderr and exits 1 (simulating a sandbox setup
-// failure), otherwise it exits 0. The arguments are ignored, so the same
-// fake serves the probe and the (never reached) real command. Returns the
-// script path (executable).
+// Writes a fake bwrap shell script: prints BWRAP_FAKE_ERROR to stderr and
+// exits 1 when it is set (simulating a sandbox setup failure), else exits 0; args are ignored.
 static QString writeFakeBwrap(const QString &dir)
 {
     const QString path = dir + QStringLiteral("/bwrap-fake");
@@ -3827,10 +3780,8 @@ static QString writeFakeBwrap(const QString &dir)
     return path;
 }
 
-// The real wxc-exec.exe the Windows tests run against (LLAMA_WXC_EXEC, then
-// the configured runtime, then the downloaded one); empty while none is
-// available. The fake cannot run on Windows (it is a shell script), so
-// these tests exercise the real container when one is installed.
+// The real wxc-exec.exe the Windows tests run against (LLAMA_WXC_EXEC, then the configured runtime,
+// then the downloaded one); empty while none is available. The fake cannot run on Windows, so these tests use the real container.
 #if defined(Q_OS_WIN)
 static QString realWxcExec()
 {
@@ -3838,11 +3789,8 @@ static QString realWxcExec()
     return resolved.exists() ? resolved.toUserOutput() : QString();
 }
 
-// A bash that can initialize inside the container: niubash (configured or
-// downloaded), then the default bash (Git for Windows or MSYS2 on this
-// host). The MSYS2/Cygwin-based shells abort in the AppContainer
-// (microsoft/mxc#1061) and are only a last resort, so the order is
-// niubash first.
+// A bash that can initialize inside the container: niubash (configured or downloaded), then the
+// default bash. The MSYS2/Cygwin-based shells abort in the AppContainer (microsoft/mxc#1061), so niubash is first.
 static QString containerBash()
 {
     const Utils::FilePath niubash = LlamaCpp::Tools::Niubash::resolvedPath();
@@ -3858,10 +3806,8 @@ static QString containerBash()
 // so the probe-failure path is reachable regardless of test order.
 void LlamaToolsTest::windowsSandboxSpecProbeFailed()
 {
-    // The capability probe must fail: off Windows the fake exits nonzero
-    // (WXC_FAKE_PROBE_FAIL); on Windows the fake is a shell script that
-    // QProcess cannot execute, so the probe times out instead of failing
-    // fast - both are "the probe failed".
+    // The capability probe must fail: off Windows the fake exits nonzero (WXC_FAKE_PROBE_FAIL); on
+    // Windows the fake is a shell script QProcess cannot execute, so the probe times out - both are "the probe failed".
     QTemporaryDir dir;
     QVERIFY(dir.isValid());
     const QString fake = writeFakeWxcExec(dir.path());
@@ -3935,12 +3881,9 @@ void LlamaToolsTest::linuxSandboxSpecUnavailable()
     QVERIFY(spec.error.contains(QStringLiteral("install")));
 }
 
-// The kernel can refuse the sandbox setup even though bwrap is installed:
-// the functional probe must catch it and turn the known failure signatures
-// into an actionable message (in particular the AppArmor restriction of
-// unprivileged user namespaces on Ubuntu 24.04 and newer). Each test uses
-// its own fake (a fresh QTemporaryDir path), so the probe cache (keyed by
-// executable) does not interfere with the test order.
+// The kernel can refuse the sandbox setup even though bwrap is installed: the functional probe must
+// catch it and turn the known failure signatures into an actionable message (e.g. AppArmor's unprivileged
+// user namespace restriction on Ubuntu 24.04+); each test uses its own fake, so the probe cache does not interfere with the test order.
 void LlamaToolsTest::linuxSandboxSpecProbeFailed()
 {
 #if defined(Q_OS_WIN)
@@ -4028,10 +3971,8 @@ void LlamaToolsTest::linuxSandboxSpecProbeOk()
 void LlamaToolsTest::windowsSandboxSpec()
 {
 #if defined(Q_OS_WIN)
-    // The real wxc-exec (LLAMA_WXC_EXEC, then the configured or downloaded
-    // runtime) and a container-capable bash (niubash). The configuration is
-    // not capturable like with the fake, so the command verifies the grants
-    // from inside the container.
+    // The real wxc-exec (LLAMA_WXC_EXEC, then the configured or downloaded runtime) and a
+    // container-capable bash (niubash). The configuration is not capturable like with the fake, so the command verifies the grants from inside the container.
     {
         const QString exe = realWxcExec();
         if (exe.isEmpty())
@@ -4085,12 +4026,9 @@ void LlamaToolsTest::windowsSandboxSpec()
         env.insert("PATH", "/usr/bin");
         env.insert("FOO", "bar baz");
 
-        // The command verifies the configuration from inside the container:
-        // the environment is passed in full (LOCALAPPDATA and SYSTEMROOT are
-        // filled in with the working directory when missing), the working
-        // directory is writable, the shell's tree is read-only, and nothing
-        // outside the grants (the canary read, the outside write) is
-        // reachable. Builtins only: the container sees no other tools.
+        // The command verifies the configuration from inside the container: the environment is passed in full
+        // (LOCALAPPDATA and SYSTEMROOT filled in with the workdir when missing), the workdir is writable, the
+        // shell's tree is read-only, and nothing outside the grants (canary read, outside write) is reachable. Builtins only.
         const QString outsideWrite = QDir::homePath()
                                      + QStringLiteral("/llama-mxc-spec-outside.txt");
         const QString script = QStringLiteral("printf 'FOO=%s\\n' \"$FOO\"; "
@@ -4152,10 +4090,8 @@ void LlamaToolsTest::windowsSandboxSpec()
         QVERIFY2(start.exitStatus() == QProcess::NormalExit
                    && start.exitCode() == 0,
                  qPrintable(output));
-        // The command ran in the container: the caller's environment is
-        // passed in full (the container starts with no host environment),
-        // and LOCALAPPDATA / SYSTEMROOT are filled in with the working
-        // directory when missing.
+        // The command ran in the container: the caller's environment is passed in full (the container
+        // starts with no host environment), and LOCALAPPDATA / SYSTEMROOT are filled in with the working directory when missing.
         QVERIFY(output.contains(QStringLiteral("FOO=bar baz")));
         const QString canonicalWorkdir = QFileInfo(workdir.path()).canonicalFilePath();
         QVERIFY(output.contains(QStringLiteral("LOCALAPPDATA=") + canonicalWorkdir));
@@ -4192,10 +4128,8 @@ void LlamaToolsTest::windowsSandboxSpec()
     const QString shellPath = QStringLiteral("C:\\git\\bin\\bash.exe");
     const QString commandLine = shellPath + QStringLiteral(" -c echo hi");
 
-    // The live isolation probe runs asynchronously on the container host:
-    // the first call starts it and asks for a retry, the next call picks up
-    // the result. (Off Windows the probe is a no-op, so this is a single
-    // iteration here.)
+    // The live isolation probe runs asynchronously on the container host: the first call starts it
+    // and asks for a retry, the next call picks up the result. (Off Windows the probe is a no-op, so this is a single iteration here.)
     LlamaCpp::Tools::WindowsSandboxSpec spec = LlamaCpp::Tools::windowsSandboxSpec(
         workdir.path(), env, commandLine, 1234, shellPath);
     for (int i = 0; i < 120 && spec.error.contains("verifying"); ++i)
@@ -4537,11 +4471,9 @@ void LlamaToolsTest::sandboxSymlinkEscape()
     QVERIFY(!relReadRes.second);
     QVERIFY(!relReadRes.first.contains("llama-secret-key"));
 
-    // A DANGLING RELATIVE link: a write through it would create its target,
-    // so the checks must resolve the target against the link's directory.
-    // fakeHome and the project are siblings below the temp base, so the
-    // target is <tempBase>/<homeName>/.ssh-dangle - resolving against the
-    // project directory instead would give <tempBase>/../<homeName>/....
+    // A DANGLING RELATIVE link: a write through it would create its target, so the checks must
+    // resolve the target against the link's directory. fakeHome and the project are siblings below the temp base,
+    // so the target is <tempBase>/<homeName>/.ssh-dangle - resolving against the project directory instead would give <tempBase>/../<homeName>/....
     QVERIFY(QDir(projectDir.path()).mkpath(QStringLiteral("sub2")));
     QVERIFY(QFile::link(QStringLiteral("../../") + homeName + QStringLiteral("/.ssh-dangle"),
                         projectDir.filePath(QStringLiteral("sub2/link"))));
@@ -4671,11 +4603,9 @@ void LlamaToolsTest::sandboxSettingsHelpers()
     QVERIFY(!sandboxAllowsNetwork());
 }
 
-// The file tools honour the extra directories from the Sandbox settings
-// page: a configured writable directory is writable (even outside the
-// project and the temporary locations), a configured deny-read directory is
-// neither readable nor writable. The fixtures live in the real home (a
-// QTemporaryDir is writable by design and would not prove the grant).
+// The file tools honour the extra directories from the Sandbox settings page: a configured writable
+// directory is writable (even outside the project and temp locations), a deny-read directory is neither
+// readable nor writable. The fixtures live in the real home (a QTemporaryDir is writable by design and would not prove the grant).
 void LlamaToolsTest::sandboxWritableDirFileTools()
 {
     const QStringList oldWritable = settings().sandboxWritableDirs();
@@ -4750,12 +4680,9 @@ void LlamaToolsTest::sandboxWritableDirFileTools()
     QVERIFY(!denyWriteRes.second);
 }
 
-// The Windows container grants the extra directories from the Sandbox
-// settings page (read-write, read-only and denied) and lifts the network
-// restriction when the setting is on. Off Windows this is exercised with
-// the fake wxc-exec (the extra paths are host-absolute so the cleaning
-// keeps them); on Windows the real container is used, like
-// windowsSandboxSpec().
+// The Windows container grants the extra directories from the Sandbox settings page (read-write,
+// read-only and denied) and lifts the network restriction when the setting is on. Off Windows this is
+// exercised with the fake wxc-exec (the extra paths are host-absolute so the cleaning keeps them); on Windows the real container is used, like windowsSandboxSpec().
 void LlamaToolsTest::windowsSandboxSpecExtraDirs()
 {
 #if defined(Q_OS_WIN)
@@ -4838,10 +4765,8 @@ void LlamaToolsTest::windowsSandboxSpecExtraDirs()
         QProcessEnvironment env;
         env.insert("PATH", "/usr/bin");
 
-        // The command verifies the extra grants from inside the container:
-        // the writable directory is writable, the read-only one readable,
-        // the deny-read one unreachable. Builtins only: the container sees
-        // no other tools.
+        // The command verifies the extra grants from inside the container: the writable directory is
+        // writable, the read-only one readable, the deny-read one unreachable. Builtins only: the container sees no other tools.
         const QString script = QStringLiteral("echo w > '")
                                + writableDir
                                + QStringLiteral("/f.txt'; "
@@ -5866,10 +5791,8 @@ void LlamaToolsTest::getinfo_run()
     const QStringList lines = output.split(QLatin1Char('\n'));
     QCOMPARE(lines.size(), 2);
     QCOMPARE(lines.first(), QStringLiteral("OS: ") + QSysInfo::prettyProductName());
-    // The tool reports the working directory through FilePath::toUserOutput(),
-    // which uses the platform's native separator (backslash on Windows), so
-    // build the expectation with the same conversion rather than dir.path()
-    // (forward slashes).
+    // The tool reports the working directory through FilePath::toUserOutput(), which uses the
+    // platform's native separator (backslash on Windows), so build the expectation with the same conversion rather than dir.path().
     QCOMPARE(lines.last(), QStringLiteral("Working directory: ")
                                + Utils::FilePath::fromString(dir.path()).toUserOutput());
 }
@@ -6316,10 +6239,8 @@ void LlamaToolsTest::messageToMarkdown_toolOnlyAssistant()
 
 void LlamaToolsTest::messageToMarkdown_embedsCachedMermaidSvg()
 {
-    // A ```mermaid block with a persisted render (a "diagram" extra entry
-    // keyed by the source) is exported as a <details> section carrying the
-    // rendered SVG and the source; blocks without a cached SVG are kept
-    // verbatim.
+    // A ```mermaid block with a persisted render (a "diagram" extra entry keyed by the source) is
+    // exported as a <details> section carrying the rendered SVG and the source; blocks without a cached SVG are kept verbatim.
     const QString source = QStringLiteral("flowchart LR\n  A[Start] --> B[End]");
     Message assistant;
     assistant.role = "assistant";
@@ -7562,10 +7483,8 @@ void LlamaToolsTest::repairJson_controlChars()
 
 void LlamaToolsTest::repairJson_invalidEscapes()
 {
-    // A backslash before an invalid escape character (a Windows-ish path).
-    // Qt's parser accepts this but silently *drops* the backslash
-    // ("C:.projects"); the repair doubles it, so the tool receives the
-    // intended literal.
+    // A backslash before an invalid escape character (a Windows-ish path): Qt's parser accepts it
+    // but silently drops the backslash ("C:.projects"); the repair doubles it, so the tool receives the intended literal.
     const QString broken = QStringLiteral("{\"path\": \"C:\\.projects\"}");
     QJsonParseError err;
     const QJsonDocument unrepaired = QJsonDocument::fromJson(broken.toUtf8(), &err);

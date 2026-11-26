@@ -47,11 +47,9 @@ private:
     int delay{33};
 };
 
-// The single spinner movie shared by every MarkdownLabel: created lazily on
-// first use and reused from then on.  A QMovie is safe to use in many
-// widgets (repeated start() calls only bump an internal reference count), so
-// the frames are rendered once per tick instead of once per chat message.
-// Never deleted - the plugin runs for the whole app lifetime.
+// The one spinner movie shared by every MarkdownLabel: a QMovie is safe in many
+// widgets (start() only bumps a refcount), so frames render once per tick; never
+// deleted (the plugin lives for the whole app).
 QMovie *sharedSpinnerMovie();
 
 } // namespace LlamaCpp

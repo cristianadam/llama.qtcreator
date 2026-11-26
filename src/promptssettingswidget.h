@@ -13,13 +13,9 @@
 
 namespace LlamaCpp {
 
-//! The "Prompts" settings page, laid out like the Skills settings page: a
-//! tree whose two top-level rows are the special prompt groups ("Chat" and
-//! the "ll" locator) and whose children are the individual prompts, with
-//! Add/Remove buttons grouped to the right of the tree that manage the
-//! locator prompts. Selecting a prompt shows its full text in the editor
-//! below; only the first line of a locator prompt is shown in the tree (and
-//! in the "ll" locator menu), the full text is what is sent to the model.
+//! The "Prompts" settings page: a tree of the "Chat" and "ll" prompt groups;
+//! Add/Remove buttons manage the locator prompts. Only the first line of a locator
+//! prompt is shown in the tree; the full text is what is sent to the model.
 class PromptsSettingsWidget : public Core::IOptionsPageWidget
 {
     Q_OBJECT

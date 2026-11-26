@@ -4,17 +4,9 @@
 
 namespace LlamaCpp::Tools {
 
-/**
- * "task" - delegates a self-contained subtask to a sub-agent that works in a
- * separate conversation (like opencode's task tool).  When the sub-agent
- * finishes, its final report is returned as the tool result in the parent
- * conversation; the sub-conversation stays in the conversation list so the
- * user (or the model) can go back to it for further work.
- *
- * Supported sub-agent types:
- *   "explore"  - read-only tools, meant for codebase exploration
- *   "general"  - every enabled tool except "task" and "ask_user"
- */
+/** Delegates a self-contained subtask to a sub-agent in a separate
+ *  conversation; its final report is returned as the tool result. Sub-agent
+ *  types: "explore" (read-only tools) and "general" (all except "task"/"ask_user"). */
 class TaskTool : public LlamaCpp::Tool
 {
 public:

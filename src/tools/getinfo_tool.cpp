@@ -48,10 +48,8 @@ void GetInfoTool::run(const QJsonObject &args,
                       std::function<void(const QString &, bool)> done) const
 {
     Q_UNUSED(args);
-    // In-process equivalent of llama.cpp's server tool: QSysInfo gives the
-    // OS name/version without spawning uname/ver, and the tools' working
-    // directory is the "current directory" from the settings (the startup
-    // project's directory unless overridden).
+    // In-process equivalent of llama.cpp's server tool: QSysInfo gives the OS name/version
+    // without spawning uname/ver, and the working directory is the "current directory" from the settings.
     const QString os = QSysInfo::prettyProductName();
     const QString cwd = toolsWorkingDirectory().toUserOutput();
     done(Tr::tr("OS: %1\nWorking directory: %2").arg(os, cwd), true);

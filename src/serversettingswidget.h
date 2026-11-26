@@ -15,14 +15,9 @@ namespace LlamaCpp {
 
 struct ServerModel;
 
-//! The "Server" settings page: runtime (discovery, download, update check),
-//! serve settings, the model list, and the server control. The aspect rows
-//! are wired by the settings container; the rest are live views of
-//! LlamaRuntime and LlamaServer. The server's output goes to the
-//! "llama.cpp" output pane; the page's "Show output" button pops it up.
-//! The model list is updated in place (rows keyed by model id); a selected
-//! model can be loaded/unloaded or removed, and new models are downloaded
-//! through the server from the llama.app catalog.
+//! The "Server" settings page: runtime, serve settings, the model list and
+//! the server control; the aspect rows are wired by the settings container,
+//! the rest are live views of LlamaRuntime and LlamaServer.
 class ServerSettingsWidget : public Core::IOptionsPageWidget
 {
     Q_OBJECT

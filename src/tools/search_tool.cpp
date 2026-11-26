@@ -279,10 +279,8 @@ void SearchTool::run(const QJsonObject &args,
         const QString glob = args.value("glob").toString();
         if (!glob.isEmpty())
             a << QStringLiteral("--glob") << glob;
-        // Hidden files are searched (e.g. .github workflows), but never the
-        // .git directory itself. The negation must come last: ripgrep applies
-        // the last matching glob, so a broad user glob would otherwise
-        // re-include .git.
+        // Hidden files are searched, but never .git. The exclusion must come last:
+        // ripgrep applies the last matching glob, so a broad user glob would re-include .git.
         a << QStringLiteral("--glob") << QStringLiteral("!.git");
         // Likewise never the credential locations inside the searched
         // directory (e.g. ~/.ssh when searching the home directory).
@@ -351,10 +349,8 @@ void SearchTool::run(const QJsonObject &args,
                      state,
                      [state] { state->stderrText += QString::fromUtf8(state->process->readAllStandardError()); });
 
-    // Reports the result exactly once: when ripgrep finished, or when it
-    // failed to start (QProcess emits no finished() then). The tool itself
-    // is kept alive by ChatManager until done() runs, so capturing this is
-    // safe (and Tool is not a QObject, so it cannot be a context object).
+    // Reports the result exactly once (on finish or failed start); the tool is kept
+    // alive by ChatManager until done() runs, so capturing it is safe.
     const auto finish = std::make_shared<std::function<void(int)>>(
         [this, state, done = std::move(done)](int exitCode) mutable {
             if (state->finished)

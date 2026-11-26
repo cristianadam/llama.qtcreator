@@ -114,11 +114,8 @@ FilePath LlamaPlugin::getTranslationFilePath(const QString &translationFile)
 
 void LlamaPlugin::initialize()
 {
-    // Register the "llama.cpp" output pane. This must happen in initialize()
-    // (not the constructor): the pane builds an OutputWindow and registers
-    // editor actions, which need the core plugin to be initialized first.
-    // Constructing it here (a dependency-ordered phase) also lets the output
-    // pane manager pick it up for the Output window's button row.
+    // Register the output pane here: core must be initialized for its editor
+    // actions, and this phase lets the pane join the Output window's button row.
     llamaOutputPane();
 
     // Publish the tools served by MCP servers (the builtin Qt Creator
@@ -270,10 +267,8 @@ void LlamaPlugin::initialize()
             ChatManager::instance().refreshModels();
         }
     });
-    // The Server page loads and unloads models without touching the chat's
-    // selection: the active chat model is picked in the chat's status bar or
-    // the Models menu, and the FIM/utility models are loaded on their own
-    // (ChatManager::ensureConfiguredModelsLoaded()).
+    // The Server page never touches the chat's model selection; FIM and
+    // utility models load on their own (ChatManager::ensureConfiguredModelsLoaded()).
     connect(&runtime(), &LlamaRuntime::resolvedPathChanged, this,
             [this](const QString &) {
                 updateServerAction();
@@ -299,12 +294,8 @@ void LlamaPlugin::initialize()
     menuContainer->addSeparator();
     menuContainer->addAction(preferencesCmd);
 
-    // Make the standard Zoom In / Zoom Out / Reset shortcuts (Ctrl++, Ctrl+-,
-    // Ctrl+0) also rescale the chat conversation when a chat editor is
-    // focused.  The core commands already own the key sequences; binding a
-    // context action to the chat context activates them there (the same way
-    // the text editor binds them to its own context), so there is no key
-    // conflict and the shortcuts stay consistent with the editor's.
+    // Bind the core Zoom In/Out/Reset commands to the chat context, so
+    // Ctrl++, Ctrl+- and Ctrl+0 rescale the chat without key conflicts.
     const Context chatContext(Constants::LLAMACPP_VIEWER_ID);
     ActionBuilder(this, Core::Constants::ZOOM_IN)
         .setContext(chatContext)
@@ -394,11 +385,8 @@ void LlamaPlugin::initialize()
 
 void LlamaPlugin::extensionsInitialized()
 {
-    // Start the connection only once all plugins are initialized: the
-    // builtin MCP server (and the plugins that contribute its tools) is
-    // fully up by then, so the handshake does not race against tool
-    // registration. (McpClient's tools/list retry covers servers that
-    // register their tools even later.)
+    // Start only in extensionsInitialized(): all plugins are up by then, so
+    // the handshake does not race against tool registration.
     McpBridge::instance().start();
 
     // Warm up the mermaid render engine in the background: evaluating the
@@ -444,10 +432,8 @@ void LlamaPlugin::settingsUpdated()
         if (m_fimReply && m_fimReply->isRunning())
             m_fimReply->abort();
 
-        // A FIM model on a server other than the chat endpoint's is not
-        // managed by ChatManager: ask that server to load it (a no-op when
-        // it is already loaded; a non-router server answers 404, which is
-        // ignored).
+        // A FIM model on a non-chat server is not managed by ChatManager:
+        // ask that server to load it (404 answers are ignored).
         if (!settings().modelFim.value().isEmpty()
             && !ChatManager::fimEndpointIsChatServer()) {
             const QUrl fim = QUrl(settings().endpoint.value());
@@ -1204,10 +1190,8 @@ void LlamaPlugin::fim_render(TextEditorWidget *editor,
         }
     }
 
-    // remember the current suggestion so we can cycle through the completions;
-    // the state is kept even if this candidate was not rendered (e.g. it is
-    // whitespace-only or repeats existing text), so the user can still cycle
-    // back to a renderable one
+    // Keep the state even if this candidate was not rendered (e.g. it is
+    // whitespace-only), so the user can still cycle back to a renderable one.
     m_suggestionResponses = responses;
     m_selectedCompletion = selected;
     m_suggestionPos = QPoint(pos_x, pos_y);

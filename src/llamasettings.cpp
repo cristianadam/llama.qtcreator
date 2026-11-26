@@ -919,14 +919,8 @@ LlamaSettings::LlamaSettings()
     ringUpdateMs.setEnabler(&enableFim);
     handoffThreshold.setEnabler(&autoHandoff);
 
-    // The options dialog wires up its dirty tracking (Apply button, "unapplied
-    // changes" prompt) from the aspect container only for provider pages
-    // (IOptionsPageWidgetPrivate::setAspects). All llama.cpp pages use custom
-    // widgets (setWidgetCreator), so replicate that wiring here: re-check the
-    // dialog's dirty state whenever any aspect changes. Without it, editing a
-    // field leaves the Apply button disabled and the change is silently
-    // discarded when leaving the settings mode (volatile values are never
-    // applied, so they do not reach writeSettings()).
+    // The dialog tracks dirty state only for provider pages, so re-check it
+    // on aspect change, or edits are silently discarded.
     connect(this, &AspectContainer::volatileValueChanged, &Utils::checkSettingsDirty);
 }
 

@@ -30,16 +30,12 @@ bool pathCovers(const QString &prefix, const QString &path);
 //! working directory. Links are not resolved, see resolvedPath().
 QString cleanedPath(const QString &path);
 
-//! \a path with symlinks and junctions resolved: the deepest existing
-//! ancestor is canonicalized and the non-existing tail re-appended (a
-//! dangling link is followed to its target, as a write through it would
-//! create the target). Empty when the path cannot be resolved (link loop).
+//! \a path with symlinks and junctions resolved; a dangling link is followed
+//! to its target. Empty when the path cannot be resolved (link loop).
 QString resolvedPath(const QString &path);
 
-//! True for paths whose content is executed or loaded outside the sandbox
-//! and which the sandbox therefore never lets tools write: any component
-//! named .git or .qtcreator (case-insensitively) and Qt Creator's
-//! per-project settings files (*.user, *.user.*).
+//! True for paths the sandbox never lets tools write: any component named
+//! .git or .qtcreator (case-insensitive) and Qt Creator's *.user* settings files.
 bool isProtectedWritePath(const QString &path);
 
 //! The existing protected locations directly inside \a dir (dir/.git,
@@ -59,10 +55,8 @@ struct SecretReadPath
 //! not read.
 QList<SecretReadPath> secretReadPaths();
 
-//! The user-configured deny-read directories (Sandbox settings page),
-//! cleaned to absolute paths with the platform separator; empty entries,
-//! relative entries and file system roots are dropped, '~' is expanded,
-//! duplicates removed.
+//! The user-configured deny-read directories (Sandbox settings page), cleaned
+//! to absolute paths; empty, relative and root entries dropped, duplicates removed.
 QStringList sandboxDenyReadDirs();
 
 //! The full deny-read set: the built-in credential locations plus the
@@ -75,10 +69,8 @@ QList<SecretReadPath> denyReadPaths();
 //! directory and the temporary locations (cleaned, see sandboxDenyReadDirs).
 QStringList sandboxWritableDirs();
 
-//! The user-configured read-only directories (Sandbox settings page): extra
-//! locations readable inside the sandbox. Only the Windows process container
-//! restricts reads, so this takes effect on Windows (cleaned, see
-//! sandboxDenyReadDirs).
+//! The user-configured read-only directories (Sandbox settings page); only the
+//! Windows process container restricts reads, so this takes effect on Windows.
 QStringList sandboxReadOnlyDirs();
 
 //! True when sandboxed bash commands may use the network (Sandbox settings
@@ -119,71 +111,45 @@ Utils::FilePath toolsWorkingDirectory();
 //! default projects directory.
 Utils::FilePath defaultToolsWorkingDirectory();
 
-//! Stores \a dir as the tools' working-directory override - or clears the
-//! override when \a dir is the directory the tools already default to:
-//! pinning a copy of the startup project's directory would keep pointing at
-//! the old project once a different one is opened.
+//! Stores \a dir as the tools' working-directory override, or clears the
+//! override when \a dir is the default (so it keeps tracking project changes).
 void setToolsWorkingDirectory(const QString &dir);
 
-//! The working-directory reset menu shown by the chat welcome screen and
-//! the tools settings page: "Reset to Project Directory" clears the
-//! override (the tools then track the startup project), "Reset to Default
-//! Projects Directory" pins the directory new projects are created in.
-//! Returns true when an entry was chosen and applied (the caller refreshes
-//! its display of the effective directory).
+//! Working-directory reset menu: "Reset to Project Directory" clears the override
+//! (tools track the startup project), "Reset to Default Projects Directory" pins it.
+//! Returns true when an entry was chosen and applied.
 bool execWorkingDirectoryResetMenu(QWidget *parent, const QPoint &pos);
 
-//! The bash reset menu shown by the tools settings page (Windows only):
-//! "Reset to Git Bash" clears the "bash" setting (the tools then use the
-//! default bash, Git Bash) and "Reset to niubash" points it at the
-//! downloaded niubash (the only bash that runs in the Windows sandbox).
-//! "Reset to niubash" is disabled while the release is not installed.
-//! Returns true when an entry was chosen and applied (the caller refreshes
-//! its display of the effective bash).
+//! Bash reset menu (Windows only): "Reset to Git Bash" clears the bash setting,
+//! "Reset to niubash" pins the only bash that runs in the Windows sandbox
+//! (disabled while not installed). Returns true when an entry was applied.
 bool execBashResetMenu(QWidget *parent, const QPoint &pos);
 
-//! Model-facing error when the (enabled) sandbox forbids \a isWrite access
-//! to \a path; an empty string when the access is allowed or the sandbox is
-//! disabled. Mirrors the bash sandbox: writes are restricted to the project
-//! directory and the temporary locations (only the latter when no project
-//! is open) minus the protected and credential locations, reads are denied
-//! for the credential locations. Both the cleaned and the link-resolved
-//! spelling of \a path are checked.
+//! Model-facing error when the (enabled) sandbox forbids \a isWrite access to
+//! \a path; empty when allowed or the sandbox is disabled. Mirrors the bash
+//! sandbox; both the cleaned and the link-resolved spelling of \a path are checked.
 QString sandboxAccessError(const Utils::FilePath &path, bool isWrite);
 
-//! The effectively enabled local tools: the stored EnabledToolsList plus
-//! every registered tool the stored list does not know about yet, so tools
-//! added by a newer plugin version are enabled by default.  A tool the user
-//! explicitly disabled stays disabled - it is still present in the stored
-//! list.  Remote (MCP) tools are not part of this list; they have their
-//! own opt-in EnabledMcpToolsList.
+//! The effectively enabled local tools: the stored EnabledToolsList plus every
+//! registered tool it does not know (new tools are enabled by default; a tool
+//! the user disabled stays disabled). Remote (MCP) tools are not in this list.
 QStringList effectiveEnabledTools();
 
-/*! Resolves \a relPath against the tools' working directory (see
-    toolsWorkingDirectory()).  Relative paths are never looked up anywhere
-    else: a file that is missing there is missing, and the tools report it
-    as such (notFoundError) instead of falling back to another directory. */
+/*! Resolves \a relPath against the tools' working directory. Relative paths
+    are never looked up anywhere else: a missing file is reported as such
+    (notFoundError), not silently resolved elsewhere. */
 Utils::FilePath absoluteWorkingPath(const Utils::FilePath &relPath);
 
 /*! The "not found" error for a tool path: names the working directory when
-    \a input was relative, because that is where the path was looked for;
-    plain "does not exist" for absolute (or empty) input.  \a what is the
-    translatable kind of thing, e.g. "file" or "directory". */
+    \a input was relative (where it was looked for); plain "does not exist"
+    for absolute or empty input. \a what is the kind of thing, e.g. "file". */
 QString notFoundError(const QString &what, const Utils::FilePath &input, const Utils::FilePath &resolved);
 
-//! Returns the syntax-highlighting language name for a fenced code block
-//! showing the contents of \a filePath, derived from the file suffix.
-//! SVG maps to "xml" (there is no dedicated SVG definition, and XML
-//! highlighting reads fine for it).
+//! Syntax-highlighting language for a fenced code block showing \a filePath,
+//! derived from the file suffix; SVG maps to "xml".
 QString codeLanguageFor(const QString &filePath);
 
-/*! Repairs the two JSON string-literal malformations that small models
-    produce most often, so that \c QJsonDocument::fromJson can parse the
-    result: raw control characters inside strings (real newlines/tabs in a
-    \c command or \c content value) are escaped, and backslashes before
-    invalid escape characters are doubled.  The string is returned unchanged
-    when it is already valid.  Structural problems (truncated objects,
-    missing braces) are *not* repaired - only string literals.
-
-    Ported from the pi coding agent (packages/ai/src/utils/json-parse.ts). */
+/*! Repairs the two JSON string-literal malformations small models produce
+    most often: escapes raw control characters in strings and doubles
+    backslashes before invalid escapes. Structural problems are not repaired. */
 QString repairJson(const QString &json);

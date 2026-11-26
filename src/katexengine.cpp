@@ -34,10 +34,8 @@ QByteArray readResource(const QString &path)
 
 constexpr int kMaxCacheEntries = 256;
 constexpr qint64 kRenderTimeoutMs = 10'000;
-// render() blocks the calling (GUI) thread; while the bundles are still
-// being evaluated (warmUp() not finished) cap the wait so a slow first
-// launch degrades to the verbatim-source fallback instead of freezing the
-// UI. Ready engines get the full timeout.
+// render() blocks the calling (GUI) thread; while the bundles are still being evaluated cap the wait so
+// a slow first launch degrades to the source fallback instead of freezing the UI.
 constexpr qint64 kNotReadyTimeoutMs = 2'000;
 
 // The KaTeX font faces bundled in 3rdparty/katex/fonts/ (MIT, see 3rdparty/katex/ATTRIBUTION.md).
@@ -66,12 +64,8 @@ const char *const kKatexFontFiles[] = {
     "KaTeX_Typewriter-Regular.ttf"
 };
 
-// __qt.measureText(text, family, sizePx, weight, fontStyle)
-//     -> { width, ascent, descent, height }
-//
-// Called from the engine's worker thread. QFontMetricsF only needs the font
-// database (initialized with the QGuiApplication), not the GUI event loop, so
-// measuring off the GUI thread keeps the UI responsive during renders.
+// __qt.measureText(text, family, sizePx, weight, fontStyle) -> { width, ascent, descent, height }
+// Runs on the worker thread: QFontMetricsF needs only the font DB, not the GUI event loop.
 JSValue hostMeasureText(JSContext *ctx, JSValueConst this_val, int argc, JSValueConst *argv)
 {
     Q_UNUSED(this_val)
@@ -169,11 +163,8 @@ KaTeXEngine::KaTeXEngine()
     // QuickJS needs a generous stack (see JS_SetMaxStackSize below); the
     // default macOS thread stack (512 KB) overflows during bundle eval.
     m_worker->setStackSize(32 * 1024 * 1024);
-    // QThread::started is emitted on the worker thread, so the (directly
-    // connected) slot runs there: the QuickJS runtime lives on that thread
-    // for its whole lifetime.
-    // No context object: the engine outlives the thread (process lifetime),
-    // and the direct connection makes the slot run on the worker thread.
+    // QThread::started is emitted on the worker thread, so this directly-connected slot runs
+    // there: the QuickJS runtime lives on that thread for its whole lifetime. No context object.
     QObject::connect(m_worker, &QThread::started, [this] { workerMain(); });
 }
 

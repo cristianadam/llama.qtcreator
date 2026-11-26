@@ -20,10 +20,8 @@ static const char kBuiltInServerName[] = "Qt Creator";
 
 McpBridge &McpBridge::instance()
 {
-    // Intentionally leaked: a QObject singleton that is destroyed during the
-    // static-destruction phase at exit (after the QCoreApplication and the
-    // Core::McpManager it talks to are already gone) leads to
-    // use-after-free.
+    // Intentionally leaked: destroying the QObject singleton during static
+    // destruction (after QCoreApplication and Core::McpManager are gone) would use-after-free.
     static McpBridge *inst = new McpBridge;
     return *inst;
 }
@@ -179,11 +177,8 @@ void McpBridge::onBuiltInServersChanged()
     syncServers();
 }
 
-// Reconciles m_servers with the desired server set: the builtin Qt Creator
-// server (when available) first, then the user-configured servers in their
-// stored order. Existing clients are kept (connectTo() re-handshakes only
-// when the URL or headers changed); clients for removed servers are
-// disconnected and deleted.
+// Reconciles m_servers with the desired set (builtin first, then the user's in stored order);
+// existing clients are kept (re-handshaking only on URL/header change), removed ones are dropped.
 void McpBridge::syncServers()
 {
     QVector<QPair<QString, QPair<QUrl, QStringList>>> desired;

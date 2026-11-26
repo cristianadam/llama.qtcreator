@@ -1,7 +1,5 @@
-// The plugin's options pages. They live in their own translation unit
-// because the FIM and Chat pages need ChatManager (the model combos list
-// its model list), which the test targets that compile llamasettings.cpp
-// do not link.
+// The plugin's options pages; in their own translation unit because the
+// FIM and Chat pages need ChatManager, which the test targets do not link.
 #include "llamasettings.h"
 #include "llamaconstants.h"
 #include "llamachatmanager.h"
@@ -67,24 +65,13 @@ const SkillsSettingsPage skillsSettingsPage;
 const SandboxSettingsPage sandboxSettingsPage;
 const ServerSettingsPage serverSettingsPage;
 
-// The three settings pages that replace the former single "llama.cpp" page
-// (its three columns): FIM, Chat and Web Search. Each page embeds its
-// aspects in a plain IOptionsPageWidget; a settings-provider page would
-// render the container's single layouter on every page, so a widget creator
-// is needed for per-page layouts. The FIM page carries the "Enable FIM"
-// toggle; it gates only the FIM aspects, so the chat and web search pages
-// keep working with FIM turned off.
-// Applying or cancelling a page acts on the whole shared settings
-// container, which is what the old single page did.
+// The FIM, Chat and Web Search pages: each uses a plain widget (a provider
+// page would render the container on every page); apply and cancel act on
+// the whole shared settings container.
 namespace {
 
-// An editable combo bound to a StringAspect: the rest of the entries are
-// the server's models (ChatManager, the chat endpoint) with a status suffix
-// while not loaded, refreshed on modelsUpdated(). The empty ("default")
-// value is shown as the line edit's placeholder, not as an item text; the
-// first entry exists only to select it back from the popup. It stays
-// editable so a typed name still works - the FIM endpoint may point at a
-// different server, and the list is empty while the server is down.
+// An editable combo bound to a StringAspect, listing the server's models
+// (ChatManager); editable so a typed name works (the FIM endpoint may point at another server).
 class ModelComboBox : public QComboBox
 {
 public:

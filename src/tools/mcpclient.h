@@ -26,19 +26,8 @@ struct McpToolInfo
     QJsonObject inputSchema;
 };
 
-/*!
- * Minimal Model Context Protocol (MCP) streamable-HTTP client.
- *
- * Implements just enough of the protocol for llama.qtcreator to discover
- * and invoke tools served by the Qt Creator MCP server:
- *
- *   initialize -> notifications/initialized -> tools/list -> tools/call
- *
- * Responses may arrive either as a plain application/json body or as a
- * text/event-stream (SSE) body; both are handled transparently.
- *
- * All methods must be called from the main thread.
- */
+/*! Minimal MCP streamable-HTTP client (enough to discover and invoke tools);
+    handles plain JSON and SSE response bodies. All methods run on the main thread. */
 class McpClient : public QObject
 {
     Q_OBJECT
@@ -48,10 +37,8 @@ public:
     explicit McpClient(QObject *parent = nullptr);
     ~McpClient() override;
 
-    /*! Connects to the given MCP server endpoint. \a httpHeaders are
-        request headers to send with every request, as "Name: value" strings
-        (e.g. the "Authorization: Bearer ..." header of a token-protected
-        server). */
+    /*! Connects to the server endpoint; \a httpHeaders are raw "Name: value"
+        request headers sent with every request (e.g. Authorization). */
     void connectTo(const QUrl &url, const QStringList &httpHeaders = {});
     void disconnectFromServer();
 
@@ -62,10 +49,8 @@ public:
     bool isToolKnown(const QString &name) const { return m_toolNames.contains(name); }
     McpToolInfo toolInfo(const QString &name) const;
 
-    /*! Calls the given tool. \a callback is invoked exactly once, on the
-        main thread, with the textual result and a success flag. Returns
-        the id of the call for cancelToolCall(), or 0 when \a callback was
-        already invoked (synchronously) because the server is unavailable. */
+    /*! Calls the tool; \a callback is invoked exactly once. Returns the call
+        id for cancelToolCall(), or 0 if \a callback was already invoked (server unavailable). */
     quint32 callTool(const QString &name, const QJsonObject &arguments, ToolCallback callback);
 
     /*! Aborts the in-flight tool call \a requestId and invokes its callback

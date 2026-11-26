@@ -48,11 +48,9 @@ inline QString modelLogoResource(const QString &name)
     return QStringLiteral(":/images/llama.svg");
 }
 
-// The logo rendered in \a color: the SVGs fill with "currentColor", which
-// QSvgRenderer does not resolve (it falls back to black - invisible on a
-// dark background), so the requested color is substituted into the source
-// before rendering. An empty pixmap is returned when the resource cannot be
-// loaded.
+// The logo rendered in \a color: the SVGs fill with "currentColor", which QSvgRenderer
+// does not resolve (it falls back to black), so the color is substituted into the source
+// before rendering; an empty pixmap is returned when the resource cannot be loaded.
 inline QPixmap modelLogoPixmap(const QString &name, int size, const QColor &color)
 {
     QFile file(modelLogoResource(name));

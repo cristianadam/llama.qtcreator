@@ -68,10 +68,8 @@ QString LlamaRuntime::managedDirectory()
 {
     if (HostOsInfo::isWindowsHost())
     {
-        // install.ps1 moves the binary into the WindowsApps directory (and
-        // removes the %LOCALAPPDATA%\llama-app scratch dir it downloads to).
-        // The script uses $env:LOCALAPPDATA itself, so do the same (the
-        // QStandardPaths variant appends the organization and app name).
+        // install.ps1 moves the binary to WindowsApps and uses $env:LOCALAPPDATA
+        // directly, so read the variable (QStandardPaths would append org and app name).
         QString localAppData = qEnvironmentVariable("LOCALAPPDATA");
         if (localAppData.isEmpty())
             localAppData = QDir(QDir::homePath()).filePath(QStringLiteral("AppData/Local"));

@@ -5,14 +5,9 @@
 
 namespace LlamaCpp::Tools {
 
-/**
- * "todo_write" - maintains the conversation's task list for tracking
- * progress on multi-step work (like opencode's todowrite tool).
- *
- * The tool is stateless: the model always sends the complete list and the
- * latest version simply replaces the previous one.  The list is rendered
- * as a markdown checklist in the tool's details view.
- */
+/** Maintains the conversation's task list for multi-step work. Stateless:
+ *  the model always sends the complete list, which replaces the previous
+ *  one; it is rendered as a markdown checklist in the details view. */
 class TodoWriteTool : public Tool
 {
 public:

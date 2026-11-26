@@ -128,10 +128,7 @@ void SkillTool::run(const QJsonObject &args,
         return done(Tr::tr("The \"name\" argument is required."), false);
 
     // Shared cached scan (refreshed at the start of every model turn), so
-    // this always agrees with what the system message advertised. An
-    // explicit invocation may also load skills that are not advertised
-    // (unchecked on the settings page) - like pi's explicit /skill:
-    // invocation.
+    // this agrees with the system message; explicit calls may load unadvertised skills.
     const QVector<Skill> skills = Skills::allSkills();
     const Skill *skill = nullptr;
     for (const Skill &candidate : skills) {

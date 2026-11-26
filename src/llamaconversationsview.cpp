@@ -234,10 +234,8 @@ void ConversationsView::showEvent(QShowEvent *)
 
 bool ConversationsView::eventFilter(QObject *obj, QEvent *event)
 {
-    // The key events reach the view itself (the viewport proxies its focus
-    // to it), and QAbstractItemView ignores Delete/Backspace, so the filter
-    // is the hook for the "delete the selection" keyboard mapping.  While
-    // an inline editor (rename) has focus the events go to it instead.
+    // QAbstractItemView ignores Delete/Backspace, so the filter is the hook
+    // for "delete the selection"; while renaming, events go to the editor.
     if (obj == m_conversationsView && event->type() == QEvent::KeyPress) {
         auto *keyEvent = static_cast<QKeyEvent *>(event);
         if ((keyEvent->key() == Qt::Key_Delete || keyEvent->key() == Qt::Key_Backspace)

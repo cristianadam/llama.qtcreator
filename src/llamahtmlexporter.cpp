@@ -73,10 +73,8 @@ static QString replaceMatches(const QString &text,
 // scheme the chat view uses).
 static QString highlightCode(const QString &language, QString content)
 {
-    // Terminal transcripts carry ANSI color codes; the chat view decodes
-    // them (MarkdownRenderer), the export shows the plain text. Stripping is
-    // applied to every block: it is a no-op for code that has no escapes and
-    // keeps any stray escape bytes out of the exported HTML / clipboard.
+    // Strip ANSI from every block (a no-op for clean code); the export shows
+    // plain text, while the chat view decodes the codes.
     content = stripAnsiSequences(content);
     if (language.isEmpty() || language == QLatin1String("terminal"))
         return escapeHtml(content);
@@ -187,10 +185,8 @@ static QString embedDiagramSvgsHtml(QString content, const QMap<QString, Diagram
     return content;
 }
 
-// Resolves the Token_* colour names in a style sheet to the current Qt
-// Creator theme colours.  When the theme is not available (e.g. in the
-// tests) the tokens fall back to a light palette matching the chat
-// renderer's defaults.
+// Resolve Token_* names to the current Qt Creator theme colours; fall back to
+// a light palette when the theme is unavailable (e.g. the tests).
 static QString themeStyleSheet(const QString &styleSheet)
 {
     static const QMap<QString, QString> fallbacks = {

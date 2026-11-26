@@ -7,13 +7,8 @@
 
 namespace LlamaCpp::Tools {
 
-/*!
- * A tool that lives on the Qt Creator MCP server, not in this plugin.
- *
- * The JSON definition, discovery and invocation are all delegated to the
- * McpBridge (which talks MCP over HTTP to the IDE). This class only adapts
- * the tool to the local Tool interface used by the chat.
- */
+/*! A remote tool living on the Qt Creator MCP server; the McpBridge serves
+    its definition and invocations - this class only adapts it to the local Tool interface. */
 class McpTool : public Tool
 {
 public:

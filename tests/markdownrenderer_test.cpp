@@ -43,11 +43,8 @@ static bool containsAll(const QString &text, const QStringList &lines)
 static QList<QTextImageFormat> imageFormats(MarkdownRenderer &renderer);
 static QString firstImageUrl(MarkdownRenderer &renderer);
 
-// Mermaid diagrams render asynchronously on the engine's worker thread:
-// after a finalized block is rendered, its placeholder block carries
-// MermaidPendingKeyProp until the queued completion callback (which swaps the
-// spinner for the picture, or removes it on failure) has run. Pump the event
-// loop until no pending block remains, or report a timeout.
+// Mermaid rendering is asynchronous: pump events until all pending
+// placeholders are resolved, or time out.
 static bool waitForPendingMermaid(MarkdownRenderer &renderer, int timeoutMs = 60'000)
 {
     QElapsedTimer timer;
@@ -146,12 +143,8 @@ static QString rectStr(const QRectF &r)
         .arg(r.height(), 0, 'g', 6);
 }
 
-// finish() Flush()es the streaming parser: whatever is pending becomes a
-// stable block, and the next feed() starts a *new* block after it. So a
-// message that is still streaming must never be finished mid-stream -
-// rendering the first chunk with feed()+finish() and streaming the rest
-// splits the first token into its own paragraph (this is how the ChatMessage
-// ctor used to break the first line of every streamed reply).
+// finish() finalizes the pending block, so finishing mid-stream would split
+// the first token into its own paragraph.
 void MarkdownRendererTest::finishFinalizesPendingBlocks()
 {
     const QString full
@@ -310,11 +303,8 @@ void MarkdownRendererTest::toolCallCodeBlockCarriesThemeForeground()
     const QColor fg(0x33, 0x66, 0x99);
     renderer.setColor(MarkdownRenderer::TextForeground, fg);
 
-    // Tool call bubble: the <details> header is inserted with insertHtml(),
-    // which leaves a stale, colourless pending char format on the cursor. The
-    // plain code in the body must carry the theme's text colour explicitly
-    // instead of falling back to the widget palette (dark-on-dark in the dark
-    // theme when the host overrides it).
+    // The <details> header's insertHtml() leaves a stale colourless format on
+    // the cursor, so the body code must set the theme text colour explicitly.
     const QString text
         = "<details data-tool=\"true\"><summary>bash echo hello world</summary>\n\n"
           "```terminal\n$ echo hello world\nhello world\n```\n</details>\n";
@@ -491,11 +481,8 @@ void MarkdownRendererTest::detailsSummaryInlineHtml()
     QVERIFY2(!textInIconFont, "summary text must not inherit the icon font");
 }
 
-// An inline code span inside a heading must keep the heading's scaled, bold
-// font (only the mono family/pitch changes).  setFont(monoFont,
-// FontPropertiesSpecifiedOnly) copies the mono font's own point size and
-// weight, which used to shrink the code to the editor's code size and drop
-// the heading's boldness.
+// Inline code in a heading keeps the heading's scaled, bold font (only the
+// mono family changes).
 void MarkdownRendererTest::inlineCodeInHeadingKeepsHeadingFont()
 {
     MarkdownRenderer renderer;
@@ -943,10 +930,8 @@ void MarkdownRendererTest::inlineMathRendersAsImage()
     const QString url = firstImageUrl(renderer);
     QVERIFY2(url.startsWith(QLatin1String("llamasvg://ktx-")), qPrintable(url));
     QVERIFY(renderer.svgContentForUrl(QUrl(url)).contains("<svg"));
-    // The image is pinned to the line bottom (AlignBottom) with a re-boxed
-    // SVG whose bottom sits one font descent below the math baseline, so the
-    // formula's baseline lands on the text baseline (regression: the
-    // tightly-cropped SVG used to float above the line).
+    // The image is AlignBottom-pinned with a re-boxed SVG so the formula
+    // baseline lands on the text baseline.
     for (int p = 0; p < renderer.document()->characterCount(); ++p) {
         QTextCursor cursor(renderer.document());
         cursor.setPosition(p);
@@ -1008,11 +993,8 @@ void MarkdownRendererTest::radicalSvgHasNoClipPath()
 {
     MarkdownRenderer renderer;
     renderer.document()->setTextWidth(500);
-    // Regression: the radical tail used to be emitted as an <svg> fragment
-    // relying on `preserveAspectRatio="slice"` + clip-path. Qt's QSvgRenderer
-    // mishandles clip-path (it fills the entire clip rect), so the tail
-    // rendered as a solid black box. katex2svg.js now clips the flattened
-    // path in JS and emits plain M/L/Z paths, so no clip-path may appear.
+    // Qt's QSvgRenderer mishandles clip-path (fills the whole clip rect), so
+    // the radical SVG must not contain one.
     const QString text = QStringLiteral("$$\n\\sqrt{b^2-4ac}\n$$");
     streamText(renderer, text);
 
@@ -1025,10 +1007,8 @@ void MarkdownRendererTest::radicalSvgHasNoClipPath()
     QVERIFY2(!svg.contains(QLatin1String("clip-path")),
              "radical SVG must not use clip-path (Qt renders it as a black box)");
 
-    // Sanity-check the rasterized ink: with the old bug the radical tail's
-    // clip rect was filled solid, so a large fraction of the bounding box
-    // would be dark. Count dark pixels and require the fill fraction to be
-    // low (the radical is a thin stroke).
+    // The radical is a thin stroke, so the dark-pixel fill fraction of the
+    // rasterized image must stay low.
     QSvgRenderer svgRenderer(svg.toUtf8());
     QVERIFY2(svgRenderer.isValid(), "the math SVG must parse for QSvgRenderer");
     // Render at a fixed size with a white background (the document paints it
@@ -1057,10 +1037,8 @@ void MarkdownRendererTest::radicalHookClearsRadicand()
 {
     MarkdownRenderer renderer;
     renderer.document()->setTextWidth(500);
-    // Regression: the radicand span's padding-left:1em was dropped for
-    // elements with children, so the radical's hook was drawn over the
-    // first glyph of the radicand. The hook (a path) must start to the
-    // left of the radicand's first glyph (a <text> element).
+    // The radical hook (a path) must start left of the radicand's first
+    // glyph, which used to be overdrawn.
     const QString text = QStringLiteral("$$\\sqrt{a^2 + b^2}$$");
     streamText(renderer, text);
 

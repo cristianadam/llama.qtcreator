@@ -177,10 +177,9 @@ static void verifyChecksum(QPromise<void> &promise, const FilePath &package)
     promise.future().cancel();
 }
 
-// Verifies the unpacked release and copies it where the bash tool looks for
-// it. The final (versioned) directory is only touched once the extraction
-// has been verified, so an interrupted download leaves a previous install
-// intact.
+// Verifies the unpacked release and copies it where the bash tool looks for it. The final (versioned)
+// directory is only touched once the extraction has been verified, so an interrupted download leaves a
+// previous install intact.
 static Result<> install(const FilePath &unpackedTopDir)
 {
     if (!holdsShell(unpackedTopDir))

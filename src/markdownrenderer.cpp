@@ -204,12 +204,8 @@ void MarkdownRenderer::reset()
     m_codeFenceChar = QChar::Null;
     m_skipNextParagraphBlock = false;
     m_tailStart = -1;
-    // The document is cleared below, which invalidates every image URL, so
-    // the stored SVGs (mermaid diagrams, math) can go with it: without this
-    // the store would grow for the whole session (mermaid keys are unique
-    // per render and never reused).
-    // (m_diagramCache is kept on purpose: it mirrors the SVGs persisted
-    // with the message, and a divergent re-feed must not lose them.)
+    // Clear the SVG store with the document (image URLs go stale; mermaid keys
+    // are unique per render, so it would grow otherwise). m_diagramCache survives.
     m_svgStore.clear();
 
     if (m_doc) {
@@ -281,10 +277,8 @@ void MarkdownRenderer::renderBlockIds(const markus::Document &doc,
         renderBlock(doc, doc.block_nodes[id]);
 }
 
-// Net effect on tag-nesting depth of a single inline-HTML element as produced
-// by markus: -1 for a closing tag, +1 for an opening tag, 0 for a self-closing
-// tag or a self-contained construct (comment, CDATA, processing instruction,
-// declaration).
+// Net tag-nesting depth change of one inline-HTML element: -1 closing, +1
+// opening, 0 for self-closing or self-contained tags (comment, CDATA, PI).
 static int inlineHtmlDepthChange(std::string_view tag)
 {
     if (tag.size() < 2 || tag[0] != '<')
@@ -306,10 +300,8 @@ void MarkdownRenderer::renderInlines(const markus::Document &doc,
 {
     size_t i = 0;
     while (i < ids.size()) {
-        // Inline HTML (status icons, spinners) is split into individual tags by
-        // markus, but Qt drops a tag that is not closed within a single
-        // insertHtml call. Render a whole balanced element at once so it
-        // survives; plain text and markdown are rendered node-by-node.
+        // markus splits inline HTML into tags, but Qt drops a tag not closed in
+        // one insertHtml call. Render a balanced element at once so it survives.
         if (std::holds_alternative<markus::HtmlInline>(doc.inline_nodes[ids[i]])) {
             size_t end = 0;
             if (renderInlineHtmlElement(doc, ids, i, end)) {
@@ -421,10 +413,8 @@ void MarkdownRenderer::renderPendingTail()
 {
     clearTailRegion();
 
-    // Mark where the in-progress tail starts. This is a plain document
-    // position (not a QTextCursor), because a cursor left at this spot would be
-    // pushed forward to the end by the insertions that follow, and the tail
-    // would then never be cleared.
+    // Mark where the in-progress tail starts. A plain position, not a cursor: a
+    // cursor here would be pushed to the end by the insertions and never cleared.
     m_tailStart = documentEndPosition();
 
     const std::string &pending = m_streamParser.pending();
@@ -501,12 +491,8 @@ void MarkdownRenderer::beginBlock()
         m_cursor.setBlockFormat(blkFmt);
         m_cursor.setCharFormat(charFmt);
     } else {
-        // insertBlock() applies charFmt to the new block but leaves the
-        // cursor's *pending* char format untouched (Qt keeps the format that
-        // was in force before the block), so set it explicitly: code blocks
-        // read m_cursor.charFormat() afterwards, and a stale, colourless
-        // pending format makes their text fall back to the widget palette,
-        // which the host can override (dark-on-dark in the dark theme).
+        // insertBlock() leaves the cursor's pending char format untouched; set it
+        // explicitly so code text does not fall back to the widget palette (dark-on-dark).
         m_cursor.insertBlock(blkFmt, charFmt);
         m_cursor.setCharFormat(charFmt);
     }
@@ -623,10 +609,8 @@ void MarkdownRenderer::renderCodeBlockText(const markus::CodeBlock &code)
     }
     m_cursor.setBlockFormat(fmt);
 
-    // baseCharFormat() (not m_cursor.charFormat()): the cursor's pending
-    // format may be a stale, colourless one left over from the previous
-    // block; baking in the theme's text colour keeps plain code and the
-    // unhighlighted runs theme-aware.
+    // baseCharFormat() (not m_cursor.charFormat()): the cursor's pending format
+    // may be a stale, colourless one; baking in the theme colour keeps code theme-aware.
     QTextCharFormat baseCharFmt = baseCharFormat();
     baseCharFmt.setFont(m_monoFont, QTextCharFormat::FontPropertiesSpecifiedOnly);
     baseCharFmt.setFontFixedPitch(true);
@@ -642,11 +626,8 @@ void MarkdownRenderer::renderCodeBlockText(const markus::CodeBlock &code)
         for (const HighlightFragment &fragment : decodeAnsiText(content, baseCharFmt))
             m_cursor.insertText(fragment.text, fragment.format);
     } else if (m_blockQuoteDepth == 0) {
-        // Inside a quote (e.g. a thinking section body) the code is muted like
-        // the surrounding text; only unquoted code gets syntax highlighting.
-        // The "rounded margin" around the code is not created with invisible
-        // spacer lines but by expanding the block's bounding rect when the
-        // background is painted (see codeBlockBackgroundRect()).
+        // Inside a quote the code is muted; only unquoted code gets syntax
+        // highlighting. The rounded margin expands the block rect when painted.
         QVector<HighlightFragment> fragments;
         SyntaxHighlighter highlighter;
         highlighter.setDefinition(syntaxDefinitionForName(m_codeBlockLanguage));
@@ -670,14 +651,8 @@ void MarkdownRenderer::renderCodeBlockText(const markus::CodeBlock &code)
 
 bool MarkdownRenderer::renderSvgCodeBlock(const markus::CodeBlock &code)
 {
-    // Only *complete* SVGs are rendered as images: while the block is still
-    // streaming (no closing tag yet) it is shown as plain code, and a broken
-    // SVG falls back to the code view so the source stays available.
-    //
-    // Detection is by content, not by the fence language: models (and the
-    // write/apply_patch tool views) frequently show SVG source in unlabeled
-    // fences, and any fenced block that *is* an SVG document is better shown
-    // as a picture.
+    // Only complete, valid SVGs become images; streaming or broken ones fall
+    // back to code. Detection is by content, not fence language (often unlabeled).
     const QByteArray bytes(code.content.data(), int(code.content.size()));
     const QString text = QString::fromUtf8(bytes).trimmed();
     if (!text.startsWith(QLatin1String("<svg"), Qt::CaseInsensitive)
@@ -728,10 +703,8 @@ bool MarkdownRenderer::renderMermaidCodeBlock(const markus::CodeBlock &code)
                                       Tr::tr("Mermaid diagram"),
                                       "mermaid");
 
-    // The render runs on the engine's worker thread; the block shows a busy
-    // spinner until the SVG arrives (onMermaidRendered swaps it in), so a
-    // heavy diagram never blocks the UI while a conversation is opened or
-    // streamed.
+    // The render runs on the engine's worker thread; the block shows a spinner
+    // until the SVG arrives, so a heavy diagram never blocks the UI.
     const QString key = QStringLiteral("mmd-") + QString::number(++m_nextMermaidKey);
     if (!renderDiagramAsDetails(code, QByteArray(), QStringLiteral("spinner://mermaid-") + key,
                                 Tr::tr("Mermaid diagram"), "mermaid", key))
@@ -739,10 +712,8 @@ bool MarkdownRenderer::renderMermaidCodeBlock(const markus::CodeBlock &code)
     MermaidEngine::instance()->renderAsync(source, theme, this,
                                            [this, key, cacheKey, theme](const QByteArray &svg) {
                                                if (!svg.isEmpty()) {
-                                                   // Persist with the message so the
-                                                   // render work is not repeated on the
-                                                   // next open (and the export can
-                                                   // embed the picture).
+                                                   // Persist with the message so the render
+                                                   // work is not repeated on the next open.
                                                    m_diagramCache.insert(
                                                        cacheKey, DiagramSvg{svg, theme, 0, 0});
                                                    emit diagramRendered(
@@ -774,10 +745,8 @@ bool MarkdownRenderer::renderDiagramAsDetails(const markus::CodeBlock &code,
                                                    : false;
     m_toggleDetails.insert(secId, visible);
 
-    // Header, two lines, in their own paragraphs after the surrounding
-    // text: the picture centered on its own line, the label with the
-    // direction icon below it.  Both blocks become clickable toggle blocks,
-    // so clicking the picture expands the source, too.
+    // Header: two centered paragraphs (picture on its own line, label below).
+    // Both blocks are clickable toggles, so clicking the picture expands the source.
     beginBlock();
     const int headerPos = documentEndPosition();
     QTextBlockFormat imgBlockFmt = m_cursor.blockFormat();
@@ -1006,12 +975,8 @@ QString MarkdownRenderer::embedDiagramSvgs(QString content, const QMap<QString, 
         const DiagramSvg *svg = lookup(katexDiagramKey(m.captured(1).trimmed(), true));
         return svg ? QString::fromUtf8(svg->svg) : m.captured(0);
     });
-    // The content must not start or end with whitespace, and the delimiters
-    // must not be escaped or part of a $$ pair (plain-dollar prices like
-    // "$5 and $10" must stay text).
-    // No (?<!\$) lookbehind: Qt's regex engine does not support it, and
-    // $$ pairs are excluded anyway (the content cannot start or end with a
-    // $ or whitespace, and the closing delimiter is not followed by a $).
+    // Content must not start/end with whitespace; delimiters must not be
+    // escaped or in a $$ pair. No lookbehind: Qt's regex engine lacks it.
     const QRegularExpression inlineRe(QStringLiteral(
         "(?<!\\\\)\\$([^\\s$](?:[^$\\n]*[^\\s$])?)\\$(?<!\\\\)(?!\\$)"));
     content = replaceMatches(content, inlineRe, [lookup](const QRegularExpressionMatch &m) {
@@ -1036,10 +1001,8 @@ void MarkdownRenderer::onMermaidRendered(const QString &key, const QByteArray &s
     if (!pendingBlock.isValid())
         return;
 
-    // The spinner block is addressed by explicit position ranges: the
-    // image character is counted inconsistently by QTextBlock::length() and
-    // select(BlockUnderCursor) leaves a dangling character behind, so the
-    // content extent is derived from the fragments instead.
+    // Address the spinner block by explicit position ranges: length() counts the
+    // image char inconsistently and select() leaves a dangling char; use fragments.
     const int pos = pendingBlock.position();
     int contentEnd = pos;
     for (auto it = pendingBlock.begin(); it != pendingBlock.end(); ++it)
@@ -1254,12 +1217,8 @@ void MarkdownRenderer::renderDetails(const markus::Document &doc,
     const QTextBlock firstToggle = m_doc->findBlock(firstTogglePos);
     const QTextBlock lastToggle = m_cursor.block();
 
-    // Append the expand/collapse direction icon at the END of the last header
-    // block, i.e. after the summary text (layout: [status icon][summary][dir]).
-    // m_cursor is already at the end of the summary, so appending here also
-    // keeps it positioned for the body rendered next. Restore the char format
-    // afterwards: insertHtml() leaves it set to the icon font, which would
-    // otherwise tint any following text.
+    // Append the direction icon at the end of the last header block (after the
+    // summary). Restore the char format: insertHtml() leaves it as the icon font.
     const QTextCharFormat prevIconFmt = m_cursor.charFormat();
     m_cursor.insertHtml(sectionIconHtml(secId, visible));
     m_cursor.setCharFormat(prevIconFmt);
@@ -1277,11 +1236,8 @@ void MarkdownRenderer::renderDetails(const markus::Document &doc,
             break;
     }
 
-    // Body: markdown blocks parsed from the section. Thinking sections and
-    // other details get an extra quote level, which indents the content and
-    // makes paintEvent() draw the quote line. Tool-call output is only
-    // indented (m_detailsBodyDepth): no quote line, normal text color, and
-    // its code blocks still get syntax highlighting (see handleCodeBlock()).
+    // Body: quoted sections (thinking, etc.) get an extra quote level (indent +
+    // quote line); tool-call output is only indented, no quote line, code still highlighted.
     const bool quoted = !isToolCall;
     const int prevQuoteDepth = m_blockQuoteDepth;
     const int prevBodyDepth = m_detailsBodyDepth;
@@ -1319,10 +1275,8 @@ void MarkdownRenderer::renderDetails(const markus::Document &doc,
         lastBody = blk;
     }
 
-    // Add a small vertical gap between the header (summary) and the expanded
-    // content, and between the content and the next sibling. The extra bottom
-    // margin is only in effect while the body is visible, so collapsed
-    // sections are unaffected.
+    // Add a vertical gap between the header and the expanded content (and the
+    // next sibling); the extra bottom margin applies only while the body is visible.
     if (firstBody.isValid()) {
         QTextBlockFormat fmt = firstBody.blockFormat();
         fmt.setTopMargin(fmt.topMargin() + m_paragraphMargin);
@@ -1433,13 +1387,8 @@ void MarkdownRenderer::renderMath(const markus::Math &math)
 {
     const QString tex = fromStdString(math.content);
 
-    // Render at the surrounding text size and colour; the SVG's own padding
-    // keeps it clear of the neighbouring glyphs. Re-renders of the same
-    // formula (tail re-renders, conversations reopens) hit the engine cache.
-    // (Render at 1x: scaling a larger vector *down* into the raster averages
-    // the stroke coverage and makes the glyphs look thin and washed out.)
-    // Free-standing display math is scaled up so the formula reads as its
-    // own line rather than blending into the text size.
+    // Render at the surrounding text size/colour, at 1x (downscaling a vector
+    // into the raster washes out the glyphs). Display math scales up to read as its own line.
     const double displayScale = math.display ? 1.25 : 1.0;
     const int fontSize = qMax(1, QFontInfo(m_baseFont).pixelSize());
     const QString mathColor = color(TextForeground).name();
@@ -1492,15 +1441,8 @@ void MarkdownRenderer::renderMath(const markus::Math &math)
         return;
     }
 
-    // Re-box the tightly-cropped SVG so the math baseline lands on the
-    // surrounding text's baseline. Qt places an inline image's bottom edge
-    // on the text baseline by default (qtextlayout.cpp), and honours
-    // verticalAlignment() = AlignBottom (bottom on the line's bottom edge).
-    // So: extend the box below the content until its bottom sits one font
-    // descent below the math baseline, and pin the image to the line bottom
-    // -> math baseline == line bottom - descent == text baseline, even when
-    // the line grows to fit a tall formula. All in the supersampled space
-    // (the box is scaled back to 1x for the image format below).
+    // Re-box the SVG so the math baseline lands on the text baseline. Qt puts an
+    // inline image's bottom on the baseline, so pad the box one descent and pin it to the line bottom.
     const QFontMetricsF textMetrics(m_baseFont);
     const double depth = rendered.height - rendered.baseline; // content below baseline
     const double bottomSpace = qMax(textMetrics.descent() * displayScale, depth);
@@ -1558,10 +1500,8 @@ void MarkdownRenderer::handleStrikethrough()
 void MarkdownRenderer::handleInlineCode()
 {
     QTextCharFormat fmt = baseCharFormat();
-    // setFont() below copies the mono font's own point size and weight (it is
-    // the editor's code font - smaller and normal weight).  Inside a heading
-    // the code span must instead keep the heading's scaled, bold font, so
-    // remember what the current format has before it is overwritten.
+    // setFont() below copies the mono font's own size/weight; inside a heading the
+    // code span must keep the heading's scaled, bold font, so remember it first.
     const bool inHeading = m_headingLevel > 0;
     const double headingPointSize = fmt.fontPointSize();
     const int headingWeight = fmt.fontWeight();
@@ -1602,10 +1542,8 @@ void MarkdownRenderer::popCharFormat()
     if (!m_textCharFormatStack.isEmpty())
         m_cursor.setCharFormat(m_textCharFormatStack.top());
     else
-        // Restore the running text to the theme's default colour, not a bare
-        // (colourless) format: the plain text that follows an inline span
-        // would otherwise fall back to the widget palette, which the host can
-        // reset to the wrong colour (dark-on-dark in the dark theme).
+        // Restore the theme's default colour, not a bare format: text after an
+        // inline span would otherwise fall back to the widget palette (dark-on-dark).
         m_cursor.setCharFormat(baseCharFormat());
 }
 
@@ -1640,10 +1578,8 @@ int MarkdownRenderer::getDetailsBodyMargin(int depth)
 // Details sections
 // ---------------------------------------------------------------------------
 
-// Replace the expand/collapse direction glyph in the section header block \a blk.
-// The glyph is identified by its "details-toggle" anchor (plus the icon font),
-// which distinguishes it from any status icon that is part of the summary text.
-// Returns true if the block carried the direction icon.
+// Replace the direction glyph in the section header block \a blk, identified by its
+// "details-toggle" anchor + icon font (distinguishes it from summary status icons).
 static bool setSectionIconGlyph(QTextBlock &blk, bool visible)
 {
     const QChar glyph = visible ? Lucide::ChevronUp : Lucide::ChevronDown;
@@ -1710,15 +1646,8 @@ QString MarkdownRenderer::sectionIconHtml(int secId, bool isVisible) const
 // Code block overlays
 // ---------------------------------------------------------------------------
 
-// The "rounded margin" (padding) of the rounded code-block background around
-// the code. blockBoundingRect() hugs the code text vertically (block margins
-// are not part of it), so the background rect is expanded by this much above
-// and below; the horizontal margin already exists as the code block's left
-// margin (m_paragraphMargin), keeping the padding even on all sides. The
-// expansion replaces the old invisible zero-width spacer lines. It stays
-// within the inter-block margins (each code line carries a
-// m_paragraphMargin top/bottom margin), so it never overlaps neighbouring
-// text.
+// Padding for the rounded code-block background: blockBoundingRect() hugs the code
+// text vertically, so expand the rect above/below; the horizontal margin already exists.
 static QRectF codeBlockBackgroundRect(const QRectF &rect, int paragraphMargin)
 {
     const qreal pad = qMax(0, paragraphMargin - 6);
@@ -2199,14 +2128,8 @@ void MarkdownRenderer::setColorPalette(const QHash<ColorRole, QColor> &p)
     m_colorMap = p;
     applyDocumentTextColor();
 }
-// Keeps the widget palette's Text role in step with TextForeground so the
-// document's default (unformatted) text - paragraphs, the <details> summary
-// line, tool output - renders in the theme's text colour. The document
-// layout colours fragments without an explicit foreground from the widget
-// palette, so this is what makes plain text follow the active theme instead
-// of staying at the constructor's light-theme default (dark-on-dark in the
-// dark theme). Links, block quotes and syntax highlighting set their own
-// foreground and are unaffected.
+// Keep the widget palette's Text role in step with TextForeground: the document
+// layout colours unformatted fragments from it, so plain text follows the theme.
 void MarkdownRenderer::applyDocumentTextColor()
 {
     const QColor fg = color(TextForeground);

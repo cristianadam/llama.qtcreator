@@ -39,12 +39,8 @@ QByteArray readResource(const QString &path)
 constexpr int kMaxCacheEntries = 64;
 constexpr qint64 kRenderTimeoutMs = 30'000;
 
-// __qt.measureText(text, family, sizePx, weight, fontStyle)
-//     -> { width, ascent, descent, height }
-//
-// Called from the engine's worker thread. QFontMetricsF only needs the font
-// database (initialized with the QGuiApplication), not the GUI event loop, so
-// measuring off the GUI thread keeps the UI responsive during renders.
+// __qt.measureText(text, family, sizePx, weight, fontStyle) -> { width, ascent, descent, height }
+// Runs on the worker thread: QFontMetricsF needs only the font DB, not the GUI event loop.
 JSValue hostMeasureText(JSContext *ctx, JSValueConst this_val, int argc, JSValueConst *argv)
 {
     Q_UNUSED(this_val)
@@ -127,10 +123,8 @@ bool evalScript(JSContext *ctx, const QByteArray &script, const char *name)
     return !JS_HasException(ctx);
 }
 
-// Qt's SVG module aborts a chunk of the element tree when it meets a
-// <filter>/<fedropshadow> it does not understand (mermaid's "neo" look adds a
-// drop shadow to boxes), silently dropping the neighbouring elements. Strip
-// the filters and the references to them.
+// Qt's SVG module drops a chunk of the element tree when it meets a
+// <filter>/<fedropshadow> it does not understand, so strip the filters and their references.
 QByteArray stripFilters(const QByteArray &svg)
 {
     QString out(QString::fromUtf8(svg));
@@ -140,19 +134,8 @@ QByteArray stripFilters(const QByteArray &svg)
     return out.toUtf8();
 }
 
-// Qt's SVG module supports <tspan> only as a direct child of <text>: a tspan
-// nested in a tspan is dropped ("Could not add child element ... types are
-// incorrect"), which leaves mermaid's node labels detached from their boxes.
-// Mermaid emits exactly this shape for class/flowchart labels:
-//   <tspan x=.. y=.. dy=.. class="text-outer-tspan row" font-weight="">
-//     <tspan class="text-inner-tspan" font-weight="normal">+name:</tspan>
-//     <tspan class="text-inner-tspan" font-weight="normal"> string</tspan>
-//   </tspan>
-// (one inner tspan per word fragment). Flatten the outer tspan into a single
-// <tspan> whose text is the concatenation of the inner texts; the outer
-// positioning attributes win, and the inner font-* attributes are carried
-// over when the outer does not set them. Structures that would lose
-// positioning are left alone.
+// Qt's SVG module drops a <tspan> nested in another <tspan>, detaching mermaid's node labels
+// from their boxes. Flatten such outer tspans into a single tspan, keeping positioning and font attrs.
 QByteArray flattenNestedTspans(const QByteArray &svg)
 {
     QString out(QString::fromUtf8(svg));
@@ -281,14 +264,8 @@ QByteArray flattenNestedTspans(const QByteArray &svg)
     return out.toUtf8();
 }
 
-// mermaid's neo renderer draws the section dividers of a class with no
-// member rows using the box's *height* as width, so the divider lines
-// stick out of the box on both sides (mermaid's own layout math for the
-// degenerate no-members case; visible in browsers too). Clamp each
-// divider path to the x range of its node's box. A divider is always a
-// horizontal line at the y of its first point. Runs on the finished SVG:
-// at generation time mermaid sets the divider's d before the box path
-// exists (the box is re-inserted at ":first-child" afterwards).
+// mermaid's neo renderer draws class section dividers using the box height as width, so they
+// stick out of the box. Clamp each divider path to the x range of its node's box.
 namespace {
 
 // One past the '</g>' that closes the group opened at openTagStart.
@@ -420,20 +397,8 @@ QByteArray clampDividersToBoxes(const QByteArray &svg)
     return (out + input.mid(lastEnd)).toUtf8();
 }
 
-// Tighten the root viewBox to the drawn content.
-//
-// mermaid sizes the root <svg> from its *layout*'s bounding box (the dagre
-// graph size plus 8px padding), not from what is actually drawn: node
-// groups are translated to their centers and drawn symmetrically around the
-// local origin, and dagre reserves column spacing and edge-label slots. The
-// drawn content therefore sits in a smaller, top-left-biased sub-region of
-// the viewBox, and a canvas sized from the viewBox shows the diagram
-// off-center with dead space (most visible for class diagrams and for
-// single-rank flowcharts, which come out several times taller than their
-// content). Walk the element tree, accumulate the bounds of all drawn
-// geometry (paths, rects, lines, polygons, circles, and text measured with
-// QFontMetricsF), and rewrite the viewBox and the root's max-width style to
-// the tight bounds plus mermaid's own 8px padding.
+// Tighten the root viewBox to the drawn content: mermaid sizes the root <svg> from its layout
+// bounding box, not what is drawn, leaving dead space. Recompute the tight bounds and rewrite them.
 namespace {
 
 struct TFrame
@@ -748,12 +713,8 @@ QByteArray tightenViewBoxToContent(const QByteArray &svg)
         "<(g|path|rect|line|polygon|circle|text|style|defs|marker|symbol)\\b([^>]*)>|</(g|text|style|defs|marker|symbol)>"));
     static const QRegularExpression tagStripRe(QStringLiteral("<[^>]+>"));
 
-    // "style", "defs", "marker" or "symbol" while inside such a block. None
-    // of them contributes document-coordinate geometry: defs are
-    // indirection, and marker/symbol content lives in its own coordinate
-    // system, stamped at the use site (mermaid emits the "-margin"
-    // arrowhead markers directly under the root <svg>, not in a defs, so
-    // not skipping them drags their local coordinates into the bounds).
+    // skipper tracks a style/defs/marker/symbol block: none contributes document-coordinate
+    // geometry (defs are indirection; marker/symbol live in their own coordinate system).
     QString skipper;
     int pos = rootEnd + 1;
     for (auto it = tagRe.globalMatch(input, pos); it.hasNext(); ) {
@@ -909,11 +870,8 @@ MermaidEngine::MermaidEngine()
     // QuickJS needs a generous stack (see JS_SetMaxStackSize below); the
     // default macOS thread stack (512 KB) overflows during bundle eval.
     m_worker->setStackSize(32 * 1024 * 1024);
-    // QThread::started is emitted on the worker thread, so the (directly
-    // connected) slot runs there: the QuickJS runtime lives on that thread
-    // for its whole lifetime.
-    // No context object: the engine outlives the thread (process lifetime),
-    // and the direct connection makes the slot run on the worker thread.
+    // QThread::started is emitted on the worker thread, so this directly-connected slot runs
+    // there: the QuickJS runtime lives on that thread for its whole lifetime. No context object.
     QObject::connect(m_worker, &QThread::started, [this] { workerMain(); });
 }
 
@@ -1051,11 +1009,8 @@ void MermaidEngine::workerMain()
                     m_cache.clear();
                 m_cache.insert(cacheKey, job->result);
             }
-            // Post to the application object rather than to the context: the
-            // context may be destroyed on the GUI thread at any time while
-            // this thread renders, so it must not be touched here. The guard
-            // is only checked inside the lambda, which runs on the GUI thread
-            // (where the context is destroyed), so the check cannot race.
+            // Post to the app object, not the context: it may be destroyed on the GUI thread while
+            // this renders. The guard is checked only in the lambda (GUI thread), so it cannot race.
             if (QObject *app = QCoreApplication::instance()) {
                 QMetaObject::invokeMethod(app,
                                           [guard = std::move(job->context),
@@ -1144,18 +1099,9 @@ QByteArray MermaidEngine::workerRender(const QString &source, const QString &the
     JS_FreeValue(m_ctx, resultProp);
     JS_FreeValue(m_ctx, global);
 
-    // mermaid.initialize() must be called again before every render when the
-    // theme can change between renders; it only updates the config. Note that
-    // mermaid.render()'s third argument is a *containing element*, not a
-    // config object - passing one makes d3.select() treat it as a DOM node
-    // and the render fails.
-    // The script runs in the global scope, so the const declarations are
-    // wrapped in a block: re-declaring a top-level const on the next render
-    // would be a SyntaxError.
-    // securityLevel 'loose' is safe here: there is no live DOM (the shim
-    // discards event handlers) and QSvgRenderer never executes SVG scripts,
-    // so mermaid's loose-mode extras (click callbacks, foreign HTML labels
-    // are off via htmlLabels: false) cannot do anything with the output.
+    // Re-call mermaid.initialize() before every render (the theme can change); render()'s third
+    // argument is a containing element, not a config object. The script's const declarations are
+    // wrapped in a block (global scope); securityLevel 'loose' is safe - there is no live DOM.
     const QByteArray script =
         "{\n"
         "const p0 = (async () => {\n"

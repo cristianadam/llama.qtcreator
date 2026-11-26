@@ -28,10 +28,9 @@ struct FetchState
     HttpResponseCallback done;
 };
 
-// The IPv4 address embedded in an IPv6 address of a translation or
-// tunneling range (IPv4-compatible ::/96, NAT64 64:ff9b::/96, 6to4
-// 2002::/16); a null address otherwise. IPv4-mapped addresses are handled
-// by QHostAddress::toIPv4Address() already.
+// The IPv4 address embedded in an IPv6 address of a translation or tunneling range (IPv4-compatible
+// ::/96, NAT64 64:ff9b::/96, 6to4 2002::/16); a null address otherwise. IPv4-mapped addresses are
+// handled by QHostAddress::toIPv4Address() already.
 QHostAddress embeddedIPv4(const QHostAddress &address)
 {
     static const QPair<QHostAddress, int> compatible
@@ -76,10 +75,9 @@ bool isPublicIPv4(const QHostAddress &address)
     return true;
 }
 
-// Checks that \a url may be fetched on behalf of the model and calls
-// \a onChecked with an empty string when it may, or with the reason when
-// not. Synchronous for address literals, otherwise after an asynchronous
-// host lookup; \a context bounds the lifetime of that callback.
+// Checks that \a url may be fetched on behalf of the model and calls \a onChecked with an empty string
+// when it may, or with the reason when not. Synchronous for address literals, otherwise after an
+// asynchronous host lookup; \a context bounds the lifetime of that callback.
 void checkPublicUrl(const QUrl &url,
                     const QObject *context,
                     const std::function<void(const QString &)> &onChecked)
@@ -169,10 +167,8 @@ void startRequest(const QNetworkRequest &request,
                              &wrapper,
                              [&wrapper, replyOut] { *replyOut = wrapper.reply(); });
 
-        // Every redirect target is checked like the initial URL (the
-        // request uses UserVerifiedRedirectPolicy, so the reply waits for
-        // redirectAllowed()), or a public page could redirect to a local
-        // service.
+        // Every redirect target is checked like the initial URL (the request uses UserVerifiedRedirectPolicy,
+        // so the reply waits for redirectAllowed()), or a public page could redirect to a local service.
         if (publicOnly)
             QObject::connect(&wrapper, &QNetworkReplyWrapper::started, &wrapper, [&wrapper, state] {
                 QNetworkReply *reply = wrapper.reply();

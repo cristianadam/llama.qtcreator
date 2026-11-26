@@ -43,10 +43,8 @@ constexpr quint32 kMinWindowsBuild = 26100;
 // The canary content the live isolation probe hides in the home directory.
 constexpr const char *kCanaryContent = "llama-mxc-canary";
 
-/*! Locates the wxc-exec executable: the LLAMA_WXC_EXEC override (the tests
-    point it at a fake wxc-exec, a developer at a runtime of one's own),
-    then the runtime chosen on the Sandbox settings page (if any), then the
-    pinned release downloaded from there. Empty when there is none. */
+/*! Locates the wxc-exec executable: the LLAMA_WXC_EXEC override, then the runtime
+    chosen on the Sandbox settings page, then the pinned release. Empty when none. */
 Utils::FilePath findWxcExec()
 {
     const Utils::FilePath resolved = Mxc::resolvedPath();
@@ -76,11 +74,8 @@ struct WxcStatus
     QString error;
 };
 
-/*! Checks that the MXC container can run on this host. The successful
-    result is cached for the session (keyed by the executable, as the
-    Sandbox settings page may point elsewhere); a failure re-probes on
-    every call, so a runtime installed while the editor is running takes
-    effect on the next command. */
+/*! Checks that the MXC container can run on this host. The result is cached
+    per executable; a failure re-probes, so a newly installed runtime takes effect on the next command. */
 WxcStatus probeWxc(const Utils::FilePath &exe)
 {
     static QHash<Utils::FilePath, bool> s_probed;
@@ -203,25 +198,15 @@ QJsonObject buildConfig(const QString &cwd,
                         const QStringList &extraDenied = {})
 {
     const QString canonicalCwd = canonicalGrantPath(cwd);
-    // Writable: the working directory and the temporary location (the same
-    // coverage as the other platforms), plus the extra writable directories
-    // from the Sandbox settings page.
-    // Note: unlike bubblewrap and Seatbelt, the protected locations inside
-    // the working directory (.git, .qtcreator, *.user) stay writable here:
-    // the MXC configuration has no documented semantics for a read-only or
-    // denied path nested in a read-write grant (and deniedPaths would hide
-    // .git from git entirely). The file tools still refuse those writes.
+    // Writable: cwd and temp (same as the other platforms), plus the extra
+    // writable dirs. Unlike bwrap/Seatbelt, the protected locations stay writable (MXC has no nested read-only grant semantics).
     QStringList readwrite = { canonicalCwd, canonicalGrantPath(QDir::tempPath()) };
     for (const QString &dir : sandboxWritableDirs())
         readwrite << canonicalGrantPath(dir);
     readwrite = withoutNested(readwrite);
 
-    // Read-only: the shell's own tree (Git for Windows: bash.dll,
-    // msys-2.0.dll, the usr/ hierarchy), the Windows system directory and
-    // the extra read-only directories from the Sandbox settings page.
-    // Everything else does not exist in the container - in particular the
-    // credential locations need no explicit deny, unlike the deny-list
-    // profiles of the other platforms.
+    // Read-only: the shell's own tree, the Windows system directory, and the
+    // extra read-only dirs. Everything else does not exist in the container, so the credential locations need no explicit deny.
     QStringList readonly;
     if (!shellRoot.isEmpty())
         readonly << canonicalGrantPath(shellRoot);
@@ -233,25 +218,17 @@ QJsonObject buildConfig(const QString &cwd,
         readonly << canonicalGrantPath(dir);
     readonly = withoutNested(readonly);
 
-    // Denied: the user-configured deny-read directories (Sandbox settings
-    // page) plus the paths the caller denies explicitly (the live probe's
-    // canary directory, so its negative controls keep working even when a
-    // user writable grant covers the canary location). Only meaningful for a
-    // location the container would otherwise see (inside a grant); a path
-    // outside all grants does not exist in the container anyway, so denying
-    // it is harmless.
+    // Denied: the user-configured deny-read dirs plus the paths the caller
+    // denies explicitly (the live probe's canary dir, so its negative controls
+    // work even when a user writable grant covers it).
     QStringList denied;
     for (const QString &dir : sandboxDenyReadDirs())
         denied << canonicalGrantPath(dir);
     for (const QString &dir : extraDenied)
         denied << canonicalGrantPath(dir);
 
-    // The container starts with no host environment; pass the caller's
-    // environment explicitly. MXC's validator requires LOCALAPPDATA and
-    // SYSTEMROOT to launch a Windows process container; point them at the
-    // workdir when the caller has none (the values are presence-only).
-    // Credentials never reach the container (the caller strips them
-    // already; this keeps the probe and any other caller honest).
+    // The container starts with no host environment; pass the caller's env
+    // explicitly (MXC requires LOCALAPPDATA and SYSTEMROOT, pointed at the workdir when absent).
     QProcessEnvironment workloadEnv = withoutSecretVariables(env);
     if (!workloadEnv.contains(QStringLiteral("LOCALAPPDATA")))
         workloadEnv.insert(QStringLiteral("LOCALAPPDATA"), canonicalCwd);
@@ -284,9 +261,7 @@ QJsonObject buildConfig(const QString &cwd,
     filesystem[QStringLiteral("deniedPaths")] = QJsonArray::fromStringList(denied);
     config[QStringLiteral("filesystem")] = filesystem;
     // No network access by default, like (deny network*) on macOS: nothing
-    // is allowed and no network capability is granted. Web access stays
-    // available through the webfetch/websearch tools, which run outside the
-    // sandbox. The Sandbox settings page can lift the restriction.
+    // is allowed and no network capability is granted. Settings can lift it.
     const bool allowNetwork = sandboxAllowsNetwork();
     QJsonObject network;
     QJsonObject egress;
@@ -417,23 +392,9 @@ bool liveProbePassed(QProcess &process,
     return ok;
 }
 
-/*! Checks that the container really isolates, with one real sandboxed
-    command and positive and negative controls: a write inside the workdir
-    must work, a read of and a write to a canary file in the home directory
-    must fail (the canary's directory is denied in the probe configuration,
-    so this holds even when a user writable grant covers it; a temp location
-    would be granted and cannot be used). The probe runs asynchronously - the first call starts it and reports
-    Running, so the command that arrived is refused with a retry hint and
-    the next ones pay nothing. The successful result is cached for the
-    session (keyed by the executable); a failure re-probes on the next
-    call, like probeWxc(). The probe uses the same environment the command
-    gets, so an oversized environment fails it with the same "too long"
-    reason the command would get. A host-side timer kills a probe that
-    outlives the container's own timeout plus a margin: kLiveProbeTimeoutMs
-    is only enforced by wxc-exec once the container is up, so a runtime that
-    hangs before that (first container start, the container infrastructure
-    still initializing) would otherwise keep the state Running and defer
-    every command forever. */
+/*! Checks that the container really isolates, with one real sandboxed command
+    and positive/negative controls (a workdir write works, a canary read/write in the home dir fails). Runs asynchronously (the first call reports Running, the command gets a retry hint); the result is cached per executable, a failure re-probes.
+    A host-side timer kills a probe that outlives the container timeout plus a margin. */
 LiveProbeState liveProbeState(const Utils::FilePath &exe,
                               const QProcessEnvironment &env,
                               const QString &shellPath,
@@ -475,9 +436,8 @@ LiveProbeState liveProbeState(const Utils::FilePath &exe,
     }
     const QString canary = homeProbe.path() + QStringLiteral("/outside/secret.txt");
     // The probe directory is denied in the probe configuration: a user
-    // writable grant covering the home directory would otherwise make the
-    // negative controls (the canary read and the outside write) succeed and
-    // fail the probe, and with it every sandboxed command.
+    // writable grant covering the home dir would otherwise make the negative
+    // controls (canary read, outside write) succeed and fail the probe, and with it every sandboxed command.
     const QStringList probeDenied = { homeProbe.path() };
     {
         QFile file(canary);
@@ -533,9 +493,7 @@ LiveProbeState liveProbeState(const Utils::FilePath &exe,
     probe.process = process;
     probe.state = LiveProbeState::Running;
     // Host-side backstop (see above): kill the probe once it outlives the
-    // container's timeout plus a margin; the finished it triggers then
-    // fails the probe and the next command retries it. Contexted on the
-    // process, so it is dropped with it when the probe finishes in time.
+    // container's timeout plus a margin; the finished signal then fails the probe.
     QTimer::singleShot(kLiveProbeTimeoutMs + 10'000, process, [process] {
         if (process->state() != QProcess::NotRunning) {
             qCWarning(windowsSandboxLog)
@@ -607,11 +565,9 @@ ShellInstallRoot windowsShellInstallRoot(const QString &shellPath)
                  "or uncheck 'Sandbox commands' in the Llama settings.")
               .arg(shellPath);
 
-    // <root>\usr\bin\bash.exe (MSYS2 and Git for Windows),
-    // <root>\bin\bash.exe (the Git for Windows launcher), or the niubash
-    // launchers <root>\winuxcmd\bin\bash.exe / <root>\winuxcmd\usr\bin\bash.exe
-    // (the winuxcmd cases are checked first: they also end in /bin and
-    // /usr/bin, but their root is two / three levels up).
+    // <root>\usr\bin\bash.exe (MSYS2 and Git for Windows), <root>\bin\bash.exe
+    // (the Git for Windows launcher), or the niubash winuxcmd launchers (checked
+    // first: they also end in /bin and /usr/bin, but their root is two / three levels up).
     const QString bashDir = windowsDirectoryOf(shell);
     const QString foldedDir = normalizedPath(bashDir);
     QString root;
@@ -672,10 +628,8 @@ QString quoteWindowsArgument(const QString &argument)
     if (!needsQuoting)
         return argument;
 
-    // MSVCRT rules: wrap in quotes; backslashes not followed by a quote
-    // are literal, a run before a quote is doubled (an odd run before the
-    // closing quote would escape it) and an embedded quote gets one extra
-    // backslash.
+    // MSVCRT rules: wrap in quotes; backslashes not followed by a quote are
+    // literal, a run before a quote is doubled, and an embedded quote gets one extra backslash.
     QString result(1, QLatin1Char('"'));
     int backslashes = 0;
     for (const QChar ch : argument) {

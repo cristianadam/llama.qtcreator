@@ -99,23 +99,15 @@ ToolsSettingsWidget::ToolsSettingsWidget()
 
     fillModel();
 
-    // The search and find tools run ripgrep, which is not always installed;
-    // like the Windows sandbox runtime on the Sandbox page, a pinned release
-    // can be downloaded here, or an rg of one's own can be pointed to. The
-    // group follows the working directory row, as it is what makes the tools
-    // usable in the first place.
+    // ripgrep group: the search/find tools run ripgrep, which is not always installed.
+    // A pinned release can be downloaded here, or a local rg can be pointed to.
     using namespace Layouting;
     m_ripgrepStatus = new QLabel(this);
     m_ripgrepStatus->setWordWrap(true);
     m_ripgrepDownloadButton = new QPushButton(Tr::tr("Download..."), this);
 
-    // Working directory: the directory the chat tools operate in (the chat
-    // welcome screen offers a picker for it too). When the field is empty
-    // the startup project's directory (or the default projects directory)
-    // is used - shown as the placeholder, like the resolved ripgrep path in
-    // its chooser. Choosing a directory the tools already default to clears
-    // the override (so the directory keeps tracking the project); the
-    // Reset... button offers the welcome screen's resets.
+    // Working directory: the directory the chat tools operate in; an empty field
+    // means the startup project's directory (shown as placeholder). Reset... clears the override.
     auto *workdirBrowseButton = new QPushButton(Tr::tr("Browse..."), this);
     connect(workdirBrowseButton,
             &QPushButton::clicked,
@@ -194,16 +186,8 @@ ToolsSettingsWidget::ToolsSettingsWidget()
         },
     }.emerge();
 
-    // The bash tool on Windows runs the bash the "bash:" field points at: Git
-    // Bash when the field is empty, niubash when it is not. Git Bash cannot
-    // initialize inside the Windows sandbox - its MSYS2 runtime aborts in the
-    // AppContainer (microsoft/mxc#1061) - so a native, MSYS2-free bash
-    // (niubash) can be downloaded here, like the ripgrep and MXC runtimes.
-    // Windows-only: the other platforms use /bin/bash. The path chooser is
-    // for a bash of one's own; when it is empty the default bash (Git Bash)
-    // is taken, and showing that as the placeholder is what tells which bash
-    // is being used. The Reset... button switches between the two without
-    // having to type or browse a path.
+    // Windows only: the bash tool runs the bash the field points at (Git Bash when empty).
+    // Git Bash cannot initialize inside the Windows sandbox (microsoft/mxc#1061); niubash can.
     m_niubashStatus = new QLabel(this);
     m_niubashStatus->setWordWrap(true);
     m_niubashDownloadButton = new QPushButton(Tr::tr("Download..."), this);
@@ -217,10 +201,8 @@ ToolsSettingsWidget::ToolsSettingsWidget()
         const Utils::FilePath inUse = settings().bashPath().isEmpty()
             ? Tools::defaultGitBash()
             : settings().bashPath();
-        // The field (value or placeholder) already shows which bash is in
-        // use; the status line carries only what the field cannot: the
-        // missing-bash error, and the sandbox caveat - Git Bash cannot
-        // initialize inside the Windows sandbox, niubash can.
+        // The field already shows which bash is in use; the status line adds the
+        // missing-bash error and the sandbox caveat (Git Bash fails, niubash works).
         if (inUse.isEmpty()) {
             m_niubashStatus->setText(Tr::tr("No bash shell found. Install Git "
                                             "for Windows (https://git-scm.com/download/win) "
@@ -263,13 +245,8 @@ ToolsSettingsWidget::ToolsSettingsWidget()
                                          [this, showBash, niubashDownloader](
                                              QtTaskTree::DoneWith result) {
                                              m_niubashDownloadButton->setEnabled(true);
-                                             // A fresh download is what the
-                                             // user just asked for, so pin it
-                                             // in the chooser (a bash of
-                                             // one's own is left untouched):
-                                             // the resolved path is only the
-                                             // placeholder while the field is
-                                             // empty, which reads as a blank.
+                                             // Pin a fresh download while the field is empty (a bash of
+                                             // one's own is left untouched).
                                              if (result == QtTaskTree::DoneWith::Success
                                                  && settings().bashPath().isEmpty())
                                                  settings().bashPath.setValue(
@@ -334,12 +311,8 @@ ToolsSettingsWidget::ToolsSettingsWidget()
     toolPreviewLinesLayout->addWidget(m_toolPreviewLinesSpin);
     toolPreviewLinesLayout->addStretch();
 
-    // MCP server management, laid out like the skill directories on the
-    // Skills page: buttons in a column to the right of the tree, acting on
-    // the selected server group row (every group except "Internal"; the
-    // builtin "Qt Creator" server cannot be edited or removed). Tool names
-    // must be unique across servers: the Qt Creator server and servers
-    // listed earlier take priority.
+    // MCP server management: the buttons act on the selected server group row
+    // (every group except "Internal"; the builtin server cannot be edited or removed).
     m_addServerButton = new QPushButton(Tr::tr("Add..."), this);
     m_editServerButton = new QPushButton(Tr::tr("Edit"), this);
     m_removeServerButton = new QPushButton(Tr::tr("Remove"), this);
@@ -440,11 +413,7 @@ void ToolsSettingsWidget::fillModel()
             QJsonParseError err;
             const QJsonDocument doc = QJsonDocument::fromJson(json.toUtf8(), &err);
             if (!doc.isNull() && doc.isObject()) {
-                // The schema we use is:
-                // {
-                //   "type": "function",
-                //   "function": { "description": "...", ... }
-                // }
+                // Schema: {"type": "function", "function": {"description": "...", ...}}
                 const QJsonObject functionObj = doc.object().value(QStringLiteral("function")).toObject();
                 if (!functionObj.isEmpty())
                     description = functionObj.value(QStringLiteral("description")).toString();
@@ -475,11 +444,8 @@ void ToolsSettingsWidget::fillModel()
             appendTool(internalGroup, toolName);
     }
 
-    // One group per MCP server, named after the server: the builtin
-    // "Qt Creator" server first, then the configured servers in their
-    // stored order. Configured servers are shown even while not connected,
-    // so a dead server can still be edited / removed from the tree; a
-    // server's tools only appear while it is connected.
+    // One group per MCP server: the builtin server first, then the configured ones
+    // in stored order; a dead server is still shown so it can be edited or removed.
     QHash<QString, bool> connectedByServer;
     for (const McpBridge::ServerStatus &status : McpBridge::instance().serverStatuses())
         connectedByServer.insert(status.name, status.connected);
@@ -583,10 +549,7 @@ void ToolsSettingsWidget::showToolDefinition(const QModelIndex &current,
     m_detailEdit->setPlainText(parts.join(QLatin1Char('\n')));
 }
 
-/*
- * Recompute the check-state of every group row from the states of its
- * children (Checked / Unchecked / PartiallyChecked).
- */
+// Recompute the check-state of every group row from its children.
 void ToolsSettingsWidget::syncGroupStates()
 {
     const int groupCount = m_model->rowCount();
@@ -674,11 +637,8 @@ void ToolsSettingsWidget::apply()
     settings().writeSettings(); // writes all changed aspects, including enabledTools
 }
 
-// Column 0 carries the enable check-boxes: a click on such a cell toggles
-// the check state and does not reliably change the current index (or emit
-// clicked), so the detail pane would only update on the second click. Watch
-// the viewport's mouse release directly so the details show on the first
-// click in any column.
+// A click on a check-box cell does not reliably change the current index (or emit
+// clicked), so watch the viewport's mouse release to update the details on the first click.
 bool ToolsSettingsWidget::eventFilter(QObject *watched, QEvent *event)
 {
     if (watched == m_view->viewport() && event->type() == QEvent::MouseButtonRelease) {

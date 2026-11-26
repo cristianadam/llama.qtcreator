@@ -46,10 +46,8 @@ void GetDatetimeTool::run(const QJsonObject &args,
                           std::function<void(const QString &, bool)> done) const
 {
     Q_UNUSED(args);
-    // Local ISO 8601 with the explicit UTC offset plus the IANA zone name:
-    // the model sees the user's wall clock, not UTC.  The offset is computed
-    // from the system time zone instead of using the 'zzz' format specifier,
-    // which does not render the offset in some Qt versions.
+    // Local time with the UTC offset and IANA zone name, so the model sees the user's
+    // wall clock, not UTC. The offset is computed manually; 'zzz' does not render it in some Qt versions.
     const QDateTime now = QDateTime::currentDateTime();
     const int offsetSeconds = QTimeZone::systemTimeZone().offsetFromUtc(now);
     const QString offset = QString::asprintf("%c%02d:%02d",

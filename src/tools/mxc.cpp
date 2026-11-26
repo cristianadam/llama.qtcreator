@@ -26,10 +26,9 @@ using namespace Utils;
 
 namespace LlamaCpp::Tools::Mxc {
 
-// The Microsoft MXC release the Windows sandbox is pinned to (the
-// @microsoft/mxc-sdk npm package, the same binaries the microsoft/mxc v1.1.0
-// release publishes). A published release never changes, so the checksums
-// belong to this version and no other.
+// The Microsoft MXC release the Windows sandbox is pinned to (the @microsoft/mxc-sdk npm package, the
+// same binaries as the microsoft/mxc v1.1.0 release). A published release never changes, so the
+// checksums belong to this version and no other.
 const char packageVersion[] = "1.1.0";
 const char packageProject[] = "https://github.com/microsoft/mxc";
 const char packageLicense[] = "https://github.com/microsoft/mxc/blob/main/LICENSE";

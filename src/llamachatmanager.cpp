@@ -40,10 +40,8 @@ using namespace Utils;
 
 namespace LlamaCpp {
 
-// Returns the thinking-control kwarg of the chat template
-// ("enable_thinking", "reasoning_effort" or "thinking"), or an empty string
-// when the template does not expose a known one (or does not support
-// thinking at all, see chatTemplateSupportsThinking()).
+// The thinking-control kwarg of the chat template ("enable_thinking", "reasoning_effort"
+// or "thinking"); empty when the template does not expose a known one.
 static QString chatTemplateThinkingKwarg(const QString &tmpl)
 {
     if (tmpl.isEmpty())
@@ -117,28 +115,16 @@ static void addCommonPayloadParams(QJsonObject &payload, const QString &model)
         payload["model"] = model;
 }
 
-// Auxiliary requests (conversation title, follow-up suggestions) are
-// short housekeeping calls that fire right after every chat completion.
-// Sending them with the full chat settings - especially an uncapped
-// max_tokens and a high reasoning level - makes them occupy the server's
-// slot for a long time and delays the user's next prompt. Keep them cheap:
-// - no user sampling settings (a low temperature is enough here)
-// - a hard max_tokens cap
-// - thinking disabled when the chat template supports it (see the
-//   title generation in llama.cpp's tools/ui, which sends
-//   chat_template_kwargs: {enable_thinking: false})
+// Auxiliary requests (title, follow-up suggestions) run with fixed cheap settings - a hard
+// max_tokens cap and thinking disabled - so they do not delay the user's next prompt.
 void ChatManager::addAuxiliaryPayloadParams(QJsonObject &payload, int maxTokens,
                                             bool useChatModel) const
 {
     payload["max_tokens"] = maxTokens;
     payload["temperature"] = 0.2;
     payload["top_p"] = 0.9;
-    // Disable thinking in the way the template understands it: boolean
-    // kwargs (Qwen-style "enable_thinking", DeepSeek-0528-style "thinking")
-    // go into chat_template_kwargs, while "reasoning_effort" templates take
-    // the OAI field with the value "none" (cf. the title generation in
-    // llama.cpp's tools/ui, which sends chat_template_kwargs with
-    // enable_thinking: false).
+    // Disable thinking the way the template understands it: boolean kwargs go into
+    // chat_template_kwargs, "reasoning_effort" templates take the OAI field with "none".
     const QString thinkingKwarg = chatTemplateThinkingKwarg(serverProps().chat_template);
     if (thinkingKwarg == QLatin1String("reasoning_effort"))
         payload["reasoning_effort"] = QStringLiteral("none");
@@ -256,10 +242,8 @@ ChatManager::ChatManager(QObject *parent)
     });
     m_serverCheckTimer.start();
 
-    // A newly configured FIM/utility model must be loaded on the router
-    // (the settings dialog only stores the name); the chat selection is
-    // loaded by selectModel() itself, also when it changes on the Chat
-    // settings page (apply() fires the aspect's changed signal).
+    // A newly configured FIM/utility model must be loaded on the router (the settings only
+    // store the name); the chat selection is loaded by selectModel() itself.
     settings().modelFim.addOnChanged(this, [this] { ensureConfiguredModelsLoaded(); });
     settings().utilityModel.addOnChanged(this, [this] { ensureConfiguredModelsLoaded(); });
     settings().lastSelectedModel.addOnChanged(
@@ -555,14 +539,8 @@ void ChatManager::addThinkingPayloadParams(QJsonObject &payload,
                                            const LlamaCppServerProps &props,
                                            const QString &storedLevel)
 {
-    // The same payload as the web UI: an explicit level (anything but
-    // "default") overrides the server default (--reasoning) by injecting
-    // the template's thinking kwarg, or "enable_thinking" when it has no
-    // known one; a level the chat template honours goes as the OAI
-    // "reasoning_effort" field, and the remaining levels map to a token
-    // budget (low 512, medium 2048, high 8192, max unlimited) that the
-    // server's reasoning-budget sampler enforces.  "default" omits
-    // everything so the server/model default applies.
+    // Explicit levels override the server default: template-honoured levels go as the OAI
+    // "reasoning_effort" field, the rest as a token budget; "default" omits everything.
     const QString thinkingLevel =
         resolveThinkingLevel(thinkingMenuLevels(props.reasoningEffortLevels,
                                                 chatTemplateSupportsThinking(
@@ -641,11 +619,8 @@ void ChatManager::refreshModels()
                     // guard is done, the restore paths apply again.
                     m_noModelChosen = false;
                 } else if (!isHumanEditor() && !m_noModelChosen) {
-                    // The selection vanished (a restart, a removed model):
-                    // resume with the remembered one when the server still
-                    // offers it, loading it when it is not loaded yet. A
-                    // just-picked model is guarded by m_noModelChosen
-                    // until the server lists it.
+                    // The selection vanished (a restart, a removed model): resume with the remembered
+                    // one when still offered; m_noModelChosen guards a just-picked model.
                     const QString remembered = settings().lastSelectedModel.value();
                     bool restored = false;
                     for (const auto &m : std::as_const(m_models)) {
@@ -657,12 +632,8 @@ void ChatManager::refreshModels()
                         break;
                     }
                     if (!restored) {
-                        // Fall back to the loaded model; when none is loaded
-                        // nothing is selected (a router-mode server lists the
-                        // unloaded models of the models directory too, so the
-                        // first entry is not necessarily an active model).
-                        // The "Human Editor" pseudo-model is not in the
-                        // server's list, so it must not be clobbered.
+                        // Fall back to the loaded model; when none is loaded, select nothing - the
+                        // first list entry may be unloaded, and "Human Editor" is not in the list.
                         m_selectedModel.clear();
                         for (const auto &m : std::as_const(m_models))
                             if (m.status == QLatin1String("loaded")) {
@@ -693,11 +664,8 @@ void ChatManager::refreshModels()
 
 void ChatManager::refreshModelProps()
 {
-    // The server-level /props of a router-mode server is a dummy; the
-    // model's details come from /props?model=<id>, which the router
-    // proxies to the model's child server.  Only a loaded model answers,
-    // so fetch for the selected model while it is loaded and drop the
-    // cache otherwise.
+    // Router-mode /props is a dummy; the model's details come from /props?model=<id>, which
+    // answers only while that model is loaded.
     const bool router = m_serverProps.role == QLatin1String("router");
     QString loadedModel;
     if (router) {
@@ -918,21 +886,16 @@ void ChatManager::openModelSseFeed()
     m_modelSseReply = reply;
     m_modelSseConnected = false;
 
-    // The server sends no keep-alive on the stream, so the response headers
-    // are the only reliable "a server is answering" signal: when a broken
-    // feed reconnects, the server (re)started and the cached model list and
-    // props are stale (the new server's startup models_reload broadcast went
-    // out before we were back).
+    // The server sends no keep-alive: reconnected response headers mean the server (re)started,
+    // so the cached model list and props are stale.
     QObject::connect(reply, &QNetworkReply::metaDataChanged, this, [this, reply]() {
         if (m_modelSseReply != reply)
             return; // superseded by a feed for a new endpoint
         if (reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt() != 200)
             return;
         m_modelSseConnected = true;
-        // The server (re)started: the configured models (FIM, utility) must
-        // be loaded again. The load requests need the model list to know
-        // the statuses, so defer to the next list update when it has not
-        // arrived yet.
+        // The server (re)started: the configured models must be loaded again; the load requests
+        // need the model list, so defer to the next list update when it has not arrived yet.
         if (m_modelSseRefreshOnReconnect) {
             m_modelSseRefreshOnReconnect = false;
             m_ensureConfiguredModels = true;
@@ -1276,13 +1239,8 @@ void ChatManager::sendMessage(const QString &convId,
     // A user message breaks any tool-call streak (runaway guard).
     m_consecutiveToolTurns.remove(convId);
 
-    // Mid-run steering: while a reply is being generated (streaming or a
-    // tool running) the message is queued and handed to the model at the
-    // next loop point - after the current tool batch, or when the reply
-    // would end - mirroring the steering/follow-up queues of pi and
-    // opencode.  It is persisted (and joined to the branch) at that point,
-    // not now: the in-flight assistant message is not committed yet, so it
-    // cannot be the queued message's parent.
+    // Mid-run steering: the message is queued and handed to the model at the next loop point,
+    // and persisted there - the in-flight assistant message is not committed yet.
     if (isGenerating(convId)) {
         m_steeringQueue[convId].append(SteeringMessage{content, extra});
         emit steeringQueueChanged(convId, m_steeringQueue.value(convId).size());
@@ -1363,10 +1321,8 @@ qint64 ChatManager::flushSteeringQueue(const QString &convId, qint64 afterId)
     return parent;
 }
 
-// Context overflow: the server refused the request because the history no
-// longer fits the context window.  "context" alone is too broad - "context
-// canceled" and "context deadline exceeded" are transport errors, not a
-// too-long history - so it must come with a size-related word.
+// Context overflow: the history no longer fits the window. "context" alone is too broad
+// ("context canceled" is a transport error), so it must come with a size-related word.
 static bool isContextOverflowError(const QString &msg)
 {
     const QString lower = msg.toLower();
@@ -1409,14 +1365,8 @@ static bool parseJsonObject(const QByteArray &text, QJsonObject *obj)
     return true;
 }
 
-// Dispatches one complete SSE event (the text between two blank lines):
-// "data:" lines (with or without the space, possibly several) form the
-// payload, ":" lines are comments / keep-alives.  An "error:" field or an
-// "event: error" event is reported as an {"error": ...} chunk (or through
-// \a onError when it is not JSON).  A block without any SSE field is a raw
-// response body - the JSON error object of an HTTP 4xx/5xx reply - and is
-// handed over as a chunk as well.  A payload that does not parse is logged
-// and skipped; it never ends the stream.
+// Dispatches one complete SSE event (the text between two blank lines): "data:" lines form
+// the payload, errors become {"error"} chunks, and a payload that does not parse is skipped.
 static void dispatchSSEEvent(const QByteArray &event,
                              const std::function<void(const QJsonObject &)> &onChunk,
                              const std::function<void(const QString &)> &onError)
@@ -1498,10 +1448,8 @@ static void dispatchSSEEvent(const QByteArray &event,
     onChunk(doc.object());
 }
 
-// Must be called before any other finished() handler is connected to
-// \a reply: the event left in the buffer when the reply ends is flushed by
-// a finished() connection, which has to run before the handler that
-// consumes the stream's result.
+// Call before any other finished() handler: the buffered final event is flushed by a
+// finished() connection that must run before the handler that consumes the result.
 static void readSSEStream(QNetworkReply *reply,
                           std::function<void(const QJsonObject &)> onChunk,
                           std::function<void(const QString &)> onError)
@@ -1596,10 +1544,7 @@ void ChatManager::generateMessage(const QString &convId,
     pending.children.clear();
     m_pendingMessages.insert(convId, pending);
 
-    // The "Human Editor" endpoint: the "assistant" reply is produced by a
-    // human in the Markdown editor dialog, not by the server.  The pending
-    // message is committed (or discarded) by
-    // commitHumanEditorMessage()/abortHumanEditorMessage().  Task
+    // The "Human Editor" endpoint: a human writes the reply, not the server; task
     // conversations always run against a real model.
     if (isHumanEditor() && !m_taskConfigs.contains(convId)) {
         emit humanEditorReplyReady(convId);
@@ -1617,12 +1562,8 @@ void ChatManager::generateMessage(const QString &convId,
         convId,
         [leafMsgs, convId, this](QJsonObject &payload) {
             payload["messages"] = normalizeMsgsForAPI(leafMsgs);
-            // Tools stay advertised on the handoff turn as well: dropping
-            // them would change the rendered system prompt and invalidate
-            // the warm prompt cache the handoff turn relies on.  The
-            // handoff prompt asks for a plain document; if the model calls
-            // a tool anyway, the m_handoffTurns flag is kept across the
-            // tool-call turns until the document is written.
+            // Tools stay advertised on the handoff turn: dropping them would invalidate the warm
+            // prompt cache; m_handoffTurns is kept until the document is written.
             if (settings().toolsEnabled()) {
                 const auto it = m_taskConfigs.constFind(convId);
                 if (it != m_taskConfigs.constEnd()) {
@@ -1631,10 +1572,8 @@ void ChatManager::generateMessage(const QString &convId,
                         : it->allowedTools;
                     allowed.removeAll(QStringLiteral("task")); // no recursion
                     addToolsToPayload(payload, &allowed);
-                    // First sub-agent turn: force a tool call so smaller
-                    // models start working instead of narrating a plan.
-                    // Later turns stay free, so the subagent can still
-                    // finish with a plain report.
+                    // First sub-agent turn: force a tool call so smaller models start working
+                    // instead of narrating a plan; later turns stay free.
                     if (leafMsgs.size() <= 1)
                         payload[QStringLiteral("tool_choice")] = QStringLiteral("required");
                 } else {
@@ -1808,10 +1747,8 @@ Conversation ChatManager::createConversation(const QString &name)
 Conversation ChatManager::createTaskConversation(const QString &name)
 {
     m_taskConvCreationPending = true;
-    // The active conversation is the one whose agent spawned this task, so it
-    // becomes the parent in the conversations tree.  createTaskConversation()
-    // does not change the active conversation, so m_activeConvId is still the
-    // spawning conversation here.
+    // m_activeConvId is still the spawning conversation (createTaskConversation() does not
+    // change it), so it becomes the parent in the conversations tree.
     Conversation conv = m_storage->createConversation(name, m_activeConvId);
     m_taskConvCreationPending = false;
     m_taskConversations.insert(conv.id);
@@ -1909,10 +1846,8 @@ void ChatManager::summarizeConversationTitle(const QString &convId,
 // remaining beyond the handoff threshold, see handoffMaxTokens()).
 static constexpr int kHandoffFallbackMaxTokens = 1500;
 
-// Token budget for the handoff document: the part of the context window
-// the handoff threshold leaves free (e.g. 20% at the default 80%): the
-// prompt of the turn is right at the threshold, so the document has to
-// fit in the rest of the window, not a fixed slice of it.
+// Token budget for the handoff document: the part of the context window the handoff
+// threshold leaves free - the turn's prompt is right at the threshold.
 int ChatManager::handoffMaxTokens() const
 {
     const int maxCtx = serverProps().n_ctx;
@@ -1930,10 +1865,8 @@ bool ChatManager::handoffConversation(const QString &convId, qint64 leafNodeId)
     // quiet point triggers the handoff again.
     if (isGenerating(convId))
         return false;
-    // "Human Editor" mode: the reply would be written by a human in a
-    // split editor, and the finished handler that creates the continuation
-    // never runs - the m_handoffTurns flag would leak into the next real
-    // turn.
+    // "Human Editor" mode: the finished handler that creates the continuation never runs, so
+    // the m_handoffTurns flag would leak into the next real turn.
     if (isHumanEditor())
         return false;
 
@@ -1942,11 +1875,8 @@ bool ChatManager::handoffConversation(const QString &convId, qint64 leafNodeId)
         return false;
     auto leafMsgs = m_storage->filterByLeafNodeId(msgs, leafNodeId, false);
 
-    // The original conversation stays above the threshold after a handoff:
-    // without this guard every later reply in it would spawn yet another
-    // continuation.  Only hand off again once the branch has grown since
-    // the last handoff (a handoff from a different branch is always
-    // allowed, the old leaf is not on the current path).
+    // The original conversation stays above the threshold after a handoff: hand off again
+    // only once the branch has grown since the last handoff (a different branch is allowed).
     const auto it = m_lastHandoffLeaf.constFind(convId);
     if (it != m_lastHandoffLeaf.constEnd()) {
         int handoffIndex = -1;
@@ -1965,14 +1895,8 @@ bool ChatManager::handoffConversation(const QString &convId, qint64 leafNodeId)
         }
     }
 
-    // The handoff prompt is appended as a regular user message: the reply
-    // (the handoff document) is streamed in this conversation, reusing the
-    // warm prompt cache of the previous turn instead of a fresh
-    // full-history request, and the user sees the whole exchange.  The
-    // document is then copied as the seed message of a new conversation
-    // (createHandoffContinuation() in the finished handler).
-    // User-editable prompt ("Prompts" settings page); fall back to the
-    // built-in default if it was cleared.
+    // The handoff prompt is a regular user message, so the document reuses the warm prompt
+    // cache and is seeded into a new conversation; the prompt is user-editable (built-in fallback).
     const QString prompt = settings().handoffPrompt.value().trimmed();
     Message promptMsg;
     promptMsg.convId = convId;
@@ -2084,11 +2008,8 @@ void ChatManager::stopGenerating(const QString &convId)
             controller->deleteLater();
     }
 
-    // Tools that are running cannot be aborted the network way - ask each
-    // of them to stop (kill their process / abort their request) and
-    // remember that the conversation must not continue once they report
-    // back (the flag is cleared in executeToolAndSendResult()'s
-    // toolFinished callback).
+    // Running tools cannot be aborted the network way: ask each to stop and remember not to
+    // continue the conversation once they report back (cleared in the toolFinished callback).
     if (m_runningTools.value(convId) > 0) {
         m_stopRequested.insert(convId);
         for (const auto &tool : m_activeTools.value(convId))
@@ -2242,10 +2163,8 @@ static Message createToolMessage(const Message &assistantCall, const QString &ca
 
 namespace {
 
-// A base64 image in the prompt is pure token cost, and the model only
-// needs it while it is actively looking at the result.  Image content
-// parts are therefore kept only in the last few messages; in older tool
-// results they are replaced by a text note (the text part stays).
+// A base64 image is pure token cost: image parts are kept only in the last few messages and
+// replaced by a text note in older tool results.
 constexpr int kImageContextMessages = 3;
 
 QJsonValue toolResultContentForApi(const QJsonValue &content, bool keepImages)
@@ -2275,14 +2194,8 @@ QJsonArray ChatManager::normalizeMsgsForAPI(const QVector<Message> &msgs, bool i
 {
     QJsonArray res;
 
-    // Parallel tool calls: filterByLeafNodeId() follows a single parent
-    // chain, so of several sibling tool results only the one on the leaf
-    // path survives the filter.  Collect the missing siblings so that every
-    // tool_call in the request has a matching tool result - a dangling
-    // tool_call confuses the model and violates the chat protocol.  The
-    // results are keyed by (assistant, tool_call id) so they can be emitted
-    // in the assistant's tool_calls order: the tools run in parallel, so
-    // completion order (storage order) does not match call order.
+    // Parallel tool calls: the leaf-path filter keeps only one sibling result, so collect the
+    // missing ones (a dangling tool_call violates the protocol), keyed for tool_calls order.
     QHash<qint64, QHash<QString, const Message *>> toolResultsByCall;
     QHash<qint64, QStringList> toolCallOrder;
     // Kept alive for the whole function: toolResultsByCall stores pointers
@@ -2410,10 +2323,8 @@ QJsonArray ChatManager::normalizeMsgsForAPI(const QVector<Message> &msgs, bool i
 
             res.append(out);
 
-            // Emit the tool results of a parallel batch right after their
-            // assistant message, in tool_calls order (the leaf-path filter
-            // dropped the siblings; the leaf result is re-emitted here too
-            // and skipped at its natural position above).
+            // Emit the parallel batch's tool results right after their assistant message, in
+            // tool_calls order (the leaf result is re-emitted here and skipped at its own position).
             if (includeTools && msg.role == "assistant") {
                 const auto rit = toolResultsByCall.constFind(msg.id);
                 if (rit != toolResultsByCall.constEnd()) {
@@ -2427,10 +2338,8 @@ QJsonArray ChatManager::normalizeMsgsForAPI(const QVector<Message> &msgs, bool i
                                 res.append(toolOut);
                             }
                         }
-                        // Mirror what the loop appends for a regular tool
-                        // message (the empty role/content object), so the
-                        // stream shape is identical to the one the model
-                        // saw while the results streamed in.
+                        // Mirror what the loop appends for a regular tool message, so the stream
+                        // shape matches the one the model saw while the results streamed in.
                         QJsonObject sibOut;
                         sibOut["role"] = QStringLiteral("tool");
                         sibOut["content"] = sib.content;
@@ -2526,10 +2435,8 @@ QList<const Message *> ChatManager::orderedToolResults(
     return ordered;
 }
 
-// Appends \a tool (streamed into slot \a index) to \a committed as a
-// single-entry "tool_calls" extra.  The extras are kept in slot (call)
-// order, not completion order: a later call can finish streaming before an
-// earlier one.
+// Appends \a tool to \a committed as a single-entry "tool_calls" extra, kept in slot (call)
+// order, not completion order: a later call can finish streaming before an earlier one.
 static void commitToolCall(QList<QVariantMap> *committed, const ToolCall &tool, int index)
 {
     QVariantMap extra;
@@ -2553,22 +2460,15 @@ void ChatManager::mergeToolCallDeltas(StreamingToolCalls &state,
         const QJsonObject tc = tcVal.toObject();
         const QString toolId = tc.value("id").toString();
 
-        // llama-server restarts the per-batch index at 0 after an
-        // interleaved text chunk, so re-base each new batch onto the calls
-        // collected so far (same scheme as the llama.cpp web UI); a delta
-        // without a usable index is appended at the end.
+        // llama-server restarts the per-batch index at 0 after an interleaved text chunk, so
+        // re-base each new batch onto the calls collected so far; index-less deltas append at the end.
         const QJsonValue idxVal = tc.value("index");
         const bool hasIndex = idxVal.isDouble() && idxVal.toDouble() >= 0;
         const int rawIndex = hasIndex ? int(idxVal.toDouble()) : 0;
         int index = hasIndex ? rawIndex + state.indexOffset : state.calls.size();
 
-        // Defensively mark the batch boundary implicitly, too: if a delta
-        // lands on an already committed slot but carries a *different* id,
-        // a new batch must have started without a text chunk in between -
-        // without the re-base the call would merge into the committed slot
-        // and be silently lost.  (A committed slot always has a non-empty
-        // id: a missing one gets the synthetic "tool_<index>" fallback at
-        // commit time.)
+        // If a delta lands on a committed slot with a different id, a new batch started without
+        // a text chunk; re-base it, or the call would merge into the slot and be lost.
         if (hasIndex
                 && index < state.calls.size()
                 && state.done.contains(index)
@@ -2594,10 +2494,8 @@ void ChatManager::mergeToolCallDeltas(StreamingToolCalls &state,
         }
         state.openBatch = true;
 
-        // A call is committed once its arguments form valid JSON.  The slot
-        // is kept (and marked done) for the rest of the stream: removing it
-        // would shift the indices the server keeps sending, and re-parsing
-        // would commit the call twice.
+        // A call is committed once its arguments form valid JSON; the slot is kept for the rest
+        // of the stream, or removing it would shift the server's indices and re-commit the call.
         if (!state.done.contains(index)) {
             QJsonParseError err;
             QJsonDocument::fromJson(tool.arguments.toUtf8(), &err);
@@ -2658,10 +2556,8 @@ void ChatManager::sendChatRequest(const QString &convId,
                 // otherwise).
                 if (m_streamStatus.contains(convId) && m_streamStatus[convId].error.isEmpty())
                     m_streamStatus[convId].error = errMsg.isEmpty() ? errType : errMsg;
-                // Context overflow (the history no longer fits): flag the
-                // pending message so the finished handler ends the turn
-                // with a visible error instead of committing an empty
-                // reply.
+                // Context overflow (the history no longer fits): flag the pending message so the
+                // finished handler ends the turn with a visible error instead of an empty reply.
                 if ((isContextOverflowError(errMsg) || isContextOverflowError(errType))
                         && m_pendingMessages.contains(convId))
                     m_pendingMessages[convId].overflowError = true;
@@ -2772,10 +2668,8 @@ void ChatManager::sendChatRequest(const QString &convId,
             onChunk(-1); // UI scroll-to-bottom
         },
         [this, convId](const QString &err) {
-            // Never delete (or abort) the reply here: a reply deleted while
-            // running never emits finished(), which would leave the
-            // conversation "generating" forever.  The error is recorded and
-            // shown when the stream ends.
+            // Never delete (or abort) the reply here: a reply deleted while running never emits
+            // finished(), which would leave the conversation "generating" forever.
             qCWarning(llamaChatNetwork) << "SSE stream error:" << err;
             if (m_streamStatus.contains(convId) && m_streamStatus[convId].error.isEmpty())
                 m_streamStatus[convId].error = err;
@@ -2806,10 +2700,8 @@ void ChatManager::sendChatRequest(const QString &convId,
         const bool stopped = status.stopped
                 || reply->error() == QNetworkReply::OperationCanceledError;
 
-        // The in-flight turn was a handoff document (see
-        // handoffConversation()).  The flag is kept for tool-call turns so
-        // the continuation is created from the document message, not from
-        // an intermediate tool turn.
+        // The in-flight turn was a handoff document (see handoffConversation()); the flag is
+        // kept for tool-call turns so the continuation comes from the document, not a tool turn.
         const bool isHandoffTurn = m_handoffTurns.contains(convId);
 
         // HTTP / transport error.  The JSON error body of a non-streamed
@@ -2829,20 +2721,14 @@ void ChatManager::sendChatRequest(const QString &convId,
                 pm.overflowError = true;
         }
 
-        // Context overflow: the server refused the request because the
-        // prompt no longer fits.  Drop the assistant message (including
-        // any partial content streamed before the error) and end the turn
-        // with a visible error.
+        // Context overflow: drop the assistant message (including any partial content) and end
+        // the turn with a visible error.
         if (pm.overflowError && !stopped) {
             QString overflowText;
             QString advice;
             if (isHandoffTurn) {
-                // The handoff turn itself overflowed: the history plus the
-                // prompt and the capped document no longer fit, so the
-                // conversation can no longer be handed off at all.  Drop
-                // the handoff exchange and state, or the next turn would
-                // be treated as a handoff (capped budget) and spawn a
-                // continuation from a regular message.
+                // The handoff turn itself overflowed: drop the exchange and state, or the next
+                // turn would be treated as a handoff and continue from a regular message.
                 const HandoffTurn handoff = m_handoffTurns.take(convId);
                 if (m_storage->deleteMessageBranch(handoff.promptId))
                     m_storage->setCurrentNode(convId, handoff.leafId);
@@ -2882,10 +2768,8 @@ void ChatManager::sendChatRequest(const QString &convId,
         if (stopped || failed) {
             removeToolCalls(pm.extra);
         } else {
-            // Tool calls whose arguments never parsed as strict JSON were
-            // not committed during the stream.  Commit them now (in call
-            // order), so executeToolAndSendResult() repairs them or hands
-            // the model a failed result instead of dropping them silently.
+            // Calls whose arguments never parsed as strict JSON were not committed during the
+            // stream; commit them now, so the result is repaired or reported instead of dropped.
             for (int i = 0; i < streaming.calls.size(); ++i) {
                 if (streaming.done.contains(i) || streaming.calls.at(i).name.isEmpty())
                     continue;
@@ -2954,16 +2838,8 @@ void ChatManager::sendChatRequest(const QString &convId,
                 // Store the "tool_calls" into the database
                 m_storage->updateMessageExtra(pm, pm.extra);
 
-                // Runaway guard (the web UI caps its agentic loop with
-                // maxTurns and asks the user to continue): a local model can
-                // loop tool calls forever, so after a long streak of
-                // tool-only turns the calls are not executed - the model
-                // gets a failed result telling it to finish instead.
-                // Task (sub-agent) conversations are exempt: their result
-                // is consumed by the parent conversation, so a limit there
-                // would force the user to reopen the task and continue it
-                // manually. The limit is configurable on the Tools settings
-                // page; 0 means no limit.
+                // Runaway guard (configurable, 0 = off): after a long streak of tool-only turns
+                // the calls are not executed but reported as failed; task conversations are exempt.
                 const int maxToolTurns = settings().maxToolTurns();
                 const int turns = m_consecutiveToolTurns.value(convId) + 1;
                 if (!isTaskConversation && maxToolTurns > 0 && turns > maxToolTurns) {
@@ -2993,13 +2869,9 @@ void ChatManager::sendChatRequest(const QString &convId,
                     generateMessage(convId, flushSteeringQueue(convId, lastTool.id), [](qint64) {});
                 } else {
                     m_consecutiveToolTurns.insert(convId, turns);
-                    // Parallel tool calls: the next assistant turn is
-                    // requested only once *all* results are in, so the
-                    // follow-up request carries every tool result (the
-                    // missing siblings are re-added by
-                    // normalizeMsgsForAPI()).  Without this, each finished
-                    // tool would trigger its own request and the
-                    // isGenerating() guard would drop all but the first.
+                    // Parallel tool calls: the next turn is requested only once all results are
+                    // in - each finished tool would otherwise trigger its own request, dropped by
+                    // the isGenerating() guard.
                     auto batchRemaining = std::make_shared<int>(tools.size());
                     for (const ToolCall &tool : tools) {
                         executeToolAndSendResult(convId, pm, tool, [](qint64) {}, batchRemaining);
@@ -3019,12 +2891,8 @@ void ChatManager::sendChatRequest(const QString &convId,
                 });
             }
 
-            // The context threshold of the auto-handoff.  Checked for every
-            // assistant turn, not only the tool-free ones: a tool loop can
-            // run on for many turns, so the handoff must be able to fire in
-            // the middle of a sequence of operations.  A handoff turn never
-            // triggers another handoff, and sub-agents are skipped (a visible
-            // continuation would not make sense for a background task).
+            // The auto-handoff threshold is checked for every assistant turn, not only tool-free
+            // ones, so it can fire mid tool loop; handoff turns and sub-agents never trigger it.
             bool handoffThresholdExceeded = false;
             if (!isHandoffTurn && !isTaskConversation
                     && settings().autoHandoff.value()) {
@@ -3039,25 +2907,17 @@ void ChatManager::sendChatRequest(const QString &convId,
             }
 
             if (!haveToolExecution) {
-                // Mid-run steering: messages queued while this reply was
-                // generated keep the loop alive (pi's follow-up messages /
-                // opencode's queued inputs) - unless the user stopped the
-                // generation (or it failed), in which case the queue waits
-                // for the next user action (like the tool path in
-                // executeToolAndSendResult()).
+                // Mid-run steering: queued messages keep the loop alive - unless the generation
+                // was stopped or failed, in which case the queue waits for the next user action.
                 const bool continueLoop = !stopped && !failed && steeringQueueSize(convId) > 0;
                 const bool complete = !stopped && !failed
                         && reply->error() == QNetworkReply::NoError
                         && !answer.trimmed().isEmpty();
                 if (isHandoffTurn) {
                     m_handoffTurns.remove(convId);
-                    // The handoff exchange (prompt + document) stays in this
-                    // conversation in every case.  A document cut off at the
-                    // capped budget is still usable as the seed of the
-                    // continuation; only a turn that was stopped, failed or
-                    // produced nothing has no usable document - no
-                    // continuation is created then, and the threshold trigger
-                    // fires again at the next quiet point.
+                    // The handoff exchange stays in this conversation in every case; a document
+                    // cut at the capped budget still seeds the continuation. Only a stopped,
+                    // failed or empty turn gets none (the threshold fires again later).
                     if (complete)
                         createHandoffContinuation(convId, pm.id, answer);
                     if (continueLoop)
@@ -3065,10 +2925,8 @@ void ChatManager::sendChatRequest(const QString &convId,
                 } else if (continueLoop)
                     generateMessage(convId, flushSteeringQueue(convId, pm.id), onChunk);
                 else if (isTaskConversation) {
-                    // The sub-agent reached its final answer (or the stream
-                    // was stopped / failed / produced nothing) - hand the
-                    // result back to the "task" tool waiting in the parent
-                    // conversation.
+                    // The sub-agent reached its final answer (or the stream stopped, failed or
+                    // was empty) - hand the result back to the "task" tool in the parent.
                     m_taskConversations.remove(convId);
                     emit taskConversationFinished(convId, pm.content, complete);
                 } else if (complete) {
@@ -3080,11 +2938,8 @@ void ChatManager::sendChatRequest(const QString &convId,
                                       });
                 }
 
-                // Auto-handoff at a quiet point (no in-flight tool calls,
-                // the reply would end): hand the conversation over to a new
-                // one before it fills the model's context window.  Skipped
-                // when the loop continues - the next turn's (larger) prompt
-                // is checked the same way once it ends.
+                // Auto-handoff at a quiet point (no in-flight tool calls, the reply would end);
+                // skipped when the loop continues - the next turn is checked the same way.
                 if (handoffThresholdExceeded && !continueLoop)
                     handoffConversation(convId, pm.id);
             } else if (toolsWereRun && handoffThresholdExceeded) {
@@ -3122,10 +2977,8 @@ void ChatManager::executeToolAndSendResult(const QString &convId,
         onChunk(toolMsg.id);
         if (batchRemaining && --*batchRemaining > 0)
             return; // sibling tool calls of the same message are still running
-        // The context threshold was exceeded on this turn: hand the
-        // conversation over instead of the model getting another turn
-        // (fall back to the regular next turn when the handoff did not
-        // start, e.g. the setting was switched off in the meantime).
+        // The context threshold was exceeded on this turn: hand the conversation over instead of
+        // the model getting another turn (fall back when the handoff did not start).
         if (m_handoffPending.remove(convId) && handoffConversation(convId, toolMsg.id))
             return;
         generateMessage(convId, toolMsg.id, onChunk);
@@ -3267,30 +3120,22 @@ void ChatManager::executeToolAndSendResult(const QString &convId,
         if (batchRemaining && --*batchRemaining > 0)
             return;
 
-        // The user pressed Escape while the tool ran: end the conversation
-        // here instead of handing the (failed) result to the model for
-        // another turn.  Sibling tools of the same batch were aborted as
-        // well, so the last one to report back clears the flag.  (Queued
-        // steering messages stay in the queue for the next user action.)
+        // The user pressed Escape while the tool ran: end the turn here instead of handing the
+        // failed result to the model; the last reporting sibling tool clears the flag.
         if (m_stopRequested.contains(convId)) {
             m_stopRequested.remove(convId);
             // The handoff was deferred to the end of this batch, but the
             // conversation is stopped: drop the flag, or it would leak into
             // the next turn.
             m_handoffPending.remove(convId);
-            // A stopped task conversation must still report back to the
-            // "task" tool waiting in its parent conversation (as
-            // deleteConversation does), or the parent would stay busy
-            // forever: its stop flag is only cleared when that tool has
-            // reported back as well.
+            // A stopped task conversation must still report to the "task" tool in its parent, or
+            // the parent would stay busy forever (its stop flag clears only when the tool reports).
             if (m_taskConversations.remove(convId))
                 emit taskConversationFinished(convId, {}, false);
             return;
         }
-        // The context threshold was exceeded on this turn: hand the
-        // conversation over instead of the model getting another turn
-        // (fall back to the regular next turn when the handoff did not
-        // start, e.g. it was skipped by the "recently handed off" guard).
+        // The context threshold was exceeded on this turn: hand the conversation over instead of
+        // the model getting another turn (fall back when the handoff did not start).
         if (m_handoffPending.remove(convId) && handoffConversation(convId, toolMsg.id))
             return;
         // Mid-run steering: user messages queued while the tools ran join
@@ -3315,10 +3160,8 @@ bool ChatManager::isTaskConversationRunning(const QString &convId) const
 {
     if (!m_taskConversations.contains(convId))
         return false;
-    // The same "busy" condition stopGenerating() checks: a pending
-    // (streaming) message or a tool that has not reported back yet.  The
-    // sub-agent's tool loop never goes quiet while it works (the stream and
-    // the tool hand over synchronously), so this is true for the whole run.
+    // The same "busy" condition stopGenerating() checks: a pending message or a tool that has
+    // not reported back yet - true for the sub-agent's whole run (the loop never goes quiet).
     return m_pendingMessages.contains(convId) || m_runningTools.value(convId) > 0;
 }
 

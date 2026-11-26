@@ -28,25 +28,14 @@ SandboxSettingsWidget::SandboxSettingsWidget()
     m_masterCheck = new QCheckBox(settings().sandboxCommands.displayName(), this);
     m_masterCheck->setToolTip(settings().sandboxCommands.toolTip());
 
-    // Shown while the sandbox backend of this host (bubblewrap on Linux,
-    // sandbox-exec on macOS, the Microsoft MXC runtime on Windows) is
-    // missing, the way the code style selector of the C++ page warns
-    // about a read-only configuration: the master toggle and the details
-    // are disabled then, as the sandbox could not be used in the first
-    // place.
+    // Warning shown while the sandbox backend of this host is missing; the
+    // master toggle and the details are disabled then.
     m_backendWarning = new Utils::InfoLabel(QString(), Utils::InfoLabelType::Warning, this);
     m_backendWarning->setVisible(false);
 
-    // The backend check (updateBackendWarning) enables / disables the
-    // master toggle and the detail controls, so it must not run while
-    // the widgets are not in a layout yet: the options dialog shows the
-    // tab as soon as it is created, and the aspect widgets write their
-    // volatile values into the GUI when they are added to a layout, so
-    // the first showMxc() call below can land mid-constructor, before
-    // the layout is attached. Run it after attachTo() instead; the
-    // widget starts in the enabled state, and the backend state is
-    // applied then (and again from the aspect signal, which is harmless
-    // because it only re-sets the same state).
+    // updateBackendWarning() enables/disables the controls, so it runs only
+    // after the layout is attached: aspect widgets write volatile values into
+    // the GUI when added to a layout.
     m_masterCheck->setChecked(settings().sandboxCommands());
     connect(m_masterCheck, &QCheckBox::toggled, this, [this](bool checked) {
         settings().sandboxCommands.setValue(checked);
@@ -84,10 +73,8 @@ SandboxSettingsWidget::SandboxSettingsWidget()
 
     using namespace Layouting;
 
-    // The Windows sandbox runs commands in a Microsoft MXC process
-    // container; like the terminal plugin's console host, a pinned
-    // wxc-exec.exe can be downloaded here, or a runtime of one's own can
-    // be pointed to (the group is shown on supported platforms only).
+    // Windows sandbox runtime (Microsoft MXC): download a pinned wxc-exec.exe
+    // here or point to a runtime of one's own (supported platforms only).
     QWidget *mxcGroup = nullptr;
     if (Tools::Mxc::isSupportedPlatform()) {
         m_mxcStatus = new QLabel(this);
@@ -106,10 +93,8 @@ SandboxSettingsWidget::SandboxSettingsWidget()
                 : Tr::tr("The sandboxed bash tool on Windows runs in a Microsoft "
                          "MXC process container."));
             settings().mxcPath.setPlaceHolderText(inUse.toUserOutput());
-            // updateBackendWarning() is not called from here: the first
-            // call runs after the layout is attached (see below), and the
-            // later ones come from the mxcPath signal, by which time the
-            // widgets are in the layout.
+            // updateBackendWarning() is not called here: the first call runs
+            // after the layout is attached, the later ones from the mxcPath signal.
         };
         showMxc();
         connect(&settings().mxcPath, &Utils::BaseAspect::changed, this, showMxc);
@@ -197,10 +182,8 @@ SandboxSettingsWidget::SandboxSettingsWidget()
 
     loadFromSettings();
 
-    // The backend check runs after the layout is attached, because it
-    // enables / disables the master toggle and the detail controls (see
-    // the note above). The earlier showMxc() call only set the status
-    // line and the placeholder text, so nothing is skipped.
+    // The backend check runs after the layout is attached (see above); the
+    // earlier showMxc() call only set the status line and the placeholder.
     updateBackendWarning();
 }
 
@@ -292,12 +275,8 @@ void SandboxSettingsWidget::applyMasterState()
 
 void SandboxSettingsWidget::updateBackendWarning()
 {
-    // The reason is empty when the sandbox backend of this host is
-    // usable, otherwise it says why not (bubblewrap or sandbox-exec not
-    // installed, the MXC runtime not downloaded on Windows). The calls
-    // below touch the master toggle and the detail controls, which must
-    // be laid out first (see the constructor, where this runs for the
-    // first time after attachTo()).
+    // reason is empty when the sandbox backend is usable, otherwise it says
+    // why not; the calls below touch the controls, which must be laid out first.
     const QString reason = SandboxStatus::unavailableReason();
     m_backendWarning->setVisible(!reason.isEmpty());
     if (!reason.isEmpty())

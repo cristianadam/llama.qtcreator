@@ -108,11 +108,8 @@ public:
 
 namespace {
 
-// The generation speed (predicted_n / predicted_ms) arrives live with every
-// SSE chunk and predicted_ms counts from the end of prompt processing: in the
-// first chunks it covers only the (fastest) first tokens, so the ratio briefly
-// shows hundreds or thousands of t/s before settling. Wait for a small sample
-// before displaying it.
+// The live t/s ratio is unstable in the first chunks (predicted_ms covers
+// only the fast first tokens), so wait for a small sample before showing it.
 constexpr int kMinTokensForSpeed = 10;
 
 // The status bar's model combo: size to the current entry only, not the
@@ -149,11 +146,8 @@ private:
     }
 };
 
-// "Human Editor" documents are backed by a throw-away file in the temp dir
-// so the regular text editor treats them as ordinary, saveable files (no
-// "Save As" dialog, which a file-less document would trigger).  The file is
-// removed when the editor closes; the real content lives in the chat
-// (committed on save, see ChatManager).
+// Backs "Human Editor" documents with a throw-away temp file so the text
+// editor treats them as saveable (a file-less document would show "Save As").
 QString humanEditorFilePath(const QString &uniqueId)
 {
     static QString dirPath;
@@ -205,10 +199,8 @@ QString escapeHtml(const QString &text)
     return result;
 }
 
-//! Highlights the chat templates shown in the model details dialog, using
-//! the editor's "Jinja" syntax definition and the global editor color
-//! scheme (the same engine the rendered chat Markdown uses for its code
-//! blocks, and the Tools settings page for its JSON view).
+//! Highlights the chat templates in the model details dialog with the
+//! editor's "Jinja" definition (the engine the chat Markdown uses for code blocks).
 class JinjaHighlighter : public QSyntaxHighlighter
 {
     Q_OBJECT
@@ -248,11 +240,8 @@ void JinjaHighlighter::highlightBlock(const QString &text)
     }
 }
 
-// The display name of a thinking/reasoning level.  The concrete levels are
-// reported by the server (chat_template_caps.reasoning_effort_levels) and are
-// not a fixed set, so the known ones get a friendly name and anything else is
-// shown as-is (capitalised).  "default" means "no override" and "off"/"none"
-// both mean "thinking disabled".
+// Display name of a thinking level: known levels get a friendly name, unknown
+// ones are shown as-is (capitalised); "default" means no override.
 QString thinkingLevelDisplay(const QString &level)
 {
     static const QHash<QString, QString> names{
@@ -276,19 +265,8 @@ QString thinkingLevelDisplay(const QString &level)
     return display;
 }
 
-// Renders a glyph of the bundled lucide icon font (see the
-// "lucideicons_outline" spans elsewhere) as a pixmap: the status-bar buttons
-// are styled by the host theme, and a styled QToolButton draws its text as
-// plain text, so an icon-font glyph in the label's rich text would show up
-// verbatim.  The glyph is rendered at an explicit pixel size matching the
-// button's text line height (icon-font glyphs are designed to fill the em
-// square, so they land cleanly in a square box of that size), and coloured
-// with the button's palette so it follows the theme (the caller re-renders
-// it on palette changes).  The Normal color group is used explicitly: the
-// palette is the *effective* one, so a plain color(WindowText) would pick
-// up the Disabled group's gray while the button is disabled, and a palette
-// or font change in that state would bake it into the icon (re-enabling
-// sends no such event); the style grays the icon itself when disabled.
+// Renders a lucide glyph as a pixmap: a styled QToolButton draws its rich
+// text verbatim. Uses the Normal color group so the disabled gray is not baked in.
 QIcon lucideGlyphIcon(QLatin1Char glyph, QWidget *button)
 {
     // The button may not have a window (yet); fall back to the primary
@@ -317,11 +295,8 @@ QIcon lucideGlyphIcon(QLatin1Char glyph, QWidget *button)
     return QIcon(pixmap);
 }
 
-// Builds the "glyph + text" rich text for a status-bar label (context /
-// speed).  The lucide glyph is drawn at the label's line height so it matches
-// the thinking button's icon (see lucideGlyphIcon).  As rich text it inherits
-// the label's font and colour automatically, so it follows the theme and font
-// zoom with no re-rendering.  \a text is the plain text shown after the glyph.
+// Builds "glyph + text" rich text for a status-bar label; the rich text
+// inherits the label's font and colour, so it follows theme and font zoom.
 QString lucideGlyphLabelText(const QWidget *label, QLatin1Char glyph, const QString &text)
 {
     const int px = qMax(1, QFontMetrics(label->font()).height());
@@ -350,15 +325,7 @@ static QString formatDurationMs(qint64 ms)
 } // namespace
 
 // ---------------------------------------------------------------------------
-// ChatEditorFindSupport
-//
-// The Core::IFindSupport that backs the standard in-chat "Find" bar.  It
-// searches across every ChatMessage's markdown label (a QTextBrowser), the
-// same way ACP's MessageViewFindSupport searches across its MarkdownBrowser
-// widgets.  It is aggregated with the editor widget (see the ChatEditor
-// constructor) so that, when focus is anywhere in the editor, the
-// CurrentDocumentFind of the Find plugin can locate it and the FindToolBar
-// docks into the FindToolBarPlaceHolder instead of floating.
+// ChatEditorFindSupport: the Core::IFindSupport backing the in-chat "Find" bar
 // ---------------------------------------------------------------------------
 
 class ChatEditorFindSupport : public Core::IFindSupport
@@ -454,10 +421,8 @@ public:
         return findText(txt, findFlags, false);
     }
 
-    //! Re-applies the current highlights.  The message widgets are rebuilt on
-    //! every refresh (new message, font zoom, ...), which drops the extra
-    //! selections; call this after a rebuild to bring them back while a find
-    //! is active.
+    //! Re-applies the current highlights; message rebuilds drop the extra
+    //! selections, so call this after a rebuild while a find is active.
     void reapplyHighlights()
     {
         if (m_active && !m_lastFindText.isEmpty())
@@ -629,12 +594,8 @@ ChatEditor::ChatEditor()
     m_messageLayout->setSpacing(0);           // no gap between message rows
     m_messageLayout->setAlignment(Qt::AlignTop);
     m_scrollArea->setWidget(m_messageContainer);
-    // The conversation's own background is the theme's default background
-    // (Token_Background_Default): the message bubbles paint their own (muted)
-    // background on top, and the viewport fills the empty space around and
-    // below the messages. Styled on the scroll area (which cascades to the
-    // viewport and the container) so it holds up under the host style the
-    // same way the bubble backgrounds do.
+    // Default theme background for the empty space around the bubbles; styled
+    // on the scroll area so it cascades to the viewport and container.
     m_scrollArea->setObjectName("LlamaConversationArea");
     m_scrollArea->setStyleSheet(replaceThemeColorNamesWithRGBNames(R"(
         QScrollArea#LlamaConversationArea,
@@ -643,11 +604,8 @@ ChatEditor::ChatEditor()
             background: Token_Background_Default;
         }
     )"));
-    // Accept file drops anywhere in the conversation, not just on the
-    // input: the container covers the message area, the viewport the empty
-    // space around/under the messages.  Without this the drop would bubble
-    // up to the editor manager, which opens the dropped file in a text
-    // editor (see eventFilter()).
+    // Accept file drops anywhere in the conversation, not just on the input:
+    // without this the drop bubbles to the editor manager, which opens the file.
     m_scrollArea->viewport()->setAcceptDrops(true);
     m_messageContainer->setAcceptDrops(true);
 
@@ -664,16 +622,8 @@ ChatEditor::ChatEditor()
     // Catch Esc from any widget in the editor (the ChatInput handles it
     // itself when one of its children has focus).
     widget->installEventFilter(this);
-    // Catch Ctrl+mouse-wheel over the conversation to zoom the font.  The
-    // QScrollArea installs its own viewport event filter (for scrolling) at
-    // construction, which runs before any filter we add later and would
-    // consume a Ctrl+wheel on a scrollable view.  So we also filter the
-    // message container: the message labels are read-only text with no
-    // internal scroll, so a plain wheel event propagates up to the container
-    // (and is seen there) before it ever reaches the viewport.  The viewport
-    // filter covers the non-scrollable case, where the scroll filter does not
-    // consume the event.  A Ctrl+wheel is consumed here so the view does not
-    // scroll instead.
+    // Ctrl+wheel zooms the font. QScrollArea's own viewport filter runs before
+    // ours and consumes it on a scrollable view, so the container is filtered too.
     m_scrollArea->viewport()->installEventFilter(this);
     m_messageContainer->installEventFilter(this);
 
@@ -766,11 +716,8 @@ ChatEditor::ChatEditor()
     });
     statusLayout->addWidget(m_titleButton);
 
-    // Thinking-level dropdown (only shown when the model's chat template
-    // supports thinking/reasoning control).  The level entries come from
-    // the server's reported chat_template_caps.reasoning_effort_levels
-    // (see updateThinkingMenu()); the button is disabled when the server
-    // reports none.
+    // Thinking-level dropdown; entries come from the server's reported levels
+    // (updateThinkingMenu()), shown only when the model supports thinking.
     m_thinkingButton = new QToolButton(m_statusBar);
     m_thinkingButton->setPopupMode(QToolButton::InstantPopup);
     // A styled QToolButton defaults to icon-only; force the label next to
@@ -778,10 +725,8 @@ ChatEditor::ChatEditor()
     m_thinkingButton->setToolButtonStyle(Qt::ToolButtonTextBesideIcon);
     m_thinkingButton->setToolTip(Tr::tr("Thinking level"));
     m_thinkingButton->setVisible(false);
-    // The "L" glyph of the lucide icon font is the light-bulb (rendered as a
-    // button icon: a styled QToolButton does not evaluate rich text).  It is
-    // independent of the thinking level, so it is set once here and only
-    // re-rendered when the button's palette or font changes (eventFilter()).
+    // The "L" glyph is the light-bulb icon (a styled QToolButton does not
+    // evaluate rich text); re-rendered on palette/font changes (eventFilter()).
     m_thinkingButton->setIcon(lucideGlyphIcon(QLatin1Char('L'), m_thinkingButton));
     m_thinkingMenu = new QMenu(m_thinkingButton);
     m_thinkingActions = new QActionGroup(m_thinkingButton);
@@ -797,13 +742,8 @@ ChatEditor::ChatEditor()
 
     updateModelCombo();
 
-    // In-chat search uses the standard Qt Creator "Find" bar instead of a
-    // floating tool window.  The FindToolBar of the Find plugin locates the
-    // editor through the focused widget: it walks up the parent chain looking
-    // for a Core::IFindSupport (found by aggregating it with the editor
-    // widget) and for a FindToolBarPlaceHolder owned by an ancestor, which it
-    // then docks into.  The owner is the top-level editor widget so the bar
-    // works no matter whether focus is in the conversation or in the input.
+    // The Find plugin locates the support through the focused widget, so it is
+    // aggregated with the top-level editor widget (works for any focus in it).
     m_findSupport = new ChatEditorFindSupport(this);
     Utils::Aggregation::aggregate({widget, m_findSupport});
     m_findPlaceHolder = new Core::FindToolBarPlaceHolder(widget);
@@ -947,13 +887,8 @@ ChatEditor::ChatEditor()
                 if (editor != this)
                     return;
 
-                // A task (sub-agent) conversation that is still working keeps
-                // running in the background when its editor is closed: the
-                // sub-agent finishes on its own and reports back to the parent
-                // conversation.  The stop button and Escape still stop it, as
-                // does deleting the conversation.  Task conversations never
-                // have a title summary, follow-ups or a "Human Editor"
-                // session, so skipping the cancels below is safe.
+                // A running task (sub-agent) keeps working in the background
+                // when its editor closes; skip the title/follow-up/Human Editor cancels.
                 if (ChatManager::instance().isTaskConversationRunning(m_viewingConvId))
                     return;
 
@@ -961,12 +896,8 @@ ChatEditor::ChatEditor()
                 ChatManager::instance().cancelTitleSummary(m_viewingConvId);
                 ChatManager::instance().cancelFollowUp(m_viewingConvId);
 
-                // A pending "Human Editor" reply of this chat is discarded by
-                // closing its editor. Never close it from here: this runs
-                // inside EditorManager::closeEditors(), and a nested call
-                // could close (and delete) an editor that the outer call
-                // ("Close All") is about to close as well. Defer it, and
-                // re-check that the editor is still open by then.
+                // A pending "Human Editor" reply is discarded by closing its
+                // editor; defer the close to avoid re-entering closeEditors().
                 if (IEditor *humanEditor
                     = ChatManager::instance().humanEditorEditor(m_viewingConvId,
                                                                 /*pendingOnly=*/true)) {
@@ -985,17 +916,11 @@ ChatEditor::ChatEditor()
                 }
             });
 
-    // In-chat search is provided by the standard Find/Replace bar of the Find
-    // plugin (Ctrl+F, F3, Shift+F3).  The editor registers a
-    // Core::IFindSupport and a FindToolBarPlaceHolder (see the constructor),
-    // so no chat-specific find actions are needed here - the global actions
-    // pick the chat up through the focused widget automatically.
+    // In-chat search uses the standard Find bar (Ctrl+F, F3); the editor
+    // registers an IFindSupport, so no chat-specific find actions are needed.
 
-    // Global "Send to Llama Chat" action: commits the current "Human
-    // Editor" document (the split text editor) as a chat message, the same
-    // as saving it (Ctrl+S).  Registered once, against the long-lived
-    // ChatManager as context: an action registered against this editor
-    // would be deregistered when the editor is destroyed.
+    // Global "Send to Llama Chat" action: commits the current "Human Editor"
+    // document like saving. Context is ChatManager, so it survives this editor.
     static bool sendActionRegistered = false;
     if (!sendActionRegistered) {
         sendActionRegistered = true;
@@ -1013,14 +938,8 @@ ChatEditor::ChatEditor()
 ChatEditor::~ChatEditor()
 {
     s_instances.remove(this);
-    // Uninstall the event filters before tearing the widget trees down:
-    // ~QWidget deletes all children first and only then sends the widget a
-    // final QEvent::Destroy, so a filter still registered on a dying widget
-    // would run with m_scrollArea already destroyed - and eventFilter()
-    // dereferences it for every event.  The status bar (and with it the
-    // thinking button) is deleted below, after the main widget, and neither
-    // tree is covered by the widget() check - remove their filters
-    // unconditionally.
+    // Remove the event filters first: ~QWidget deletes children before sending
+    // the final QEvent::Destroy, which would run eventFilter() on a dead widget.
     if (QWidget *w = widget()) {
         w->removeEventFilter(this);
         m_scrollArea->viewport()->removeEventFilter(this);
@@ -1030,10 +949,8 @@ ChatEditor::~ChatEditor()
     }
     m_thinkingButton->removeEventFilter(this);
     delete widget();
-    // The editor tool bar only detaches the status bar (setParent(nullptr))
-    // when the editor is removed from a view, it never deletes it. The guard
-    // covers the case where it is still parented and was deleted with that
-    // parent already.
+    // The tool bar detaches (never deletes) the status bar when the editor
+    // leaves a view; the QPointer guard covers deletion with its parent.
     delete m_statusBar.data();
 }
 
@@ -1054,25 +971,16 @@ bool ChatEditor::isDesignModePreferred() const
 
 QWidget *ChatEditor::displayServerProps()
 {
-    // A single rich-text label, laid out like Qt Creator's "Open a document"
-    // placeholder (see Locator::updateEditorManagerPlaceholderText()): a
-    // centred heading, a separator and a left-aligned list.  The model name
-    // and the directory in the list are links; the model name opens the model
-    // details dialog and the directory a folder picker.  The label is centred
-    // in the message area by the layout (see showWelcomeScreen()), the way
-    // Qt Creator centres its placeholder when no editor is open.
+    // The welcome screen: a centred rich-text label with the model name and
+    // working directory as links (details dialog / folder picker).
     m_connectionLabel = new QLabel(widget());
     m_connectionLabel->setObjectName("ServerPropsStatus");
     m_connectionLabel->setTextFormat(Qt::RichText);
     m_connectionLabel->setTextInteractionFlags(Qt::TextBrowserInteraction);
     m_connectionLabel->setOpenExternalLinks(false);
     m_connectionLabel->setWordWrap(true);
-    // The event filter (on ChatEditor) right-clicks the working directory
-    // link and offers the reset shortcuts (a regular click opens the folder
-    // picker).  QLabel has no hit-test API for its links, so the link under
-    // the cursor is tracked from linkHovered() (emitted by Qt's own hit test
-    // with the link name, or an empty string when leaving it).  The filter
-    // is removed with the label when the welcome screen goes away.
+    // The filter handles right-clicks on the working-directory link (QLabel
+    // has no link hit-test, so linkHovered() tracks the hovered link).
     m_connectionLabel->installEventFilter(this);
     connect(m_connectionLabel,
             &QLabel::linkHovered,
@@ -1124,12 +1032,8 @@ void ChatEditor::updateConnectionLabel()
         return;
     const QString model = selectedModelDisplayName();
     const QString dir = toolsWorkingDirectory().toUserOutput();
-    // The model name and the directory are links (the model name opens the
-    // model details dialog, the directory a folder picker).  The link markup
-    // is not translatable, so it is built here and substituted into the
-    // translatable sentence through its placeholders - a translation can put
-    // the placeholders where they read best.  The values are escaped so a
-    // file name with HTML metacharacters is not interpreted.
+    // The model and directory are links; the markup is not translatable, so
+    // it is substituted through placeholders into the translatable sentence.
     const QString modelLink =
         QStringLiteral("<a href=\"model\" style=\"color:Token_Accent_Default\">%1</a>")
             .arg(escapeHtml(model));
@@ -1138,12 +1042,8 @@ void ChatEditor::updateConnectionLabel()
             .arg(escapeHtml(dir));
     const QString connectionLine =
         Tr::tr("You are connected to %1 using %2 as current directory").arg(modelLink, dirLink);
-    // Warning line, shown only when the full KSyntaxHighlighting definition
-    // set has not been downloaded yet (Qt Creator ships a small subset): it
-    // names a couple of the missing definitions and offers to download them.
-    // The link markup is not translatable (built here, substituted through
-    // placeholders); the values are escaped so a name with HTML
-    // metacharacters is not interpreted.
+    // Warning shown when the full KSyntaxHighlighting definition set is not
+    // downloaded yet; link markup is substituted through placeholders.
     QString warningFragment;
     const QStringList missing = missingCommonSyntaxDefinitions();
     if (missing.size() >= 2) {
@@ -1159,17 +1059,8 @@ void ChatEditor::updateConnectionLabel()
                            "color:Token_Notification_Alert_Default\">")
             + problem + QStringLiteral("</div>");
     }
-    // Laid out like Qt Creator's "Open a document" placeholder (see
-    // Locator::updateEditorManagerPlaceholderText()): a centred heading, a
-    // separator and a left-aligned list.  Each piece of visible text is its
-    // own translatable string (no markup in them); the theme tokens in the
-    // structural HTML are resolved afterwards.
-    // The list's table gets an explicit width of ~85% of the message area:
-    // Qt's rich-text engine honours the HTML width attribute (not a CSS
-    // width style) and wraps the cell content at it, so the rows wrap when
-    // the screen is not wide enough.  Rebuilt on viewport resizes (see
-    // eventFilter()); the attribute is omitted until the viewport has a
-    // size.
+    // Each visible text is its own translatable string (no markup). The table
+    // width is an HTML width attribute (~85%), not CSS: Qt wraps the rows at it.
     const int tableWidth = int(m_scrollArea->viewport()->width() * 0.85);
     const QString tableTag = tableWidth > 0
         ? QStringLiteral("<table width=\"%1\">").arg(tableWidth)
@@ -1263,11 +1154,8 @@ void ChatEditor::showModelDetails()
     if (!sp.build_info.isEmpty())
         addRow(Tr::tr("Build:"), sp.build_info);
 
-    // The chat template (and, with --jinja, the tool-use template) is the
-    // server's Jinja source: a read-only view with syntax highlighting (the
-    // "Jinja" definition, the same engine the chat Markdown uses for its
-    // code blocks).  The highlighter is parented to the document, so it
-    // lives as long as the dialog.
+    // Read-only Jinja view of the server's chat template; the highlighter is
+    // parented to the document, so it lives as long as the dialog.
     auto addTemplate = [&](const QString &label, const QString &templateText) {
         if (templateText.isEmpty())
             return;
@@ -1460,12 +1348,8 @@ void ChatEditor::refreshMessages(const QVector<Message> &messages,
     if (pinToBottom)
         scrollToBottom();
 
-    // Let Qt's layout system run its first sizing pass before reading the
-    // document heights (see MarkdownLabel::notifyGeometryChanged() for why
-    // the HFW caches must be invalidated, and fixMessageHeights() for the
-    // explicit-height workaround).  Only layout-related event types are
-    // dispatched - a full processEvents() could re-enter refreshMessages()
-    // through unrelated signals.
+    // Let the layout system size the widgets before reading the heights; only
+    // layout events are dispatched, so this cannot re-enter refreshMessages().
     QCoreApplication::sendPostedEvents(nullptr, QEvent::LayoutRequest);
     QCoreApplication::sendPostedEvents(nullptr, QEvent::Resize);
     QCoreApplication::sendPostedEvents(nullptr, QEvent::Paint);
@@ -1481,10 +1365,8 @@ void ChatEditor::fixMessageHeights()
         if (!label)
             continue;
 
-        // Only set the message's fixed height.  The label sizes naturally
-        // via its sizeHint (which uses the document's current size).  We
-        // must NOT set fixed height on the label - it causes an infinite
-        // layout loop because the document reflows asynchronously.
+        // Fixed height on the message only: a fixed label height causes an
+        // infinite layout loop (the document reflows asynchronously).
         msg->recomputeFixedHeight();
     }
 
@@ -1530,10 +1412,8 @@ void ChatEditor::resetFontZoom(QWidget *indicatorWidget)
 
 void ChatEditor::showZoomIndicator(QWidget *widget, int zoom)
 {
-    // The indicator is centered on its parent, so parent it to the chat
-    // editor the user is interacting with.  The keyboard commands leave
-    // \a widget null; there the focused chat editor is the one being zoomed
-    // (the commands are only bound to the chat context).
+    // The indicator is centered on its parent; with a null \a widget (the
+    // keyboard commands), the focused chat editor is the one being zoomed.
     if (!widget) {
         const QWidget *focusWidget = QApplication::focusWidget();
         for (ChatEditor *editor : std::as_const(s_instances)) {
@@ -1664,25 +1544,15 @@ void ChatEditor::onMessageAppended(const Message &msg, qint64 pendingId)
     if (msg.role == "user")
         scrollToBottom();
 
-    // Settle layout and heights synchronously (the same technique
-    // refreshMessages() uses).  This matters for the "Preparing ..." ->
-    // tool-bubble transition: the assistant bubble's shrink and the tool
-    // bubble's insertion then land in a single paint instead of two
-    // separate frames, and the freshly added bubble is measured at its
-    // real width right away instead of the 300 px default of an unshown
-    // QTextDocument (both previously caused a visible flicker/jump).
+    // Settle layout and heights synchronously (like refreshMessages()): the
+    // new bubble is measured at its real width, not the 300 px default.
     QCoreApplication::sendPostedEvents(nullptr, QEvent::LayoutRequest);
     QCoreApplication::sendPostedEvents(nullptr, QEvent::Resize);
     fixMessageHeights();
 }
 
-// Pre-wrap the document of a freshly created message widget at the width
-// its label will end up with.  An unshown QTextDocument wraps at its 300 px
-// default, so without this the first layout pass reports a wrong height
-// (usually too tall) - with the viewport pinned to the bottom that reads as
-// the whole conversation jumping up and then back down.  Setting the real
-// width before the widget is laid out makes the very first size hint already
-// correct.
+// Pre-wrap the new document at its final width: an unshown QTextDocument
+// wraps at 300 px, so the first size hint would be wrong (a visible jump).
 void ChatEditor::preWrapDocument(ChatMessage *w)
 {
     int refWidth = 0;
@@ -1721,13 +1591,8 @@ void ChatEditor::onPendingMessageChanged(const Message &pm)
                            m_messageWidgets.end(),
                            [this, pm](ChatMessage *cm) { return cm->message().id == pm.id; });
     if (it == m_messageWidgets.end() && content.trimmed().isEmpty()) {
-        // The first SSE events (prompt progress, timings) arrive before any
-        // content exists.  Do not create the bubble for those: an empty
-        // bubble would push the pinned viewport up for a blank strip, and
-        // the real content (thinking section, text, or the tool line)
-        // arriving a moment later would push it up again - the visible
-        // "up and then down" wobble after a tool call.  The status bar
-        // still receives the progress/timing updates below.
+        // The first SSE events (progress, timings) arrive before any content:
+        // skip the empty bubble, it would push the pinned viewport up twice.
         m_input->setIsGenerating(true);
         updateSpeedLabel(pm);
         updateContextLabel(pm);
@@ -1851,23 +1716,15 @@ bool ChatEditor::eventFilter(QObject *obj, QEvent *event)
         return true;
     }
 
-    // Esc stops an in-progress generation (LLM streaming or a running
-    // tool) no matter which widget in the chat editor has focus.  The
-    // ChatInput consumes the event first when one of its children is
-    // focused, so this only fires for the message area, find bar, status
-    // bar, ....
+    // Esc stops an in-progress generation from any widget in the editor; the
+    // ChatInput consumes it first when its children have focus.
     if (obj == widget() && event->type() == QEvent::ShortcutOverride) {
         if (auto *keyEvent = static_cast<QKeyEvent *>(event);
             keyEvent->key() == Qt::Key_Escape) {
             if (m_findPlaceHolder->isVisible()) {
-                // One Escape hides the in-chat find bar and puts the focus
-                // back on the input.  The standard Find bar does not do
-                // this: its Escape (the global "Return to Editor"
-                // shortcut) only moves the focus out of the bar, so a
-                // second press would be needed to hide it.  Accepting the
-                // shortcut override also keeps that global action (and the
-                // Find bar's own "return to find support" context action)
-                // from firing.
+                // One Escape hides the find bar and refocuses the input; the
+                // standard bar's Escape only moves focus out. Accepting the
+                // override also stops the global "Return to Editor" action.
                 Core::Find::hideFindToolBar();
                 m_input->textEdit()->setFocus();
                 return true;
@@ -1879,11 +1736,8 @@ bool ChatEditor::eventFilter(QObject *obj, QEvent *event)
         }
     }
 
-    // Ctrl+mouse-wheel over the conversation zooms the font (in or out).
-    // See the constructor for why both the viewport and the message container
-    // are filtered: the container catches the event before the scroll area's
-    // own scroll filter can consume it on a scrollable view, the viewport
-    // covers the non-scrollable case.
+    // Ctrl+wheel zooms the font; both the viewport and the container are
+    // filtered (see the constructor for why).
     if ((obj == m_scrollArea->viewport() || obj == m_messageContainer)
         && event->type() == QEvent::Wheel) {
         if (auto *wheelEvent = static_cast<QWheelEvent *>(event);
@@ -1923,10 +1777,8 @@ void ChatEditor::onEditRequested(const Message &sentMsg)
     // "Human Editor" below can change the current editor and so refresh
     // (and delete) the message widgets.
     const Message msg = sentMsg;
-    // "Human Editor" mode: assistant messages are edited in place in a
-    // regular text editor (split next to the chat) - the whole message is
-    // editable (the user can type anywhere), not just appended to and
-    // re-sent.  Saving the editor commits the change.
+    // "Human Editor" mode: the whole assistant message is edited in place in
+    // a text editor split next to the chat; saving commits the change.
     if (msg.role == "assistant" && ChatManager::instance().isHumanEditor()) {
         openHumanEditorDocument(msg.convId, msg.id, msg.content);
         return;
@@ -1970,11 +1822,8 @@ void ChatEditor::onSiblingChanged(qint64 siblingId)
 
 void ChatEditor::updateThinkingMenu()
 {
-    // The levels are the ones the active model's menu offers (see
-    // ChatManager::thinkingLevels()): "Default" (send nothing, the model's
-    // default) and "Off", plus the levels the chat template honours or the
-    // token-budget levels (low/medium/high/max) when it honours none.  The
-    // button is disabled when no concrete level is offered.
+    // The entries are the levels the active model offers
+    // (ChatManager::thinkingLevels()); the button is disabled when none is.
     const QStringList levels = ChatManager::instance().thinkingLevels();
 
     QList<QPair<QString, QString>> entries;
@@ -2053,10 +1902,8 @@ void ChatEditor::updateModelCombo()
     // model in the Models menu) unloads the previous one and resets the
     // selection.
     m_modelCombo->addItem(Tr::tr("No model"), QString());
-    // The "Human Editor" pseudo-model: the "assistant" side of the
-    // conversation is a human typing Markdown in a text editor split next
-    // to the chat, so the chat doubles as a Markdown editor with live
-    // preview.
+    // The "Human Editor" pseudo-model: a human types Markdown in a text
+    // editor split next to the chat (the chat is a Markdown live preview).
     m_modelCombo->addItem(Tr::tr("Human Editor"),
                           QLatin1String(Constants::HUMAN_EDITOR_MODEL_ID));
     if (models.isEmpty()) {
@@ -2142,10 +1989,8 @@ void ChatEditor::openHumanEditorDocument(const QString &convId, qint64 msgId, co
         return;
     }
 
-    // openEditorWithContents() does not put the path on the document (it only
-    // uses it to pick the factory); a file-less document would trigger a
-    // "Save As" dialog on save (isSaveAsNeeded() is true when filePath() is
-    // empty), so point it at the throw-away file explicitly.
+    // openEditorWithContents() does not set the path on the document; a
+    // file-less document would show a "Save As" dialog on save.
     editor->document()->setFilePath(FilePath::fromString(path));
     editor->document()->setPreferredDisplayName(
         msgId > 0 ? Tr::tr("Edit Message") : Tr::tr("Human Editor"));
@@ -2255,12 +2100,8 @@ void ChatEditor::updateSpeedLabel(const Message &msg)
     bool hasData = false;
 
     if (msg.content.isEmpty() && msg.promptProgress.total > 0) {
-        // The server reports processed tokens *including* the cached
-        // prefix (processed >= cache), so the cached part must be
-        // excluded on both sides - like the llama.cpp web UI - or a
-        // mostly-cached prompt (every turn after the first) shows ~100%
-        // from the very first event and stays there while only the small
-        // uncached delta is being processed.
+        // processed includes the cached prefix, so exclude it on both sides
+        // (like the llama.cpp web UI), or a cached prompt shows ~100% early.
         const int actualTotal = msg.promptProgress.total - msg.promptProgress.cache;
         const int actualDone = msg.promptProgress.processed - msg.promptProgress.cache;
         double percent = actualTotal > 0 ? (actualDone * 100.0) / actualTotal : 100.0;
@@ -2315,10 +2156,8 @@ void ChatEditor::updateContextLabel(const Message &msg)
 {
     const int maxCtx = ChatManager::instance().serverProps().n_ctx;
 
-    // Tokens currently in the context window = cached prompt prefix +
-    // newly processed prompt tokens + generated tokens. This grows with the
-    // conversation. (prompt_n alone is only the uncached delta, so it stays
-    // small across a long, mostly-cached conversation.)
+    // Context tokens = cached prefix + processed prompt + generated; prompt_n
+    // alone is only the uncached delta and stays small in long chats.
     const auto &t = msg.timings;
     const double timingsTotal = t.cache_n + t.prompt_n + t.predicted_n;
 
@@ -2407,11 +2246,8 @@ void ChatEditor::updateSteeringButton()
 
 void ChatEditor::scrollToBottom()
 {
-    // Pin the viewport to the bottom and resume automatic following. Only
-    // call this for user-initiated actions (send, regenerate, sibling
-    // switch); never for streamed data - the AutoScrollArea keeps the view
-    // on the newest message on its own while the user is pinned to the
-    // bottom and must not yank the view down while the user reads further up.
+    // Pin the viewport to the bottom; call only for user-initiated actions,
+    // never for streamed data (the AutoScrollArea follows on its own).
     m_scrollArea->followToBottom();
 }
 

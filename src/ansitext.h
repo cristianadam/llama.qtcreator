@@ -23,19 +23,8 @@ TerminalPalette terminalPalette();
 // True when \a text contains ANSI escape sequences.
 bool containsAnsiSequences(const QString &text);
 
-/*!
-    Decodes the ANSI SGR (color/style) escape sequences in \a text into runs
-    of text with matching char formats.
-
-    \a palette provides the sixteen standard colors; 256-color (38;5;n) and
-    truecolor (38;2;r;g;b) sequences are supported as well, as are bold, dim,
-    italic and underline. \a base is the format unstyled runs start from.
-
-    Escape sequences that are incomplete at the end of the text (the block
-    is still streaming) are dropped: the next render receives the complete
-    sequence. Non-SGR sequences (cursor movement, OSC titles, ...) are
-    removed without effecting the formatting.
-*/
+/*! Decodes the ANSI SGR color/style escapes in \a text into styled runs.
+    Incomplete (streaming) sequences are dropped; non-SGR sequences are removed. */
 QVector<HighlightFragment> decodeAnsiText(const QString &text, const QTextCharFormat &base,
                                           const TerminalPalette &palette);
 
@@ -45,11 +34,8 @@ QVector<HighlightFragment> decodeAnsiText(const QString &text, const QTextCharFo
 // Strips all ANSI escape sequences from \a text (HTML export, copy & paste).
 QString stripAnsiSequences(const QString &text);
 
-// Converts the ANSI SGR (color/style) escape sequences in \a text into
-// inline HTML spans (color, background, bold, italic, underline), escaping
-// the text and turning line breaks into <br/>: the result is ready for a
-// QLabel or any other rich-text sink. Text without escapes is returned
-// escaped, so it is a plain-text label's text as well.
+// Converts the ANSI escapes in \a text to inline HTML spans (escaped text,
+// <br/> line breaks); text without escapes is returned escaped for plain labels.
 QString ansiToHtml(const QString &text);
 
 } // namespace LlamaCpp

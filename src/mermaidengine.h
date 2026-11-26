@@ -22,45 +22,19 @@ class QThread;
 
 namespace LlamaCpp {
 
-// Renders mermaid diagrams to SVG by running the mermaid.js bundle inside the
-// QuickJS engine that Qt Creator ships (QtCreator::quickjsng). Mermaid's
-// render() pipeline expects a DOM, so a minimal DOM shim (3rdparty/mermaid/domshim.js,
-// loaded into the same context) provides one; text measurement is bridged to
-// Qt via a host function so diagram layout uses the real system fonts.
-//
-// The QuickJS runtime is not thread-safe and must be used from a single
-// thread, so the engine owns a dedicated worker thread: the one-time cost of
-// evaluating the ~5 MB bundle (warmUp()) and every render run there. render()
-// can be called from any thread (typically the GUI thread) and blocks until
-// the worker finishes; call warmUp() early (plugin startup) so the first
-// diagram does not pay the initialization cost.
-//
-// Results are cached per (source, theme) pair.
+// Runs the mermaid.js bundle in QuickJS with a DOM shim to render diagrams to SVG;
+// text measurement is bridged to Qt. QuickJS is not thread-safe, so work runs on a worker thread.
 class MermaidEngine
 {
 public:
     static MermaidEngine *instance();
 
-    // Synchronously renders \a source (a ```mermaid code block body) to SVG.
-    // Returns an empty QByteArray (and logs a warning) when the diagram is
-    // invalid or rendering times out; the caller should fall back to showing
-    // the source as a regular code block.
-    //
-    // Blocks the calling thread until the worker is done: use renderAsync()
-    // from the GUI thread so the UI stays responsive.
-    //
-    // \a theme is a mermaid theme name ("default", "dark", ...).
+    // Synchronously renders \a source (a ```mermaid block body) to SVG; blocks until the worker
+    // is done (use renderAsync() from the GUI thread). Returns empty (and logs) if invalid or on timeout.
     QByteArray render(const QString &source, const QString &theme);
 
-    // Asynchronous counterpart of render(): the render runs on the worker
-    // thread and \a callback is invoked on the thread of \a context (queued,
-    // never inline) with the resulting SVG, or with an empty QByteArray when
-    // the diagram is invalid or the render times out. A cached result is
-    // delivered immediately (still queued, so the callback can never reenter
-    // a document edit in flight). \a context must live on the GUI thread; if
-    // it is destroyed before the result arrives the callback is simply not
-    // invoked (callers should treat a missing callback as "the document moved
-    // on", as MarkdownRenderer::onMermaidRendered does).
+    // Asynchronous counterpart of render(): \a callback runs on \a context's thread (queued, never
+    // inline) with the SVG, or empty if invalid or on timeout. If \a context dies first, it is skipped.
     void renderAsync(const QString &source, const QString &theme, QObject *context,
                      const std::function<void(const QByteArray &svg)> &callback);
 
@@ -92,11 +66,8 @@ private:
         QByteArray result;
         QSemaphore done;      // released by the worker once result is filled
         QSemaphore consumed;  // released by the reader (skipped on timeout)
-        // Async jobs: the worker posts the callback to the application object
-        // and it only runs if the context is still alive by then
-        // (done/consumed are unused for those). The guard is set and checked
-        // on the GUI thread only: the worker never dereferences it, since
-        // that would race with the context's destruction.
+        // Async jobs: the worker posts the callback to the app object; it runs only if \a context
+        // is still alive. The QPointer guard is checked on the GUI thread only, so it cannot race.
         bool async = false;
         QPointer<QObject> context;
         std::function<void(const QByteArray &svg)> callback;

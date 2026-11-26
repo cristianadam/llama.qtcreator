@@ -136,12 +136,8 @@ FilePath defaultBashPath()
 #endif
 }
 
-// The bash the tool uses: the one chosen on the Tools settings page
-// ("bash:" field), then the default bash for the platform. Never uses
-// $SHELL or cmd.exe. On Windows the default is a bash on the PATH that is
-// part of a recognized Git for Windows / MSYS2 installation (one that is
-// not, e.g. WSL's System32\bash.exe, which mishandles Windows paths, is
-// skipped), then Git for Windows' own bash.
+// The bash the tool uses: the Tools settings "bash:" field, then the platform
+// default. Never $SHELL/cmd.exe; on Windows only a recognized install (not WSL).
 BashSpec bashSpec()
 {
     const FilePath configured = settings().bashPath();
@@ -158,15 +154,8 @@ BashSpec bashSpec()
 }
 
 #if defined(Q_OS_WIN)
-// The cmd.exe switch spelling a command given to the active bash must use.
-// Git Bash (an MSYS2 shell) rewrites argument tokens before the child sees
-// them, and a bare "cmd /c" trips its MSYS2 path conversion: "/c" is read as
-// a drive-relative path (C:\), so the doubled-slash escape "cmd //c" is the
-// MSYS2-safe spelling. niubash is a native, MSYS2-free bash that passes its
-// arguments through untouched (path contract), so the plain "cmd /c" spelling
-// it works with is the right one; "cmd //c" reaches cmd.exe verbatim, //c is
-// not a switch cmd knows, and cmd opens an interactive session - a hang, not
-// an error.
+// cmd.exe switch spelling: Git Bash (MSYS2) rewrites args and needs "cmd //c"
+// (bare /c is read as a path); niubash passes args through and needs "cmd /c".
 QString cmdSwitchSpelling(const BashSpec &spec)
 {
     const FilePath program = FilePath::fromUserInput(spec.program);
@@ -191,16 +180,8 @@ QString profileString(const QString &path)
 
 #if defined(Q_OS_MACOS)
 
-// Profile that allows everything except writes outside the working
-// directory, the temporary locations and the harmless /dev nodes, reads of
-// the credential locations, and network access. Seatbelt quirks that shape
-// it (verified empirically):
-// - request paths are canonicalized by the kernel (/var -> /private/var),
-//   while rule paths are matched as written, so rules must use the
-//   canonical spelling to take effect
-// - the last matching rule wins, so the blanket write deny comes first,
-//   the writable locations are carved out after it, and the protected
-//   locations inside them are denied again last.
+// Allow-all profile; deny writes outside the writable locations, credential reads, and network.
+// Rule paths must be canonical (kernel quirk); the last matching rule wins, so order is load-bearing.
 QString macSandboxProfile(const QString &cwd)
 {
     const QString workDir = profileString(resolvedPath(cwd));
@@ -255,11 +236,8 @@ QString macSandboxProfile(const QString &cwd)
                                      "(deny file-write*)\n");
     profile += QStringLiteral("(allow file-write*\n") + writable.join(QLatin1Char('\n'))
              + QStringLiteral("\n)\n");
-    // Locations inside the writable ones whose content runs outside the
-    // sandbox (git hooks and config, Qt Creator's per-project settings,
-    // which hold the sandbox setting itself) and the credential locations.
-    // The regexes match anywhere, case-insensitively spelled out (the
-    // default APFS volume is case-insensitive).
+    // Locations inside the writable ones whose content runs outside the sandbox
+    // (git/.qtcreator config, credential locations); regexes are case-insensitive (APFS default).
     profile += QStringLiteral(
         "(deny file-write*\n"
         "  (regex #\"/\\.[Gg][Ii][Tt](/|$)\")\n"
@@ -268,12 +246,8 @@ QString macSandboxProfile(const QString &cwd)
     if (!secretWriteDenies.isEmpty())
         profile += secretWriteDenies.join(QLatin1Char('\n')) + QLatin1Char('\n');
     profile += QStringLiteral(")\n");
-    // No network access by default. network* is the only valid spelling
-    // (there are no individual network-out/in symbols) and it also covers
-    // Unix domain sockets; the process stub connects to its control socket
-    // before exec'ing the wrapper, so it is unaffected. Web access is
-    // available through the webfetch/websearch tools, which run outside the
-    // sandbox. The Sandbox settings page can lift the restriction.
+    // No network by default: network* is the only valid spelling (there are
+    // no network-out/in symbols) and it covers Unix sockets. Settings can lift.
     if (!sandboxAllowsNetwork())
         profile += QStringLiteral("(deny network*)\n");
     if (!readDenies.isEmpty())
@@ -284,13 +258,8 @@ QString macSandboxProfile(const QString &cwd)
 
 #endif
 
-// Builds the wrapper that confines the command to the working directory and
-// the temporary locations. Linux uses bubblewrap (the whole file system is
-// read-only except \a cwd and /tmp); macOS uses sandbox-exec; Windows uses
-// Microsoft MXC (wxc-exec): the command runs in a process container that
-// sees only the working directory and the temporary location (writable),
-// the shell's own tree and the system directory (readable), and has no
-// network access. \a env is the environment the (sandboxed) command gets.
+// Builds the platform sandbox wrapper (bwrap/sandbox-exec/wxc-exec) confining
+// the command to the working directory and temp; \a env is the command's env.
 SandboxSpec sandboxSpec(const QString &cwd,
                         const QProcessEnvironment &env,
                         const BashSpec &shell, // the command line (Windows only)
@@ -329,21 +298,16 @@ QProcessEnvironment shellEnvironment()
         if (const Kit *kit = p->activeKit())
             env = kit->buildEnvironment().toProcessEnvironment();
     }
-    // The captured output is not a terminal, so tools that colorize only
-    // for TTYs would print plain text. Force color output (and a color-
-    // capable TERM) so that the output keeps the colors a real terminal
-    // would show (GNU/BSD tools honor CLICOLOR_FORCE, most JS/Python CLIs
-    // honor FORCE_COLOR).
+    // The captured output is not a TTY, so force color output (CLICOLOR_FORCE,
+    // FORCE_COLOR, TERM) to keep the colors a real terminal would show.
     env.insert(QStringLiteral("CLICOLOR_FORCE"), QStringLiteral("1"));
     env.insert(QStringLiteral("FORCE_COLOR"), QStringLiteral("1"));
     env.insert(QStringLiteral("TERM"), QStringLiteral("xterm-256color"));
     return env;
 }
 
-/*! Locates Qt Creator's process stub, which wraps the shell like the
-    terminal does, so that the inferior can be killed reliably and crashes
-    are reported through the control socket. Returns an empty string when
-    the stub is not available (plain shell fallback is used then). */
+/*! Locates Qt Creator's process stub (reliable kill, crash reporting via the
+    control socket). Empty string when unavailable (plain shell fallback). */
 QString findProcessStub()
 {
     QString exe = QStringLiteral("qtcreator_process_stub");
@@ -375,12 +339,8 @@ QString writeEnvironmentFile(const QProcessEnvironment &env, QObject *parent)
     return file->fileName();
 }
 
-/*! Kills the whole process group of \a process, which leads its own session
-    (see the child process modifier in runCommand()), so that background
-    jobs and pipeline members of the command do not outlive a timeout or an
-    abort. A no-op on Windows: there the sandboxed command runs in an MXC
-    container that is destroyed on exit, while an unsandboxed command's
-    children are not covered (QProcess uses no job object). */
+/*! Kills \a process's whole group (it leads its own session) so background
+    jobs do not outlive a timeout or abort. No-op on Windows (no job object). */
 void killProcessGroup(const QProcess *process)
 {
 #if defined(Q_OS_UNIX)
@@ -472,12 +432,8 @@ TruncatedOutput truncateOutput(const QString &text)
 
 } // namespace
 
-// State shared between the task tree callbacks. All access happens on the
-// main thread, in this order: timeout handler, process done handler,
-// tree done handler. Owns the stub's control server and temp files, which
-// are released when the state is destroyed in the tree done handler.
-// Defined after the anonymous namespace so BashTool (declared in the
-// header) can hold a pointer to it.
+// State shared between the task tree callbacks (all access is main-thread);
+// owns the stub's control server and temp files, released on destruction.
 class BashState : public QObject
 {
 public:
@@ -611,10 +567,8 @@ void BashTool::abort()
         return;
     state->aborted = true;
     if (state->usedStub) {
-        // Kill the inferior (the shell) over the control socket; the stub
-        // exits once the inferior is gone. If the socket is not usable,
-        // fall back to killing the stub itself. If the inferior survives
-        // the kill, the command timeout is the backstop.
+        // Kill the inferior (shell) over the control socket; fall back to
+        // killing the stub itself if the socket is not usable.
         if (state->controlSocket && state->controlSocket->isWritable()) {
             state->controlSocket->write("k", 1);
             state->controlSocket->flush();
@@ -691,11 +645,8 @@ void BashTool::runCommand(const QJsonObject &arguments,
         return;
     }
 
-    // The environment is needed both for the process and to build the
-    // sandbox wrapper (it is passed to the sandboxed child, which starts
-    // with no host environment of its own).
-    // Sandboxed commands do not get the credentials the editor's environment
-    // carries (API keys, tokens, agent sockets).
+    // Environment for the process and the sandbox wrapper (the child starts
+    // with no host environment); sandboxed commands drop editor credentials.
     QProcessEnvironment env = shellEnvironment();
     if (sandboxed) {
         env = withoutSecretVariables(env);
@@ -708,10 +659,8 @@ void BashTool::runCommand(const QJsonObject &arguments,
 #endif
     }
 
-    // Optionally confine the command to a sandbox (bubblewrap on Linux,
-    // sandbox-exec on macOS, Microsoft MXC on Windows). The wrapper becomes
-    // the program to start; the shell and the command are its arguments
-    // (on Windows they are embedded in the sandbox configuration).
+    // Optionally confine the command to a sandbox (bwrap/sandbox-exec/MXC).
+    // The wrapper is the program; the shell and command are its arguments (embedded in the Windows config).
     const SandboxSpec sandbox = sandboxed
             ? sandboxSpec(cwdString, env, spec, command, timeoutMs)
             : SandboxSpec{};
@@ -723,10 +672,8 @@ void BashTool::runCommand(const QJsonObject &arguments,
     auto *state = new BashState;
     m_state = state;
 
-    // Run the command through Qt Creator's process stub when available, so
-    // the shell (the inferior) can be killed over the control socket and
-    // crashes are reported by the stub itself. The control server and the
-    // environment file are owned by the state and released with it.
+    // Run the command through Qt Creator's process stub when available (kill
+    // the inferior over the control socket, report crashes; server/env file owned by the state).
     state->stubPath = findProcessStub();
     if (!state->stubPath.isEmpty()) {
         QString socketName;
@@ -734,11 +681,8 @@ void BashTool::runCommand(const QJsonObject &arguments,
         socketName = QStringLiteral("llama-bash-%1")
                          .arg(QUuid::createUuid().toString(QUuid::WithoutBraces));
 #else
-        // Keep the socket in a private 0700 directory, as some systems do
-        // not check socket file permissions. The full path must fit into
-        // sockaddr_un::sun_path (104 bytes on macOS).
-        // Use QDir::tempPath() rather than Utils::TemporaryDirectory's
-        // master directory, which is only initialised by Qt Creator core.
+        // Keep the socket in a private 0700 dir (some systems do not check
+        // socket permissions) and within sun_path (104 bytes on macOS); use QDir::tempPath().
         const Utils::FilePath templatePath =
             Utils::FilePath::fromString(
                 QDir::tempPath() + QStringLiteral("/llama-bash-s-XXXXXX"));
@@ -790,10 +734,8 @@ void BashTool::runCommand(const QJsonObject &arguments,
         // outlives the state's use of the pointer.
         state->process = &process;
 
-        // The program to start and its arguments: the shell and the command,
-        // optionally wrapped in the sandbox. The stub and the plain QProcess
-        // path must agree on the inferior, or the sandbox would be silently
-        // bypassed.
+        // Program and arguments: the shell and command, optionally wrapped in
+        // the sandbox. Stub and plain QProcess paths must agree on the inferior, or the sandbox is bypassed.
         QString program = spec.program;
         QStringList arguments = {spec.executeFlag, command};
         if (!sandbox.program.isEmpty()) {
@@ -949,10 +891,8 @@ QString BashTool::detailsMarkdown(const QJsonObject &arguments, const QString &r
 {
     Q_UNUSED(ok);
     const QString command = arguments.value("command").toString();
-    // The command and its output go into a single code block with a "$ "
-    // prompt in front of the command, so the expanded details read like a
-    // terminal transcript.  Failures are visible in the output itself and
-    // via the X icon in the summary, so no separate error header.
+    // The command and its output go into one code block with a "$ " prompt
+    // (terminal look); failures show in the output and X icon, so no error header.
     QString block = QStringLiteral("$ ") + command;
     if (!block.endsWith(QLatin1Char('\n')))
         block += QLatin1Char('\n');
@@ -973,10 +913,8 @@ QString BashTool::summaryPreview(const QJsonObject &arguments, const QString &re
     if (result.isEmpty())
         return {};
 
-    // Show the *tail* of the output: the last lines usually carry the
-    // outcome of a command (summary lines, errors, final status).  The ...
-    // marker line is on top of the maxLines content lines, like the fence
-    // lines are for the other tools.
+    // Show the *tail* of the output: the last lines usually carry the outcome
+    // (summary lines, errors, final status); the ... line sits on top of the maxLines content lines.
     const int maxLines = toolPreviewLineCount();
     const QStringList lines = result.split(QLatin1Char('\n'));
     QString tail = result;

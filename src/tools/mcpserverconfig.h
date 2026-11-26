@@ -27,11 +27,8 @@ struct McpServerConfig
             && (url.scheme() == QLatin1String("http") || url.scheme() == QLatin1String("https"));
     }
 
-    /*! Parses the stored JSON. Empty or malformed input yields an empty
-        list; individual entries that are not valid (empty name, non-http(s)
-        URL) are skipped, as are entries whose name duplicates an earlier
-        one (the first entry wins - the settings JSON is hand-editable and
-        duplicate names would collapse into a single bridge client). */
+    /*! Parses the stored JSON; empty or malformed input yields an empty
+        list, and invalid or duplicate-name entries are skipped (first wins). */
     static QVector<McpServerConfig> fromJson(const QString &json)
     {
         QVector<McpServerConfig> servers;

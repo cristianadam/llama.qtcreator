@@ -144,10 +144,8 @@ void applySgrSequence(const QString &params, SgrState &state, const QColor *pale
                 k += 5;
                 continue;
             }
-            // Malformed color introducer (e.g. a truncated 38;2;r;g; that
-            // already carries its 'm' terminator): the remaining parameters
-            // are unreliable, so stop processing this sequence rather than
-            // misreading them as plain SGR codes.
+            // Malformed color introducer (truncated 38;2;r;g;...): the rest is
+            // unreliable, so stop rather than misreading it as SGR codes.
             break;
         }
         applySgrCode(code, state, palette);

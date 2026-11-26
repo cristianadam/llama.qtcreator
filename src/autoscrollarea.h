@@ -6,12 +6,8 @@ class QScrollBar;
 
 namespace LlamaCpp {
 
-// A QScrollArea that keeps the viewport pinned to the bottom while the
-// scrolled content keeps growing (e.g. a chat stream or tool output).
-//
-// As soon as the user scrolls up (i.e. is no longer at the bottom) the
-// automatic following stops. Calling followToBottom() re-enables it and
-// jumps to the bottom immediately.
+// A QScrollArea that pins the viewport to the bottom while content grows (a
+// chat stream or tool output); following stops when the user scrolls up.
 class AutoScrollArea : public QScrollArea
 {
     Q_OBJECT

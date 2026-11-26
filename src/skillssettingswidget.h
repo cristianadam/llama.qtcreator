@@ -18,10 +18,8 @@
 
 namespace LlamaCpp {
 
-//! Highlights the Markdown source shown on the Skills settings page, using
-//! the editor's "Markdown" syntax definition and the global editor color
-//! scheme (the same engine the rendered chat Markdown uses for its code
-//! blocks).
+//! Highlights the Markdown source on the Skills settings page, using the
+//! editor's "Markdown" syntax definition and the global color scheme.
 class SkillsMarkdownHighlighter : public QSyntaxHighlighter
 {
     Q_OBJECT
@@ -36,13 +34,8 @@ private:
     QTextCharFormat m_defaultFormat;
 };
 
-//! The "Skills" settings page, laid out like the CMake tools page: a tree
-//! whose top-level rows are the skill directories and whose children are
-//! the discovered skills (a check-box, the name and a one-line description
-//! each), with Add/Remove buttons grouped to the right of the tree that
-//! manage the directories. Selecting a skill expands its details below.
-//! Unchecked skills are not advertised to the model in the chat system
-//! message.
+//! The "Skills" settings page: a tree of skill directories and their discovered skills,
+//! with Add/Remove buttons for the directories; unchecked skills are not advertised to the model.
 class SkillsSettingsWidget : public Core::IOptionsPageWidget
 {
     Q_OBJECT
@@ -60,10 +53,8 @@ private:
     void showSkillDetails(const QModelIndex &current, const QModelIndex & /*previous*/);
     bool isDirectoryRow(const QModelIndex &index) const;
 
-    // Filter model, mirroring the one used by the tools settings page: a
-    // skill row matches when its name, its full description or the name of
-    // its group (the directory) matches; a group row matches when its own
-    // path matches or when at least one of its children matches.
+    // Filter model: a skill row matches on its name, description or group
+    // (directory) name; a group row matches when its own path matches or any child matches.
     class SkillsFilterModel : public QSortFilterProxyModel
     {
     public:

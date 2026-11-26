@@ -42,10 +42,8 @@ private:
     QTextCharFormat m_defaultFormat;
 };
 
-//! Dialog to add / edit a configured MCP server: a display name, the
-//! streamable-HTTP endpoint URL and the request headers (one
-//! "Name: value" per line, e.g. an Authorization header for a
-//! token-protected server). OK is disabled until the entry is valid.
+//! Dialog to add / edit a configured MCP server: name, streamable-HTTP URL and
+//! request headers (one "Name: value" per line). OK is disabled until valid.
 class McpServerDialog : public QDialog
 {
     Q_OBJECT
@@ -80,10 +78,8 @@ private:
     void showToolDefinition(const QModelIndex &current, const QModelIndex & /*previous*/);
     void syncGroupStates();
 
-    // MCP server management: every group row of the tools tree except
-    // "Internal" is an MCP server; Add / Edit / Remove (like the skill
-    // directory buttons on the Skills page) act on the selected one. The
-    // builtin "Qt Creator" server cannot be edited or removed.
+    // MCP server management: every group row except "Internal" is an MCP server;
+    // the buttons act on the selected one. The builtin server cannot be edited or removed.
     void addServer();
     void editServer();
     void removeServer();
@@ -93,10 +89,8 @@ private:
     // action guard (the buttons are only enabled in that case).
     static QString configurableServerOf(const QAbstractItemModel *model, const QModelIndex &index);
 
-    // Filter model, mirroring the one used by the MIME types settings page.
-    // A tool row matches when its name, its full description or the name of its
-    // group matches; a group row matches when its own name matches or when at
-    // least one of its children matches.
+    // Filter model: a tool row matches on its name, description or group name;
+    // a group row matches when its own name matches or any child matches.
     class ToolsFilterModel : public QSortFilterProxyModel
     {
     public:
@@ -117,10 +111,8 @@ private:
     // chooser is the ripgrepPath aspect of the settings).
     QLabel *m_ripgrepStatus = nullptr;
     QPushButton *m_ripgrepDownloadButton = nullptr;
-    // bash group (Windows only, below the ripgrep group): the same shape
-    // (status line, path chooser, download and reset buttons) for the bash
-    // the bash tool runs; the path chooser is the bashPath aspect of the
-    // settings.
+    // bash group (Windows only, below the ripgrep group): same shape for the bash
+    // the bash tool runs; the path chooser is the bashPath aspect of the settings.
     QLabel *m_niubashStatus = nullptr;
     QPushButton *m_niubashDownloadButton = nullptr;
     QCheckBox *m_loadInstructionsCheck = nullptr;
@@ -138,11 +130,9 @@ private:
     QPushButton *m_removeServerButton = nullptr;
     bool m_synchronizing = false; // re-entrancy guard for check-box propagation
 
-    // Top-level group row ("Internal" or an MCP server). Checkable:
-    // toggling it checks / unchecks all of its children. A group whose
-    // server name is non-empty is an MCP server group; configurable ones
-    // (all except the builtin "Qt Creator" server) can be edited / removed
-    // via the buttons next to the tree.
+    // Top-level group row ("Internal" or an MCP server); checkable, toggling it
+    // checks / unchecks all children. Configurable groups (all but the builtin
+    // server) can be edited / removed via the buttons next to the tree.
     class GroupItem : public Utils::TreeItem
     {
     public:

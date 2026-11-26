@@ -1,12 +1,5 @@
-// Plugin self-test for the mermaid render engine, run inside Qt Creator
-// itself:
-//
-//   Qt Creator -pluginpath <this build dir> -test llamacpp[,MermaidEngineTest]
-//
-// Exercises the real usage path: the engine's worker thread, the bundled
-// QuickJS runtime, the DOM shim with real Qt font metrics, and the SVG
-// sanitizer. The standalone unit tests cover the markdown integration;
-// this one covers the engine in a live IDE process.
+// Plugin self-test for the mermaid render engine, run inside Qt Creator: Qt Creator -pluginpath <build dir>
+// -test llamacpp[,MermaidEngineTest]. It exercises the engine in a live IDE process (worker thread, QuickJS, DOM shim).
 
 #ifdef WITH_TESTS
 
@@ -143,10 +136,8 @@ void MermaidEngineTest::testRenderedSvgHasCompleteViewBox()
     const QByteArray svg
         = MermaidEngine::instance()->render(diamondSource(), "default");
     QVERIFY2(!svg.isEmpty(), "the diamond class diagram must render to SVG");
-    // Mermaid emits the root as width="100%" with no height attribute, for
-    // which QSvgRenderer::defaultSize() is unreliable (it can report 0x0 or
-    // Wx0 depending on the process). The viewBox is the stable source of
-    // truth for the drawing's aspect ratio, so it must be complete.
+    // Mermaid emits the root as width="100%" with no height, so QSvgRenderer::defaultSize() is unreliable
+    // (0x0 or Wx0); the viewBox is the stable source of truth for the aspect ratio, so it must be complete.
     const QRegularExpression re(QStringLiteral("viewBox=\"(-?[\\d.]+) (-?[\\d.]+) ([\\d.]+) ([\\d.]+)\""));
     const QRegularExpressionMatch m = re.match(QString::fromUtf8(svg));
     QVERIFY2(m.hasMatch(), "the SVG root must carry a viewBox");
@@ -162,13 +153,9 @@ void MermaidEngineTest::testViewBoxTightAroundContent()
     const QString text = QString::fromUtf8(svg);
     QVERIFY2(!svg.isEmpty(), "the diamond class diagram must render to SVG");
 
-    // The chat canvas is sized from the viewBox and the diagram is centered
-    // in it. Mermaid's own viewBox is its *layout*'s bounding box (node
-    // groups are drawn around their centers and dagre reserves column and
-    // label space), so without the engine tightening it the canvas comes
-    // out several times the size of the drawing and the diagram floats
-    // off-center in the chat. Assert the viewBox is close to the drawn
-    // content (the class boxes, which bound the edges and labels here).
+    // The chat canvas is sized from the viewBox and the diagram is centered in it; mermaid's own viewBox is its
+    // layout's bounding box (far larger than the drawing), so the engine tightens it; assert the viewBox is close
+    // to the drawn content (the class boxes bound the edges and labels here).
     const QRegularExpression vbRe(QStringLiteral(
         "viewBox=\"([-0-9.e]+) ([-0-9.e]+) ([0-9.e]+) ([0-9.e]+)\""));
     const QRegularExpressionMatch vb = vbRe.match(text);
@@ -237,10 +224,9 @@ void MermaidEngineTest::testViewBoxTightAroundContent()
             contentRight = qMax(contentRight, x2);
         }
     }
-    // The edges and the edge labels of the diamond stay inside the range of
-    // the node boxes, so the boxes bound the drawn content. The viewBox
-    // must fit that range tightly (the engine adds a small fixed padding);
-    // a layout-sized viewBox is far larger.
+    // The diamond's edges and edge labels stay inside the node boxes, so the boxes bound the drawn content;
+    // the viewBox must fit that range tightly (the engine adds a small fixed padding); a layout-sized
+    // viewBox is far larger.
     const double contentW = contentRight - contentLeft;
     const double contentH = contentBottom - contentTop;
     QVERIFY2(qAbs(vbW - contentW) <= 40.0,
@@ -259,23 +245,11 @@ void MermaidEngineTest::testClassLabelsStayInsideBoxes()
     const QString text = QString::fromUtf8(svg);
     QVERIFY2(!svg.isEmpty(), "the diamond class diagram must render to SVG");
 
-    // For every class node, the title/member/method rows (placed via group
-    // translate()) must sit inside the box's own y range. A box sized from
-    // a stale or truncated getBBox() leaves the rows outside, i.e. the
-    // classic "labels floating beside their box" regression.
-    // NOTE: the patterns in this file are plain (escaped) string literals,
-    // not C++11 raw strings: Qt 6.11's moc mis-tokenizes a file containing
-    // several R"(...)" raw strings with embedded quotes and bails out with
-    // a bogus "missing ')' in macro usage" (see testClassDividers... below,
-    // which used to trigger it at build time).
-    // NOTE: the patterns in this file are plain (escaped) string literals,
-    // not C++11 raw strings: Qt 6.11's moc mis-tokenizes a file containing
-    // several R"(...)" raw strings with embedded quotes and bails out with
-    // a bogus "missing ')' in macro usage". Likewise the literal parens
-    // are matched as [(] / [)] rather than \( / \): Qt 6.11's QRegularExpression
-    // (PCRE2 JIT) intermittently fails to match long literal prefixes
-    // followed by an escaped paren, reporting 0 hits for patterns that
-    // PCRE agrees on.
+    // For every class node, the title/member/method rows (placed via group translate()) must sit inside the
+    // box's own y range; a stale or truncated getBBox() leaves them outside (the "labels floating beside box" regression).
+    // NOTE: patterns are plain escaped string literals, not C++11 raw strings (Qt 6.11's moc mis-tokenizes several
+    // R"(...)" with embedded quotes); the literal parens are matched as [(] / [)] rather than \( / \) (Qt 6.11's
+    // QRegularExpression PCRE2 JIT intermittently fails a long literal prefix followed by an escaped paren).
     const QRegularExpression nodeRe(QStringLiteral("<g class=\"node[^\"]*\" id=\"[^\"]*classId-[^\"]*\"[^>]*transform=\"translate[(]"));
     // The box's fill path is the first stroke-less path in the node group.
     const QRegularExpression boxPathRe(QStringLiteral("<path d=\"M\\s*-?[\\d.]+\\s+(-?[\\d.]+)\\s+L[\\d. -]+L[\\d. -]+L[\\d. -]+\" stroke=\"none\""));
@@ -335,10 +309,9 @@ void MermaidEngineTest::testClassDividersStayInsideBoxes()
     const QString text = QString::fromUtf8(svg);
     QVERIFY2(!svg.isEmpty(), "the diamond class diagram must render to SVG");
 
-    // mermaid's neo renderer draws the section dividers of a class with no
-    // member rows using the box's *height* as width, so the lines stick out
-    // of the box on both sides (mermaid's own degenerate no-members math);
-    // the engine clamps them to the box x range (clampDividersToBoxes).
+    // mermaid's neo renderer draws the dividers of a class with no member rows using the box's height as
+    // width, so the lines stick out on both sides (mermaid's degenerate no-members math); the engine
+    // clamps them to the box x range (clampDividersToBoxes).
     const QRegularExpression nodeRe(QStringLiteral("<g class=\"node[^\"]*\" id=\"[^\"]*classId-[^\"]*\"[^>]*>"));
     const QRegularExpression pathRe(QStringLiteral("<path\\b[^>]*\\bd=\"([^\"]*)\"[^>]*>"));
     const QRegularExpression dividerRe(QStringLiteral("<g class=\"divider[^\"]*\"[^>]*>\\s*<path\\b[^>]*\\bd=\"([^\"]*)\"[^>]*>"));
@@ -424,12 +397,9 @@ void MermaidEngineTest::testEdgeLabelTextSitsOnBackground()
     const QString text = QString::fromUtf8(svg);
     QVERIFY2(!svg.isEmpty(), "the diamond class diagram must render to SVG");
 
-    // Qt SVG ignores tspan x/y and honors the <text> text-anchor: the label
-    // text therefore renders centered on its own x attribute (0 when
-    // absent), while mermaid places the background rect from the text's
-    // getBBox(). If the shim's bbox disagrees with the anchor (it used to
-    // report a left-anchored box for middle-anchored text), the text ends
-    // up a half-label away from its background rect in the chat.
+    // Qt SVG ignores tspan x/y and honors the <text> text-anchor, so the label text centers on its own x
+    // attribute (0 when absent); mermaid places the background rect from the text's getBBox(). If the shim's
+    // getBBox disagrees with the anchor, the text is offset from its background rect.
     const QRegularExpression labelRe(QStringLiteral("<g class=\"label\" data-id=\"id_[^\"]*\"[^>]*>\\s*<g>\\s*<rect class=\"background\"[^>]*\\bx=\"(-?[\\d.e]+)\"[^>]*\\bwidth=\"([\\d.e]+)\"[^>]*/>\\s*<text\\b([^>]*)>"));
     int labels = 0;
     for (auto it = labelRe.globalMatch(text); it.hasNext();) {
@@ -457,11 +427,9 @@ void MermaidEngineTest::testArrowMarkersHaveNoCenteringViewBox()
     const QString text = QString::fromUtf8(svg);
     QVERIFY2(!svg.isEmpty(), "the diamond class diagram must render to SVG");
 
-    // Qt 6.11's QSvgRenderer misplaces <marker>s that carry a viewBox
-    // (the content is dropped at the viewBox center and refX/refY are
-    // lost), shifting the arrowheads off their edges. The DOM shim skips
-    // storing the pure-vertical-centering viewBoxes mermaid adds to its
-    // "-margin" arrowhead markers; assert they are gone from the output.
+    // Qt 6.11's QSvgRenderer misplaces <marker>s that carry a viewBox (content dropped at the viewBox center,
+    // refX/refY lost), shifting the arrowheads off their edges. The DOM shim skips the pure-vertical-centering
+    // viewBoxes mermaid adds to its "-margin" arrowhead markers; assert they are gone from the output.
     const QRegularExpression markerRe(QStringLiteral("<marker\\b[^>]*\\bid=\"[^\"]*-extension(Start|End)-margin\"[^>]*>"));
     int markers = 0;
     for (auto it = markerRe.globalMatch(text); it.hasNext();) {
@@ -480,12 +448,9 @@ void MermaidEngineTest::testRasterizedSvgBackgroundIsTransparent()
         = MermaidEngine::instance()->render(diamondSource(), "default");
     QVERIFY2(!svg.isEmpty(), "the diamond class diagram must render to SVG");
 
-    // Rasterize exactly like MarkdownLabel::renderSvgResource does: a
-    // transparent ARGB image at device resolution, sized from the viewBox
-    // (the SVG root carries no usable width/height). The diagram does not
-    // fill its canvas, so the background must come out fully transparent.
-    // Colored low-alpha "noise" here is what the user sees as an
-    // uninitialized-memory background in the chat.
+    // Rasterize exactly like MarkdownLabel::renderSvgResource does: a transparent ARGB image at device
+    // resolution, sized from the viewBox (the SVG root carries no usable width/height). The diagram does not
+    // fill its canvas, so the background must be transparent; colored "noise" here is uninitialized memory.
     QSvgRenderer renderer(svg);
     QVERIFY2(renderer.isValid(), "the engine SVG must be a valid SVG document");
     const QRectF vb = renderer.viewBoxF();
@@ -496,11 +461,9 @@ void MermaidEngineTest::testRasterizedSvgBackgroundIsTransparent()
     const double scale = targetWidth / vb.width();
     const double w = targetWidth;
     const double h = vb.height() * scale;
-    // Dirty the heap first: the mermaid engine (or QuickJS in a full IDE
-    // session) has allocated and freed a lot of memory, so a fresh QImage
-    // buffer is usually reused dirty pages. Without an explicit
-    // fill(Qt::transparent) in renderSvgResource, that garbage is exactly
-    // what the user saw as a noisy background behind the diagram.
+    // Dirty the heap first: the mermaid engine (or QuickJS in a full IDE session) has allocated and freed a
+    // lot of memory, so a fresh QImage buffer usually reuses dirty pages. Without an explicit
+    // fill(Qt::transparent) in renderSvgResource, that garbage is the noisy background the user saw.
     {
         const int dirtyBytes = 1 << 20;
         void *dirty = malloc(dirtyBytes);

@@ -23,22 +23,9 @@ public:
              std::function<void(const QString &output, bool ok)> done) const override;
 };
 
-//! Applies a list of exact text replacements to \a content.
-//!
-//! Every replacement's old text is matched against the *original* content
-//! (not incrementally); matched regions must not overlap.  Matching is
-//! exact first (including whitespace); when that fails and the old text is
-//! line-aligned, a fuzzy line-based match is used that tolerates trailing
-//! whitespace and unicode punctuation differences (smart quotes, dashes,
-//! non-breaking spaces).  When \a replaceAll is false the old text must
-//! occur exactly once, otherwise all occurrences are replaced.
-//!
-//! The BOM and the dominant line ending (LF / CRLF) of \a content are
-//! preserved; unchanged parts of the file keep their original bytes.
-//!
-//! On success the new content is written to \a newContentOut, the number of
-//! replacements to \a replacementsOut (when non-null), and an empty string
-//! is returned.  On failure a human-readable error message is returned.
+//! Applies text replacements to \a content, writing the result to \a newContentOut.
+//! Old text is matched against the original content (not incrementally), exact first
+//! then fuzzy line-based (trailing whitespace, unicode); unique match unless \a replaceAll.
 QString applyTextEdits(const QString &content,
                        const QVector<QPair<QString, QString>> &edits,
                        bool replaceAll,

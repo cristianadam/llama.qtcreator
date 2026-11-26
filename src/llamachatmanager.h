@@ -23,11 +23,7 @@ namespace LlamaCpp {
 class Storage;
 class Tool;
 
-//! Sanitizes a conversation name (usually model-generated) for use as a
-//! document name: newlines, tabs and other control characters become plain
-//! spaces, runs of whitespace are squeezed and the length is capped, so the
-//! name always stays on a single line in the editor tab and the document
-//! list.
+//! Sanitizes a model-generated conversation name for use as a document name.
 QString sanitizeConversationName(const QString &name);
 
 struct ToolCall
@@ -37,10 +33,7 @@ struct ToolCall
     QString id;        // tool-call identifier
 };
 
-//! Tool calls aggregated while an assistant stream is in flight (per
-//! conversation).  Slots are never removed mid-stream - removing one would
-//! shift the indices the server keeps sending; the \a done set marks slots
-//! whose arguments already parsed and were committed to the pending message.
+//! Tool calls aggregated during a stream; slots are never removed mid-stream (index shift).
 struct StreamingToolCalls
 {
     QVector<ToolCall> calls;
@@ -61,48 +54,25 @@ public:
     //! Start timestamp of the in-flight turn of \a convId, 0 when idle.
     qint64 pendingTurnStart(const QString &convId) const;
     ViewingChat getViewingChat(const QString &convId) const;
-    //! Renders a single message as Markdown for the conversation export
-    //! ("Save as Markdown" in the conversations view and the editor's save
-    //! path).  Tool messages render their tool call and result as a
-    //! collapsible <details> block.  Returns an empty string for messages
-    //! that have nothing to show (e.g. a tool-call-only assistant wrapper,
-    //! whose tool call is exported with the tool message instead).
+//! Renders a message as Markdown for export; tool messages use a collapsible <details> block.
     static QString messageToMarkdown(const Message &msg);
 
-    //! Merges a batch of tool-call deltas (as streamed by llama-server) into
-    //! \a state.  llama-server restarts the per-batch index at 0 after an
-    //! interleaved text chunk, so a new batch is re-based onto the calls
-    //! collected so far (\c finalizeToolCallBatch() marks the boundary, same
-    //! scheme as the llama.cpp web UI); a delta without a usable index is
-    //! appended at the end.  Calls whose arguments already form valid JSON
-    //! are appended to \a committed (in call order) as single-entry
-    //! "tool_calls" extras; a missing id gets the synthetic "tool_<index>"
-    //! fallback so the tool result can always reference its call.
+//! Merges streamed tool-call deltas into state, re-basing the index after interleaved text; valid-JSON calls go to committed.
     static void mergeToolCallDeltas(StreamingToolCalls &state,
                                     const QJsonArray &deltas,
                                     QList<QVariantMap> *committed);
     //! Ends the open tool-call batch: the next batch's indices restart at 0.
     static void finalizeToolCallBatch(StreamingToolCalls &state);
 
-    //! The tool results of one assistant batch in emission order: arranged
-    //! according to \a callOrder (the assistant's tool_calls order); results
-    //! whose call id is not in \a callOrder (should not happen) are appended
-    //! in \a results' iteration order, so no tool result is ever lost.
+//! Tool results of one batch in the assistant's tool_calls order; unknown ids are appended so none is lost.
     static QList<const Message *> orderedToolResults(
             const QHash<QString, const Message *> &results,
             const QStringList &callOrder);
 
-    //! Persists a rendered diagram SVG (mermaid diagram, math) with the
-    //! message that displayed it, in the message's extra field (a
-    //! "diagram" entry).  A still-pending message (not committed to the
-    //! database yet) gets the entry in memory, so it is stored with the
-    //! commit; a committed message's stored extra is updated in place.
+//! Persists a diagram SVG in the message's extra field; pending messages in memory, committed ones in place.
     void saveDiagramSvg(const LlamaCpp::Message &msg, const QVariantMap &entry);
 
-    //! The branch ending at \a leafNodeId, with every parallel tool batch
-    //! expanded to all of its tool messages (the leaf path keeps only the
-    //! one the branch continues from), in the assistant's tool_calls
-    //! order.
+//! Messages of the branch ending at \a leafNodeId, with parallel tool batches fully expanded.
     static QVector<Message> displayMessagesForLeaf(const QVector<Message> &messages,
                                                    qint64 leafNodeId,
                                                    bool includeRoot);
@@ -138,11 +108,7 @@ public:
     //! thinking/reasoning control (same heuristics as the llama.cpp web UI).
     bool serverSupportsThinking() const;
 
-    //! The thinking levels a model's menu offers (the web UI's menu):
-    //! "default" and "off", plus the levels its chat template honours
-    //! (chat_template_caps.reasoning_effort_levels, filtered to the known
-    //! ones) or, when it honours none but supports thinking, the
-    //! token-budget levels low/medium/high/max.
+//! Thinking levels the model's menu offers: "default", "off", and template-honoured or token-budget levels.
     static QStringList thinkingMenuLevels(const QStringList &templateLevels,
                                           bool supportsThinking);
 
@@ -151,11 +117,7 @@ public:
     static QString resolveThinkingLevel(const QStringList &menuLevels,
                                         const QString &storedLevel);
 
-    //! The thinking-level parameters of a chat request (the web UI's
-    //! payload): the template's thinking kwarg in chat_template_kwargs, the
-    //! OAI "reasoning_effort" field for a level the template honours, or a
-    //! "thinking_budget_tokens" budget for the remaining levels.  "default"
-    //! omits everything so the server/model default applies.
+//! Adds thinking-level payload params (kwarg, reasoning_effort, or budget); "default" omits all.
     static void addThinkingPayloadParams(QJsonObject &payload,
                                          const LlamaCppServerProps &props,
                                          const QString &storedLevel);
@@ -182,17 +144,10 @@ public:
     //! host:port as the chat endpoint (settings().chatEndpoint), i.e. the
     //! FIM model is a model of the server this manager talks to.
     static bool fimEndpointIsChatServer();
-    //! Switches the active model; in router mode this also asks the server
-    //! to load the model when it is not loaded yet. An empty \a id resets
-    //! the selection to "no model" and unloads the previous one (the Models
-    //! menu's toggle-off and the combo's "No model" entry) - unless that
-    //! model is still in use as the FIM or utility model.
+//! Switches the active model; empty id resets to "no model" unless still in use as FIM/utility.
     void selectModel(const QString &id);
 
-    //! True when the "Human Editor" pseudo-model is selected: the
-    //! "assistant" side of the conversation is a human typing Markdown in
-    //! a text editor split next to the chat, not a llama.cpp model (no
-    //! server request is made).
+//! True when the "Human Editor" pseudo-model is selected (a human types the reply, no server request).
     bool isHumanEditor() const;
 
     //! Commits the pending "Human Editor" assistant message with \a content
@@ -211,11 +166,7 @@ public:
     // next to the chat.  Saving the document commits its content as a chat
     // message, closing it without saving aborts a pending reply.
 
-    //! Registers \a document (shown in \a editor) as a "Human Editor"
-    //! session.  \a msgId > 0: in-place edit of that stored message;
-    //! otherwise a new pending reply for \a convId.  \a filePath is the
-    //! throw-away temp file backing the document, removed when the editor
-    //! closes.
+//! Registers a "Human Editor" session; \a msgId > 0 edits a stored message, otherwise a new pending reply.
     void registerHumanEditorSession(Core::IDocument *document,
                                     Core::IEditor *editor,
                                     const QString &convId,
@@ -240,10 +191,7 @@ public:
     //! active one, so the UI keeps showing the parent conversation.
     Conversation createTaskConversation(const QString &name);
 
-    //! Sets the system prompt and the whitelist of tools that may be used in
-    //! a task conversation.  When the whitelist is empty every enabled tool
-    //! is available.  "task" itself is never advertised in a sub-conversation
-    //! (no sub-agent recursion).
+//! Sets the system prompt and tool whitelist for a task conversation; "task" is never advertised (no recursion).
     void configureTaskConversation(const QString &convId,
                                    const QString &systemPrompt,
                                    const QStringList &allowedTools);
@@ -252,11 +200,7 @@ public:
     void renameConversation(const QString &convId, const QString &name);
     bool conversationExists(const QString &convId);
 
-    //! True when \a convId is a task (sub-agent) conversation that is still
-    //! working (streaming a reply or running a tool).  Such a conversation
-    //! keeps running in the background when its editor is closed: the
-    //! sub-agent finishes on its own and reports back to the parent
-    //! conversation.
+//! True when a task conversation is still working; it keeps running in the background after its editor closes.
     bool isTaskConversationRunning(const QString &convId) const;
     void deleteMessageBranch(const QString &convId, qint64 msgId);
     QPair<int,int> getBranchStats(const QString &convId, qint64 msgId) const;
@@ -271,25 +215,8 @@ public:
                            qint64 leafNodeId,
                            std::function<void(const QStringList &)> onSuccess);
 
-    //! Continues the conversation in a new one: the handoff prompt (task,
-    //! key decisions, work done, current state, next steps) is appended as
-    //! a regular user message, the streamed reply (the handoff document)
-    //! stays in this conversation, and a new conversation whose first
-    //! message is that document is created and opened in an editor once the
-    //! reply completes (createHandoffContinuation()).  The exchange is kept
-    //! in the original conversation in every case; when the reply does not
-    //! produce a usable document (stopped, failed or empty) no continuation
-    //! is created and the threshold trigger fires again at the next quiet
-    //! point.  Running the document as a normal turn reuses the warm prompt
-    //! cache of the previous turn instead of a fresh full-history request.
-    //! Called from the auto-handoff threshold trigger, which is checked for
-    //! every assistant turn - a tool loop is handed off once the current
-    //! tool batch has reported back (m_handoffPending); the "recently
-    //! handed off" guard skips conversations handed off less than six
-    //! messages ago.
-    //! Returns true when the handoff prompt was appended and the document
-    //! generation started; the caller of a deferred (tool-batch) handoff
-    //! falls back to the regular next turn when it is false.
+//! Appends the handoff prompt and streams the document; on success creates a new conversation from it.
+//! Returns true when generation started.
     bool handoffConversation(const QString &convId, qint64 leafNodeId);
 
     void cancelTitleSummary(const QString &convId);
@@ -307,10 +234,7 @@ signals:
     //! The number of queued (steering) user messages of \a convId changed.
     void steeringQueueChanged(const QString &convId, int count);
 
-    //! The "Human Editor" endpoint is ready for a reply: a pending
-    //! assistant message exists for \a convId and the UI should open the
-    //! split text editor (commit/abort it with
-    //! commitHumanEditorMessage()/abortHumanEditorMessage()).
+//! A pending "Human Editor" assistant message exists; the UI should open the split editor.
     void humanEditorReplyReady(const QString &convId);
 
     //! The pending "Human Editor" assistant message was discarded.
@@ -324,10 +248,7 @@ signals:
     void conversationRenamed(const QString &convId);
     void conversationDeleted(const QString &convId);
 
-    //! Emitted when a task conversation has reached its end: the final
-    //! assistant message was committed and no tool call keeps the loop
-    //! alive.  @p ok is false when the stream was aborted or produced no
-    //! content at all.
+//! A task conversation finished; \a ok is false when the stream was aborted or produced no content.
     void taskConversationFinished(const QString &convId, const QString &content, bool ok);
 
     void serverPropsUpdated();
@@ -342,10 +263,7 @@ private:
     void initServerProps();
     void updateModelPolling();
 
-    //! Router mode: fetches the selected model's details from
-    //! /props?model=<id> (proxied to its child server; the server-level
-    //! /props is a dummy there) while the model is loaded; otherwise the
-    //! cached details are dropped.
+//! Router mode: fetches the selected model's props from /props?model=<id>; drops the cache when unloaded.
     void refreshModelProps();
 
     //! Asks the server to load the model (POST /models/load) when it is not
@@ -361,30 +279,16 @@ private:
     //! the chat selection must not unload it.
     bool isConfiguredModel(const QString &id) const;
 
-    //! Loads the configured models the server does not have loaded yet: the
-    //! utility model and the FIM model (the chat selection is loaded by
-    //! selectModel() itself). requestModelLoad() is a no-op for a model
-    //! that is not in the list (e.g. the FIM model of a different server)
-    //! or already loaded/loading.
+//! Loads the utility and FIM models the server lacks; no-op for already-loaded or foreign-server models.
     void ensureConfiguredModelsLoaded();
 
-    //! The router-mode server's model status feed (GET /models/sse, the same
-    //! feed the llama.cpp web UI reads): its events keep m_models live, and a
-    //! broken stream that reconnects is how a server (re)start is detected
-    //! (the model list and props are re-fetched once the new connection is
-    //! up, since the server sends no keep-alive and its startup
-    //! models_reload broadcast is sent before we are back).
+//! Router-mode SSE feed (GET /models/sse): keeps m_models live; a reconnect detects a server (re)start.
     void openModelSseFeed();
     void closeModelSseFeed();
     void handleModelSseData(const QByteArray &chunk);
     void applyModelSseEvent(const QJsonObject &envelope);
 
-    //! Lightweight identity probe (role, model, build, context) for servers
-    //! without the /models/sse feed (single-model mode, older versions):
-    //! they give no signal that they (re)started with a different model, so
-    //! the probe runs periodically and refreshes the props and model list
-    //! when its answer changed (the web UI needs no such probe: a browser
-    //! page reloads).
+//! Periodic identity probe for servers without the SSE feed; refreshes props when the model changed.
     void checkServerIdentity();
 
     QJsonArray normalizeMsgsForAPI(const QVector<Message> &msgs, bool includeTools = true);
@@ -399,11 +303,7 @@ private:
     //! the waiting "task" tool when \a pm belongs to a task conversation.
     void failTurn(Message pm, const QString &error);
 
-    //! Creates the continuation of a handed-off conversation: a new
-    //! conversation ("Continuation of <name>") whose first message is the
-    //! handoff document (code fences stripped), seeded with an immediate
-    //! reply and opened in an editor.  \a handoffLeaf is the id of the
-    //! document message in \a convId (the "recently handed off" guard).
+//! Creates the "Continuation of <name>" conversation from the handoff document and opens it in an editor.
     void createHandoffContinuation(const QString &convId,
                                    qint64 handoffLeaf,
                                    const QString &document);
@@ -412,14 +312,7 @@ private:
                          const std::function<void(QJsonObject &payload)> &payloadBuilder,
                          std::function<void(qint64)> onChunk);
 
-    // Fills the payload for auxiliary requests (conversation title, follow-up
-    // suggestions, the handoff document). Unlike addCommonPayloadParams() it
-    // does NOT apply the user's sampling settings and max_tokens: the token
-    // budget is capped at @p maxTokens and thinking is turned off, so these
-    // housekeeping calls stay short and do not starve real chat generations
-    // on the server.  @p useChatModel forces the chat model (instead of the
-    // optional utility model): the handoff turn needs the conversation's
-    // warm prompt cache.
+// Fills payload for auxiliary requests (title, follow-up, handoff): capped budget, thinking off, no user sampling.
     void addAuxiliaryPayloadParams(QJsonObject &payload, int maxTokens,
                                    bool useChatModel = false) const;
 
@@ -504,10 +397,7 @@ private:
     //! conversation ends there instead of the model getting another turn.
     QSet<QString> m_stopRequested;
 
-    //! User messages typed while a reply was being generated (mid-run
-    //! steering, like the steering/follow-up queues of pi and opencode).
-    //! They are persisted and handed to the model at the next loop point:
-    //! after the current tool batch, or when the reply would end.
+//! User messages typed mid-run; persisted and handed to the model at the next loop point.
     struct SteeringMessage
     {
         QString content;
@@ -515,12 +405,7 @@ private:
     };
     QHash<QString, QList<SteeringMessage>> m_steeringQueue;
 
-    //! Conversations whose handoff document is currently being generated
-    //! (the handoff prompt message was appended, the reply is streaming).
-    //! The auxiliary payload parameters apply (capped budget, thinking
-    //! off, chat model for the warm prompt cache), and the finished
-    //! handler hands the reply over to a new conversation - or drops the
-    //! handoff exchange again when no usable document was written.
+//! Conversations whose handoff document is streaming; the finished handler creates the continuation or drops the exchange.
     struct HandoffTurn {
         //! The handoff prompt message appended to the conversation (the
         //! root of the branch that is dropped when the handoff fails).
@@ -531,18 +416,10 @@ private:
     };
     QHash<QString, HandoffTurn> m_handoffTurns;
 
-    //! The id of the last handoff document message per conversation.  The
-    //! original conversation stays above the threshold after a handoff, so
-    //! without this a later reply in it would spawn yet another
-    //! continuation: the threshold trigger only hands off again once the
-    //! branch has grown since the last handoff.
+//! Last handoff document id per conversation; prevents re-handoff until the branch has grown.
     QHash<QString, qint64> m_lastHandoffLeaf;
 
-    //! Conversations whose current tool batch must trigger the auto-handoff
-    //! once every tool has reported back, instead of the model getting
-    //! another turn: the context threshold is exceeded and the in-flight
-    //! turn carried tool calls, so the handoff is deferred to the end of
-    //! the batch (executeToolAndSendResult()).
+//! Conversations whose current tool batch must trigger the auto-handoff once all tools report back.
     QSet<QString> m_handoffPending;
 
     // Task-conversation (sub-agent) state
@@ -551,12 +428,7 @@ private:
         QString systemPrompt;
         QStringList allowedTools; // empty = every enabled tool
     };
-    //! Task conversations whose sub-agent is still running, i.e. whose
-    //! parent's "task" tool is still waiting for the result: cleared when
-    //! the task finishes, fails, is stopped or is deleted.  The
-    //! persistent sub-agent identity of a (finished) task conversation
-    //! lives in m_taskConfigs, so it can be reopened and worked on with
-    //! the same system prompt and tool whitelist.
+//! Task conversations still running (parent's "task" tool is waiting); finished identity lives in m_taskConfigs.
     QSet<QString> m_taskConversations;
     QHash<QString, TaskConversationConfig> m_taskConfigs;
     bool m_taskConvCreationPending{false};

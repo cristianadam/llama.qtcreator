@@ -20,12 +20,8 @@ namespace {
 // The MCP protocol version spoken to the Qt Creator MCP server.
 constexpr char kProtocolVersion[] = "2025-06-18";
 
-// Transfer timeouts (no data exchanged for that long aborts the request).
-// Protocol requests (initialize, tools/list, notifications) are answered
-// right away; tool calls may legitimately run for a long time (e.g. a
-// project build on the Qt Creator MCP server), and the user can stop them
-// with Esc (McpTool::abort()), so their timeout is only a safety net
-// against a server that never answers.
+// Transfer timeouts (no data for that long aborts the request). Protocol requests are answered right away;
+// tool calls may run a long time and can be stopped with Esc, so their timeout is only a safety net.
 constexpr int kRequestTimeoutMs = 30 * 1000;
 constexpr int kToolCallTimeoutMs = 10 * 60 * 1000;
 
@@ -41,10 +37,8 @@ QJsonObject rpcRequest(quint32 id, const QString &method, const QJsonObject &par
 
 } // namespace
 
-// Note: no "destroyed" handler that aborts pending replies here - the
-// replies are children of the QNetworkAccessManager member, and members
-// are destroyed before the QObject base class (which emits destroyed),
-// so such a handler would already read freed state.
+// No "destroyed" handler aborting pending replies: replies are children of the QNetworkAccessManager
+// member, destroyed before the QObject base emits destroyed, so it would read freed state.
 McpClient::McpClient(QObject *parent)
     : QObject(parent)
 {
@@ -54,10 +48,9 @@ McpClient::~McpClient() = default;
 
 void McpClient::connectTo(const QUrl &url, const QStringList &httpHeaders)
 {
-    // While a handshake is in flight the (new) URL/headers are dropped;
-    // the in-flight handshake finishes against the old endpoint and the
-    // next syncServers() picks the change up (a failed handshake
-    // re-handshakes on its own, so this self-heals quickly).
+    // While a handshake is in flight the new URL/headers are dropped: the in-flight handshake
+    // finishes against the old endpoint, and the next syncServers() picks the change up; a failed
+    // handshake re-handshakes, so this self-heals quickly.
     if (m_state == State::Handshaking)
         return;
     // Re-handshake also when only the headers changed (e.g. the server's
@@ -148,11 +141,9 @@ void McpClient::requestToolList()
                     setTools(newTools);
 
                     if (newTools.isEmpty()) {
-                        // The server's tool registration can lag slightly behind
-                        // the handshake (tools are contributed by plugins). Re-
-                        // request once after a short delay so a late
-                        // registration does not leave us with a stale empty
-                        // list.
+                        // The server's tool registration can lag behind the handshake (tools are contributed
+                        // by plugins), so re-request once after a short delay so a late registration does not
+                        // leave a stale empty list.
                         if (!m_toolListRetried) {
                             m_toolListRetried = true;
                             qCInfo(lmcp) << "MCP server reported no tools; "
@@ -311,10 +302,8 @@ quint32 McpClient::callTool(const QString &name,
             auto pendingIt = m_pending.find(requestId);
             if (pendingIt == m_pending.end())
                 return;
-            // Move the handler out of the map before erasing it: the closure
-            // is too large to fit in std::function's small buffer, so it is
-            // heap-allocated and would be freed mid-execution if the map
-            // entry were destroyed while the handler is still running.
+            // Move the handler out of the map before erasing it: the closure is heap-allocated (too large for
+            // std::function's small buffer), so destroying the map entry would free it mid-execution.
             const auto handler = std::move(pendingIt.value());
             m_pending.erase(pendingIt);
             handler(response);

@@ -1,12 +1,5 @@
-// Plugin self-test for the KaTeX math render engine, run inside Qt Creator
-// itself:
-//
-//   Qt Creator -pluginpath <this build dir> -test llamacpp[,KaTeXEngineTest]
-//
-// Exercises the real usage path: the engine's worker thread, the bundled
-// QuickJS runtime, the katex2svg flattener with real Qt font metrics, and
-// the produced SVG. The standalone unit tests cover the markdown
-// integration; this one covers the engine in a live IDE process.
+// Plugin self-test for the KaTeX math render engine, run inside Qt Creator: Qt Creator -pluginpath <build dir>
+// -test llamacpp[,KaTeXEngineTest]. It exercises the engine in a live IDE process (worker thread, QuickJS, SVG).
 
 #ifdef WITH_TESTS
 
