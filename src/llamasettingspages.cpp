@@ -72,6 +72,8 @@ namespace {
 
 // An editable combo bound to a StringAspect, listing the server's models
 // (ChatManager); editable so a typed name works (the FIM endpoint may point at another server).
+// Expands over the row's free space itself (no trailing stretch), so the
+// dropdown is as wide as the column and no model name is elided in any style.
 class ModelComboBox : public QComboBox
 {
 public:
@@ -81,6 +83,7 @@ public:
     {
         setEditable(true);
         setToolTip(m_aspect->toolTip());
+        setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Preferred);
         // The empty value has no text of its own: the placeholder stands in
         // for it, so the display text can never be saved as the value.
         lineEdit()->setPlaceholderText(defaultText);
@@ -192,7 +195,7 @@ Core::IOptionsPageWidget *createFimSettingsWidget()
         s.enableFim, br,
         Row {s.endpoint}, br,
         Row {s.apiKey}, br,
-        Row {fimModelLabel, fimModelCombo, st}, br,
+        Row {fimModelLabel, fimModelCombo}, br,
         Row {s.nPrefix, st}, br,
         Row {s.nSuffix, st}, br,
         Row {s.nPredict, st}, br,
@@ -245,8 +248,8 @@ Core::IOptionsPageWidget *createChatSettingsWidget()
             Row {s.chatEndpoint}, br,
             Row {s.chatApiKey}, br,
             s.systemMessage, br,
-            Row {chatModelLabel, chatModelCombo, st}, br,
-            Row {utilityModelLabel, utilityModelCombo, st}, br,
+            Row {chatModelLabel, chatModelCombo}, br,
+            Row {utilityModelLabel, utilityModelCombo}, br,
             Row {s.temperature, st}, br,
             Row {s.top_k, st}, br,
             Row {s.top_p, st}, br,
