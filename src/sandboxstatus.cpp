@@ -26,13 +26,23 @@ const char kTaskCategory[] = "LlamaCpp.Sandbox";
 
 QString unavailableReason()
 {
+    const QString backend = backendMissingReason();
+    if (!backend.isEmpty())
+        return backend;
+    if (HostOsInfo::isWindowsHost() && Tools::Mxc::resolvedPath().isEmpty())
+        return Tr::tr("the Microsoft MXC runtime (wxc-exec) is not installed; "
+                      "download it on the Llama Sandbox settings page");
+    return {};
+}
+
+QString backendMissingReason()
+{
     if (HostOsInfo::isWindowsHost()) {
         if (!Tools::Mxc::isSupportedPlatform())
             return Tr::tr("the Microsoft MXC runtime (wxc-exec) the Windows sandbox "
                           "uses is available for Windows x86-64 and arm64 only");
-        if (Tools::Mxc::resolvedPath().isEmpty())
-            return Tr::tr("the Microsoft MXC runtime (wxc-exec) is not installed; "
-                          "download it on the Llama Sandbox settings page");
+        // A missing runtime is not a missing backend: it can be downloaded
+        // from the Sandbox settings page, which must stay usable then.
         return {};
     }
     if (HostOsInfo::isMacHost()) {

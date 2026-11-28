@@ -26,6 +26,7 @@ SandboxSettingsWidget::SandboxSettingsWidget()
     // details below only apply while it is on, so they are enabled /
     // disabled from its state.
     m_masterCheck = new QCheckBox(settings().sandboxCommands.displayName(), this);
+    m_masterCheck->setObjectName(QStringLiteral("masterCheck"));
     m_masterCheck->setToolTip(settings().sandboxCommands.toolTip());
 
     // Warning shown while the sandbox backend of this host is missing; the
@@ -97,7 +98,12 @@ SandboxSettingsWidget::SandboxSettingsWidget()
             // after the layout is attached, the later ones from the mxcPath signal.
         };
         showMxc();
-        connect(&settings().mxcPath, &Utils::BaseAspect::changed, this, showMxc);
+        // A runtime becoming available (downloaded, or chosen by the user)
+        // must clear the warning and re-enable the controls as well.
+        connect(&settings().mxcPath, &Utils::BaseAspect::changed, this, [this, showMxc] {
+            showMxc();
+            updateBackendWarning();
+        });
 
         const auto mxcDownloader = std::make_shared<QtTaskTree::QSingleTaskTreeRunner>();
         connect(m_mxcDownloadButton,
@@ -130,6 +136,7 @@ SandboxSettingsWidget::SandboxSettingsWidget()
     // The detail groups are gated by the master toggle, so they live in a
     // single container that is enabled / disabled as a whole.
     m_detailsContainer = new QWidget(this);
+    m_detailsContainer->setObjectName(QStringLiteral("detailsContainer"));
     Group fsGroup {
         Column{
             m_writable.label,
@@ -275,13 +282,13 @@ void SandboxSettingsWidget::applyMasterState()
 
 void SandboxSettingsWidget::updateBackendWarning()
 {
-    // reason is empty when the sandbox backend is usable, otherwise it says
-    // why not; the calls below touch the controls, which must be laid out first.
+    // The controls are disabled only while the backend itself is
+    // missing; a missing MXC runtime can be downloaded from this page.
     const QString reason = SandboxStatus::unavailableReason();
     m_backendWarning->setVisible(!reason.isEmpty());
     if (!reason.isEmpty())
         m_backendWarning->setText(reason);
-    m_masterCheck->setEnabled(reason.isEmpty());
+    m_masterCheck->setEnabled(SandboxStatus::backendMissingReason().isEmpty());
     applyMasterState();
 }
 

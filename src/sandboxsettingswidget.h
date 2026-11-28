@@ -43,8 +43,8 @@ private:
     void loadFromSettings();
     // Enable / disable the detail controls from the master toggle state.
     void applyMasterState();
-    // Show the warning and disable the master toggle (and the details)
-    // while the sandbox backend is missing; hide it once it is available.
+    // Show the warning while the sandbox is unusable; disable the controls
+    // only while the backend cannot be installed from this page.
     void updateBackendWarning();
 
     // UI
