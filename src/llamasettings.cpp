@@ -626,11 +626,10 @@ LlamaSettings::LlamaSettings()
         "are not readable by any tool, and sandboxed commands have no "
         "network access (the webfetch and websearch tools are not "
         "affected). On Windows the sandbox uses the pinned wxc-exec.exe "
-        "runtime, downloadable from the Sandbox settings page (a runtime "
+        "runtime, downloadable in the Windows runtime section (a runtime "
         "of one's own can be pointed to there), and needs Windows 11 24H2 "
-        "or newer. The "
-        "additional directories and the network policy are configured on "
-        "the Sandbox settings page."));
+        "or newer. The additional directories and the network policy are "
+        "configured below."));
 
     // Sandbox details (managed on the "Sandbox" settings page, not in the
     // auto-generated layout): extra writable / read-only / deny-read
@@ -640,8 +639,7 @@ LlamaSettings::LlamaSettings()
     sandboxWritableDirs.setDisplayName(Tr::tr("Sandbox writable directories"));
     sandboxWritableDirs.setToolTip(Tr::tr(
         "Directories the sandboxed tools may write to, in addition to the "
-        "working directory and the temporary locations. Managed on the "
-        "Sandbox settings page."));
+        "working directory and the temporary locations."));
 
     sandboxReadOnlyDirs.setSettingsKey("SandboxReadOnlyDirs");
     sandboxReadOnlyDirs.setDefaultValue(QStringList());
@@ -650,15 +648,14 @@ LlamaSettings::LlamaSettings()
         "Additional directories readable inside the sandbox. Only the "
         "Windows process container restricts reads (the other platforms "
         "already expose the file system read-only), so this takes effect "
-        "on Windows. Managed on the Sandbox settings page."));
+        "on Windows."));
 
     sandboxDenyReadDirs.setSettingsKey("SandboxDenyReadDirs");
     sandboxDenyReadDirs.setDefaultValue(QStringList());
     sandboxDenyReadDirs.setDisplayName(Tr::tr("Sandbox deny-read directories"));
     sandboxDenyReadDirs.setToolTip(Tr::tr(
         "Additional directories that no tool may read (or write to), on top "
-        "of the built-in credential locations, which are always protected. "
-        "Managed on the Sandbox settings page."));
+        "of the built-in credential locations, which are always protected."));
 
     sandboxAllowNetwork.setSettingsKey("SandboxAllowNetwork");
     sandboxAllowNetwork.setDefaultValue(false);
@@ -667,8 +664,7 @@ LlamaSettings::LlamaSettings()
         "If checked, sandboxed bash commands may use the network (e.g. "
         "'curl' or 'npm install'). Off by default: the sandbox has no "
         "network access. The webfetch and websearch tools always run "
-        "outside the sandbox and are not affected. Managed on the Sandbox "
-        "settings page."));
+        "outside the sandbox and are not affected."));
 
     sandboxProtectGitDirs.setSettingsKey("SandboxProtectGitDirs");
     sandboxProtectGitDirs.setDefaultValue(false);
@@ -679,7 +675,7 @@ LlamaSettings::LlamaSettings()
         "that write to the repository (add, commit, checkout, ...) fail. Off "
         "by default, so git works on the project. The .qtcreator directory "
         "(the project settings, including the sandbox settings themselves) is always "
-        "protected. Managed on the Sandbox settings page."));
+        "protected."));
 
     mxcPath.setSettingsKey("MxcPath");
     mxcPath.setLabelText(Tr::tr("MXC runtime:"));
@@ -950,7 +946,7 @@ LlamaProjectSettings::LlamaProjectSettings(ProjectExplorer::Project *project)
     sandboxCommands.setLabelText(Tr::tr("Sandbox commands"));
     sandboxCommands.setToolTip(
         Tr::tr("Overrides the global 'Sandbox commands' setting for this "
-               "project. See the global setting on the Llama Tools page for "
+               "project. See the global setting on the Llama Sandbox page for "
                "what the sandbox restricts."));
 
     Store map = storeFromVariant(project->namedSettings(Constants::LLAMACPP_PROJECT_SETTINGS_ID));
