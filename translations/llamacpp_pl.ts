@@ -13,7 +13,7 @@
         <translation>Poproś o sugestię llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.cpp" line="+161"/>
+        <location filename="../src/llamaplugin.cpp" line="+158"/>
         <source>Request llama.cpp suggestion at the current editor&apos;s cursor position.</source>
         <translation>Poproś o sugestię llama.cpp w pozycji kursora bieżącego edytora.</translation>
     </message>
@@ -130,7 +130,7 @@
         <translation>Modele serwera, z którym połączony jest czat; wybranie modelu go ładuje i czyni go aktywnym modelem czatu.</translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+53"/>
         <source>Disable FIM</source>
         <translation>Wyłącz FIM</translation>
     </message>
@@ -142,7 +142,7 @@
         <translation>Włącz FIM</translation>
     </message>
     <message>
-        <location line="+185"/>
+        <location line="+180"/>
         <location filename="../src/serversettingswidget.cpp" line="+264"/>
         <location line="+4"/>
         <source>Stop server</source>
@@ -150,10 +150,10 @@
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../src/llamaplugin.h" line="+3"/>
         <location filename="../src/serversettingswidget.cpp" line="-321"/>
         <location line="+313"/>
         <location line="+12"/>
-        <location filename="../src/llamaplugin.h" line="+3"/>
         <source>Start server</source>
         <translation>Uruchom serwer</translation>
     </message>
@@ -184,7 +184,7 @@
         <translation>[llama.cpp] Błąd pobierania wypełnienia FIM z %1: %2</translation>
     </message>
     <message>
-        <location line="+676"/>
+        <location line="+674"/>
         <source>llama.cpp %1 server (model: %2): invalid endpoint %3</source>
         <translation>serwer llama.cpp %1 (model: %2): nieprawidłowy punkt końcowy %3</translation>
     </message>
@@ -226,7 +226,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+361"/>
+        <location filename="../src/llamasettingspages.cpp" line="+351"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -239,7 +239,7 @@
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1470"/>
+        <location filename="../src/llamaplugin.cpp" line="-1457"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-203"/>
         <location line="+7"/>
@@ -249,7 +249,7 @@
         <translation>llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-345"/>
+        <location filename="../src/llamasettingspages.cpp" line="-337"/>
         <source>Tools</source>
         <translation>Narzędzia</translation>
     </message>
@@ -968,16 +968,47 @@
         <translation>Poziom myślenia (wnioskowania) dla modeli zdolnych do myślenia. &quot;default&quot; używa wartości domyślnej modelu, a &quot;off&quot; wyłącza myślenie. Konkretny poziom to ten, który szablon czatu modelu respektuje (przesyłany jako reasoning_effort) lub, gdy nie respektuje żadnego, budżety tokenów - low 512, medium 2048, high 8192, max bez limitu - jak w interfejsie webowym llama.cpp.</translation>
     </message>
     <message>
+        <location line="+509"/>
+        <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
+        <translation>Nadpisuje globalne ustawienie &apos;Piaskownica poleceń&apos; dla tego projektu. Patrz globalne ustawienie na stronie Piaskownicy Llama, aby dowiedzieć się, co piaskownica ogranicza.</translation>
+    </message>
+    <message>
         <source>Last Selected Model</source>
         <translation type="vanished">Ostatnio wybrany model</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="-471"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Model używany do żądań pomocniczych, takich jak tytuły konwersacji i sugestie pytań uzupełniających; użyj małego modelu, aby główny model czatu pozostał wolny. Pozycje to modele udostępniane przez serwer; można też wpisać nazwę. Domyślnie używany jest aktywny model czatu.</translation>
     </message>
     <message>
-        <location line="+212"/>
+        <location line="+142"/>
+        <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the working directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable in the Windows runtime section (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured below.</source>
+        <translation>Jeśli zaznaczone, narzędzia czatu są ograniczone do piaskownicy: polecenia bash są uruchamiane w piaskownicy platformy, która blokuje zapisywanie w lokalizacjach systemowych (bubblewrap/bwrap na Linuxie, sandbox-exec na macOS, kontener procesów Microsoft MXC na Windowsie), a narzędzia plikowe mogą zapisywać tylko w katalogu roboczym i lokalizacjach tymczasowych. Lokalizacje poświadczeń (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nie są czytelne dla żadnego narzędzia, a polecenia w piaskownicy nie mają dostępu do sieci (narzędzia webfetch i websearch nie są dotknięte). Na Windowsie piaskownica używa przypiętego środowiska uruchomieniowego wxc-exec.exe, które można pobrać w sekcji środowiska uruchomieniowego Windows (można tam wskazać własne środowisko uruchomieniowe), i wymaga Windows 11 24H2 lub nowszego. Dodatkowe katalogi i polityka sieci są konfigurowane poniżej.</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+48"/>
+        <source>Directories the sandboxed tools may write to, in addition to the working directory and the temporary locations.</source>
+        <translation>Katalogi, do których mogą zapisywać narzędzia w piaskownicy, oprócz katalogu roboczego i lokalizacji tymczasowych.</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>If checked, sandboxed bash commands may use the network (e.g. &apos;curl&apos; or &apos;npm install&apos;). Off by default: the sandbox has no network access. The webfetch and websearch tools always run outside the sandbox and are not affected.</source>
+        <translation>Jeśli zaznaczone, polecenia bash w piaskownicy mogą korzystać z sieci (np. &apos;curl&apos; lub &apos;npm install&apos;). Wyłączone domyślnie: piaskownica nie ma dostępu do sieci. Narzędzia webfetch i websearch są zawsze uruchamiane poza piaskownicą i nie są dotknięte.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Sandbox: protect .git directories</source>
+        <translation>Piaskownica: chroń katalogi .git</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>If checked, .git directories are read-only inside the sandbox: the tools cannot modify git hooks, config or the index, so git commands that write to the repository (add, commit, checkout, ...) fail. Off by default, so git works on the project. The .qtcreator directory (the project settings, including the sandbox settings themselves) is always protected.</source>
+        <translation>Jeśli zaznaczone, katalogi .git są tylko do odczytu w piaskownicy: narzędzia nie mogą modyfikować haków git, konfiguracji ani indeksu, więc polecenia git zapisujące w repozytorium (add, commit, checkout, ...) zawiodą. Wyłączone domyślnie, dzięki czemu git działa na projekcie. Katalog .qtcreator (ustawienia projektu, w tym same ustawienia piaskownicy) jest zawsze chroniony.</translation>
+    </message>
+    <message>
+        <location line="+24"/>
         <source>bash:</source>
         <translation>bash:</translation>
     </message>
@@ -995,7 +1026,7 @@
         <translation type="vanished">Pokaż tokeny na sekundę w interfejsie czatu.</translation>
     </message>
     <message>
-        <location line="-255"/>
+        <location line="-262"/>
         <source>Thinking Level</source>
         <translation>Poziom myślenia</translation>
     </message>
@@ -1004,7 +1035,7 @@
         <translation type="vanished">Poziom myślenia (wnioskowania) dla modeli zdolnych do myślenia. &quot;default&quot; używa wartości domyślnej modelu, &quot;off&quot; wyłącza myślenie, a konkretne poziomy to te, które serwer zgłasza dla szablonu czatu modelu.</translation>
     </message>
     <message>
-        <location line="+245"/>
+        <location line="+252"/>
         <source>ripgrep:</source>
         <translation>ripgrep:</translation>
     </message>
@@ -1026,7 +1057,7 @@
         <translation type="vanished">Poziom myślenia (wnioskowania) dla modeli zdolnych do myślenia: &quot;default&quot;, &quot;off&quot;, &quot;low&quot;, &quot;medium&quot;, &quot;high&quot; lub &quot;max&quot;.</translation>
     </message>
     <message>
-        <location line="-235"/>
+        <location line="-242"/>
         <source>Chat Font Zoom</source>
         <translation>Zbliżenie czcionki czatu</translation>
     </message>
@@ -1061,7 +1092,7 @@
         <translation>Model pomocniczy:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+194"/>
+        <location filename="../src/llamasettingspages.cpp" line="+186"/>
         <source>Default: chat model</source>
         <translation>Domyślnie: model czatu</translation>
     </message>
@@ -1106,12 +1137,11 @@
         <translation>Konwersacja jest kontynuowana w nowej, gdy jej historia zajmuje więcej niż ten procent okna kontekstu modelu.</translation>
     </message>
     <message>
-        <location line="+80"/>
         <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the project directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable from the Sandbox settings page (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured on the Sandbox settings page.</source>
-        <translation>Jeśli zaznaczone, narzędzia czatu są ograniczone do piaskownicy: polecenia bash są uruchamiane w piaskownicy platformy, która blokuje zapisywanie w lokalizacjach systemowych (bubblewrap/bwrap na Linuxie, sandbox-exec na macOS, kontener procesów Microsoft MXC na Windowsie), a narzędzia plikowe mogą zapisywać tylko w katalogu projektu i lokalizacjach tymczasowych. Lokalizacje poświadczeń (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nie są czytelne dla żadnego narzędzia, a polecenia w piaskownicy nie mają dostępu do sieci (narzędzia webfetch i websearch nie są dotknięte). Na Windowsie piaskownica używa przypiętego środowiska uruchomieniowego wxc-exec.exe, które można pobrać ze strony ustawień Piaskownicy (można tam wskazać własne środowisko uruchomieniowe), i wymaga Windows 11 24H2 lub nowszego. Dodatkowe katalogi i polityka sieci są konfigurowane na stronie ustawień Piaskownicy.</translation>
+        <translation type="vanished">Jeśli zaznaczone, narzędzia czatu są ograniczone do piaskownicy: polecenia bash są uruchamiane w piaskownicy platformy, która blokuje zapisywanie w lokalizacjach systemowych (bubblewrap/bwrap na Linuxie, sandbox-exec na macOS, kontener procesów Microsoft MXC na Windowsie), a narzędzia plikowe mogą zapisywać tylko w katalogu projektu i lokalizacjach tymczasowych. Lokalizacje poświadczeń (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nie są czytelne dla żadnego narzędzia, a polecenia w piaskownicy nie mają dostępu do sieci (narzędzia webfetch i websearch nie są dotknięte). Na Windowsie piaskownica używa przypiętego środowiska uruchomieniowego wxc-exec.exe, które można pobrać ze strony ustawień Piaskownicy (można tam wskazać własne środowisko uruchomieniowe), i wymaga Windows 11 24H2 lub nowszego. Dodatkowe katalogi i polityka sieci są konfigurowane na stronie ustawień Piaskownicy.</translation>
     </message>
     <message>
-        <location line="+55"/>
+        <location line="+142"/>
         <source>MXC runtime:</source>
         <translation>Środowisko uruchomieniowe MXC:</translation>
     </message>
@@ -1171,7 +1201,7 @@
         <translation type="vanished">Model używany do żądań pomocniczych, takich jak tytuły konwersacji i sugestie pytań uzupełniających. Użyj małego modelu, aby główny model czatu pozostał wolny. Zostaw puste, aby użyć aktywnego modelu czatu.</translation>
     </message>
     <message>
-        <location line="-281"/>
+        <location line="-288"/>
         <source>Conversation Title Prompt</source>
         <translation>Polecenie tytułu konwersacji</translation>
     </message>
@@ -1238,14 +1268,14 @@
         <translation>Wbudowane polecenia lokalizatora &quot;ll&quot;. W menu wyświetlana jest tylko pierwsza linia polecenia; pełny tekst jest wysyłany do modelu. &quot;{selection}&quot; jest zastępowane zaznaczonym tekstem, &quot;{file}&quot; i &quot;{line}&quot; bieżącym plikiem i linią kursora, &quot;{diagnostics}&quot; błędami i ostrzeżeniami bieżącego pliku, a &quot;{git_diff}&quot; zmianami bez commita jego repozytorium git.</translation>
     </message>
     <message>
-        <location line="+7"/>
-        <location line="+1"/>
         <location filename="../src/llamaplugin.h" line="-4"/>
+        <location filename="../src/llamasettings.cpp" line="+7"/>
+        <location line="+1"/>
         <source>Selection prompt button</source>
         <translation>Przycisk polecenia zaznaczenia</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location filename="../src/llamasettings.cpp" line="+4"/>
         <source>Show a small button at the bottom of a text selection in the editor. Clicking it opens the llama.cpp locator so the selection can be sent to llama.cpp with one of the prompts.</source>
         <translation>Wyświetla mały przycisk na dole zaznaczenia tekstu w edytorze. Kliknięcie go otwiera lokalizator llama.cpp, dzięki czemu zaznaczenie można wysłać do llama.cpp z jednym z poleceń.</translation>
     </message>
@@ -1254,14 +1284,13 @@
         <translation type="vanished">Jeśli zaznaczone, narzędzia czatu są ograniczone do piaskownicy: polecenia bash są uruchamiane w piaskownicy platformy, która blokuje zapisywanie w lokalizacjach systemowych (bubblewrap/bwrap na Linuxie, sandbox-exec na macOS, kontener procesów Microsoft MXC na Windowsie), a narzędzia plikowe mogą zapisywać tylko w katalogu projektu i lokalizacjach tymczasowych. Lokalizacje poświadczeń (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nie są czytelne dla żadnego narzędzia, a polecenia w piaskownicy nie mają dostępu do sieci (narzędzia webfetch i websearch nie są dotknięte). Na Windowsie piaskownica używa przypiętego środowiska uruchomieniowego wxc-exec.exe, które można pobrać ze strony ustawień narzędzi (LLAMA_WXC_EXEC może na nie wskazywać), i wymaga Windows 11 24H2 lub nowszego. Dodatkowe katalogi i polityka sieci są konfigurowane na stronie ustawień Piaskownicy.</translation>
     </message>
     <message>
-        <location line="+81"/>
+        <location line="+80"/>
         <source>Sandbox writable directories</source>
         <translation>Katalogi do zapisu w piaskownicy</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Directories the sandboxed tools may write to, in addition to the project directory and the temporary locations. Managed on the Sandbox settings page.</source>
-        <translation>Katalogi, do których mogą zapisywać narzędzia w piaskownicy, oprócz katalogu projektu i lokalizacji tymczasowych. Zarządzane na stronie ustawień Piaskownicy.</translation>
+        <translation type="vanished">Katalogi, do których mogą zapisywać narzędzia w piaskownicy, oprócz katalogu projektu i lokalizacji tymczasowych. Zarządzane na stronie ustawień Piaskownicy.</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -1269,19 +1298,17 @@
         <translation>Katalogi tylko do odczytu w piaskownicy</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows. Managed on the Sandbox settings page.</source>
-        <translation>Dodatkowe katalogi dostępne do odczytu wewnątrz piaskownicy. Tylko kontener procesów Windows ogranicza odczyt (inne platformy już udostępniają system plików tylko do odczytu), więc ma to skutek na Windowsie. Zarządzane na stronie ustawień Piaskownicy.</translation>
+        <translation type="vanished">Dodatkowe katalogi dostępne do odczytu wewnątrz piaskownicy. Tylko kontener procesów Windows ogranicza odczyt (inne platformy już udostępniają system plików tylko do odczytu), więc ma to skutek na Windowsie. Zarządzane na stronie ustawień Piaskownicy.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Sandbox deny-read directories</source>
         <translation>Katalogi z zabronionym odczytem w piaskownicy</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Additional directories that no tool may read (or write to), on top of the built-in credential locations, which are always protected. Managed on the Sandbox settings page.</source>
-        <translation>Dodatkowe katalogi, których żadne narzędzie nie może czytać (ani do nich zapisywać), oprócz wbudowanych lokalizacji poświadczeń, które są zawsze chronione. Zarządzane na stronie ustawień Piaskownicy.</translation>
+        <translation type="vanished">Dodatkowe katalogi, których żadne narzędzie nie może czytać (ani do nich zapisywać), oprócz wbudowanych lokalizacji poświadczeń, które są zawsze chronione. Zarządzane na stronie ustawień Piaskownicy.</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -1289,16 +1316,15 @@
         <translation>Piaskownica: zezwalaj na dostęp do sieci</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>If checked, sandboxed bash commands may use the network (e.g. &apos;curl&apos; or &apos;npm install&apos;). Off by default: the sandbox has no network access. The webfetch and websearch tools always run outside the sandbox and are not affected. Managed on the Sandbox settings page.</source>
-        <translation>Jeśli zaznaczone, polecenia bash w piaskownicy mogą korzystać z sieci (np. &apos;curl&apos; lub &apos;npm install&apos;). Wyłączone domyślnie: piaskownica nie ma dostępu do sieci. Narzędzia webfetch i websearch są zawsze uruchamiane poza piaskownicą i nie są dotknięte. Zarządzane na stronie ustawień Piaskownicy.</translation>
+        <translation type="vanished">Jeśli zaznaczone, polecenia bash w piaskownicy mogą korzystać z sieci (np. &apos;curl&apos; lub &apos;npm install&apos;). Wyłączone domyślnie: piaskownica nie ma dostępu do sieci. Narzędzia webfetch i websearch są zawsze uruchamiane poza piaskownicą i nie są dotknięte. Zarządzane na stronie ustawień Piaskownicy.</translation>
     </message>
     <message>
         <source>Built-in prompts of the &quot;ll&quot; locator. Only the first line of a prompt is shown in the menu; the full text is sent to the model. &quot;{selection}&quot; is replaced with the selected text.</source>
         <translation type="vanished">Wbudowane polecenia lokalizatora &quot;ll&quot;. W menu wyświetlana jest tylko pierwsza linia polecenia; pełny tekst jest wysyłany do modelu. &quot;{selection}&quot; jest zastępowane zaznaczonym tekstem.</translation>
     </message>
     <message>
-        <location line="-98"/>
+        <location line="-94"/>
         <source>Skill directories</source>
         <translation>Katalogi umiejętności</translation>
     </message>
@@ -1336,7 +1362,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+326"/>
+        <location line="+327"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Piaskownica poleceń</translation>
@@ -1350,15 +1376,15 @@
         <translation type="vanished">Jeśli zaznaczone, narzędzia czatu są ograniczone do piaskownicy: polecenia bash są uruchamiane w piaskownicy platformy, która blokuje zapisywanie w lokalizacjach systemowych (bubblewrap/bwrap na Linuxie, sandbox-exec na macOS, srt-win z @anthropic-ai/sandbox-runtime na Windowsie), a narzędzia plikowe mogą zapisywać tylko w katalogu projektu i lokalizacjach tymczasowych. Lokalizacje poświadczeń (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nie są czytelne dla żadnego narzędzia, a polecenia w piaskownicy nie mają dostępu do sieci (narzędzia webfetch i websearch nie są dotknięte). Na Windowsie piaskownica wymaga jednorazowej instalacji: &apos;npx @anthropic-ai/sandbox-runtime windows-install&apos; (jedno okno UAC); plik wykonywalny srt-win musi być w PATH (LLAMA_SRT_WIN może na niego wskazywać).</translation>
     </message>
     <message>
-        <location line="-245"/>
+        <location line="-239"/>
         <location line="+1"/>
-        <location line="+257"/>
+        <location line="+251"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Wczytaj instrukcje projektu</translation>
     </message>
     <message>
-        <location line="-257"/>
+        <location line="-251"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Jeśli zaznaczone, plik instrukcji bieżącego projektu jest dołączany do systemowej wiadomości czatu. Plik to AGENTS.md, z przejściem na CLAUDE.md, i jest wyszukiwany w katalogu projektu, aż do korzenia repozytorium git, dzięki czemu monorepo może przechowywać jeden plik instrukcji dla wszystkich swoich projektów. Pliki większe niż 32 KB są przycinane.</translation>
     </message>
@@ -1621,12 +1647,11 @@
         <translation>Uruchamia zarządzany serwer przy starcie, gdy jest dostępny plik wykonywalny llama.cpp; serwer zatrzymuje się ponownie przy wyjściu z Qt Creator.</translation>
     </message>
     <message>
-        <location line="+55"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Tools page for what the sandbox restricts.</source>
-        <translation>Nadpisuje globalne ustawienie &apos;Piaskownica poleceń&apos; dla tego projektu. Patrz globalne ustawienie na stronie Narzędzia Llama, aby dowiedzieć się, co piaskownica ogranicza.</translation>
+        <translation type="vanished">Nadpisuje globalne ustawienie &apos;Piaskownica poleceń&apos; dla tego projektu. Patrz globalne ustawienie na stronie Narzędzia Llama, aby dowiedzieć się, co piaskownica ogranicza.</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+63"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>Nadpisuje globalne ustawienie &apos;Wczytaj instrukcje projektu&apos; dla tego projektu. Patrz globalne ustawienie na stronie Narzędzia Llama, aby dowiedzieć się, co jest wczytywane.</translation>
     </message>
@@ -1646,7 +1671,7 @@
         <translation>Polecenia</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+225"/>
+        <location filename="../src/llamachateditor.cpp" line="+248"/>
         <location line="+14"/>
         <location filename="../src/llamasettingspages.cpp" line="-213"/>
         <source>Default</source>
@@ -1693,7 +1718,7 @@
         <translation type="vanished">Katalog roboczy: %1</translation>
     </message>
     <message>
-        <location line="+431"/>
+        <location line="+392"/>
         <source>LLM model</source>
         <translation>Model LLM</translation>
     </message>
@@ -1717,7 +1742,7 @@
         <translation>Generuj tytuł konwersacji po pierwszej odpowiedzi</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+20"/>
         <source>Thinking level</source>
         <translation>Poziom myślenia</translation>
     </message>
@@ -1734,7 +1759,7 @@
         <translation type="vanished">Poprzedni wynik wyszukiwania</translation>
     </message>
     <message>
-        <location line="+224"/>
+        <location line="+202"/>
         <source>Send to Llama Chat</source>
         <translation>Wyślij do Llama Chat</translation>
     </message>
@@ -1751,7 +1776,7 @@
         <translation type="vanished">Wizja: %1</translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+218"/>
         <location line="+1"/>
         <source>yes</source>
         <translation>tak</translation>
@@ -1763,7 +1788,7 @@
         <translation>nie</translation>
     </message>
     <message>
-        <location line="+1112"/>
+        <location line="+1060"/>
         <source>Time: %1</source>
         <translation>Czas: %1</translation>
     </message>
@@ -1777,19 +1802,19 @@
         <translation type="vanished">Pytania uzupełniające:</translation>
     </message>
     <message>
-        <location line="-372"/>
+        <location line="-362"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>Poziom myślenia: %1 (dotyczy nowych wiadomości)</translation>
     </message>
     <message>
-        <location line="-916"/>
-        <location line="+949"/>
-        <location line="+91"/>
+        <location line="-857"/>
+        <location line="+888"/>
+        <location line="+89"/>
         <source>Human Editor</source>
         <translation>Edytor ludzki</translation>
     </message>
     <message>
-        <location line="-1011"/>
+        <location line="-952"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Jesteś połączony z %1, używając %2 jako bieżącego katalogu</translation>
     </message>
@@ -1798,7 +1823,7 @@
         <translation type="vanished">&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;&lt;table&gt;&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+37"/>
         <source>Hello there</source>
         <translation>Witaj</translation>
     </message>
@@ -1812,7 +1837,7 @@
         <translation type="vanished">Kliknij nazwę modelu, aby zobaczyć jej szczegóły, lub katalog, aby zmienić, gdzie działają narzędzia.</translation>
     </message>
     <message>
-        <location line="-40"/>
+        <location line="-31"/>
         <source>Download definitions</source>
         <translation>Pobierz definicje</translation>
     </message>
@@ -1822,7 +1847,7 @@
         <translation>%1 i %2 (oraz inne definicje składni) nie istnieją, więc pasujące fragmenty kodu nie będą podświetlane. %3</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+15"/>
         <source>&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;%5&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;%4&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;%5&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;%4&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -1892,7 +1917,7 @@
         <translation>Build:</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+16"/>
         <location line="+2"/>
         <source>Chat template:</source>
         <translation>Szablon czatu:</translation>
@@ -1915,17 +1940,17 @@
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+126"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+118"/>
         <source>Select Working Directory</source>
         <translation>Wybierz katalog roboczy</translation>
     </message>
     <message>
-        <location line="+245"/>
+        <location line="+237"/>
         <source>Zoom: %1%</source>
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location line="+258"/>
+        <location line="+243"/>
         <source>Stop Task</source>
         <translation>Zatrzymaj zadanie</translation>
     </message>
@@ -1935,13 +1960,13 @@
         <translation>Zadanie jest nadal uruchamiane. Czy na pewno chcesz je zatrzymać?</translation>
     </message>
     <message>
-        <location line="+247"/>
+        <location line="+231"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>Brak modelu</translation>
     </message>
     <message>
-        <location line="+96"/>
+        <location line="+92"/>
         <source>Edit Message</source>
         <translation>Edytuj wiadomość</translation>
     </message>
@@ -1970,7 +1995,7 @@
         <translation type="vanished">Przetwarzanie: %1%</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+49"/>
         <source>&lt;b&gt;Prompt Processing:&lt;/b&gt;&lt;br&gt;Total Tokens: %1&lt;br&gt;Processed: %2&lt;br&gt;Cached: %3&lt;br&gt;Time: %4 ms</source>
         <translation>&lt;b&gt;Przetwarzanie polecenia:&lt;/b&gt;&lt;br&gt;Wszystkie tokeny: %1&lt;br&gt;Przetworzone: %2&lt;br&gt;W pamięci podręcznej: %3&lt;br&gt;Czas: %4 ms</translation>
     </message>
@@ -1979,12 +2004,12 @@
         <translation type="vanished">Tworzenie nowej konwersacji, aby kontynuować tę – podsumowywanie konwersacji...</translation>
     </message>
     <message>
-        <location line="-936"/>
+        <location line="-889"/>
         <source>Follow-up questions:</source>
         <translation>Dodatkowe pytania:</translation>
     </message>
     <message>
-        <location line="-612"/>
+        <location line="-550"/>
         <source>Queued messages - sent after the current step</source>
         <translation>Kolejkowane wiadomości - wysłane po bieżącym kroku</translation>
     </message>
@@ -1993,7 +2018,7 @@
         <translation type="vanished">Prędkość: %1 t/s</translation>
     </message>
     <message>
-        <location line="+1567"/>
+        <location line="+1458"/>
         <source>&lt;b&gt;Prompt:&lt;/b&gt;&lt;br&gt;Tokens: %1&lt;br&gt;Time: %2 ms&lt;br&gt;Speed: %3 t/s&lt;br&gt;&lt;br&gt;&lt;b&gt;Generation:&lt;/b&gt;&lt;br&gt;Tokens: %4&lt;br&gt;Time: %5 ms&lt;br&gt;Speed: %6 t/s</source>
         <translation>&lt;b&gt;Pytanie:&lt;/b&gt;&lt;br&gt;Tokeny: %1&lt;br&gt;Czas: %2 ms&lt;br&gt;Prędkość: %3 t/s&lt;br&gt;&lt;br&gt;&lt;b&gt;Generowanie:&lt;/b&gt;&lt;br&gt;Tokeny: %4&lt;br&gt;Czas: %5 ms&lt;br&gt;Prędkość: %6 t/s</translation>
     </message>
@@ -2002,7 +2027,7 @@
         <translation type="vanished">Kontekst: użyto %1%</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+51"/>
         <source>Context: %1% used.&lt;br&gt;  %2 tokens from %3.</source>
         <translation>Kontekst: użyto %1%.&lt;br&gt;  %2 tokenów z %3.</translation>
     </message>
@@ -2025,7 +2050,7 @@
         <translation type="vanished">*Tworzenie nowej konwersacji, aby kontynuować tę – podsumowywanie konwersacji…</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+20"/>
         <source>LlamaCpp Chat Editor</source>
         <translation>Edytor czatu LlamaCpp</translation>
     </message>
@@ -2047,7 +2072,7 @@
         <translation>Włącz używanie narzędzi</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+9"/>
         <source>Attach file</source>
         <translation>Załącz plik</translation>
     </message>
@@ -2062,7 +2087,7 @@
         <translation>Wyślij wiadomość do asystenta</translation>
     </message>
     <message>
-        <location line="+161"/>
+        <location line="+174"/>
         <source>Cut</source>
         <translation>Wytnij</translation>
     </message>
@@ -2103,7 +2128,7 @@
         <translation>Myślenie</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmessage.cpp" line="+141"/>
+        <location filename="../src/llamachatmessage.cpp" line="+134"/>
         <source>Attached files</source>
         <translation>Załączone pliki</translation>
     </message>
@@ -2153,7 +2178,7 @@
         <translation>Usuń tę wiadomość</translation>
     </message>
     <message>
-        <location line="+283"/>
+        <location line="+276"/>
         <source>Image</source>
         <translation>Obraz</translation>
     </message>
@@ -2201,7 +2226,7 @@ Czy chcesz go nadpisać?</translation>
         <translation>Odśwież</translation>
     </message>
     <message>
-        <location line="+139"/>
+        <location line="+137"/>
         <source>Rename...</source>
         <translation>Zmień nazwę...</translation>
     </message>
@@ -2293,7 +2318,7 @@ Czy chcesz go nadpisać?</translation>
         <translation>Konwersacje llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-911"/>
+        <location filename="../src/llamasettings.cpp" line="-912"/>
         <source>Create a summary of {selection}</source>
         <translation>Stwórz podsumowanie {selekcji}</translation>
     </message>
@@ -2328,25 +2353,25 @@ Wbudowane polecenia: %1
 Możesz wpisać inne polecenie – zostaną zapamiętane na kolejny raz.</translation>
     </message>
     <message>
-        <location filename="../src/markdownrenderer.cpp" line="+698"/>
+        <location filename="../src/markdownrenderer.cpp" line="+673"/>
         <source>SVG image</source>
         <translation>Obraz SVG</translation>
     </message>
     <message>
         <location line="+30"/>
-        <location line="+9"/>
+        <location line="+7"/>
         <source>Mermaid diagram</source>
         <translation>Wykres Mermaid</translation>
     </message>
     <message>
-        <location line="+477"/>
+        <location line="+467"/>
         <location line="+34"/>
         <location filename="../src/modeldownloaddialog.cpp" line="-23"/>
         <source>Details</source>
         <translation>Szczegóły</translation>
     </message>
     <message>
-        <location line="+602"/>
+        <location line="+568"/>
         <source>Copy the code below to Clipboard</source>
         <translation>Kopiuj kod poniżej do schowka</translation>
     </message>
@@ -2792,7 +2817,7 @@ Możesz wpisać inne polecenie – zostaną zapamiętane na kolejny raz.</transl
         <translation type="vanished">Wybierz narzędzie, aby zobaczyć jego definicję w formacie JSON</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="-47"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-39"/>
         <source>Select a tool to view its definition</source>
         <translation>Wybierz narzędzie, aby zobaczyć jego definicję</translation>
     </message>
@@ -2814,12 +2839,12 @@ Możesz wpisać inne polecenie – zostaną zapamiętane na kolejny raz.</transl
         <translation type="vanished">Piaskownica (polecenia, katalogi, sieć) jest konfigurowana na stronie ustawień Piaskownicy.</translation>
     </message>
     <message>
-        <location line="+255"/>
+        <location line="+228"/>
         <source>Edit</source>
         <translation>Edytuj</translation>
     </message>
     <message>
-        <location line="-183"/>
+        <location line="-164"/>
         <source>The search and find tools use ripgrep, which is not installed on this system.</source>
         <translation>Narzędzia search i find używają ripgrep, który nie jest zainstalowany na tym systemie.</translation>
     </message>
@@ -2828,7 +2853,7 @@ Możesz wpisać inne polecenie – zostaną zapamiętane na kolejny raz.</transl
         <translation type="vanished">ripgrep: %1</translation>
     </message>
     <message>
-        <location filename="../src/sandboxsettingswidget.cpp" line="+103"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+51"/>
         <source>The sandboxed bash tool on Windows uses the Microsoft MXC runtime (wxc-exec), which is not installed on this system.</source>
         <translation>Narzędzie bash w piaskownicy na Windowsie używa środowiska uruchomieniowego Microsoft MXC (wxc-exec), które nie jest zainstalowane na tym systemie.</translation>
     </message>
@@ -2837,7 +2862,7 @@ Możesz wpisać inne polecenie – zostaną zapamiętane na kolejny raz.</transl
         <translation type="vanished">Środowisko uruchomieniowe piaskownicy Windows: %1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+390"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+364"/>
         <location line="+11"/>
         <source>URL: %1</source>
         <translation>URL: %1</translation>
@@ -2879,18 +2904,18 @@ Możesz wpisać inne polecenie – zostaną zapamiętane na kolejny raz.</transl
         <translation type="vanished">Wbudowany serwer MCP Qt Creator, zarządzany przez samego Qt Creator (Narzędzia → MCP w ustawieniach Qt Creator).</translation>
     </message>
     <message>
-        <location line="-445"/>
+        <location line="-419"/>
         <source>Browse...</source>
         <translation>Przeglądaj...</translation>
     </message>
     <message>
         <location line="+21"/>
-        <location line="+70"/>
+        <location line="+62"/>
         <source>Reset...</source>
         <translation>Resetuj...</translation>
     </message>
     <message>
-        <location line="-69"/>
+        <location line="-61"/>
         <source>Reset the working directory to the startup project&apos;s directory (clears the override) or to the default projects directory.</source>
         <translation>Przywraca katalog roboczy do katalogu projektu startowego (usuwa nadpisanie) lub do domyślnego katalogu projektów.</translation>
     </message>
@@ -2917,12 +2942,12 @@ Możesz wpisać inne polecenie – zostaną zapamiętane na kolejny raz.</transl
         <translation type="vanished">niubash (bash piaskownicy Windows)</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+14"/>
         <source>Switch the bash tool between Git Bash (the default, cleared from the field) and the downloaded niubash (the only bash that runs in the Windows sandbox).</source>
         <translation>Przełącza narzędzie bash między Git Bash (domyślny, wybranie czyści pole) a pobranym niubash (jedyny bash działający w piaskownicy Windows).</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+12"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash below.</source>
         <translation>Nie znaleziono powłoki bash. Zainstaluj Git for Windows (https://git-scm.com/download/win) lub dodaj bash do PATH, albo pobierz niubash poniżej.</translation>
     </message>
@@ -2937,12 +2962,12 @@ Możesz wpisać inne polecenie – zostaną zapamiętane na kolejny raz.</transl
         <translation>Ten bash może się zainicjalizować w piaskownicy Windows.</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+42"/>
         <source>bash (Windows)</source>
         <translation>bash (Windows)</translation>
     </message>
     <message>
-        <location line="+448"/>
+        <location line="+431"/>
         <location line="+51"/>
         <location line="+254"/>
         <source>MCP Server</source>
@@ -2997,7 +3022,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Nagłówki:</translation>
     </message>
     <message>
-        <location filename="../src/skillssettingswidget.cpp" line="+69"/>
+        <location filename="../src/skillssettingswidget.cpp" line="+67"/>
         <source>Choose a Skills Directory</source>
         <translation>Wybierz katalog umiejętności</translation>
     </message>
@@ -3008,7 +3033,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-970"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-930"/>
         <source>Description</source>
         <translation>Opis</translation>
     </message>
@@ -3018,7 +3043,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Umiejętność</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+18"/>
         <source>Skill directories:</source>
         <translation>Katalogi umiejętności:</translation>
     </message>
@@ -3029,7 +3054,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+32"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+450"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+416"/>
         <source>Name: %1</source>
         <translation>Nazwa: %1</translation>
     </message>
@@ -3044,7 +3069,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Plik: %1</translation>
     </message>
     <message>
-        <location line="+141"/>
+        <location line="+138"/>
         <source>1 skill</source>
         <translation>1 umiejętność</translation>
     </message>
@@ -3054,7 +3079,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>%1 umiejętności</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="-84"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-81"/>
         <source>No description</source>
         <translation>Brak opisu</translation>
     </message>
@@ -3081,7 +3106,7 @@ Wbudowane polecenia: %1
 Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translation>
     </message>
     <message>
-        <location line="+146"/>
+        <location line="+138"/>
         <source>Collecting git changes</source>
         <translation>Zbieranie zmian git</translation>
     </message>
@@ -3096,9 +3121,9 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/sandboxsettingswidget.cpp" line="+122"/>
-        <location filename="../src/skillssettingswidget.cpp" line="-353"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-129"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+126"/>
+        <location filename="../src/skillssettingswidget.cpp" line="-348"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-125"/>
         <source>Add...</source>
         <translation>Dodaj...</translation>
     </message>
@@ -3149,7 +3174,7 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation type="vanished">Kompaktowanie</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1669"/>
+        <location filename="../src/llamachateditor.cpp" line="-1555"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Tytuł</translation>
@@ -3208,7 +3233,7 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation type="vanished">nazwa &quot;%1&quot; koliduje z %2 – zachowano pierwszą</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1562"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1510"/>
         <source>Error:</source>
         <translation>Błąd:</translation>
     </message>
@@ -3253,7 +3278,7 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation type="vanished">Konwersacja skompaktowana – wcześniejsze wiadomości zostały podsumowane, aby zmieścić się w oknie kontekstu.</translation>
     </message>
     <message>
-        <location line="+1296"/>
+        <location line="+1234"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Konwersacja nie mieści się już w oknie kontekstu modelu.</translation>
     </message>
@@ -3298,7 +3323,7 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation type="vanished">Żądanie przekazania zwróciło pusty dokument.</translation>
     </message>
     <message>
-        <location line="-876"/>
+        <location line="-838"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Tworzenie nowej konwersacji, aby kontynuować tę...</translation>
     </message>
@@ -3317,7 +3342,7 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
 </translation>
     </message>
     <message>
-        <location line="+819"/>
+        <location line="+781"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Konwersacja jest zbyt długa, aby ją przekazać: historia wraz z dokumentem przekazania nie mieszczą się już w oknie kontekstu modelu.</translation>
     </message>
@@ -3336,7 +3361,7 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation type="vanished">Kontynuuj w nowej konwersacji, aby pracować dalej.</translation>
     </message>
     <message>
-        <location line="+60"/>
+        <location line="+58"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Uwaga:** Odpowiedź została skrócona: model osiągnął maksymalną liczbę tokenów wyjściowych.</translation>
     </message>
@@ -3354,17 +3379,17 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation type="vanished">środowisko uruchomieniowe Microsoft MXC (wxc-exec) nie jest zainstalowane; pobierz je ze strony ustawień Narzędzi Llama</translation>
     </message>
     <message>
-        <location filename="../src/sandboxstatus.cpp" line="+31"/>
+        <location filename="../src/sandboxstatus.cpp" line="+42"/>
         <source>the Microsoft MXC runtime (wxc-exec) the Windows sandbox uses is available for Windows x86-64 and arm64 only</source>
         <translation>środowisko uruchomieniowe Microsoft MXC (wxc-exec) używane przez piaskownicę Windows jest dostępne tylko dla Windows x86-64 i arm64</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-9"/>
         <source>the Microsoft MXC runtime (wxc-exec) is not installed; download it on the Llama Sandbox settings page</source>
         <translation>środowisko uruchomieniowe Microsoft MXC (wxc-exec) nie jest zainstalowane; pobierz je ze strony ustawień Piaskownicy Llama</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+17"/>
         <source>the sandbox-exec executable was not found</source>
         <translation>nie znaleziono pliku wykonywalnego sandbox-exec</translation>
     </message>
@@ -3394,44 +3419,45 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation>Problemy z piaskownicą narzędzi czatu llama.cpp.</translation>
     </message>
     <message>
-        <location filename="../src/sandboxsettingswidget.cpp" line="-181"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="-191"/>
         <source>Writable directories:</source>
         <translation>Katalogi do zapisu:</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Directories the sandboxed tools may write to, in addition to the project directory and the temporary locations.</source>
-        <translation>Katalogi, do których mogą zapisywać narzędzia w piaskownicy, oprócz katalogu projektu i lokalizacji tymczasowych.</translation>
+        <translation type="vanished">Katalogi, do których mogą zapisywać narzędzia w piaskownicy, oprócz katalogu projektu i lokalizacji tymczasowych.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Read-only directories:</source>
         <translation>Katalogi tylko do odczytu:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../src/llamasettings.cpp" line="+593"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Dodatkowe katalogi dostępne do odczytu wewnątrz piaskownicy. Tylko kontener procesów Windows ogranicza odczyt (inne platformy już udostępniają system plików tylko do odczytu), więc ma to skutek na Windowsie.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+5"/>
         <source>Deny-read directories:</source>
         <translation>Katalogi z zabronionym odczytem:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../src/llamasettings.cpp" line="+9"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories that no tool may read (or write to), on top of the built-in credential locations, which are always protected.</source>
         <translation>Dodatkowe katalogi, których żadne narzędzie nie może czytać (ani do nich zapisywać), oprócz wbudowanych lokalizacji poświadczeń, które są zawsze chronione.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+19"/>
         <source>The webfetch and websearch tools always run outside the sandbox and are not affected by this setting.</source>
         <translation>Narzędzia webfetch i websearch są zawsze uruchamiane poza piaskownicą i nie są dotknięte przez to ustawienie.</translation>
     </message>
     <message>
-        <location line="+16"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-235"/>
-        <location line="+99"/>
+        <location line="+14"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-211"/>
+        <location line="+86"/>
         <source>Download...</source>
         <translation>Pobierz...</translation>
     </message>
@@ -3441,12 +3467,12 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation>Narzędzie bash w piaskownicy na Windowsie działa w kontenerze procesów Microsoft MXC.</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+33"/>
         <source>Windows runtime</source>
         <translation>Środowisko uruchomieniowe Windows</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+36"/>
         <source>Filesystem</source>
         <translation>System plików</translation>
     </message>
@@ -3456,7 +3482,7 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation>Sieć</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+49"/>
         <source>Choose a Directory</source>
         <translation>Wybierz katalog</translation>
     </message>
@@ -3466,7 +3492,7 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation>Zapytaj llama.cpp o zaznaczenie (otwiera lokalizator llama.cpp)</translation>
     </message>
     <message>
-        <location filename="../src/llamasyntaxhighligher.cpp" line="+165"/>
+        <location filename="../src/llamasyntaxhighligher.cpp" line="+163"/>
         <source>Syntax definitions: %1</source>
         <translation>Definicje składni: %1</translation>
     </message>
@@ -3481,7 +3507,7 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation>Definicje składni: rozpoczynanie pobierania</translation>
     </message>
     <message>
-        <location filename="../src/llamamarkdownwidget.cpp" line="+148"/>
+        <location filename="../src/llamamarkdownwidget.cpp" line="+136"/>
         <source>Toggle the details of the tool usage. Ctrl+click (Cmd on macOS) on the content collapses the block.</source>
         <translation>Przełącza szczegóły użycia narzędzia. Ctrl+klik (Cmd na macOS) na zawartości zwija blok.</translation>
     </message>
@@ -3506,7 +3532,7 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation>Skrypt instalacyjny jest większy niż oczekiwano; pobieranie zostało odrzucone.</translation>
     </message>
     <message>
-        <location line="+106"/>
+        <location line="+104"/>
         <source>Downloading the install script...</source>
         <translation>Pobieranie skryptu instalacyjnego...</translation>
     </message>
@@ -3556,7 +3582,7 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation>Używasz najnowszego llama.cpp (b%1).</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+285"/>
+        <location filename="../src/llamaserver.cpp" line="+283"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>Serwer nie odpowiedział w ciągu dwóch minut. Przyczynę znajdziesz w jego wyjściu.</translation>
     </message>
@@ -4658,7 +4684,7 @@ Katalog roboczy: %2</translation>
 <context>
     <name>Tr</name>
     <message>
-        <location filename="../src/tools/apply_patch_tool.cpp" line="+173"/>
+        <location filename="../src/tools/apply_patch_tool.cpp" line="+170"/>
         <source>Add %1</source>
         <translation>Dodaj %1</translation>
     </message>
@@ -4709,14 +4735,14 @@ Katalog roboczy: %2</translation>
         <translation>usunięto</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location line="+85"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+399"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+393"/>
         <source>file</source>
         <translation>plik</translation>
     </message>
     <message>
-        <location line="+121"/>
+        <location line="+116"/>
         <source>Success. Updated the following files:</source>
         <translation>Sukces. Zaktualizowano następujące pliki:</translation>
     </message>
@@ -4725,17 +4751,17 @@ Katalog roboczy: %2</translation>
         <translation type="vanished">Nie znaleziono powłoki bash. Zainstaluj Git for Windows (https://git-scm.com/download/win) lub dodaj bash do PATH.</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+154"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+150"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash from the Llama.cpp Chat tools settings page.</source>
         <translation>Nie znaleziono powłoki bash. Zainstaluj Git for Windows (https://git-scm.com/download/win) lub dodaj bash do PATH, albo pobierz niubash ze strony ustawień narzędzi czatu Llama.cpp.</translation>
     </message>
     <message>
-        <location line="+160"/>
+        <location line="+135"/>
         <source>The sandbox-exec executable was not found; sandboxing is unavailable on this system.</source>
         <translation>Nie znaleziono pliku wykonywalnego sandbox-exec; piaskownica jest niedostępna na tym systemie.</translation>
     </message>
     <message>
-        <location filename="../src/tools/linux_sandbox.cpp" line="+66"/>
+        <location filename="../src/tools/linux_sandbox.cpp" line="+61"/>
         <source>bubblewrap (bwrap) is installed, but the kernel refuses to set up its sandbox: %1. On Ubuntu 24.04 and newer this is usually AppArmor&apos;s restriction of unprivileged user namespaces: run &apos;sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0&apos; (add it to /etc/sysctl.d/ to make it permanent), or give bwrap an AppArmor profile with the &apos;userns&apos; attribute. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>bubblewrap (bwrap) jest zainstalowany, ale jądro odmawia ustawienia jego piaskownicy: %1. Na Ubuntu 24.04 i nowszych jest to zwykle ograniczenie AppArmor dla nieuprzywilejowanych przestrzeni nazw użytkownika: uruchom &apos;sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0&apos; (dodaj je do /etc/sysctl.d/, aby było trwałe) lub nadaj bwrap profil AppArmor z atrybutem &apos;userns&apos;. Alternatywnie odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama, aby uruchamiać polecenia bez piaskownicy.</translation>
     </message>
@@ -4750,7 +4776,7 @@ Katalog roboczy: %2</translation>
         <translation>bubblewrap (bwrap) nie mógł ustawić piaskownicy: %1. Sprawdź, czy może działać na tym systemie, albo odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama, aby uruchamiać polecenia bez piaskownicy.</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+41"/>
         <source>bubblewrap (bwrap) did not set up the sandbox in time. Check that it can run on this system, or uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>bubblewrap (bwrap) nie ustawił piaskownicy w czasie. Sprawdź, czy może działać na tym systemie, albo odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama, aby uruchamiać polecenia bez piaskownicy.</translation>
     </message>
@@ -4760,7 +4786,7 @@ Katalog roboczy: %2</translation>
         <translation>Nie znaleziono bubblewrap (bwrap). Zainstaluj go (np. &apos;apt install bubblewrap&apos; lub &apos;dnf install bubblewrap&apos;) lub odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama, aby uruchamiać polecenia bez piaskownicy.</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+146"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+137"/>
         <source>[Output truncated: %1]</source>
         <translation>[Wyjście skrócone: %1]</translation>
     </message>
@@ -4780,12 +4806,12 @@ Katalog roboczy: %2</translation>
         <translation>Pełne wyjście zapisano do: %1</translation>
     </message>
     <message>
-        <location line="+122"/>
+        <location line="+123"/>
         <source>running %1</source>
         <translation>uruchamianie %1</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+45"/>
         <source>Error: the command must not be empty.</source>
         <translation>Błąd: polecenie nie może być puste.</translation>
     </message>
@@ -4796,8 +4822,8 @@ Katalog roboczy: %2</translation>
     </message>
     <message>
         <location line="+9"/>
-        <location line="+26"/>
-        <location line="+29"/>
+        <location line="+24"/>
+        <location line="+24"/>
         <location filename="../src/tools/find_tool.cpp" line="+191"/>
         <location filename="../src/tools/ls_tool.cpp" line="+131"/>
         <location filename="../src/tools/search_tool.cpp" line="+262"/>
@@ -4805,12 +4831,16 @@ Katalog roboczy: %2</translation>
         <translation>Błąd: %1</translation>
     </message>
     <message>
-        <location line="-43"/>
-        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is (or contains) the home directory or a file system root. Open a project to run commands in its directory.</source>
-        <translation>Błąd: piaskownica nie może uczynić &quot;%1&quot; zapisywalnym: to (lub zawiera) katalog domowy lub katalog główny systemu plików. Otwórz projekt, aby uruchamiać polecenia w jego katalogu.</translation>
+        <location line="-38"/>
+        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is a file system root or a parent of the home directory. Choose a working directory inside the home directory.</source>
+        <translation>Błąd: piaskownica nie może uczynić &quot;%1&quot; zapisywalnym: to katalog główny systemu plików lub katalog nadrzędny katalogu domowego. Wybierz katalog roboczy wewnątrz katalogu domowego.</translation>
     </message>
     <message>
-        <location line="+220"/>
+        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is (or contains) the home directory or a file system root. Open a project to run commands in its directory.</source>
+        <translation type="vanished">Błąd: piaskownica nie może uczynić &quot;%1&quot; zapisywalnym: to (lub zawiera) katalog domowy lub katalog główny systemu plików. Otwórz projekt, aby uruchamiać polecenia w jego katalogu.</translation>
+    </message>
+    <message>
+        <location line="+208"/>
         <source>Command was stopped by the user.</source>
         <translation>Polecenie zostało zatrzymane przez użytkownika.</translation>
     </message>
@@ -4826,9 +4856,9 @@ Katalog roboczy: %2</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/tools/find_tool.cpp" line="+120"/>
+        <location filename="../src/tools/find_tool.cpp" line="+116"/>
         <location line="+7"/>
-        <location filename="../src/tools/search_tool.cpp" line="+120"/>
+        <location filename="../src/tools/search_tool.cpp" line="+116"/>
         <location line="+7"/>
         <source>unknown error</source>
         <translation>nieznany błąd</translation>
@@ -4844,7 +4874,7 @@ Katalog roboczy: %2</translation>
         <translation>Polecenie zakończyło się z kodem %1.</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+49"/>
         <source>Working directory: %1
 
 </source>
@@ -4853,7 +4883,7 @@ Katalog roboczy: %2</translation>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-115"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-111"/>
         <source>Edit file</source>
         <translation>Edytuj plik</translation>
     </message>
@@ -4869,13 +4899,13 @@ Katalog roboczy: %2</translation>
         <translation>edytuj %1</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+35"/>
         <location filename="../src/tools/write_tool.cpp" line="+135"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>Błąd narzędzia: &quot;path&quot; musi być niepustym ciągiem tekstowym.</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+28"/>
         <source>Tool error: every edit needs an &quot;oldText&quot; and a &quot;newText&quot;.</source>
         <translation>Błąd narzędzia: każda edycja wymaga &quot;oldText&quot; i &quot;newText&quot;.</translation>
     </message>
@@ -4911,7 +4941,7 @@ Katalog roboczy: %2</translation>
         <translation>Pomyślnie zastąpiono %1 bloki w %2.</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpclient.cpp" line="+94"/>
+        <location filename="../src/tools/mcpclient.cpp" line="+87"/>
         <location line="+27"/>
         <source>Cannot reach the MCP server.</source>
         <translation>Nie można połączyć się z serwerem MCP.</translation>
@@ -4927,7 +4957,7 @@ Katalog roboczy: %2</translation>
         <translation>MCP tools/list nie powiodło się: %1</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+51"/>
         <source>Connection to the MCP server was closed.</source>
         <translation>Połączenie z serwerem MCP zostało zamknięte.</translation>
     </message>
@@ -5127,7 +5157,7 @@ Katalog roboczy: %2</translation>
         <translation>wyszukaj %1</translation>
     </message>
     <message>
-        <location line="+196"/>
+        <location line="+192"/>
         <source>Search results for &quot;%1&quot;:</source>
         <translation>Wyniki wyszukiwania dla &quot;%1&quot;:</translation>
     </message>
@@ -5209,7 +5239,7 @@ Katalog roboczy: %2</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/tools/find_tool.cpp" line="-182"/>
+        <location filename="../src/tools/find_tool.cpp" line="-178"/>
         <location line="+8"/>
         <source>find files %1</source>
         <translation>znajdź pliki %1</translation>
@@ -5220,7 +5250,7 @@ Katalog roboczy: %2</translation>
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../src/tools/search_tool.cpp" line="-168"/>
+        <location filename="../src/tools/search_tool.cpp" line="-164"/>
         <source>Pattern: %1</source>
         <translation>Wzorzec: %1</translation>
     </message>
@@ -5254,8 +5284,8 @@ Katalog roboczy: %2</translation>
         <translation>Błąd: ścieżka nie jest katalogiem: %1</translation>
     </message>
     <message>
-        <location line="+107"/>
-        <location filename="../src/tools/search_tool.cpp" line="+119"/>
+        <location line="+103"/>
+        <location filename="../src/tools/search_tool.cpp" line="+115"/>
         <source>[Search was stopped by the user. The results are incomplete.]</source>
         <translation>[Wyszukiwanie zostało zatrzymane przez użytkownika. Wyniki są niekompletne.]</translation>
     </message>
@@ -5322,7 +5352,7 @@ Katalog roboczy: %2</translation>
         <translation>[Osiągnięto limit %1 wpisów. Użyj limit=%2, aby uzyskać więcej wpisów.]</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpbridge.cpp" line="+120"/>
+        <location filename="../src/tools/mcpbridge.cpp" line="+118"/>
         <source>The MCP tool &quot;%1&quot; is not available (no connected MCP server serves it).</source>
         <translation>Narzędzie MCP &quot;%1&quot; jest niedostępne (żaden połączony serwer MCP nie udostępnia go).</translation>
     </message>
@@ -5342,7 +5372,7 @@ Katalog roboczy: %2</translation>
         <translation>Narzędzia search i find używają ripgrep do przeszukiwania zawartości plików i lokalizowania plików po nazwie. Nie jest on zainstalowany na tym systemie, więc można go pobrać tutaj. ripgrep jest wydawany na licencji MIT lub Unlicense.</translation>
     </message>
     <message>
-        <location filename="../src/tools/mxc.cpp" line="+87"/>
+        <location filename="../src/tools/mxc.cpp" line="+86"/>
         <source>Download the Windows sandbox runtime (MXC)</source>
         <translation>Pobierz środowisko uruchomieniowe piaskownicy Windows (MXC)</translation>
     </message>
@@ -5443,7 +5473,7 @@ Katalog roboczy: %2</translation>
     </message>
     <message>
         <location filename="../src/tools/mxc.cpp" line="-16"/>
-        <location filename="../src/tools/niubash.cpp" line="+118"/>
+        <location filename="../src/tools/niubash.cpp" line="+117"/>
         <location filename="../src/tools/ripgrep.cpp" line="+18"/>
         <source>Verifying package integrity...</source>
         <translation>Weryfikacja integralności pakietu...</translation>
@@ -5466,7 +5496,7 @@ Katalog roboczy: %2</translation>
         <translation>Rozpakowanie ripgrep nie powiodło się: %1</translation>
     </message>
     <message>
-        <location filename="../src/tools/search_tool.cpp" line="-181"/>
+        <location filename="../src/tools/search_tool.cpp" line="-177"/>
         <location line="+8"/>
         <source>search for %1</source>
         <translation>wyszukaj %1</translation>
@@ -5495,7 +5525,7 @@ Katalog roboczy: %2</translation>
         <translation>ścieżka</translation>
     </message>
     <message>
-        <location line="+113"/>
+        <location line="+109"/>
         <source>[Search timed out after %1 ms. The results are incomplete; narrow the path or refine the pattern.]</source>
         <translation>[Wyszukiwanie przekroczyło limit czasu po %1 ms. Wyniki są niekompletne; zawęź ścieżkę lub doprecyzuj wzorzec.]</translation>
     </message>
@@ -5530,7 +5560,7 @@ Katalog roboczy: %2</translation>
         <translation>Argument &quot;name&quot; jest wymagany.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+16"/>
         <source>Skill &quot;%1&quot; not found. Available skills: %2</source>
         <translation>Umiejętność &quot;%1&quot; nie została znaleziona. Dostępne umiejętności: %2</translation>
     </message>
@@ -5540,7 +5570,7 @@ Katalog roboczy: %2</translation>
         <translation>(brak)</translation>
     </message>
     <message>
-        <location filename="../src/tools/todowrite_tool.cpp" line="+138"/>
+        <location filename="../src/tools/todowrite_tool.cpp" line="+135"/>
         <location line="+8"/>
         <source>update task list</source>
         <translation>zaktualizuj listę zadań</translation>
@@ -5576,7 +5606,7 @@ Katalog roboczy: %2</translation>
         <translation>Lista zadań zaktualizowana: ukończono %1 z %2.</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+544"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+552"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>Dostęp do &quot;%1&quot; nie jest dozwolony: ścieżki urządzeń i udostępnień administracyjnych nie są dostępne w piaskownicy.</translation>
     </message>
@@ -5589,7 +5619,7 @@ Katalog roboczy: %2</translation>
         <translation type="vanished">Zapis do &quot;%1&quot; nie jest dozwolony: piaskownica pozwala na zapisywanie tylko w katalogu projektu i lokalizacjach tymczasowych.</translation>
     </message>
     <message>
-        <location line="-71"/>
+        <location line="-67"/>
         <source>Reset to Project Directory</source>
         <translation>Przywróć do katalogu projektu</translation>
     </message>
@@ -5609,7 +5639,7 @@ Katalog roboczy: %2</translation>
         <translation>Użyj domyślnego katalogu projektów, w którym tworzone są nowe projekty.</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+21"/>
         <source>Reset to Git Bash</source>
         <translation>Przywróć Git Bash</translation>
     </message>
@@ -5629,22 +5659,34 @@ Katalog roboczy: %2</translation>
         <translation>Użyj pobranego niubash, natywnego Basha wolnego od MSYS2, który - w przeciwieństwie do Git Bash - może działać w piaskownicy Windows.</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+48"/>
+        <source>Writing to &quot;%1&quot; is not allowed: the sandbox only permits writes inside the working directory, temporary locations and the extra writable directories from the Sandbox settings.</source>
+        <translation>Zapis do &quot;%1&quot; nie jest dozwolony: piaskownica pozwala na zapisywanie tylko w katalogu roboczym, lokalizacjach tymczasowych i dodatkowych katalogach do zapisu z ustawień Piaskownicy.</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Writing to &quot;%1&quot; is not allowed: .git directories are protected inside the sandbox (&quot;Protect .git directories&quot; is on).</source>
+        <translation>Zapis do &quot;%1&quot; nie jest dozwolony: katalogi .git są chronione w piaskownicy (&quot;Chroń katalogi .git&quot; jest włączone).</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Writing to &quot;%1&quot; is not allowed: .qtcreator directories hold the project settings, including the sandbox settings themselves, and are protected inside the sandbox.</source>
+        <translation>Zapis do &quot;%1&quot; nie jest dozwolony: katalogi .qtcreator zawierają ustawienia projektu, w tym same ustawienia piaskownicy, i są chronione w piaskownicy.</translation>
+    </message>
+    <message>
         <source>Writing to &quot;%1&quot; is not allowed: no project is open, so the sandbox only permits writes inside temporary locations and the extra writable directories from the Sandbox settings. Open a project to work on its files.</source>
-        <translation>Zapis do &quot;%1&quot; nie jest dozwolony: żaden projekt nie jest otwarty, więc piaskownica pozwala na zapisywanie tylko w lokalizacjach tymczasowych i dodatkowych katalogach do zapisu z ustawień Piaskownicy. Otwórz projekt, aby pracować z jego plikami.</translation>
+        <translation type="vanished">Zapis do &quot;%1&quot; nie jest dozwolony: żaden projekt nie jest otwarty, więc piaskownica pozwala na zapisywanie tylko w lokalizacjach tymczasowych i dodatkowych katalogach do zapisu z ustawień Piaskownicy. Otwórz projekt, aby pracować z jego plikami.</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Writing to &quot;%1&quot; is not allowed: the sandbox only permits writes inside the project directory, temporary locations and the extra writable directories from the Sandbox settings.</source>
-        <translation>Zapis do &quot;%1&quot; nie jest dozwolony: piaskownica pozwala na zapisywanie tylko w katalogu projektu, lokalizacjach tymczasowych i dodatkowych katalogach do zapisu z ustawień Piaskownicy.</translation>
+        <translation type="vanished">Zapis do &quot;%1&quot; nie jest dozwolony: piaskownica pozwala na zapisywanie tylko w katalogu projektu, lokalizacjach tymczasowych i dodatkowych katalogach do zapisu z ustawień Piaskownicy.</translation>
     </message>
     <message>
-        <location line="+11"/>
         <source>Writing to &quot;%1&quot; is not allowed: .git, .qtcreator and *.user files are protected inside the sandbox.</source>
-        <translation>Zapis do &quot;%1&quot; nie jest dozwolony: pliki .git, .qtcreator i *.user są chronione w piaskownicy.</translation>
+        <translation type="vanished">Zapis do &quot;%1&quot; nie jest dozwolony: pliki .git, .qtcreator i *.user są chronione w piaskownicy.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+9"/>
         <source>Writing to &quot;%1&quot; is not allowed: credential locations are protected inside the sandbox.</source>
         <translation>Zapis do &quot;%1&quot; nie jest dozwolony: lokalizacje poświadczeń są chronione w piaskownicy.</translation>
     </message>
@@ -5692,7 +5734,7 @@ Katalog roboczy: %2</translation>
         <translation type="vanished">Pobierz je ze strony ustawień narzędzi czatu Llama.cpp (przypięte, zweryfikowane sumą kontrolną wydanie Microsoft MXC); LLAMA_WXC_EXEC może wskazywać na wxc-exec.exe. Alternatywnie odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama, aby uruchamiać polecenia bez piaskownicy.</translation>
     </message>
     <message>
-        <location filename="../src/tools/windows_sandbox.cpp" line="+99"/>
+        <location filename="../src/tools/windows_sandbox.cpp" line="+94"/>
         <source>The Windows sandbox backend (wxc-exec) did not answer its capability probe in time. %1</source>
         <translation>Moduł backendu piaskownicy Windows (wxc-exec) nie odpowiedział w porę na badanie możliwości. %1</translation>
     </message>
@@ -5702,12 +5744,12 @@ Katalog roboczy: %2</translation>
         <translation>Moduł backendu piaskownicy Windows (wxc-exec) zgłosił kontener MXC jako niedostępny (kod zakończenia %1): %2 %3</translation>
     </message>
     <message>
-        <location line="+361"/>
+        <location line="+327"/>
         <source>The Windows sandbox could not set up its live isolation probe (temporary directory or home canary). %1</source>
         <translation>Piaskownica Windows nie mogła przygotować badania izolacji na żywo (katalog tymczasowy lub plik canary w katalogu domowym). %1</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+19"/>
         <source>The Windows sandbox could not create the canary file of its live isolation probe at %1. %2</source>
         <translation>Piaskownica Windows nie mogła utworzyć pliku canary badania izolacji na żywo w %1. %2</translation>
     </message>
@@ -5721,7 +5763,7 @@ Katalog roboczy: %2</translation>
         <translation type="vanished">Bash w &quot;%1&quot; nie należy do rozpoznanej instalacji Git for Windows ani MSYS2, więc piaskownica Windows nie może przyznać mu wąskiej lokalizacji tylko do odczytu. Zainstaluj Git for Windows (https://git-scm.com/download/win) i umieść jego bash na początku PATH, albo odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama.</translation>
     </message>
     <message>
-        <location line="+192"/>
+        <location line="+186"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Piaskownica Windows (Microsoft MXC) wymaga Windows 11 24H2 (build %1) lub nowszego; ten system ma build %2. Odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama, aby uruchamiać polecenia bez piaskownicy.</translation>
     </message>
@@ -5731,22 +5773,22 @@ Katalog roboczy: %2</translation>
         <translation>Nie znaleziono wxc-exec.exe (środowiska uruchomieniowego piaskownicy Windows Microsoft MXC). %1</translation>
     </message>
     <message>
-        <location line="-162"/>
+        <location line="-158"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Piaskownica Windows (Microsoft MXC) nie przeszła testu izolacji na żywo: nie udało się zweryfikować, że polecenie w piaskownicy jest ograniczone. %1</translation>
     </message>
     <message>
-        <location line="-497"/>
+        <location line="-457"/>
         <source>Download it from the Llama.cpp Chat Sandbox settings page (a pinned, checksum-verified Microsoft MXC release); a runtime of one&apos;s own can be pointed to there. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Pobierz je ze strony ustawień Piaskownicy czatu Llama.cpp (przypięte, zweryfikowane sumą kontrolną wydanie Microsoft MXC); można tam wskazać własne środowisko uruchomieniowe. Alternatywnie odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama, aby uruchamiać polecenia bez piaskownicy.</translation>
     </message>
     <message>
-        <location line="+537"/>
+        <location line="+497"/>
         <source>The bash at &quot;%1&quot; is not part of a recognized niubash, Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or download niubash from the Llama.cpp Chat tools settings page, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation>Bash w &quot;%1&quot; nie należy do rozpoznanej instalacji niubash, Git for Windows lub MSYS2, więc piaskownica Windows nie może przyznać mu wąskiego zakresu dostępu tylko do odczytu. Zainstaluj Git for Windows (https://git-scm.com/download/win) i umieść jego bash na pierwszym miejscu w PATH, albo pobierz niubash ze strony ustawień narzędzi czatu Llama.cpp, albo odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama.</translation>
     </message>
     <message>
-        <location line="+154"/>
+        <location line="+150"/>
         <source>The Windows sandbox (Microsoft MXC) is verifying its isolation for the first time; run the command again in a few seconds.</source>
         <translation>Piaskownica Windows (Microsoft MXC) weryfikuje swoją izolację po raz pierwszy; uruchom polecenie ponownie za kilka sekund.</translation>
     </message>
@@ -5797,7 +5839,7 @@ Katalog roboczy: %2</translation>
         <translation>Narzędzie MCP &quot;%1&quot; zostało zatrzymane przez użytkownika.</translation>
     </message>
     <message>
-        <location filename="../src/tools/niubash.cpp" line="-207"/>
+        <location filename="../src/tools/niubash.cpp" line="-206"/>
         <source>Download niubash</source>
         <translation>Pobierz niubash</translation>
     </message>
@@ -5812,7 +5854,7 @@ Katalog roboczy: %2</translation>
         <translation>Narzędzie bash na Windowsie uruchamia normalnie Git Basha, ale jego środowisko uruchomieniowe MSYS2 nie może się zainicjalizować w piaskownicy Windows (microsoft/mxc#1061). niubash to natywny Bash wolny od MSYS2, który może, więc można go pobrać tutaj, aby uruchamiać narzędzie bash w piaskownicy. niubash jest wydawany na licencji MIT.</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+37"/>
         <source>The package holds no niubash shell.</source>
         <translation>Pakiet nie zawiera powłoki niubash.</translation>
     </message>
@@ -5852,7 +5894,7 @@ Katalog roboczy: %2</translation>
         <translation>uzyskaj informacje o runtime</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+11"/>
         <source>OS: %1
 Working directory: %2</source>
         <translation>System operacyjny: %1

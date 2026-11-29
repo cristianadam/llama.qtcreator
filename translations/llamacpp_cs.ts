@@ -4,7 +4,7 @@
 <context>
     <name>LlamaCpp</name>
     <message>
-        <location filename="../src/llamaplugin.cpp" line="+150"/>
+        <location filename="../src/llamaplugin.cpp" line="+147"/>
         <source>llama.cpp coversation</source>
         <translation>Konverzace s llama.cpp</translation>
     </message>
@@ -126,7 +126,7 @@
         <translation>Modely serveru, ke kterému je chat připojen; výběrem se model načte a stane se aktivním chatovým modelem.</translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+53"/>
         <source>Disable FIM</source>
         <translation>Vypnout FIM</translation>
     </message>
@@ -138,7 +138,7 @@
         <translation>Zapnout FIM</translation>
     </message>
     <message>
-        <location line="+185"/>
+        <location line="+180"/>
         <location filename="../src/serversettingswidget.cpp" line="+264"/>
         <location line="+4"/>
         <source>Stop server</source>
@@ -146,10 +146,10 @@
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../src/llamaplugin.h" line="+3"/>
         <location filename="../src/serversettingswidget.cpp" line="-321"/>
         <location line="+313"/>
         <location line="+12"/>
-        <location filename="../src/llamaplugin.h" line="+3"/>
         <source>Start server</source>
         <translation>Spustit server</translation>
     </message>
@@ -180,7 +180,7 @@
         <translation>[llama.cpp] Chyba při načítání dokončení FIM z %1: %2</translation>
     </message>
     <message>
-        <location line="+676"/>
+        <location line="+674"/>
         <source>llama.cpp %1 server (model: %2): invalid endpoint %3</source>
         <translation>Server llama.cpp %1 (model: %2): neplatný konečný bod %3</translation>
     </message>
@@ -222,7 +222,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+361"/>
+        <location filename="../src/llamasettingspages.cpp" line="+351"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -235,7 +235,7 @@
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1470"/>
+        <location filename="../src/llamaplugin.cpp" line="-1457"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-203"/>
         <location line="+7"/>
@@ -317,7 +317,7 @@
         <translation type="vanished">Počet řádků kódu za pozicí kurzoru, které mají být zahrnuty v lokální příponě.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-345"/>
+        <location filename="../src/llamasettingspages.cpp" line="-337"/>
         <source>Tools</source>
         <translation>Nástroje</translation>
     </message>
@@ -968,16 +968,47 @@
         <translation>Úroveň přemýšlení (uvážování) pro modely podporující přemýšlení. &quot;default&quot; používá výchozí hodnotu modelu a &quot;off&quot; přemýšlení vypne. Konkrétní úrovně jsou ty, které šablona chatu modelu respektuje (odesílané jako reasoning_effort) nebo, pokud žádnou nereshpektuje, tokenové rozpočty - low 512, medium 2048, high 8192, max neomezeno - jako v webovém UI llama.cpp.</translation>
     </message>
     <message>
+        <location line="+509"/>
+        <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
+        <translation>Přepisuje globální nastavení &apos;Přikazy v pískovišti&apos; pro tento projekt. O tom, co pískoviště omezuje, se dozvíte u globálního nastavení na stránce Pískoviště Llama.</translation>
+    </message>
+    <message>
         <source>Last Selected Model</source>
         <translation type="vanished">Poslední vybraný model</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="-471"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Model používaný pro pomocné požadavky, jako jsou názvy konverzací a doplňující návrhy; použijte malý model, abyste hlavní chatový model ponechali volný. Položky jsou modely poskytované serverem; lze také zadat název. Výchozí použije aktivní chatový model.</translation>
     </message>
     <message>
-        <location line="+212"/>
+        <location line="+142"/>
+        <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the working directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable in the Windows runtime section (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured below.</source>
+        <translation>Pokud je zaškrtnuto, nástroje chatu jsou omezeny na pískoviště: příkazy bash se spouštějí v platformním pískovišti, které blokuje zápis do systémových umístění (bubblewrap/bwrap na Linuxu, sandbox-exec na macOS, procesní kontejner Microsoft MXC na Windows), a nástroje se soubory mohou zapisovat pouze do pracovního adresáře a dočasných umístění. Umístění přihlašovacích údajů (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nejsou čitelná žádným nástrojem a příkazy v pískovišti nemají přístup k síti (nástroje webfetch a websearch nejsou ovlivněny). Na Windows pískoviště používá připnutý runtime wxc-exec.exe, ke stažení v sekci Windows runtime (tam lze nastavit i vlastní runtime), a vyžaduje Windows 11 24H2 nebo novější. Další adresáře a síťová politika se nastavují níže.</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+48"/>
+        <source>Directories the sandboxed tools may write to, in addition to the working directory and the temporary locations.</source>
+        <translation>Adresáře, do kterých mohou nástroje v pískovišti zapisovat, kromě pracovního adresáře a dočasných umístění.</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>If checked, sandboxed bash commands may use the network (e.g. &apos;curl&apos; or &apos;npm install&apos;). Off by default: the sandbox has no network access. The webfetch and websearch tools always run outside the sandbox and are not affected.</source>
+        <translation>Pokud je zaškrtnuto, příkazy bash v pískovišti mohou používat síť (např. &apos;curl&apos; nebo &apos;npm install&apos;). Výchozí stav je vypnuto: pískoviště nemá přístup k síti. Nástroje webfetch a websearch se vždy spouštějí mimo pískoviště a nejsou ovlivněny.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Sandbox: protect .git directories</source>
+        <translation>Pískoviště: chránit adresáře .git</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>If checked, .git directories are read-only inside the sandbox: the tools cannot modify git hooks, config or the index, so git commands that write to the repository (add, commit, checkout, ...) fail. Off by default, so git works on the project. The .qtcreator directory (the project settings, including the sandbox settings themselves) is always protected.</source>
+        <translation>Pokud je zaškrtnuto, adresáře .git jsou v pískovišti pouze pro čtení: nástroje nemohou měnit git hooky, konfiguraci ani index, takže příkazy git, které zapisují do repozitáře (add, commit, checkout, ...), selžou. Výchozí stav je vypnuto, takže git v projektu funguje. Adresář .qtcreator (nastavení projektu, včetně samotných nastavení pískoviště) je vždy chráněn.</translation>
+    </message>
+    <message>
+        <location line="+24"/>
         <source>bash:</source>
         <translation>bash:</translation>
     </message>
@@ -995,7 +1026,7 @@
         <translation type="vanished">Zobrazit tokany za sekundu v rozhraní chatu.</translation>
     </message>
     <message>
-        <location line="-255"/>
+        <location line="-262"/>
         <source>Thinking Level</source>
         <translation>Úroveň přemýšlení</translation>
     </message>
@@ -1004,7 +1035,7 @@
         <translation type="vanished">Úroveň přemýšlení (uvážování) pro modely podporující přemýšlení. &quot;default&quot; používá výchozí hodnotu modelu, &quot;off&quot; přemýšlení vypne a konkrétní úrovně jsou ty, které server nahlásí pro šablonu chatu modelu.</translation>
     </message>
     <message>
-        <location line="+245"/>
+        <location line="+252"/>
         <source>ripgrep:</source>
         <translation>ripgrep:</translation>
     </message>
@@ -1026,7 +1057,7 @@
         <translation type="vanished">Úroveň přemýšlení (uvážování) pro modely podporující přemýšlení: &quot;default&quot;, &quot;off&quot;, &quot;low&quot;, &quot;medium&quot;, &quot;high&quot; nebo &quot;max&quot;.</translation>
     </message>
     <message>
-        <location line="-235"/>
+        <location line="-242"/>
         <source>Chat Font Zoom</source>
         <translation>Zvětšení písma chatu</translation>
     </message>
@@ -1061,7 +1092,7 @@
         <translation>Výpomocný model:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+194"/>
+        <location filename="../src/llamasettingspages.cpp" line="+186"/>
         <source>Default: chat model</source>
         <translation>Výchozí: chatový model</translation>
     </message>
@@ -1106,12 +1137,11 @@
         <translation>Konverzace se pokračuje v nové, když její historie použije více než toto procento okna kontextu modelu.</translation>
     </message>
     <message>
-        <location line="+80"/>
         <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the project directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable from the Sandbox settings page (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured on the Sandbox settings page.</source>
-        <translation>Pokud je zaškrtnuto, nástroje chatu jsou omezeny na pískoviště: příkazy bash se spouštějí v platformním pískovišti, které blokuje zápis do systémových umístění (bubblewrap/bwrap na Linuxu, sandbox-exec na macOS, procesní kontejner Microsoft MXC na Windows), a nástroje se soubory mohou zapisovat pouze do adresáře projektu a dočasných umístění. Umístění přihlašovacích údajů (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nejsou čitelná žádným nástrojem a příkazy v pískovišti nemají přístup k síti (nástroje webfetch a websearch nejsou ovlivněny). Na Windows pískoviště používá připnutý runtime wxc-exec.exe, ke stažení ze stránky nastavení Pískoviště (tam lze nastavit i vlastní runtime), a vyžaduje Windows 11 24H2 nebo novější. Další adresáře a síťová politika se nastavují na stránce nastavení Pískoviště.</translation>
+        <translation type="vanished">Pokud je zaškrtnuto, nástroje chatu jsou omezeny na pískoviště: příkazy bash se spouštějí v platformním pískovišti, které blokuje zápis do systémových umístění (bubblewrap/bwrap na Linuxu, sandbox-exec na macOS, procesní kontejner Microsoft MXC na Windows), a nástroje se soubory mohou zapisovat pouze do adresáře projektu a dočasných umístění. Umístění přihlašovacích údajů (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nejsou čitelná žádným nástrojem a příkazy v pískovišti nemají přístup k síti (nástroje webfetch a websearch nejsou ovlivněny). Na Windows pískoviště používá připnutý runtime wxc-exec.exe, ke stažení ze stránky nastavení Pískoviště (tam lze nastavit i vlastní runtime), a vyžaduje Windows 11 24H2 nebo novější. Další adresáře a síťová politika se nastavují na stránce nastavení Pískoviště.</translation>
     </message>
     <message>
-        <location line="+55"/>
+        <location line="+142"/>
         <source>MXC runtime:</source>
         <translation>Provozní prostředí MXC:</translation>
     </message>
@@ -1171,7 +1201,7 @@
         <translation type="vanished">Model používaný pro pomocné požadavky, jako jsou názvy konverzací a doplňující návrhy. Použijte malý model, abyste hlavní chatový model ponechali volný. Pokud pole ponecháte prázdné, použije se aktivní chatový model.</translation>
     </message>
     <message>
-        <location line="-281"/>
+        <location line="-288"/>
         <source>Conversation Title Prompt</source>
         <translation>Prompt názvu konverzace</translation>
     </message>
@@ -1238,14 +1268,14 @@
         <translation>Vestavěné prompty prohledávače &quot;ll&quot;. V nabídce se zobrazuje pouze první řádek promptu; modelu se odesílá celý text. &quot;{selection}&quot; se nahradí vybraným textem, &quot;{file}&quot; a &quot;{line}&quot; aktuálním souborem a řádkem kurzoru, &quot;{diagnostics}&quot; chybami a varováními aktuálního souboru a &quot;{git_diff}&quot; necommitnutými změnami jeho git repozitáře.</translation>
     </message>
     <message>
-        <location line="+7"/>
-        <location line="+1"/>
         <location filename="../src/llamaplugin.h" line="-4"/>
+        <location filename="../src/llamasettings.cpp" line="+7"/>
+        <location line="+1"/>
         <source>Selection prompt button</source>
         <translation>Tlačítko promptu výběru</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location filename="../src/llamasettings.cpp" line="+4"/>
         <source>Show a small button at the bottom of a text selection in the editor. Clicking it opens the llama.cpp locator so the selection can be sent to llama.cpp with one of the prompts.</source>
         <translation>Zobrazit malé tlačítko pod vybraným textem v editoru. Kliknutím na něj se otevře prohledávač llama.cpp, aby se výběr mohl odeslat do llama.cpp s jedním z promptů.</translation>
     </message>
@@ -1254,14 +1284,13 @@
         <translation type="vanished">Pokud je zaškrtnuto, chatové nástroje jsou omezeny do pískoviště: příkazy bash se spouštějí v pískovišti platformy, které blokuje zápis do systémových umístění (bubblewrap/bwrap na Linuxu, sandbox-exec na macOS, procesový kontejner Microsoft MXC na Windows), a nástroje pro soubory mohou zapisovat pouze do adresáře projektu a dočasných umístění. Umístění přihlašovacích údajů (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) není čitelné žádným nástrojem a příkazy v pískovišti nemají přístup k síti (nástroje webfetch a websearch nejsou ovlivněny). Na Windows pískoviště používá uzpřesněný runtime wxc-exec.exe, který lze stáhnout ze stránky nastavení nástrojů (LLAMA_WXC_EXEC na něj může ukazovat), a vyžaduje Windows 11 24H2 nebo novější. Další adresáře a síťová pravidla se nastavují na stránce nastavení Pískoviště.</translation>
     </message>
     <message>
-        <location line="+81"/>
+        <location line="+80"/>
         <source>Sandbox writable directories</source>
         <translation>Zapisovatelné adresáře pískoviště</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Directories the sandboxed tools may write to, in addition to the project directory and the temporary locations. Managed on the Sandbox settings page.</source>
-        <translation>Adresáře, do kterých mohou nástroje v pískovišti zapisovat, kromě adresáře projektu a dočasných umístění. Spravuje se na stránce nastavení Pískoviště.</translation>
+        <translation type="vanished">Adresáře, do kterých mohou nástroje v pískovišti zapisovat, kromě adresáře projektu a dočasných umístění. Spravuje se na stránce nastavení Pískoviště.</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -1269,19 +1298,17 @@
         <translation>Adresáře pískoviště pouze pro čtení</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows. Managed on the Sandbox settings page.</source>
-        <translation>Další adresáře čitelné uvnitř pískoviště. Čtení omezuje pouze procesový kontejner Windows (ostatní platformy již souborový systém vystavují pouze pro čtení), takže toto nastavení platí na Windows. Spravuje se na stránce nastavení Pískoviště.</translation>
+        <translation type="vanished">Další adresáře čitelné uvnitř pískoviště. Čtení omezuje pouze procesový kontejner Windows (ostatní platformy již souborový systém vystavují pouze pro čtení), takže toto nastavení platí na Windows. Spravuje se na stránce nastavení Pískoviště.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Sandbox deny-read directories</source>
         <translation>Adresáře pískoviště se zakázaným čtením</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Additional directories that no tool may read (or write to), on top of the built-in credential locations, which are always protected. Managed on the Sandbox settings page.</source>
-        <translation>Další adresáře, které žádný nástroj nesmí číst (ani do nich zapisovat), kromě vestavěných umístění přihlašovacích údajů, která jsou vždy chráněna. Spravuje se na stránce nastavení Pískoviště.</translation>
+        <translation type="vanished">Další adresáře, které žádný nástroj nesmí číst (ani do nich zapisovat), kromě vestavěných umístění přihlašovacích údajů, která jsou vždy chráněna. Spravuje se na stránce nastavení Pískoviště.</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -1289,16 +1316,15 @@
         <translation>Pískoviště: povolit přístup do sítě</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>If checked, sandboxed bash commands may use the network (e.g. &apos;curl&apos; or &apos;npm install&apos;). Off by default: the sandbox has no network access. The webfetch and websearch tools always run outside the sandbox and are not affected. Managed on the Sandbox settings page.</source>
-        <translation>Pokud je zaškrtnuto, příkazy bash v pískovišti mohou používat síť (např. &apos;curl&apos; nebo &apos;npm install&apos;). Výchozí stav je vypnuto: pískoviště nemá přístup k síti. Nástroje webfetch a websearch se vždy spouštějí mimo pískoviště a nejsou ovlivněny. Spravuje se na stránce nastavení Pískoviště.</translation>
+        <translation type="vanished">Pokud je zaškrtnuto, příkazy bash v pískovišti mohou používat síť (např. &apos;curl&apos; nebo &apos;npm install&apos;). Výchozí stav je vypnuto: pískoviště nemá přístup k síti. Nástroje webfetch a websearch se vždy spouštějí mimo pískoviště a nejsou ovlivněny. Spravuje se na stránce nastavení Pískoviště.</translation>
     </message>
     <message>
         <source>Built-in prompts of the &quot;ll&quot; locator. Only the first line of a prompt is shown in the menu; the full text is sent to the model. &quot;{selection}&quot; is replaced with the selected text.</source>
         <translation type="vanished">Vestavěné prompty prohledávače &quot;ll&quot;. V nabídce se zobrazuje pouze první řádek promptu; modelu se odesílá celý text. &quot;{selection}&quot; se nahradí vybraným textem.</translation>
     </message>
     <message>
-        <location line="-98"/>
+        <location line="-94"/>
         <source>Skill directories</source>
         <translation>Adresáře dovedností</translation>
     </message>
@@ -1336,7 +1362,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+326"/>
+        <location line="+327"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Přikazy v pískovišti</translation>
@@ -1350,15 +1376,15 @@
         <translation type="vanished">Pokud je zaškrtnuto, chatové nástroje jsou omezeny do pískoviště: příkazy bash se spouštějí v pískovišti platformy, které blokuje zápis do systémových umístění (bubblewrap/bwrap na Linuxu, sandbox-exec na macOS, srt-win z @anthropic-ai/sandbox-runtime na Windows), a nástroje pro soubory mohou zapisovat pouze do adresáře projektu a dočasných umístění. Umístění přihlašovacích údajů (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) není čitelné žádným nástrojem a přikazy v pískovišti nemají přístup k síti (nástroje webfetch a websearch nejsou ovlivněny). Na Windows pískoviště vyžaduje jednorázovou instalaci: &apos;npx @anthropic-ai/sandbox-runtime windows-install&apos; (jedno okno UAC); spustitelný soubor srt-win musí být v proměnné PATH (LLAMA_SRT_WIN na něj může ukazovat).</translation>
     </message>
     <message>
-        <location line="-245"/>
+        <location line="-239"/>
         <location line="+1"/>
-        <location line="+257"/>
+        <location line="+251"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Načíst instrukce projektu</translation>
     </message>
     <message>
-        <location line="-257"/>
+        <location line="-251"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Pokud je zaškrtnuto, soubor s instrukcemi projektu aktuálního projektu se připojí ke systémové zprávě chatu. Souborem je AGENTS.md, případně CLAUDE.md, a hledá se v adresáři projektu a směrem nahoru až ke kořeni git repozitáře, takže monorepo může mít jediný soubor s instrukcemi pro všechny své projekty. Soubory větší než 32 KB se oříznou.</translation>
     </message>
@@ -1621,12 +1647,11 @@
         <translation>Při spuštění spustí spravovaný server, pokud je binární soubor llama.cpp k dispozici; server se znovu zastaví při ukončení Qt Creator.</translation>
     </message>
     <message>
-        <location line="+55"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Tools page for what the sandbox restricts.</source>
-        <translation>Přepisuje globální nastavení &apos;Přikazy v pískovišti&apos; pro tento projekt. O tom, co pískoviště omezuje, se dozvíte u globálního nastavení na stránce Nástroje Llama.</translation>
+        <translation type="vanished">Přepisuje globální nastavení &apos;Přikazy v pískovišti&apos; pro tento projekt. O tom, co pískoviště omezuje, se dozvíte u globálního nastavení na stránce Nástroje Llama.</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+63"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>Přepisuje globální nastavení &apos;Načíst instrukce projektu&apos; pro tento projekt. O tom, co se načte, se dozvíte u globálního nastavení na stránce Nástroje Llama.</translation>
     </message>
@@ -1646,7 +1671,7 @@
         <translation>Prompty</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+225"/>
+        <location filename="../src/llamachateditor.cpp" line="+248"/>
         <location line="+14"/>
         <location filename="../src/llamasettingspages.cpp" line="-213"/>
         <source>Default</source>
@@ -1693,7 +1718,7 @@
         <translation type="vanished">Pracovní adresář: %1</translation>
     </message>
     <message>
-        <location line="+431"/>
+        <location line="+392"/>
         <source>LLM model</source>
         <translation>Model LLM</translation>
     </message>
@@ -1717,7 +1742,7 @@
         <translation>Generovat název konverzace po první odpovědi</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+20"/>
         <source>Thinking level</source>
         <translation>Úroveň přemýšlení</translation>
     </message>
@@ -1734,7 +1759,7 @@
         <translation type="vanished">Předchozí výsledek vyhledávání</translation>
     </message>
     <message>
-        <location line="+224"/>
+        <location line="+202"/>
         <source>Send to Llama Chat</source>
         <translation>Odeslat do chatu Llama</translation>
     </message>
@@ -1751,7 +1776,7 @@
         <translation type="vanished">Vize: %1</translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+218"/>
         <location line="+1"/>
         <source>yes</source>
         <translation>ano</translation>
@@ -1767,12 +1792,12 @@
         <translation type="vanished">Následující otázky:</translation>
     </message>
     <message>
-        <location line="-529"/>
+        <location line="-470"/>
         <source>Queued messages - sent after the current step</source>
         <translation>Zprávy ve frontě - odešlou se po aktuálním kroku</translation>
     </message>
     <message>
-        <location line="+425"/>
+        <location line="+375"/>
         <source>Download definitions</source>
         <translation>Stáhnout definice</translation>
     </message>
@@ -1782,7 +1807,7 @@
         <translation>Chybí %1 a %2 (a další definice syntaxe), takže odpovídající úryvky kódu nebudou zvýrazněny. %3</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+15"/>
         <source>&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;%5&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;%4&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;%5&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;%4&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -1792,24 +1817,24 @@
         <translation>Klikněte na název modelu, abyste viděli jeho podrobnosti, nebo na adresář, abyste změnili místo, kde se nástroje spouštějí (pravým kliknutím na něj vrátíte adresář na projekt).</translation>
     </message>
     <message>
-        <location line="+144"/>
+        <location line="+141"/>
         <source>Follow-up questions:</source>
         <translation>Následující otázky:</translation>
     </message>
     <message>
-        <location line="+688"/>
+        <location line="+649"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>Úroveň přemýšlení: %1 (platí pro nové zprávy)</translation>
     </message>
     <message>
-        <location line="-916"/>
-        <location line="+949"/>
-        <location line="+91"/>
+        <location line="-857"/>
+        <location line="+888"/>
+        <location line="+89"/>
         <source>Human Editor</source>
         <translation>Lidský editor</translation>
     </message>
     <message>
-        <location line="-1011"/>
+        <location line="-952"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Jste připojeni k %1, aktuální adresář je %2</translation>
     </message>
@@ -1818,7 +1843,7 @@
         <translation type="vanished">&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;&lt;table&gt;&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+37"/>
         <source>Hello there</source>
         <translation>Dobrý den</translation>
     </message>
@@ -1892,7 +1917,7 @@
         <translation>Build:</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+16"/>
         <location line="+2"/>
         <source>Chat template:</source>
         <translation>Šablona chatu:</translation>
@@ -1915,17 +1940,17 @@
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+126"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+118"/>
         <source>Select Working Directory</source>
         <translation>Vybrat pracovní adresář</translation>
     </message>
     <message>
-        <location line="+245"/>
+        <location line="+237"/>
         <source>Zoom: %1%</source>
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location line="+258"/>
+        <location line="+243"/>
         <source>Stop Task</source>
         <translation>Zastavit úlohu</translation>
     </message>
@@ -1935,13 +1960,13 @@
         <translation>Úloha stále běží. Opravdu ji chcete zastavit?</translation>
     </message>
     <message>
-        <location line="+247"/>
+        <location line="+231"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>Žádný model</translation>
     </message>
     <message>
-        <location line="+96"/>
+        <location line="+92"/>
         <source>Edit Message</source>
         <translation>Upravit zprávu</translation>
     </message>
@@ -1970,7 +1995,7 @@
         <translation type="vanished">Zpracování: %1%</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+49"/>
         <source>&lt;b&gt;Prompt Processing:&lt;/b&gt;&lt;br&gt;Total Tokens: %1&lt;br&gt;Processed: %2&lt;br&gt;Cached: %3&lt;br&gt;Time: %4 ms</source>
         <translation>&lt;b&gt;Zpracování promptu:&lt;/b&gt;&lt;br&gt;Celkem tokánů: %1&lt;br&gt;Zpracováno: %2&lt;br&gt;V mezipaměti: %3&lt;br&gt;Čas: %4 ms</translation>
     </message>
@@ -1988,7 +2013,7 @@
         <translation type="vanished">Kontext: použito %1%</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+51"/>
         <source>Context: %1% used.&lt;br&gt;  %2 tokens from %3.</source>
         <translation>Kontext: použito %1%.&lt;br&gt;  %2 tokány z %3.</translation>
     </message>
@@ -2025,7 +2050,7 @@
         <translation type="vanished">*Vytváření nové konverzace pro pokračování v této – shrnování konverzace…</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+20"/>
         <source>LlamaCpp Chat Editor</source>
         <translation>Editor chatu LlamaCpp</translation>
     </message>
@@ -2047,7 +2072,7 @@
         <translation>Zapnout použití nástrojů</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+9"/>
         <source>Attach file</source>
         <translation>Připojit soubor</translation>
     </message>
@@ -2062,7 +2087,7 @@
         <translation>Odeslat zprávu asistentovi</translation>
     </message>
     <message>
-        <location line="+161"/>
+        <location line="+174"/>
         <source>Cut</source>
         <translation>Vyjmout</translation>
     </message>
@@ -2123,7 +2148,7 @@ Chcete ho přepsat?</translation>
         <translation type="vanished">Všechny soubory (*)</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmessage.cpp" line="+233"/>
+        <location filename="../src/llamachatmessage.cpp" line="+226"/>
         <source>Edit the message</source>
         <translation>Upravit zprávu</translation>
     </message>
@@ -2173,7 +2198,7 @@ Chcete ho přepsat?</translation>
         <translation>Smažit tuto zprávu</translation>
     </message>
     <message>
-        <location line="+283"/>
+        <location line="+276"/>
         <source>Image</source>
         <translation>Obrázek</translation>
     </message>
@@ -2201,7 +2226,7 @@ Chcete ho přepsat?</translation>
         <translation>Obnovit</translation>
     </message>
     <message>
-        <location line="+139"/>
+        <location line="+137"/>
         <source>Rename...</source>
         <translation>Přejmenovat...</translation>
     </message>
@@ -2291,7 +2316,7 @@ Chcete ho přepsat?</translation>
         <translation>Konverzace LlamaCpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-911"/>
+        <location filename="../src/llamasettings.cpp" line="-912"/>
         <source>Create a summary of {selection}</source>
         <translation>Vytvořit shrnutí výběru</translation>
     </message>
@@ -2335,30 +2360,30 @@ Vestavěné prompty: %1
 Můžete zadat jakýkoli jiný prompt - budou uloženy pro příští použití.</translation>
     </message>
     <message>
-        <location line="+146"/>
+        <location line="+138"/>
         <source>Collecting git changes</source>
         <translation>Sběr git změn</translation>
     </message>
     <message>
-        <location filename="../src/markdownrenderer.cpp" line="+698"/>
+        <location filename="../src/markdownrenderer.cpp" line="+673"/>
         <source>SVG image</source>
         <translation>Obrázek SVG</translation>
     </message>
     <message>
         <location line="+30"/>
-        <location line="+9"/>
+        <location line="+7"/>
         <source>Mermaid diagram</source>
         <translation>Diagram Mermaid</translation>
     </message>
     <message>
-        <location line="+477"/>
+        <location line="+467"/>
         <location line="+34"/>
         <location filename="../src/modeldownloaddialog.cpp" line="-23"/>
         <source>Details</source>
         <translation>Podrobnosti</translation>
     </message>
     <message>
-        <location line="+602"/>
+        <location line="+568"/>
         <source>Copy the code below to Clipboard</source>
         <translation>Zkopírovat kód níže do schránky</translation>
     </message>
@@ -2810,7 +2835,7 @@ Můžete zadat jakýkoli jiný prompt - budou uloženy pro příští použití.
         <translation type="vanished">Vyberte nástroj pro zobrazení jeho JSON definice</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="-47"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-39"/>
         <source>Select a tool to view its definition</source>
         <translation>Vyberte nástroj pro zobrazení jeho definice</translation>
     </message>
@@ -2832,12 +2857,12 @@ Můžete zadat jakýkoli jiný prompt - budou uloženy pro příští použití.
         <translation type="vanished">Pískoviště (příkazy, adresáře, síť) se nastavuje na stránce nastavení Pískoviště.</translation>
     </message>
     <message>
-        <location line="+255"/>
+        <location line="+228"/>
         <source>Edit</source>
         <translation>Upravit</translation>
     </message>
     <message>
-        <location line="-183"/>
+        <location line="-164"/>
         <source>The search and find tools use ripgrep, which is not installed on this system.</source>
         <translation>Nástroje search a find používají ripgrep, který není na tomto systému nainstalován.</translation>
     </message>
@@ -2846,7 +2871,7 @@ Můžete zadat jakýkoli jiný prompt - budou uloženy pro příští použití.
         <translation type="vanished">ripgrep: %1</translation>
     </message>
     <message>
-        <location filename="../src/sandboxsettingswidget.cpp" line="+103"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+51"/>
         <source>The sandboxed bash tool on Windows uses the Microsoft MXC runtime (wxc-exec), which is not installed on this system.</source>
         <translation>Nástroj bash v pískovišti na Windows používá runtime Microsoft MXC (wxc-exec), který není na tomto systému nainstalován.</translation>
     </message>
@@ -2855,7 +2880,7 @@ Můžete zadat jakýkoli jiný prompt - budou uloženy pro příští použití.
         <translation type="vanished">Runtime pískoviště Windows: %1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+390"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+364"/>
         <location line="+11"/>
         <source>URL: %1</source>
         <translation>URL: %1</translation>
@@ -2897,18 +2922,18 @@ Můžete zadat jakýkoli jiný prompt - budou uloženy pro příští použití.
         <translation type="vanished">Vestavěný MCP server Qt Creator, spravovaný samotným Qt Creator (Nástroje → MCP v nastavení Qt Creator).</translation>
     </message>
     <message>
-        <location line="-445"/>
+        <location line="-419"/>
         <source>Browse...</source>
         <translation>Procházet...</translation>
     </message>
     <message>
         <location line="+21"/>
-        <location line="+70"/>
+        <location line="+62"/>
         <source>Reset...</source>
         <translation>Resetovat...</translation>
     </message>
     <message>
-        <location line="-69"/>
+        <location line="-61"/>
         <source>Reset the working directory to the startup project&apos;s directory (clears the override) or to the default projects directory.</source>
         <translation>Vrátí pracovní adresář na adresář úvodního projektu (zruší přepsání) nebo na výchozí adresář projektů.</translation>
     </message>
@@ -2935,12 +2960,12 @@ Můžete zadat jakýkoli jiný prompt - budou uloženy pro příští použití.
         <translation type="vanished">niubash (bash pískoviště Windows)</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+14"/>
         <source>Switch the bash tool between Git Bash (the default, cleared from the field) and the downloaded niubash (the only bash that runs in the Windows sandbox).</source>
         <translation>Přepíná nástroj bash mezi Git Bash (výchozí, vymaže se z pole) a staženým niubash (jediný bash, který běží v pískovišti Windows).</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+12"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash below.</source>
         <translation>Nenalezen žádný bash shell. Nainstalujte Git for Windows (https://git-scm.com/download/win) nebo přidejte bash do PATH, nebo stáhněte níže niubash.</translation>
     </message>
@@ -2955,12 +2980,12 @@ Můžete zadat jakýkoli jiný prompt - budou uloženy pro příští použití.
         <translation>Tento bash se dá inicializovat uvnitř pískoviště Windows.</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+42"/>
         <source>bash (Windows)</source>
         <translation>bash (Windows)</translation>
     </message>
     <message>
-        <location line="+448"/>
+        <location line="+431"/>
         <location line="+51"/>
         <location line="+254"/>
         <source>MCP Server</source>
@@ -3015,7 +3040,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Hlavičky:</translation>
     </message>
     <message>
-        <location filename="../src/skillssettingswidget.cpp" line="+69"/>
+        <location filename="../src/skillssettingswidget.cpp" line="+67"/>
         <source>Choose a Skills Directory</source>
         <translation>Vybrat adresář dovedností</translation>
     </message>
@@ -3026,7 +3051,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-970"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-930"/>
         <source>Description</source>
         <translation>Popis</translation>
     </message>
@@ -3036,7 +3061,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Dovednost</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+18"/>
         <source>Skill directories:</source>
         <translation>Adresáře dovedností:</translation>
     </message>
@@ -3047,7 +3072,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+32"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+450"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+416"/>
         <source>Name: %1</source>
         <translation>Název: %1</translation>
     </message>
@@ -3062,7 +3087,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Soubor: %1</translation>
     </message>
     <message>
-        <location line="+141"/>
+        <location line="+138"/>
         <source>1 skill</source>
         <translation>1 dovednost</translation>
     </message>
@@ -3072,7 +3097,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>%1 dovedností</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="-84"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-81"/>
         <source>No description</source>
         <translation>Žádný popis</translation>
     </message>
@@ -3092,9 +3117,9 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/sandboxsettingswidget.cpp" line="+122"/>
-        <location filename="../src/skillssettingswidget.cpp" line="-353"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-129"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+126"/>
+        <location filename="../src/skillssettingswidget.cpp" line="-348"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-125"/>
         <source>Add...</source>
         <translation>Přidat...</translation>
     </message>
@@ -3145,7 +3170,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Stlačení</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1669"/>
+        <location filename="../src/llamachateditor.cpp" line="-1555"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Název</translation>
@@ -3204,7 +3229,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">název &quot;%1&quot; kolizuje s %2 – zachovává se první</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1562"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1510"/>
         <source>Error:</source>
         <translation>Chyba:</translation>
     </message>
@@ -3249,7 +3274,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Konverzace stlačena – dřívější zprávy byly shrnuty, aby se vešly do okna kontextu.</translation>
     </message>
     <message>
-        <location line="+1296"/>
+        <location line="+1234"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Konverzace se již nevešla do okna kontextu modelu.</translation>
     </message>
@@ -3294,7 +3319,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Požadavek na předání vrátil prázdný dokument.</translation>
     </message>
     <message>
-        <location line="-876"/>
+        <location line="-838"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Vytváření nové konverzace pro pokračování této...</translation>
     </message>
@@ -3313,7 +3338,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 </translation>
     </message>
     <message>
-        <location line="+819"/>
+        <location line="+781"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Konverzace je příliš dlouhá na předání: historie a dokument předání už nevměstnají do okna kontextu modelu.</translation>
     </message>
@@ -3332,7 +3357,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Pokračujte v nové konverzaci, abyste mohli dál pracovat.</translation>
     </message>
     <message>
-        <location line="+60"/>
+        <location line="+58"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Poznámka:** Odpověď byla oříznuta: model dosáhl maximálního počtu výstupních tokenů.</translation>
     </message>
@@ -3350,17 +3375,17 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">runtime Microsoft MXC (wxc-exec) není nainstalován; stáhněte ho na stránce nastavení nástrojů Llama</translation>
     </message>
     <message>
-        <location filename="../src/sandboxstatus.cpp" line="+31"/>
+        <location filename="../src/sandboxstatus.cpp" line="+42"/>
         <source>the Microsoft MXC runtime (wxc-exec) the Windows sandbox uses is available for Windows x86-64 and arm64 only</source>
         <translation>runtime Microsoft MXC (wxc-exec), který používá pískoviště Windows, je k dispozici pouze pro Windows x86-64 a arm64</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-9"/>
         <source>the Microsoft MXC runtime (wxc-exec) is not installed; download it on the Llama Sandbox settings page</source>
         <translation>runtime Microsoft MXC (wxc-exec) není nainstalován; stáhněte ho na stránce nastavení Pískoviště Llama</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+17"/>
         <source>the sandbox-exec executable was not found</source>
         <translation>spustitelný soubor sandbox-exec nebyl nalezen</translation>
     </message>
@@ -3390,44 +3415,45 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Problémy s pískovištěm nástrojů Llama.cpp Chat.</translation>
     </message>
     <message>
-        <location filename="../src/sandboxsettingswidget.cpp" line="-181"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="-191"/>
         <source>Writable directories:</source>
         <translation>Zapisovatelné adresáře:</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Directories the sandboxed tools may write to, in addition to the project directory and the temporary locations.</source>
-        <translation>Adresáře, do kterých mohou nástroje v pískovišti zapisovat, kromě adresáře projektu a dočasných umístění.</translation>
+        <translation type="vanished">Adresáře, do kterých mohou nástroje v pískovišti zapisovat, kromě adresáře projektu a dočasných umístění.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Read-only directories:</source>
         <translation>Adresáře pouze pro čtení:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../src/llamasettings.cpp" line="+593"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Další adresáře čitelné uvnitř pískoviště. Čtení omezuje pouze procesový kontejner Windows (ostatní platformy již souborový systém vystavují pouze pro čtení), takže toto nastavení platí na Windows.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+5"/>
         <source>Deny-read directories:</source>
         <translation>Adresáře se zakázaným čtením:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../src/llamasettings.cpp" line="+9"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories that no tool may read (or write to), on top of the built-in credential locations, which are always protected.</source>
         <translation>Další adresáře, které žádný nástroj nesmí číst (ani do nich zapisovat), kromě vestavěných umístění přihlašovacích údajů, která jsou vždy chráněna.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+19"/>
         <source>The webfetch and websearch tools always run outside the sandbox and are not affected by this setting.</source>
         <translation>Nástroje webfetch a websearch se vždy spouštějí mimo pískoviště a tímto nastavením nejsou ovlivněny.</translation>
     </message>
     <message>
-        <location line="+16"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-235"/>
-        <location line="+99"/>
+        <location line="+14"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-211"/>
+        <location line="+86"/>
         <source>Download...</source>
         <translation>Stáhnout...</translation>
     </message>
@@ -3437,12 +3463,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Nástroj bash v pískovišti na Windows se spouští v procesním kontejneru Microsoft MXC.</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+33"/>
         <source>Windows runtime</source>
         <translation>Provozní prostředí Windows</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+36"/>
         <source>Filesystem</source>
         <translation>Souborový systém</translation>
     </message>
@@ -3452,7 +3478,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Síť</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+49"/>
         <source>Choose a Directory</source>
         <translation>Vyberte adresář</translation>
     </message>
@@ -3462,7 +3488,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Vyslat prompt do llama.cpp o výběr (otevře prohledávač llama.cpp)</translation>
     </message>
     <message>
-        <location filename="../src/llamasyntaxhighligher.cpp" line="+165"/>
+        <location filename="../src/llamasyntaxhighligher.cpp" line="+163"/>
         <source>Syntax definitions: %1</source>
         <translation>Definice syntaxe: %1</translation>
     </message>
@@ -3477,7 +3503,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Definice syntaxe: stahování se spouští</translation>
     </message>
     <message>
-        <location filename="../src/llamamarkdownwidget.cpp" line="+148"/>
+        <location filename="../src/llamamarkdownwidget.cpp" line="+136"/>
         <source>Toggle the details of the tool usage. Ctrl+click (Cmd on macOS) on the content collapses the block.</source>
         <translation>Zapnout/vypnout podrobnosti použití nástrojů. Ctrl+klik (na macOS Cmd) na obsah sbalí blok.</translation>
     </message>
@@ -3502,7 +3528,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Skript instalace je větší, než se očekává; stahování bylo odmítnuto.</translation>
     </message>
     <message>
-        <location line="+106"/>
+        <location line="+104"/>
         <source>Downloading the install script...</source>
         <translation>Stahování skriptu instalace...</translation>
     </message>
@@ -3552,7 +3578,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Máte nejnovější llama.cpp (b%1).</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+285"/>
+        <location filename="../src/llamaserver.cpp" line="+283"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>Server neodpověděl do dvou minut. Důvod najdete ve jeho výstupu.</translation>
     </message>
@@ -4654,7 +4680,7 @@ Pracovní adresář: %2</translation>
 <context>
     <name>Tr</name>
     <message>
-        <location filename="../src/tools/apply_patch_tool.cpp" line="+173"/>
+        <location filename="../src/tools/apply_patch_tool.cpp" line="+170"/>
         <source>Add %1</source>
         <translation>Přidat %1</translation>
     </message>
@@ -4705,14 +4731,14 @@ Pracovní adresář: %2</translation>
         <translation>smazáno</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location line="+85"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+399"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+393"/>
         <source>file</source>
         <translation>soubor</translation>
     </message>
     <message>
-        <location line="+121"/>
+        <location line="+116"/>
         <source>Success. Updated the following files:</source>
         <translation>Úspěch. Byly aktualizovány následující soubory:</translation>
     </message>
@@ -4721,17 +4747,17 @@ Pracovní adresář: %2</translation>
         <translation type="vanished">Nenalezena bash shell. Nainstalujte Git for Windows (https://git-scm.com/download/win) nebo přidejte bash do PATH.</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+154"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+150"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash from the Llama.cpp Chat tools settings page.</source>
         <translation>Nenalezen žádný bash shell. Nainstalujte Git for Windows (https://git-scm.com/download/win) nebo přidejte bash do PATH, nebo stáhněte niubash ze stránky nastavení nástrojů Llama.cpp Chat.</translation>
     </message>
     <message>
-        <location line="+160"/>
+        <location line="+135"/>
         <source>The sandbox-exec executable was not found; sandboxing is unavailable on this system.</source>
         <translation>Spustitelný soubor sandbox-exec nebyl nalezen; pískoviště na tomto systému není k dispozici.</translation>
     </message>
     <message>
-        <location filename="../src/tools/linux_sandbox.cpp" line="+66"/>
+        <location filename="../src/tools/linux_sandbox.cpp" line="+61"/>
         <source>bubblewrap (bwrap) is installed, but the kernel refuses to set up its sandbox: %1. On Ubuntu 24.04 and newer this is usually AppArmor&apos;s restriction of unprivileged user namespaces: run &apos;sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0&apos; (add it to /etc/sysctl.d/ to make it permanent), or give bwrap an AppArmor profile with the &apos;userns&apos; attribute. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>bubblewrap (bwrap) je nainstalován, ale jádro odmítá nastavit jeho pískoviště: %1. Na Ubuntu 24.04 a novějším je to obvykle omezení AppArmor pro neprivilegované uživatelské jmenné prostory: spusťte &apos;sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0&apos; (pro trvalost ho přidejte do /etc/sysctl.d/), nebo bwrap dejte profil AppArmor s atributem &apos;userns&apos;. Jako alternativu v nastavení Llama zrušte zaškrtnutí &apos;Přikazy v pískovišti&apos;, abyste příkazy spouštěli bez pískoviště.</translation>
     </message>
@@ -4746,7 +4772,7 @@ Pracovní adresář: %2</translation>
         <translation>bubblewrap (bwrap) se nepodařilo nastavit pískoviště: %1. Zkontrolujte, že se na tomto systému může spouštět, nebo v nastavení Llama zrušte zaškrtnutí &apos;Přikazy v pískovišti&apos;, abyste příkazy spouštěli bez pískoviště.</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+41"/>
         <source>bubblewrap (bwrap) did not set up the sandbox in time. Check that it can run on this system, or uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>bubblewrap (bwrap) nestihl nastavit pískoviště. Zkontrolujte, že se na tomto systému může spouštět, nebo v nastavení Llama zrušte zaškrtnutí &apos;Přikazy v pískovišti&apos;, abyste příkazy spouštěli bez pískoviště.</translation>
     </message>
@@ -4756,7 +4782,7 @@ Pracovní adresář: %2</translation>
         <translation>bubblewrap (bwrap) nebyl nalezen. Nainstalujte ho (např. &apos;apt install bubblewrap&apos; nebo &apos;dnf install bubblewrap&apos;) nebo v nastavení Llama zrušte zaškrtnutí &apos;Přikazy v pískovišti&apos;, abyste příkazy spouštěli bez pískoviště.</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+146"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+137"/>
         <source>[Output truncated: %1]</source>
         <translation>[Výstup oříznut: %1]</translation>
     </message>
@@ -4776,12 +4802,12 @@ Pracovní adresář: %2</translation>
         <translation>Úplný výstup uložen do: %1</translation>
     </message>
     <message>
-        <location line="+122"/>
+        <location line="+123"/>
         <source>running %1</source>
         <translation>spouštění %1</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+45"/>
         <source>Error: the command must not be empty.</source>
         <translation>Chyba: příkaz nesmí být prázdný.</translation>
     </message>
@@ -4792,8 +4818,8 @@ Pracovní adresář: %2</translation>
     </message>
     <message>
         <location line="+9"/>
-        <location line="+26"/>
-        <location line="+29"/>
+        <location line="+24"/>
+        <location line="+24"/>
         <location filename="../src/tools/find_tool.cpp" line="+191"/>
         <location filename="../src/tools/ls_tool.cpp" line="+131"/>
         <location filename="../src/tools/search_tool.cpp" line="+262"/>
@@ -4801,12 +4827,16 @@ Pracovní adresář: %2</translation>
         <translation>Chyba: %1</translation>
     </message>
     <message>
-        <location line="-43"/>
-        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is (or contains) the home directory or a file system root. Open a project to run commands in its directory.</source>
-        <translation>Chyba: pískoviště nemůže učinit &quot;%1&quot; zapisovatelným: jedná se o (nebo obsahuje) domovský adresář nebo kořen souborového systému. Otevřete projekt, abyste mohli spouštět příkazy v jeho adresáři.</translation>
+        <location line="-38"/>
+        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is a file system root or a parent of the home directory. Choose a working directory inside the home directory.</source>
+        <translation>Chyba: pískoviště nemůže učinit &quot;%1&quot; zapisovatelným: jedná se o kořen souborového systému nebo nadřazený adresář domovského adresáře. Zvolte pracovní adresář uvnitř domovského adresáře.</translation>
     </message>
     <message>
-        <location line="+220"/>
+        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is (or contains) the home directory or a file system root. Open a project to run commands in its directory.</source>
+        <translation type="vanished">Chyba: pískoviště nemůže učinit &quot;%1&quot; zapisovatelným: jedná se o (nebo obsahuje) domovský adresář nebo kořen souborového systému. Otevřete projekt, abyste mohli spouštět příkazy v jeho adresáři.</translation>
+    </message>
+    <message>
+        <location line="+208"/>
         <source>Command was stopped by the user.</source>
         <translation>Příkaz byl zastaven uživatelem.</translation>
     </message>
@@ -4822,9 +4852,9 @@ Pracovní adresář: %2</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/tools/find_tool.cpp" line="+120"/>
+        <location filename="../src/tools/find_tool.cpp" line="+116"/>
         <location line="+7"/>
-        <location filename="../src/tools/search_tool.cpp" line="+120"/>
+        <location filename="../src/tools/search_tool.cpp" line="+116"/>
         <location line="+7"/>
         <source>unknown error</source>
         <translation>neznámá chyba</translation>
@@ -4840,7 +4870,7 @@ Pracovní adresář: %2</translation>
         <translation>Příkaz skončil s kódem %1.</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+49"/>
         <source>Working directory: %1
 
 </source>
@@ -4849,7 +4879,7 @@ Pracovní adresář: %2</translation>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-115"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-111"/>
         <source>Edit file</source>
         <translation>Upravit soubor</translation>
     </message>
@@ -4865,13 +4895,13 @@ Pracovní adresář: %2</translation>
         <translation>upravit %1</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+35"/>
         <location filename="../src/tools/write_tool.cpp" line="+135"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>Chyba nástroje: &quot;path&quot; musí být neprázdný řetězec.</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+28"/>
         <source>Tool error: every edit needs an &quot;oldText&quot; and a &quot;newText&quot;.</source>
         <translation>Chyba nástroje: každá úprava vyžaduje &quot;oldText&quot; a &quot;newText&quot;.</translation>
     </message>
@@ -4907,7 +4937,7 @@ Pracovní adresář: %2</translation>
         <translation>Úspěšně nahrazeno %1 bloků v %2.</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpclient.cpp" line="+94"/>
+        <location filename="../src/tools/mcpclient.cpp" line="+87"/>
         <location line="+27"/>
         <source>Cannot reach the MCP server.</source>
         <translation>MCP server nelze dosáhnout.</translation>
@@ -4923,7 +4953,7 @@ Pracovní adresář: %2</translation>
         <translation>MCP tools/list selhalo: %1</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+51"/>
         <source>Connection to the MCP server was closed.</source>
         <translation>Připojení k MCP serveru bylo uzavřeno.</translation>
     </message>
@@ -5123,7 +5153,7 @@ Pracovní adresář: %2</translation>
         <translation>vyhledat %1</translation>
     </message>
     <message>
-        <location line="+196"/>
+        <location line="+192"/>
         <source>Search results for &quot;%1&quot;:</source>
         <translation>Výsledky vyhledávání pro &quot;%1&quot;:</translation>
     </message>
@@ -5205,7 +5235,7 @@ Pracovní adresář: %2</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/tools/find_tool.cpp" line="-182"/>
+        <location filename="../src/tools/find_tool.cpp" line="-178"/>
         <location line="+8"/>
         <source>find files %1</source>
         <translation>najít soubory %1</translation>
@@ -5216,7 +5246,7 @@ Pracovní adresář: %2</translation>
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../src/tools/search_tool.cpp" line="-168"/>
+        <location filename="../src/tools/search_tool.cpp" line="-164"/>
         <source>Pattern: %1</source>
         <translation>Vzor: %1</translation>
     </message>
@@ -5250,8 +5280,8 @@ Pracovní adresář: %2</translation>
         <translation>Chyba: cesta není adresář: %1</translation>
     </message>
     <message>
-        <location line="+107"/>
-        <location filename="../src/tools/search_tool.cpp" line="+119"/>
+        <location line="+103"/>
+        <location filename="../src/tools/search_tool.cpp" line="+115"/>
         <source>[Search was stopped by the user. The results are incomplete.]</source>
         <translation>[Vyhledávání bylo zastaveno uživatelem. Výsledky jsou neúplné.]</translation>
     </message>
@@ -5318,7 +5348,7 @@ Pracovní adresář: %2</translation>
         <translation>[Dosažen limit %1 položek. Pro více položek použijte limit=%2.]</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpbridge.cpp" line="+120"/>
+        <location filename="../src/tools/mcpbridge.cpp" line="+118"/>
         <source>The MCP tool &quot;%1&quot; is not available (no connected MCP server serves it).</source>
         <translation>MCP nástroj &quot;%1&quot; není k dispozici (neposkytuje ho žádný připojený MCP server).</translation>
     </message>
@@ -5338,7 +5368,7 @@ Pracovní adresář: %2</translation>
         <translation>Nástroje search a find používají ripgrep k vyhledávání obsahu souborů a k lokalizaci souborů podle názvu. Na tomto systému není nainstalován, můžete ho ale stáhnout zde. ripgrep je publikován pod licencí MIT nebo Unlicense.</translation>
     </message>
     <message>
-        <location filename="../src/tools/mxc.cpp" line="+87"/>
+        <location filename="../src/tools/mxc.cpp" line="+86"/>
         <source>Download the Windows sandbox runtime (MXC)</source>
         <translation>Stáhnout runtime pískoviště Windows (MXC)</translation>
     </message>
@@ -5439,7 +5469,7 @@ Pracovní adresář: %2</translation>
     </message>
     <message>
         <location filename="../src/tools/mxc.cpp" line="-16"/>
-        <location filename="../src/tools/niubash.cpp" line="+118"/>
+        <location filename="../src/tools/niubash.cpp" line="+117"/>
         <location filename="../src/tools/ripgrep.cpp" line="+18"/>
         <source>Verifying package integrity...</source>
         <translation>Ověřování integrity balíčku...</translation>
@@ -5462,7 +5492,7 @@ Pracovní adresář: %2</translation>
         <translation>Rozbalování ripgrep selhalo: %1</translation>
     </message>
     <message>
-        <location filename="../src/tools/search_tool.cpp" line="-181"/>
+        <location filename="../src/tools/search_tool.cpp" line="-177"/>
         <location line="+8"/>
         <source>search for %1</source>
         <translation>vyhledat %1</translation>
@@ -5491,7 +5521,7 @@ Pracovní adresář: %2</translation>
         <translation>cesta</translation>
     </message>
     <message>
-        <location line="+113"/>
+        <location line="+109"/>
         <source>[Search timed out after %1 ms. The results are incomplete; narrow the path or refine the pattern.]</source>
         <translation>[Vyhledávání vypršelo po %1 ms. Výsledky jsou neúplné; zúžte cestu nebo upřesněte vzor.]</translation>
     </message>
@@ -5526,7 +5556,7 @@ Pracovní adresář: %2</translation>
         <translation>Argument &quot;name&quot; je povinný.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+16"/>
         <source>Skill &quot;%1&quot; not found. Available skills: %2</source>
         <translation>Dovednost &quot;%1&quot; nenalezena. Dostupné dovednosti: %2</translation>
     </message>
@@ -5536,7 +5566,7 @@ Pracovní adresář: %2</translation>
         <translation>(žádné)</translation>
     </message>
     <message>
-        <location filename="../src/tools/todowrite_tool.cpp" line="+138"/>
+        <location filename="../src/tools/todowrite_tool.cpp" line="+135"/>
         <location line="+8"/>
         <source>update task list</source>
         <translation>aktualizovat seznam úloh</translation>
@@ -5572,7 +5602,7 @@ Pracovní adresář: %2</translation>
         <translation>Seznam úloh byl aktualizován: dokončeno %1 z %2.</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+544"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+552"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>Přístup k &quot;%1&quot; není povolen: cesty k zařízením a administrativní sdílené složky nejsou uvnitř pískoviště dostupné.</translation>
     </message>
@@ -5585,7 +5615,7 @@ Pracovní adresář: %2</translation>
         <translation type="vanished">Zápis do &quot;%1&quot; není povolen: pískoviště umožňuje zápis pouze do adresáře projektu a dočasných umístění.</translation>
     </message>
     <message>
-        <location line="-71"/>
+        <location line="-67"/>
         <source>Reset to Project Directory</source>
         <translation>Resetovat na adresář projektu</translation>
     </message>
@@ -5605,7 +5635,7 @@ Pracovní adresář: %2</translation>
         <translation>Použije výchozí adresář projektů, nastavení, do kterého se vytvářejí nové projekty.</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+21"/>
         <source>Reset to Git Bash</source>
         <translation>Resetovat na Git Bash</translation>
     </message>
@@ -5625,22 +5655,34 @@ Pracovní adresář: %2</translation>
         <translation>Použije stažený niubash, nativní Bash bez MSYS2, který - na rozdíl od Git Bash - se může spouštět v pískovišti Windows.</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+48"/>
+        <source>Writing to &quot;%1&quot; is not allowed: the sandbox only permits writes inside the working directory, temporary locations and the extra writable directories from the Sandbox settings.</source>
+        <translation>Zápis do &quot;%1&quot; není povolen: pískoviště umožňuje zápis pouze do pracovního adresáře, do dočasných umístění a do dalších zapisovatelných adresářů ze nastavení Pískoviště.</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Writing to &quot;%1&quot; is not allowed: .git directories are protected inside the sandbox (&quot;Protect .git directories&quot; is on).</source>
+        <translation>Zápis do &quot;%1&quot; není povolen: adresáře .git jsou v pískovišti chráněny (je zapnuto &quot;Chránit adresáře .git&quot;).</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Writing to &quot;%1&quot; is not allowed: .qtcreator directories hold the project settings, including the sandbox settings themselves, and are protected inside the sandbox.</source>
+        <translation>Zápis do &quot;%1&quot; není povolen: adresáře .qtcreator obsahují nastavení projektu, včetně samotných nastavení pískoviště, a jsou v pískovišti chráněny.</translation>
+    </message>
+    <message>
         <source>Writing to &quot;%1&quot; is not allowed: no project is open, so the sandbox only permits writes inside temporary locations and the extra writable directories from the Sandbox settings. Open a project to work on its files.</source>
-        <translation>Zápis do &quot;%1&quot; není povolen: není otevřen žádný projekt, takže pískoviště umožňuje zápis pouze do dočasných umístění a do dalších zapisovatelných adresářů ze nastavení Pískoviště. Otevřete projekt, abyste mohli pracovat s jeho soubory.</translation>
+        <translation type="vanished">Zápis do &quot;%1&quot; není povolen: není otevřen žádný projekt, takže pískoviště umožňuje zápis pouze do dočasných umístění a do dalších zapisovatelných adresářů ze nastavení Pískoviště. Otevřete projekt, abyste mohli pracovat s jeho soubory.</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Writing to &quot;%1&quot; is not allowed: the sandbox only permits writes inside the project directory, temporary locations and the extra writable directories from the Sandbox settings.</source>
-        <translation>Zápis do &quot;%1&quot; není povolen: pískoviště umožňuje zápis pouze do adresáře projektu, do dočasných umístění a do dalších zapisovatelných adresářů ze nastavení Pískoviště.</translation>
+        <translation type="vanished">Zápis do &quot;%1&quot; není povolen: pískoviště umožňuje zápis pouze do adresáře projektu, do dočasných umístění a do dalších zapisovatelných adresářů ze nastavení Pískoviště.</translation>
     </message>
     <message>
-        <location line="+11"/>
         <source>Writing to &quot;%1&quot; is not allowed: .git, .qtcreator and *.user files are protected inside the sandbox.</source>
-        <translation>Zápis do &quot;%1&quot; není povolen: soubory .git, .qtcreator a *.user jsou uvnitř pískoviště chráněny.</translation>
+        <translation type="vanished">Zápis do &quot;%1&quot; není povolen: soubory .git, .qtcreator a *.user jsou uvnitř pískoviště chráněny.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+9"/>
         <source>Writing to &quot;%1&quot; is not allowed: credential locations are protected inside the sandbox.</source>
         <translation>Zápis do &quot;%1&quot; není povolen: umístění přihlašovacích údajů jsou uvnitř pískoviště chráněna.</translation>
     </message>
@@ -5688,7 +5730,7 @@ Pracovní adresář: %2</translation>
         <translation type="vanished">Stáhněte ho ze stránky nastavení nástrojů chatu Llama.cpp (uzpřesněné vydání Microsoft MXC s ověřeným kontrolním součtem); LLAMA_WXC_EXEC může ukazovat na wxc-exec.exe. Případně v nastavení Llama zrušte zaškrtnutí &apos;Přikazy v pískovišti&apos;, abyste příkazy spouštěli bez pískoviště.</translation>
     </message>
     <message>
-        <location filename="../src/tools/windows_sandbox.cpp" line="+99"/>
+        <location filename="../src/tools/windows_sandbox.cpp" line="+94"/>
         <source>The Windows sandbox backend (wxc-exec) did not answer its capability probe in time. %1</source>
         <translation>Backend pískoviště Windows (wxc-exec) včas neodpověděl na dotaz na své schopnosti. %1</translation>
     </message>
@@ -5698,12 +5740,12 @@ Pracovní adresář: %2</translation>
         <translation>Backend pískoviště Windows (wxc-exec) ohlásil kontejner MXC jako nedostupný (ukončení %1): %2 %3</translation>
     </message>
     <message>
-        <location line="+361"/>
+        <location line="+327"/>
         <source>The Windows sandbox could not set up its live isolation probe (temporary directory or home canary). %1</source>
         <translation>Pískoviště Windows nepodařilo nastavit sondu izolace za běhu (dočasný adresář nebo canary soubor v domovském adresáři). %1</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+19"/>
         <source>The Windows sandbox could not create the canary file of its live isolation probe at %1. %2</source>
         <translation>Pískoviště Windows nepodařilo vytvořit canary soubor své sondy izolace za běhu na %1. %2</translation>
     </message>
@@ -5717,7 +5759,7 @@ Pracovní adresář: %2</translation>
         <translation type="vanished">Bash na &quot;%1&quot; není součástí rozpoznané instalace Git for Windows nebo MSYS2, takže pískoviště Windows mu nemůže udělit úzké umístění pouze pro čtení. Nainstalujte Git for Windows (https://git-scm.com/download/win) a umístěte jeho bash jako první v PATH, nebo v nastavení Llama zrušte zaškrtnutí &apos;Přikazy v pískovišti&apos;.</translation>
     </message>
     <message>
-        <location line="+192"/>
+        <location line="+186"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Pískoviště Windows (Microsoft MXC) vyžaduje Windows 11 24H2 (verze %1) nebo novější; tento systém je verze %2. V nastavení Llama zrušte zaškrtnutí &apos;Přikazy v pískovišti&apos;, abyste příkazy spouštěli bez pískoviště.</translation>
     </message>
@@ -5727,22 +5769,22 @@ Pracovní adresář: %2</translation>
         <translation>wxc-exec.exe (runtime pískoviště Windows Microsoft MXC) nebyl nalezen. %1</translation>
     </message>
     <message>
-        <location line="-162"/>
+        <location line="-158"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Pískoviště Windows (Microsoft MXC) nezvládlo kontrolu izolace za běhu: nepodařilo se ověřit, že je příkaz v pískovišti omezen. %1</translation>
     </message>
     <message>
-        <location line="-497"/>
+        <location line="-457"/>
         <source>Download it from the Llama.cpp Chat Sandbox settings page (a pinned, checksum-verified Microsoft MXC release); a runtime of one&apos;s own can be pointed to there. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Stáhněte ho ze stránky nastavení Pískoviště Llama.cpp Chat (připnuté, kontrolním součtem ověřené vydání Microsoft MXC); tam lze také nastavit vlastní runtime. Případně v nastavení Llama zrušte zaškrtnutí &apos;Přikazy v pískovišti&apos;, abyste příkazy spouštěli bez pískoviště.</translation>
     </message>
     <message>
-        <location line="+537"/>
+        <location line="+497"/>
         <source>The bash at &quot;%1&quot; is not part of a recognized niubash, Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or download niubash from the Llama.cpp Chat tools settings page, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation>Bash na &quot;%1&quot; není součástí rozpoznané instalace niubash, Git for Windows nebo MSYS2, takže pískoviště Windows mu nemůže udělit úzce omezené umístění pouze pro čtení. Nainstalujte Git for Windows (https://git-scm.com/download/win) a v PATH ho umístěte na první místo, nebo stáhněte niubash ze stránky nastavení nástrojů Llama.cpp Chat, nebo v nastavení Llama zrušte zaškrtnutí &apos;Přikazy v pískovišti&apos;.</translation>
     </message>
     <message>
-        <location line="+154"/>
+        <location line="+150"/>
         <source>The Windows sandbox (Microsoft MXC) is verifying its isolation for the first time; run the command again in a few seconds.</source>
         <translation>Pískoviště Windows (Microsoft MXC) poprvé ověřuje svou izolaci; příkaz spusťte znovu za pár sekund.</translation>
     </message>
@@ -5793,7 +5835,7 @@ Pracovní adresář: %2</translation>
         <translation>MCP nástroj &quot;%1&quot; byl zastaven uživatelem.</translation>
     </message>
     <message>
-        <location filename="../src/tools/niubash.cpp" line="-207"/>
+        <location filename="../src/tools/niubash.cpp" line="-206"/>
         <source>Download niubash</source>
         <translation>Stáhnout niubash</translation>
     </message>
@@ -5808,7 +5850,7 @@ Pracovní adresář: %2</translation>
         <translation>Nástroj bash na Windows se obvykle spouští s Git Bash, ale jeho runtime MSYS2 se nedá inicializovat uvnitř pískoviště Windows (microsoft/mxc#1061). niubash je nativní Bash bez MSYS2, který to zvládne, takže ho lze stáhnout zde a spouštět nástroj bash v pískovišti. niubash je vydáván pod licencí MIT.</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+37"/>
         <source>The package holds no niubash shell.</source>
         <translation>Balíček neobsahuje shell niubash.</translation>
     </message>
@@ -5848,7 +5890,7 @@ Pracovní adresář: %2</translation>
         <translation>získat informace o runtime</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+11"/>
         <source>OS: %1
 Working directory: %2</source>
         <translation>OS: %1

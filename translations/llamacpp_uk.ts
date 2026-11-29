@@ -13,7 +13,7 @@
         <translation>Запитати пропозицію у llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.cpp" line="+161"/>
+        <location filename="../src/llamaplugin.cpp" line="+158"/>
         <source>Request llama.cpp suggestion at the current editor&apos;s cursor position.</source>
         <translation>Запитати пропозицію від llama.cpp на поточній позиції курсора.</translation>
     </message>
@@ -130,7 +130,7 @@
         <translation>Моделі сервера, до якого підключено чат; вибір моделі завантажує її і робить активною моделлю чату.</translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+53"/>
         <source>Disable FIM</source>
         <translation>Вимкнути FIM</translation>
     </message>
@@ -142,7 +142,7 @@
         <translation>Увімкнути FIM</translation>
     </message>
     <message>
-        <location line="+185"/>
+        <location line="+180"/>
         <location filename="../src/serversettingswidget.cpp" line="+264"/>
         <location line="+4"/>
         <source>Stop server</source>
@@ -150,10 +150,10 @@
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../src/llamaplugin.h" line="+3"/>
         <location filename="../src/serversettingswidget.cpp" line="-321"/>
         <location line="+313"/>
         <location line="+12"/>
-        <location filename="../src/llamaplugin.h" line="+3"/>
         <source>Start server</source>
         <translation>Запустити сервер</translation>
     </message>
@@ -184,7 +184,7 @@
         <translation>[llama.cpp] Помилка отримання завершення FIM з %1: %2</translation>
     </message>
     <message>
-        <location line="+676"/>
+        <location line="+674"/>
         <source>llama.cpp %1 server (model: %2): invalid endpoint %3</source>
         <translation>сервер llama.cpp %1 (модель: %2): некоректна кінцева точка %3</translation>
     </message>
@@ -226,7 +226,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+361"/>
+        <location filename="../src/llamasettingspages.cpp" line="+351"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -239,7 +239,7 @@
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1470"/>
+        <location filename="../src/llamaplugin.cpp" line="-1457"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-203"/>
         <location line="+7"/>
@@ -321,7 +321,7 @@
         <translation type="vanished">Кількість рядків коду після позиції курсора для включення до локального суфіксу.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-345"/>
+        <location filename="../src/llamasettingspages.cpp" line="-337"/>
         <source>Tools</source>
         <translation>Інструменти</translation>
     </message>
@@ -968,16 +968,47 @@
         <translation>Рівень мислення (роздумів) для моделей із підтримкою мислення. &quot;default&quot; використовує значення моделі за замовчуванням, а &quot;off&quot; вимикає мислення. Конкретні рівні — це ті, які шаблон чату моделі підтримує (надсилається як reasoning_effort) або, якщо він не підтримує жодного, бюджети токенів - low 512, medium 2048, high 8192, max без обмежень - як у веб-інтерфейсі llama.cpp.</translation>
     </message>
     <message>
+        <location line="+509"/>
+        <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
+        <translation>Перевизначає глобальний параметр «Команди в пісочниці» для цього проєкту. Див. глобальний параметр на сторінці Пісочниці Llama, щоб дізнатися, що обмежує пісочниця.</translation>
+    </message>
+    <message>
         <source>Last Selected Model</source>
         <translation type="vanished">Остання вибрана модель</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="-471"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Модель, яку використовується для допоміжних запитів, таких як назви розмов і пропозиції запитань для продовження; використовуйте невелику модель, щоб не навантажувати основну модель чату. Пункти — це моделі, які надає сервер; ім&apos;я також можна ввести вручну. За замовчуванням використовується активна модель чату.</translation>
     </message>
     <message>
-        <location line="+212"/>
+        <location line="+142"/>
+        <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the working directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable in the Windows runtime section (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured below.</source>
+        <translation>Якщо позначено, інструменти чату працюють в пісочниці: команди bash виконуються в системній пісочниці, яка блокує запис у системні розташування (bubblewrap/bwrap на Linux, sandbox-exec на macOS, контейнер процесів Microsoft MXC на Windows), а файлові інструменти можуть записувати лише в робочий каталог та тимчасові розташування. Розташування облікових даних (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) недоступні для читання жодним інструментом, а команди в пісочниці не мають доступу до мережі (інструменти webfetch та websearch не зачіпаються). На Windows пісочниця використовує закріплене середовище виконання wxc-exec.exe, яке можна завантажити у розділі середовища виконання Windows (там можна вказати й власне середовище виконання), і потрібна Windows 11 24H2 або новіша. Додаткові каталоги та політику мережі налаштовують нижче.</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+48"/>
+        <source>Directories the sandboxed tools may write to, in addition to the working directory and the temporary locations.</source>
+        <translation>Каталоги, куди інструменти в пісочниці можуть записувати, окрім робочого каталогу та тимчасових розташувань.</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>If checked, sandboxed bash commands may use the network (e.g. &apos;curl&apos; or &apos;npm install&apos;). Off by default: the sandbox has no network access. The webfetch and websearch tools always run outside the sandbox and are not affected.</source>
+        <translation>Якщо позначено, команди bash в пісочниці можуть використовувати мережу (наприклад, &apos;curl&apos; або &apos;npm install&apos;). Вимкнено за замовчуванням: пісочниця не має доступу до мережі. Інструменти webfetch та websearch завжди працюють поза пісочницею і не зачіпаються.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Sandbox: protect .git directories</source>
+        <translation>Пісочниця: захист каталогів .git</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>If checked, .git directories are read-only inside the sandbox: the tools cannot modify git hooks, config or the index, so git commands that write to the repository (add, commit, checkout, ...) fail. Off by default, so git works on the project. The .qtcreator directory (the project settings, including the sandbox settings themselves) is always protected.</source>
+        <translation>Якщо позначено, каталоги .git лише для читання в пісочниці: інструменти не можуть змінювати git hooks, конфігурацію чи індекс, тому команди git, що пишуть до репозиторію (add, commit, checkout, ...), не виконуються. Вимкнено за замовчуванням, щоб git працював на проєкті. Каталог .qtcreator (налаштування проєкту, включно з самими налаштуваннями пісочниці) завжди захищений.</translation>
+    </message>
+    <message>
+        <location line="+24"/>
         <source>bash:</source>
         <translation>bash:</translation>
     </message>
@@ -995,7 +1026,7 @@
         <translation type="vanished">Показувати кількість токенів за секунду у інтерфейсі чату.</translation>
     </message>
     <message>
-        <location line="-255"/>
+        <location line="-262"/>
         <source>Thinking Level</source>
         <translation>Рівень мислення</translation>
     </message>
@@ -1004,7 +1035,7 @@
         <translation type="vanished">Рівень мислення (роздумів) для моделей із підтримкою мислення. &quot;default&quot; використовує значення моделі за замовчуванням, &quot;off&quot; вимикає мислення, а конкретні рівні — це ті, які сервер повідомляє для шаблона чату моделі.</translation>
     </message>
     <message>
-        <location line="+245"/>
+        <location line="+252"/>
         <source>ripgrep:</source>
         <translation>ripgrep:</translation>
     </message>
@@ -1026,7 +1057,7 @@
         <translation type="vanished">Рівень мислення (роздумів) для моделей із підтримкою мислення: &quot;default&quot;, &quot;off&quot;, &quot;low&quot;, &quot;medium&quot;, &quot;high&quot; або &quot;max&quot;.</translation>
     </message>
     <message>
-        <location line="-235"/>
+        <location line="-242"/>
         <source>Chat Font Zoom</source>
         <translation>Масштаб шрифту чату</translation>
     </message>
@@ -1061,7 +1092,7 @@
         <translation>Допоміжна модель:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+194"/>
+        <location filename="../src/llamasettingspages.cpp" line="+186"/>
         <source>Default: chat model</source>
         <translation>За замовчуванням: модель чату</translation>
     </message>
@@ -1106,12 +1137,11 @@
         <translation>Розмову продовжують у новій, коли її історія використовує більше цього відсотка контекстного вікна моделі.</translation>
     </message>
     <message>
-        <location line="+80"/>
         <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the project directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable from the Sandbox settings page (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured on the Sandbox settings page.</source>
-        <translation>Якщо позначено, інструменти чату працюють в пісочниці: команди bash виконуються в системній пісочниці, яка блокує запис у системні розташування (bubblewrap/bwrap на Linux, sandbox-exec на macOS, контейнер процесів Microsoft MXC на Windows), а файлові інструменти можуть записувати лише в каталог проєкту та тимчасові розташування. Розташування облікових даних (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) недоступні для читання жодним інструментом, а команди в пісочниці не мають доступу до мережі (інструменти webfetch та websearch не зачіпаються). На Windows пісочниця використовує закріплене середовище виконання wxc-exec.exe, яке можна завантажити зі сторінки налаштувань пісочниці (там можна вказати й власне середовище виконання), і потрібна Windows 11 24H2 або новіша. Додаткові каталоги та політику мережі налаштовують на сторінці налаштувань пісочниці.</translation>
+        <translation type="vanished">Якщо позначено, інструменти чату працюють в пісочниці: команди bash виконуються в системній пісочниці, яка блокує запис у системні розташування (bubblewrap/bwrap на Linux, sandbox-exec на macOS, контейнер процесів Microsoft MXC на Windows), а файлові інструменти можуть записувати лише в каталог проєкту та тимчасові розташування. Розташування облікових даних (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) недоступні для читання жодним інструментом, а команди в пісочниці не мають доступу до мережі (інструменти webfetch та websearch не зачіпаються). На Windows пісочниця використовує закріплене середовище виконання wxc-exec.exe, яке можна завантажити зі сторінки налаштувань пісочниці (там можна вказати й власне середовище виконання), і потрібна Windows 11 24H2 або новіша. Додаткові каталоги та політику мережі налаштовують на сторінці налаштувань пісочниці.</translation>
     </message>
     <message>
-        <location line="+55"/>
+        <location line="+142"/>
         <source>MXC runtime:</source>
         <translation>Середовище виконання MXC:</translation>
     </message>
@@ -1171,7 +1201,7 @@
         <translation type="vanished">Модель, яку використовується для допоміжних запитів, таких як назви розмов і пропозиції запитань для продовження. Використовуйте невелику модель, щоб не навантажувати основну модель чату. Залиште порожнім, щоб використовувати активну модель чату.</translation>
     </message>
     <message>
-        <location line="-281"/>
+        <location line="-288"/>
         <source>Conversation Title Prompt</source>
         <translation>Запит для назви розмови</translation>
     </message>
@@ -1238,14 +1268,14 @@
         <translation>Вбудовані запити локалятора &quot;ll&quot;. У меню показується лише перший рядок запиту; моделі надсилається повний текст. &quot;{selection}&quot; замінюється на виділений текст, &quot;{file}&quot; та &quot;{line}&quot; — на поточний файл і рядок курсора, &quot;{diagnostics}&quot; — на помилки та попередження поточного файлу, а &quot;{git_diff}&quot; — на незакомітовані зміни його репозиторію git.</translation>
     </message>
     <message>
-        <location line="+7"/>
-        <location line="+1"/>
         <location filename="../src/llamaplugin.h" line="-4"/>
+        <location filename="../src/llamasettings.cpp" line="+7"/>
+        <location line="+1"/>
         <source>Selection prompt button</source>
         <translation>Кнопка запиту виділення</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location filename="../src/llamasettings.cpp" line="+4"/>
         <source>Show a small button at the bottom of a text selection in the editor. Clicking it opens the llama.cpp locator so the selection can be sent to llama.cpp with one of the prompts.</source>
         <translation>Показувати невелику кнопку внизу текстового виділення в редакторі. Натискання на неї відкриває локалятор llama.cpp, щоб виділення можна було надіслати до llama.cpp з одним із запитів.</translation>
     </message>
@@ -1254,14 +1284,13 @@
         <translation type="vanished">Якщо позначено, інструменти чату працюють в пісочниці: команди bash виконуються в системній пісочниці, яка блокує запис у системні розташування (bubblewrap/bwrap на Linux, sandbox-exec на macOS, контейнер процесів Microsoft MXC на Windows), а файлові інструменти можуть записувати лише в каталог проєкту та тимчасові розташування. Розташування облікових даних (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) недоступні для читання жодним інструментом, а команди в пісочниці не мають доступу до мережі (інструменти webfetch та websearch не зачіпаються). На Windows пісочниця використовує закріплене середовище виконання wxc-exec.exe, яке можна завантажити зі сторінки налаштувань інструментів (LLAMA_WXC_EXEC може вказувати на нього), і потрібна Windows 11 24H2 або новіша. Додаткові каталоги та політику мережі налаштовують на сторінці налаштувань пісочниці.</translation>
     </message>
     <message>
-        <location line="+81"/>
+        <location line="+80"/>
         <source>Sandbox writable directories</source>
         <translation>Пісочниця: каталоги запису</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Directories the sandboxed tools may write to, in addition to the project directory and the temporary locations. Managed on the Sandbox settings page.</source>
-        <translation>Каталоги, куди інструменти в пісочниці можуть записувати, окрім каталогу проєкту та тимчасових розташувань. Керується на сторінці налаштувань пісочниці.</translation>
+        <translation type="vanished">Каталоги, куди інструменти в пісочниці можуть записувати, окрім каталогу проєкту та тимчасових розташувань. Керується на сторінці налаштувань пісочниці.</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -1269,19 +1298,17 @@
         <translation>Пісочниця: каталоги лише для читання</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows. Managed on the Sandbox settings page.</source>
-        <translation>Додаткові каталоги, доступні для читання в пісочниці. Читання обмежує лише контейнер процесів Windows (інші платформи й так відкривають файлову систему лише для читання), тому це діє на Windows. Керується на сторінці налаштувань пісочниці.</translation>
+        <translation type="vanished">Додаткові каталоги, доступні для читання в пісочниці. Читання обмежує лише контейнер процесів Windows (інші платформи й так відкривають файлову систему лише для читання), тому це діє на Windows. Керується на сторінці налаштувань пісочниці.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Sandbox deny-read directories</source>
         <translation>Пісочниця: каталоги із забороненим читанням</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Additional directories that no tool may read (or write to), on top of the built-in credential locations, which are always protected. Managed on the Sandbox settings page.</source>
-        <translation>Додаткові каталоги, які жоден інструмент не може читати (або записувати), окрім вбудованих розташувань облікових даних, які завжди захищені. Керується на сторінці налаштувань пісочниці.</translation>
+        <translation type="vanished">Додаткові каталоги, які жоден інструмент не може читати (або записувати), окрім вбудованих розташувань облікових даних, які завжди захищені. Керується на сторінці налаштувань пісочниці.</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -1289,16 +1316,15 @@
         <translation>Пісочниця: дозволити доступ до мережі</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>If checked, sandboxed bash commands may use the network (e.g. &apos;curl&apos; or &apos;npm install&apos;). Off by default: the sandbox has no network access. The webfetch and websearch tools always run outside the sandbox and are not affected. Managed on the Sandbox settings page.</source>
-        <translation>Якщо позначено, команди bash в пісочниці можуть використовувати мережу (наприклад, &apos;curl&apos; або &apos;npm install&apos;). Вимкнено за замовчуванням: пісочниця не має доступу до мережі. Інструменти webfetch та websearch завжди працюють поза пісочницею і не зачіпаються. Керується на сторінці налаштувань пісочниці.</translation>
+        <translation type="vanished">Якщо позначено, команди bash в пісочниці можуть використовувати мережу (наприклад, &apos;curl&apos; або &apos;npm install&apos;). Вимкнено за замовчуванням: пісочниця не має доступу до мережі. Інструменти webfetch та websearch завжди працюють поза пісочницею і не зачіпаються. Керується на сторінці налаштувань пісочниці.</translation>
     </message>
     <message>
         <source>Built-in prompts of the &quot;ll&quot; locator. Only the first line of a prompt is shown in the menu; the full text is sent to the model. &quot;{selection}&quot; is replaced with the selected text.</source>
         <translation type="vanished">Вбудовані запити локалятора &quot;ll&quot;. У меню показується лише перший рядок запиту; моделі надсилається повний текст. &quot;{selection}&quot; замінюється на виділений текст.</translation>
     </message>
     <message>
-        <location line="-98"/>
+        <location line="-94"/>
         <source>Skill directories</source>
         <translation>Каталоги навичок</translation>
     </message>
@@ -1336,7 +1362,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+326"/>
+        <location line="+327"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Команди в пісочниці</translation>
@@ -1350,15 +1376,15 @@
         <translation type="vanished">Якщо позначено, інструменти чату працюють в пісочниці: команди bash виконуються в системній пісочниці, яка блокує запис у системні розташування (bubblewrap/bwrap на Linux, sandbox-exec на macOS, srt-win з @anthropic-ai/sandbox-runtime на Windows), а файлові інструменти можуть записувати лише в каталог проєкту та тимчасові розташування. Розташування облікових даних (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) недоступні для читання жодним інструментом, а команди в пісочниці не мають доступу до мережі (інструменти webfetch та websearch не зачіпаються). На Windows пісочницю потрібно встановити один раз: &apos;npx @anthropic-ai/sandbox-runtime windows-install&apos; (один запит UAC); виконуваний файл srt-win має бути в PATH (LLAMA_SRT_WIN може вказувати на нього).</translation>
     </message>
     <message>
-        <location line="-245"/>
+        <location line="-239"/>
         <location line="+1"/>
-        <location line="+257"/>
+        <location line="+251"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Завантажити інструкції проєкту</translation>
     </message>
     <message>
-        <location line="-257"/>
+        <location line="-251"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Якщо позначено, файл інструкцій поточного проєкту додається до системного повідомлення чату. Файл — AGENTS.md, з резервним варіантом CLAUDE.md; його шукають у каталозі проєкту, а потім вгору до кореня репозиторію git, щоб у monorepo можна було тримати один файл інструкцій для всіх проєктів. Файли більші за 32 КБ обрізаються.</translation>
     </message>
@@ -1621,12 +1647,11 @@
         <translation>Запускає керований сервер при запуску, якщо виконуваний файл llama.cpp доступний; сервер зупиняється знову при виході з Qt Creator.</translation>
     </message>
     <message>
-        <location line="+55"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Tools page for what the sandbox restricts.</source>
-        <translation>Перевизначає глобальний параметр «Команди в пісочниці» для цього проєкту. Див. глобальний параметр на сторінці інструментів Llama, щоб дізнатися, що обмежує пісочниця.</translation>
+        <translation type="vanished">Перевизначає глобальний параметр «Команди в пісочниці» для цього проєкту. Див. глобальний параметр на сторінці інструментів Llama, щоб дізнатися, що обмежує пісочниця.</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+63"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>Перевизначає глобальний параметр «Завантажити інструкції проєкту» для цього проєкту. Див. глобальний параметр на сторінці інструментів Llama, щоб дізнатися, що завантажується.</translation>
     </message>
@@ -1646,7 +1671,7 @@
         <translation>Запити</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+225"/>
+        <location filename="../src/llamachateditor.cpp" line="+248"/>
         <location line="+14"/>
         <location filename="../src/llamasettingspages.cpp" line="-213"/>
         <source>Default</source>
@@ -1693,7 +1718,7 @@
         <translation type="vanished">Робочий каталог: %1</translation>
     </message>
     <message>
-        <location line="+431"/>
+        <location line="+392"/>
         <source>LLM model</source>
         <translation>Модель LLM</translation>
     </message>
@@ -1717,7 +1742,7 @@
         <translation>Генерувати назву розмови після першої відповіді</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+20"/>
         <source>Thinking level</source>
         <translation>Рівень мислення</translation>
     </message>
@@ -1734,7 +1759,7 @@
         <translation type="vanished">Попередній результат пошуку</translation>
     </message>
     <message>
-        <location line="+224"/>
+        <location line="+202"/>
         <source>Send to Llama Chat</source>
         <translation>Надіслати в Llama Chat</translation>
     </message>
@@ -1751,7 +1776,7 @@
         <translation type="vanished">Бачення: %1</translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+218"/>
         <location line="+1"/>
         <source>yes</source>
         <translation>так</translation>
@@ -1763,7 +1788,7 @@
         <translation>ні</translation>
     </message>
     <message>
-        <location line="+1112"/>
+        <location line="+1060"/>
         <source>Time: %1</source>
         <translation>Час: %1</translation>
     </message>
@@ -1777,19 +1802,19 @@
         <translation type="vanished">Запитання продовження:</translation>
     </message>
     <message>
-        <location line="-372"/>
+        <location line="-362"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>Рівень мислення: %1 (стосується нових повідомлень)</translation>
     </message>
     <message>
-        <location line="-916"/>
-        <location line="+949"/>
-        <location line="+91"/>
+        <location line="-857"/>
+        <location line="+888"/>
+        <location line="+89"/>
         <source>Human Editor</source>
         <translation>Людина-редактор</translation>
     </message>
     <message>
-        <location line="-1011"/>
+        <location line="-952"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Ви підключені до %1 з поточним каталогом %2</translation>
     </message>
@@ -1798,7 +1823,7 @@
         <translation type="vanished">&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;&lt;table&gt;&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+37"/>
         <source>Hello there</source>
         <translation>Привіт</translation>
     </message>
@@ -1812,7 +1837,7 @@
         <translation type="vanished">Натисніть на назву моделі, щоб побачити її деталі, або на каталог, щоб змінити, де працюють інструменти.</translation>
     </message>
     <message>
-        <location line="-40"/>
+        <location line="-31"/>
         <source>Download definitions</source>
         <translation>Завантажити визначення синтаксису</translation>
     </message>
@@ -1822,7 +1847,7 @@
         <translation>%1 і %2 (і інші визначення синтаксису) відсутні, тому відповідні фрагменти коду не підсвічуватимуться. %3</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+15"/>
         <source>&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;%5&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;%4&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;%5&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;%4&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -1892,7 +1917,7 @@
         <translation>Build:</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+16"/>
         <location line="+2"/>
         <source>Chat template:</source>
         <translation>Шаблон чату:</translation>
@@ -1915,17 +1940,17 @@
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+126"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+118"/>
         <source>Select Working Directory</source>
         <translation>Виберіть робочий каталог</translation>
     </message>
     <message>
-        <location line="+245"/>
+        <location line="+237"/>
         <source>Zoom: %1%</source>
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location line="+258"/>
+        <location line="+243"/>
         <source>Stop Task</source>
         <translation>Зупинити завдання</translation>
     </message>
@@ -1935,13 +1960,13 @@
         <translation>Завдання все ще виконується. Ви дійсно хочете зупинити його?</translation>
     </message>
     <message>
-        <location line="+247"/>
+        <location line="+231"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>Немає моделі</translation>
     </message>
     <message>
-        <location line="+96"/>
+        <location line="+92"/>
         <source>Edit Message</source>
         <translation>Редагувати повідомлення</translation>
     </message>
@@ -1970,7 +1995,7 @@
         <translation type="vanished">Обробка: %1%</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+49"/>
         <source>&lt;b&gt;Prompt Processing:&lt;/b&gt;&lt;br&gt;Total Tokens: %1&lt;br&gt;Processed: %2&lt;br&gt;Cached: %3&lt;br&gt;Time: %4 ms</source>
         <translation>&lt;b&gt;Обробка запиту:&lt;/b&gt;&lt;br&gt;Всього токенів: %1&lt;br&gt;Оброблено: %2&lt;br&gt;З кешу: %3&lt;br&gt;Час: %4 мс</translation>
     </message>
@@ -1979,12 +2004,12 @@
         <translation type="vanished">Створення нової розмови, щоб продовжити цю – узагальнення розмови...</translation>
     </message>
     <message>
-        <location line="-936"/>
+        <location line="-889"/>
         <source>Follow-up questions:</source>
         <translation>Додаткові запитання:</translation>
     </message>
     <message>
-        <location line="-612"/>
+        <location line="-550"/>
         <source>Queued messages - sent after the current step</source>
         <translation>Повідомлення в черзі - надсилаються після поточного кроку</translation>
     </message>
@@ -1993,7 +2018,7 @@
         <translation type="vanished">Швидкість: %1 токенів/секунду</translation>
     </message>
     <message>
-        <location line="+1567"/>
+        <location line="+1458"/>
         <source>&lt;b&gt;Prompt:&lt;/b&gt;&lt;br&gt;Tokens: %1&lt;br&gt;Time: %2 ms&lt;br&gt;Speed: %3 t/s&lt;br&gt;&lt;br&gt;&lt;b&gt;Generation:&lt;/b&gt;&lt;br&gt;Tokens: %4&lt;br&gt;Time: %5 ms&lt;br&gt;Speed: %6 t/s</source>
         <translation>&lt;b&gt;Запит:&lt;/b&gt;&lt;br&gt;Токени: %1&lt;br&gt;Час: %2 мс&lt;br&gt;Швидкість: %3 токенів/секунду&lt;br&gt;&lt;br&gt;&lt;b&gt;Генерація:&lt;/b&gt;&lt;br&gt;Токени: %4&lt;br&gt;Час: %5 мс&lt;br&gt;Швидкість: %6 токенів/секунду</translation>
     </message>
@@ -2002,7 +2027,7 @@
         <translation type="vanished">Контекст: використано %1%</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+51"/>
         <source>Context: %1% used.&lt;br&gt;  %2 tokens from %3.</source>
         <translation>Контекст: використано %1%.&lt;br&gt;  %2 токенів з %3.</translation>
     </message>
@@ -2025,7 +2050,7 @@
         <translation type="vanished">*Створення нової розмови, щоб продовжити цю – узагальнення розмови…</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+20"/>
         <source>LlamaCpp Chat Editor</source>
         <translation>Редактор чату LlamaCpp</translation>
     </message>
@@ -2047,7 +2072,7 @@
         <translation>Увімкнути використання інструментів</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+9"/>
         <source>Attach file</source>
         <translation>Додати файл</translation>
     </message>
@@ -2062,7 +2087,7 @@
         <translation>Надіслати повідомлення асистенту</translation>
     </message>
     <message>
-        <location line="+161"/>
+        <location line="+174"/>
         <source>Cut</source>
         <translation>Вирізати</translation>
     </message>
@@ -2111,7 +2136,7 @@
         <translation type="vanished">Мислення: %1</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmessage.cpp" line="+141"/>
+        <location filename="../src/llamachatmessage.cpp" line="+134"/>
         <source>Attached files</source>
         <translation>Додані файли</translation>
     </message>
@@ -2161,7 +2186,7 @@
         <translation>Видалити це повідомлення</translation>
     </message>
     <message>
-        <location line="+283"/>
+        <location line="+276"/>
         <source>Image</source>
         <translation>Зображення</translation>
     </message>
@@ -2209,7 +2234,7 @@ Do you want to overwrite it?</source>
         <translation>Оновити</translation>
     </message>
     <message>
-        <location line="+139"/>
+        <location line="+137"/>
         <source>Rename...</source>
         <translation>Перейменувати...</translation>
     </message>
@@ -2301,7 +2326,7 @@ Do you want to overwrite it?</source>
         <translation>Розмови з llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-911"/>
+        <location filename="../src/llamasettings.cpp" line="-912"/>
         <source>Create a summary of {selection}</source>
         <translation>Створити підсумок для вибраного {selection}</translation>
     </message>
@@ -2336,25 +2361,25 @@ You can type any other prompt – they are remembered for next time.</source>
 Ви можете ввести іншу підказку – вона буде збережена для наступного разу.</translation>
     </message>
     <message>
-        <location filename="../src/markdownrenderer.cpp" line="+698"/>
+        <location filename="../src/markdownrenderer.cpp" line="+673"/>
         <source>SVG image</source>
         <translation>зображення SVG</translation>
     </message>
     <message>
         <location line="+30"/>
-        <location line="+9"/>
+        <location line="+7"/>
         <source>Mermaid diagram</source>
         <translation>діаграма Mermaid</translation>
     </message>
     <message>
-        <location line="+477"/>
+        <location line="+467"/>
         <location line="+34"/>
         <location filename="../src/modeldownloaddialog.cpp" line="-23"/>
         <source>Details</source>
         <translation>Деталі</translation>
     </message>
     <message>
-        <location line="+602"/>
+        <location line="+568"/>
         <source>Copy the code below to Clipboard</source>
         <translation>Скопіювати код нижче до буфера обміну</translation>
     </message>
@@ -2742,7 +2767,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">Оберіть інструмент, щоб переглянути його визначення у форматі JSON</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="-47"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-39"/>
         <source>Select a tool to view its definition</source>
         <translation>Оберіть інструмент, щоб переглянути його визначення</translation>
     </message>
@@ -2764,12 +2789,12 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">Параметри пісочниці (команди, каталоги, мережа) налаштовуються на сторінці налаштувань пісочниці.</translation>
     </message>
     <message>
-        <location line="+255"/>
+        <location line="+228"/>
         <source>Edit</source>
         <translation>Редагувати</translation>
     </message>
     <message>
-        <location line="-183"/>
+        <location line="-164"/>
         <source>The search and find tools use ripgrep, which is not installed on this system.</source>
         <translation>Інструменти пошуку та знаходження файлів використовують ripgrep, який не встановлено на цій системі.</translation>
     </message>
@@ -2778,7 +2803,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">ripgrep: %1</translation>
     </message>
     <message>
-        <location filename="../src/sandboxsettingswidget.cpp" line="+103"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+51"/>
         <source>The sandboxed bash tool on Windows uses the Microsoft MXC runtime (wxc-exec), which is not installed on this system.</source>
         <translation>Інструмент bash в пісочниці на Windows використовує середовище виконання Microsoft MXC (wxc-exec), яке не встановлено на цій системі.</translation>
     </message>
@@ -2787,7 +2812,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">Середовище виконання пісочниці Windows: %1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+390"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+364"/>
         <location line="+11"/>
         <source>URL: %1</source>
         <translation>URL: %1</translation>
@@ -2829,18 +2854,18 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">Вбудований MCP-сервер Qt Creator, яким керує сам Qt Creator (Інструменти → MCP у налаштуваннях Qt Creator).</translation>
     </message>
     <message>
-        <location line="-445"/>
+        <location line="-419"/>
         <source>Browse...</source>
         <translation>Переглянути...</translation>
     </message>
     <message>
         <location line="+21"/>
-        <location line="+70"/>
+        <location line="+62"/>
         <source>Reset...</source>
         <translation>Скинути...</translation>
     </message>
     <message>
-        <location line="-69"/>
+        <location line="-61"/>
         <source>Reset the working directory to the startup project&apos;s directory (clears the override) or to the default projects directory.</source>
         <translation>Скинути робочий каталог до каталогу початкового проєкту (прибирає перевизначення) або до типового каталогу проєктів.</translation>
     </message>
@@ -2867,12 +2892,12 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">niubash (bash пісочниці Windows)</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+14"/>
         <source>Switch the bash tool between Git Bash (the default, cleared from the field) and the downloaded niubash (the only bash that runs in the Windows sandbox).</source>
         <translation>Перемкнути інструмент bash між Git Bash (за замовчуванням, поле очищується) і завантаженим niubash (єдиний bash, який працює в пісочниці Windows).</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+12"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash below.</source>
         <translation>Оболонку bash не знайдено. Встановіть Git for Windows (https://git-scm.com/download/win) або додайте bash до PATH, або завантажте niubash нижче.</translation>
     </message>
@@ -2887,12 +2912,12 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>Цей bash може ініціалізуватися в пісочниці Windows.</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+42"/>
         <source>bash (Windows)</source>
         <translation>bash (Windows)</translation>
     </message>
     <message>
-        <location line="+448"/>
+        <location line="+431"/>
         <location line="+51"/>
         <location line="+254"/>
         <source>MCP Server</source>
@@ -2947,7 +2972,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Заголовки:</translation>
     </message>
     <message>
-        <location filename="../src/skillssettingswidget.cpp" line="+69"/>
+        <location filename="../src/skillssettingswidget.cpp" line="+67"/>
         <source>Choose a Skills Directory</source>
         <translation>Обрати каталог навичок</translation>
     </message>
@@ -2958,7 +2983,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-970"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-930"/>
         <source>Description</source>
         <translation>Опис</translation>
     </message>
@@ -2968,7 +2993,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Навичка</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+18"/>
         <source>Skill directories:</source>
         <translation>Каталоги навичок:</translation>
     </message>
@@ -2979,7 +3004,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+32"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+450"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+416"/>
         <source>Name: %1</source>
         <translation>Назва: %1</translation>
     </message>
@@ -2994,7 +3019,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Файл: %1</translation>
     </message>
     <message>
-        <location line="+141"/>
+        <location line="+138"/>
         <source>1 skill</source>
         <translation>1 навичка</translation>
     </message>
@@ -3004,7 +3029,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>%1 навичок</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="-84"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-81"/>
         <source>No description</source>
         <translation>Без опису</translation>
     </message>
@@ -3031,7 +3056,7 @@ You can type any other prompt - they are remembered for next time.</source>
 Ви можете ввести будь-який інший запит - він буде запам&apos;ятовано для наступного разу.</translation>
     </message>
     <message>
-        <location line="+146"/>
+        <location line="+138"/>
         <source>Collecting git changes</source>
         <translation>Збирання змін git</translation>
     </message>
@@ -3046,9 +3071,9 @@ You can type any other prompt - they are remembered for next time.</source>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/sandboxsettingswidget.cpp" line="+122"/>
-        <location filename="../src/skillssettingswidget.cpp" line="-353"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-129"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+126"/>
+        <location filename="../src/skillssettingswidget.cpp" line="-348"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-125"/>
         <source>Add...</source>
         <translation>Додати...</translation>
     </message>
@@ -3099,7 +3124,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Стиснення</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1669"/>
+        <location filename="../src/llamachateditor.cpp" line="-1555"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Назва</translation>
@@ -3158,7 +3183,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">назва &quot;%1&quot; конфліктує з %2 – збережено першу</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1562"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1510"/>
         <source>Error:</source>
         <translation>Помилка:</translation>
     </message>
@@ -3203,7 +3228,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Розмову стиснено – попередні повідомлення узагальнено, щоб вміститися в контекстне вікно.</translation>
     </message>
     <message>
-        <location line="+1296"/>
+        <location line="+1234"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Розмова більше не вміщується в контекстне вікно моделі.</translation>
     </message>
@@ -3248,7 +3273,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Запит на передання повернув порожній документ.</translation>
     </message>
     <message>
-        <location line="-876"/>
+        <location line="-838"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Створення нової розмови для продовження цієї...</translation>
     </message>
@@ -3267,7 +3292,7 @@ You can type any other prompt - they are remembered for next time.</source>
 </translation>
     </message>
     <message>
-        <location line="+819"/>
+        <location line="+781"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Розмова занадто довга для передання: історія разом із документом передання більше не вміщується в контекстне вікно моделі.</translation>
     </message>
@@ -3286,7 +3311,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Продовжіть у новій розмові, щоб продовжувати роботу.</translation>
     </message>
     <message>
-        <location line="+60"/>
+        <location line="+58"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Примітка:** Відповідь обрізано: модель досягла максимальної кількості токенів виводу.</translation>
     </message>
@@ -3304,17 +3329,17 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">середовище виконання Microsoft MXC (wxc-exec) не встановлено; завантажте його на сторінці налаштувань інструментів Llama</translation>
     </message>
     <message>
-        <location filename="../src/sandboxstatus.cpp" line="+31"/>
+        <location filename="../src/sandboxstatus.cpp" line="+42"/>
         <source>the Microsoft MXC runtime (wxc-exec) the Windows sandbox uses is available for Windows x86-64 and arm64 only</source>
         <translation>середовище виконання Microsoft MXC (wxc-exec), яке використовує пісочниця Windows, доступне лише для Windows x86-64 і arm64</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-9"/>
         <source>the Microsoft MXC runtime (wxc-exec) is not installed; download it on the Llama Sandbox settings page</source>
         <translation>середовище виконання Microsoft MXC (wxc-exec) не встановлено; завантажте його на сторінці налаштувань пісочниці Llama</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+17"/>
         <source>the sandbox-exec executable was not found</source>
         <translation>виконуваний файл sandbox-exec не знайдено</translation>
     </message>
@@ -3344,44 +3369,45 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Проблеми з пісочницею інструментів чату llama.cpp.</translation>
     </message>
     <message>
-        <location filename="../src/sandboxsettingswidget.cpp" line="-181"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="-191"/>
         <source>Writable directories:</source>
         <translation>Каталоги запису:</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Directories the sandboxed tools may write to, in addition to the project directory and the temporary locations.</source>
-        <translation>Каталоги, куди інструменти в пісочниці можуть записувати, окрім каталогу проєкту та тимчасових розташувань.</translation>
+        <translation type="vanished">Каталоги, куди інструменти в пісочниці можуть записувати, окрім каталогу проєкту та тимчасових розташувань.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Read-only directories:</source>
         <translation>Каталоги лише для читання:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../src/llamasettings.cpp" line="+593"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Додаткові каталоги, доступні для читання в пісочниці. Читання обмежує лише контейнер процесів Windows (інші платформи й так відкривають файлову систему лише для читання), тому це діє на Windows.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+5"/>
         <source>Deny-read directories:</source>
         <translation>Каталоги із забороненим читанням:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../src/llamasettings.cpp" line="+9"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories that no tool may read (or write to), on top of the built-in credential locations, which are always protected.</source>
         <translation>Додаткові каталоги, які жоден інструмент не може читати (або записувати), окрім вбудованих розташувань облікових даних, які завжди захищені.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+19"/>
         <source>The webfetch and websearch tools always run outside the sandbox and are not affected by this setting.</source>
         <translation>Інструменти webfetch та websearch завжди працюють поза пісочницею і не зачіпаються цим параметром.</translation>
     </message>
     <message>
-        <location line="+16"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-235"/>
-        <location line="+99"/>
+        <location line="+14"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-211"/>
+        <location line="+86"/>
         <source>Download...</source>
         <translation>Завантажити...</translation>
     </message>
@@ -3391,12 +3417,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Інструмент bash в пісочниці на Windows працює в контейнері процесів Microsoft MXC.</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+33"/>
         <source>Windows runtime</source>
         <translation>Середовище виконання Windows</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+36"/>
         <source>Filesystem</source>
         <translation>Файлова система</translation>
     </message>
@@ -3406,7 +3432,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Мережа</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+49"/>
         <source>Choose a Directory</source>
         <translation>Виберіть каталог</translation>
     </message>
@@ -3416,7 +3442,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Запитати llama.cpp щодо виділення (відкриває локалятор llama.cpp)</translation>
     </message>
     <message>
-        <location filename="../src/llamasyntaxhighligher.cpp" line="+165"/>
+        <location filename="../src/llamasyntaxhighligher.cpp" line="+163"/>
         <source>Syntax definitions: %1</source>
         <translation>Визначення синтаксису: %1</translation>
     </message>
@@ -3431,7 +3457,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Визначення синтаксису: розпочато завантаження</translation>
     </message>
     <message>
-        <location filename="../src/llamamarkdownwidget.cpp" line="+148"/>
+        <location filename="../src/llamamarkdownwidget.cpp" line="+136"/>
         <source>Toggle the details of the tool usage. Ctrl+click (Cmd on macOS) on the content collapses the block.</source>
         <translation>Перемкнути деталі використання інструмента. Ctrl+клік (Cmd на macOS) по вмісту згортає блок.</translation>
     </message>
@@ -3456,7 +3482,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Скрипт встановлення більший, ніж очікувалося; завантаження відхилено.</translation>
     </message>
     <message>
-        <location line="+106"/>
+        <location line="+104"/>
         <source>Downloading the install script...</source>
         <translation>Завантаження скрипта встановлення...</translation>
     </message>
@@ -3506,7 +3532,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>У вас остання версія llama.cpp (b%1).</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+285"/>
+        <location filename="../src/llamaserver.cpp" line="+283"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>Сервер не відповів протягом двох хвилин. Причина — в його виводі.</translation>
     </message>
@@ -4636,7 +4662,7 @@ Working directory: %2</source>
 <context>
     <name>Tr</name>
     <message>
-        <location filename="../src/tools/apply_patch_tool.cpp" line="+173"/>
+        <location filename="../src/tools/apply_patch_tool.cpp" line="+170"/>
         <source>Add %1</source>
         <translation>Додати %1</translation>
     </message>
@@ -4687,14 +4713,14 @@ Working directory: %2</source>
         <translation>видалено</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location line="+85"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+399"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+393"/>
         <source>file</source>
         <translation>файл</translation>
     </message>
     <message>
-        <location line="+121"/>
+        <location line="+116"/>
         <source>Success. Updated the following files:</source>
         <translation>Успішно. Оновлено такі файли:</translation>
     </message>
@@ -4703,17 +4729,17 @@ Working directory: %2</source>
         <translation type="vanished">Оболонку bash не знайдено. Встановіть Git for Windows (https://git-scm.com/download/win) або додайте bash до PATH.</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+154"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+150"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash from the Llama.cpp Chat tools settings page.</source>
         <translation>Оболонку bash не знайдено. Встановіть Git for Windows (https://git-scm.com/download/win) або додайте bash до PATH, або завантажте niubash зі сторінки налаштувань інструментів Llama.cpp Chat.</translation>
     </message>
     <message>
-        <location line="+160"/>
+        <location line="+135"/>
         <source>The sandbox-exec executable was not found; sandboxing is unavailable on this system.</source>
         <translation>Виконуваний файл sandbox-exec не знайдено; пісочниця недоступна на цій системі.</translation>
     </message>
     <message>
-        <location filename="../src/tools/linux_sandbox.cpp" line="+66"/>
+        <location filename="../src/tools/linux_sandbox.cpp" line="+61"/>
         <source>bubblewrap (bwrap) is installed, but the kernel refuses to set up its sandbox: %1. On Ubuntu 24.04 and newer this is usually AppArmor&apos;s restriction of unprivileged user namespaces: run &apos;sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0&apos; (add it to /etc/sysctl.d/ to make it permanent), or give bwrap an AppArmor profile with the &apos;userns&apos; attribute. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>bubblewrap (bwrap) встановлено, але ядро відмовляється налаштувати його пісочницю: %1. На Ubuntu 24.04 і новіших це зазвичай обмеження AppArmor для непривілеєваних просторів імен користувачів: виконайте &apos;sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0&apos; (додайте це до /etc/sysctl.d/, щоб зробити постійним), або надайте bwrap профіль AppArmor з атрибутом &apos;userns&apos;. Або зніміть позначку «Команди в пісочниці» в налаштуваннях Llama, щоб виконувати команди без пісочниці.</translation>
     </message>
@@ -4728,7 +4754,7 @@ Working directory: %2</source>
         <translation>bubblewrap (bwrap) не вдалося налаштувати пісочницю: %1. Перевірте, що він може працювати на цій системі, або зніміть позначку «Команди в пісочниці» в налаштуваннях Llama, щоб виконувати команди без пісочниці.</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+41"/>
         <source>bubblewrap (bwrap) did not set up the sandbox in time. Check that it can run on this system, or uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>bubblewrap (bwrap) не встиг налаштувати пісочницю. Перевірте, що він може працювати на цій системі, або зніміть позначку «Команди в пісочниці» в налаштуваннях Llama, щоб виконувати команди без пісочниці.</translation>
     </message>
@@ -4738,7 +4764,7 @@ Working directory: %2</source>
         <translation>bubblewrap (bwrap) не знайдено. Встановіть його (наприклад, &apos;apt install bubblewrap&apos; або &apos;dnf install bubblewrap&apos;) або зніміть позначку «Команди в пісочниці» в налаштуваннях Llama, щоб виконувати команди без пісочниці.</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+146"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+137"/>
         <source>[Output truncated: %1]</source>
         <translation>[Вивід обрізано: %1]</translation>
     </message>
@@ -4758,12 +4784,12 @@ Working directory: %2</source>
         <translation>Повний вивід збережено у: %1</translation>
     </message>
     <message>
-        <location line="+122"/>
+        <location line="+123"/>
         <source>running %1</source>
         <translation>виконується %1</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+45"/>
         <source>Error: the command must not be empty.</source>
         <translation>Помилка: команда не повинна бути порожньою.</translation>
     </message>
@@ -4774,8 +4800,8 @@ Working directory: %2</source>
     </message>
     <message>
         <location line="+9"/>
-        <location line="+26"/>
-        <location line="+29"/>
+        <location line="+24"/>
+        <location line="+24"/>
         <location filename="../src/tools/find_tool.cpp" line="+191"/>
         <location filename="../src/tools/ls_tool.cpp" line="+131"/>
         <location filename="../src/tools/search_tool.cpp" line="+262"/>
@@ -4783,12 +4809,16 @@ Working directory: %2</source>
         <translation>Помилка: %1</translation>
     </message>
     <message>
-        <location line="-43"/>
-        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is (or contains) the home directory or a file system root. Open a project to run commands in its directory.</source>
-        <translation>Помилка: пісочниця не може зробити &quot;%1&quot; доступним для запису: це домашній каталог або кореневий каталог файлової системи, або їх містить. Відкрийте проєкт, щоб виконувати команди в його каталозі.</translation>
+        <location line="-38"/>
+        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is a file system root or a parent of the home directory. Choose a working directory inside the home directory.</source>
+        <translation>Помилка: пісочниця не може зробити &quot;%1&quot; придатним для запису: це корінь файлової системи або батьківський каталог домашнього каталогу. Виберіть робочий каталог всередині домашнього каталогу.</translation>
     </message>
     <message>
-        <location line="+220"/>
+        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is (or contains) the home directory or a file system root. Open a project to run commands in its directory.</source>
+        <translation type="vanished">Помилка: пісочниця не може зробити &quot;%1&quot; доступним для запису: це домашній каталог або кореневий каталог файлової системи, або їх містить. Відкрийте проєкт, щоб виконувати команди в його каталозі.</translation>
+    </message>
+    <message>
+        <location line="+208"/>
         <source>Command was stopped by the user.</source>
         <translation>Команду зупинено користувачем.</translation>
     </message>
@@ -4804,9 +4834,9 @@ Working directory: %2</source>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/tools/find_tool.cpp" line="+120"/>
+        <location filename="../src/tools/find_tool.cpp" line="+116"/>
         <location line="+7"/>
-        <location filename="../src/tools/search_tool.cpp" line="+120"/>
+        <location filename="../src/tools/search_tool.cpp" line="+116"/>
         <location line="+7"/>
         <source>unknown error</source>
         <translation>невідома помилка</translation>
@@ -4822,7 +4852,7 @@ Working directory: %2</source>
         <translation>Команду завершено з кодом %1.</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+49"/>
         <source>Working directory: %1
 
 </source>
@@ -4831,7 +4861,7 @@ Working directory: %2</source>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-115"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-111"/>
         <source>Edit file</source>
         <translation>Редагування файлу</translation>
     </message>
@@ -4847,13 +4877,13 @@ Working directory: %2</source>
         <translation>редагування %1</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+35"/>
         <location filename="../src/tools/write_tool.cpp" line="+135"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>Помилка інструмента: &quot;path&quot; має бути непорожнім рядком.</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+28"/>
         <source>Tool error: every edit needs an &quot;oldText&quot; and a &quot;newText&quot;.</source>
         <translation>Помилка інструмента: кожна правка потребує &quot;oldText&quot; та &quot;newText&quot;.</translation>
     </message>
@@ -4889,7 +4919,7 @@ Working directory: %2</source>
         <translation>Успішно замінено %1 блок(и) в %2.</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpclient.cpp" line="+94"/>
+        <location filename="../src/tools/mcpclient.cpp" line="+87"/>
         <location line="+27"/>
         <source>Cannot reach the MCP server.</source>
         <translation>Не вдається встановити з&apos;єднання з MCP-сервером.</translation>
@@ -4905,7 +4935,7 @@ Working directory: %2</source>
         <translation>Помилка MCP tools/list: %1</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+51"/>
         <source>Connection to the MCP server was closed.</source>
         <translation>З&apos;єднання з MCP-сервером закрито.</translation>
     </message>
@@ -5105,7 +5135,7 @@ Working directory: %2</source>
         <translation>пошук %1</translation>
     </message>
     <message>
-        <location line="+196"/>
+        <location line="+192"/>
         <source>Search results for &quot;%1&quot;:</source>
         <translation>Результати пошуку для &quot;%1&quot;:</translation>
     </message>
@@ -5187,7 +5217,7 @@ Working directory: %2</source>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/tools/find_tool.cpp" line="-182"/>
+        <location filename="../src/tools/find_tool.cpp" line="-178"/>
         <location line="+8"/>
         <source>find files %1</source>
         <translation>знайти файли %1</translation>
@@ -5198,7 +5228,7 @@ Working directory: %2</source>
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../src/tools/search_tool.cpp" line="-168"/>
+        <location filename="../src/tools/search_tool.cpp" line="-164"/>
         <source>Pattern: %1</source>
         <translation>Взірець: %1</translation>
     </message>
@@ -5232,8 +5262,8 @@ Working directory: %2</source>
         <translation>Помилка: шлях не є каталогом: %1</translation>
     </message>
     <message>
-        <location line="+107"/>
-        <location filename="../src/tools/search_tool.cpp" line="+119"/>
+        <location line="+103"/>
+        <location filename="../src/tools/search_tool.cpp" line="+115"/>
         <source>[Search was stopped by the user. The results are incomplete.]</source>
         <translation>[Пошук зупинено користувачем. Результати неповні.]</translation>
     </message>
@@ -5300,7 +5330,7 @@ Working directory: %2</source>
         <translation>[Досягнуто ліміту записів %1. Скористайтеся limit=%2, щоб отримати більше записів.]</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpbridge.cpp" line="+120"/>
+        <location filename="../src/tools/mcpbridge.cpp" line="+118"/>
         <source>The MCP tool &quot;%1&quot; is not available (no connected MCP server serves it).</source>
         <translation>MCP-інструмент &quot;%1&quot; недоступний (жоден підключений MCP-сервер його не надає).</translation>
     </message>
@@ -5320,7 +5350,7 @@ Working directory: %2</source>
         <translation>Інструменти пошуку та знаходження файлів використовують ripgrep для пошуку вмісту файлів і визначення файлів за назвою. Він не встановлено на цій системі, тому його можна завантажити тут. ripgrep оприлюднено під ліцензією MIT або Unlicense.</translation>
     </message>
     <message>
-        <location filename="../src/tools/mxc.cpp" line="+87"/>
+        <location filename="../src/tools/mxc.cpp" line="+86"/>
         <source>Download the Windows sandbox runtime (MXC)</source>
         <translation>Завантажити середовище виконання пісочниці Windows (MXC)</translation>
     </message>
@@ -5421,7 +5451,7 @@ Working directory: %2</source>
     </message>
     <message>
         <location filename="../src/tools/mxc.cpp" line="-16"/>
-        <location filename="../src/tools/niubash.cpp" line="+118"/>
+        <location filename="../src/tools/niubash.cpp" line="+117"/>
         <location filename="../src/tools/ripgrep.cpp" line="+18"/>
         <source>Verifying package integrity...</source>
         <translation>Перевірка цілісності пакета...</translation>
@@ -5444,7 +5474,7 @@ Working directory: %2</source>
         <translation>Не вдалося розпакувати ripgrep: %1</translation>
     </message>
     <message>
-        <location filename="../src/tools/search_tool.cpp" line="-181"/>
+        <location filename="../src/tools/search_tool.cpp" line="-177"/>
         <location line="+8"/>
         <source>search for %1</source>
         <translation>пошук: %1</translation>
@@ -5473,7 +5503,7 @@ Working directory: %2</source>
         <translation>шлях</translation>
     </message>
     <message>
-        <location line="+113"/>
+        <location line="+109"/>
         <source>[Search timed out after %1 ms. The results are incomplete; narrow the path or refine the pattern.]</source>
         <translation>[Час пошуку перевищено (%1 мс). Результати неповні; звузьте шлях або уточніть взірець.]</translation>
     </message>
@@ -5508,7 +5538,7 @@ Working directory: %2</source>
         <translation>Аргумент &quot;name&quot; є обов&apos;язковим.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+16"/>
         <source>Skill &quot;%1&quot; not found. Available skills: %2</source>
         <translation>Навичку &quot;%1&quot; не знайдено. Доступні навички: %2</translation>
     </message>
@@ -5518,7 +5548,7 @@ Working directory: %2</source>
         <translation>(немає)</translation>
     </message>
     <message>
-        <location filename="../src/tools/todowrite_tool.cpp" line="+138"/>
+        <location filename="../src/tools/todowrite_tool.cpp" line="+135"/>
         <location line="+8"/>
         <source>update task list</source>
         <translation>оновити список завдань</translation>
@@ -5554,7 +5584,7 @@ Working directory: %2</source>
         <translation>Список завдань оновлено: завершено %1 з %2.</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+544"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+552"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>Доступ до &quot;%1&quot; не дозволено: шляхи до пристроїв та адміністративні розподіли недоступні в пісочниці.</translation>
     </message>
@@ -5567,7 +5597,7 @@ Working directory: %2</source>
         <translation type="vanished">Запис у &quot;%1&quot; не дозволено: пісочниця дозволяє запис лише в каталог проєкту та тимчасові розташування.</translation>
     </message>
     <message>
-        <location line="-71"/>
+        <location line="-67"/>
         <source>Reset to Project Directory</source>
         <translation>Скинути до каталогу проєкту</translation>
     </message>
@@ -5587,7 +5617,7 @@ Working directory: %2</source>
         <translation>Використовувати типовий каталог проєктів, у якому за замовчуванням створюються нові проєкти.</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+21"/>
         <source>Reset to Git Bash</source>
         <translation>Скинути до Git Bash</translation>
     </message>
@@ -5607,22 +5637,34 @@ Working directory: %2</source>
         <translation>Використовувати завантажений niubash, нативний Bash без MSYS2, який - на відміну від Git Bash - може працювати в пісочниці Windows.</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+48"/>
+        <source>Writing to &quot;%1&quot; is not allowed: the sandbox only permits writes inside the working directory, temporary locations and the extra writable directories from the Sandbox settings.</source>
+        <translation>Запис у &quot;%1&quot; не дозволено: пісочниця дозволяє запис лише в робочий каталог, тимчасові розташування та додаткові каталоги запису з налаштувань пісочниці.</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Writing to &quot;%1&quot; is not allowed: .git directories are protected inside the sandbox (&quot;Protect .git directories&quot; is on).</source>
+        <translation>Запис у &quot;%1&quot; не дозволено: каталоги .git захищені в пісочниці (увімкнено «Захист каталогів .git»).</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Writing to &quot;%1&quot; is not allowed: .qtcreator directories hold the project settings, including the sandbox settings themselves, and are protected inside the sandbox.</source>
+        <translation>Запис у &quot;%1&quot; не дозволено: каталоги .qtcreator містять налаштування проєкту, включно з самими налаштуваннями пісочниці, і захищені в пісочниці.</translation>
+    </message>
+    <message>
         <source>Writing to &quot;%1&quot; is not allowed: no project is open, so the sandbox only permits writes inside temporary locations and the extra writable directories from the Sandbox settings. Open a project to work on its files.</source>
-        <translation>Запис у &quot;%1&quot; не дозволено: жоден проєкт не відкрито, тому пісочниця дозволяє запис лише в тимчасові розташування та додаткові каталоги запису з налаштувань пісочниці. Відкрийте проєкт, щоб працювати з його файлами.</translation>
+        <translation type="vanished">Запис у &quot;%1&quot; не дозволено: жоден проєкт не відкрито, тому пісочниця дозволяє запис лише в тимчасові розташування та додаткові каталоги запису з налаштувань пісочниці. Відкрийте проєкт, щоб працювати з його файлами.</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Writing to &quot;%1&quot; is not allowed: the sandbox only permits writes inside the project directory, temporary locations and the extra writable directories from the Sandbox settings.</source>
-        <translation>Запис у &quot;%1&quot; не дозволено: пісочниця дозволяє запис лише в каталог проєкту, тимчасові розташування та додаткові каталоги запису з налаштувань пісочниці.</translation>
+        <translation type="vanished">Запис у &quot;%1&quot; не дозволено: пісочниця дозволяє запис лише в каталог проєкту, тимчасові розташування та додаткові каталоги запису з налаштувань пісочниці.</translation>
     </message>
     <message>
-        <location line="+11"/>
         <source>Writing to &quot;%1&quot; is not allowed: .git, .qtcreator and *.user files are protected inside the sandbox.</source>
-        <translation>Запис у &quot;%1&quot; не дозволено: файли .git, .qtcreator і *.user захищені в пісочниці.</translation>
+        <translation type="vanished">Запис у &quot;%1&quot; не дозволено: файли .git, .qtcreator і *.user захищені в пісочниці.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+9"/>
         <source>Writing to &quot;%1&quot; is not allowed: credential locations are protected inside the sandbox.</source>
         <translation>Запис у &quot;%1&quot; не дозволено: розташування облікових даних захищені в пісочниці.</translation>
     </message>
@@ -5670,7 +5712,7 @@ Working directory: %2</source>
         <translation type="vanished">Завантажте його зі сторінки налаштувань інструментів Llama.cpp Chat (закріплений випуск Microsoft MXC з перевіреною контрольною сумою); LLAMA_WXC_EXEC може вказувати на wxc-exec.exe. Або зніміть позначку «Команди в пісочниці» в налаштуваннях Llama, щоб виконувати команди без пісочниці.</translation>
     </message>
     <message>
-        <location filename="../src/tools/windows_sandbox.cpp" line="+99"/>
+        <location filename="../src/tools/windows_sandbox.cpp" line="+94"/>
         <source>The Windows sandbox backend (wxc-exec) did not answer its capability probe in time. %1</source>
         <translation>Бекенд пісочниці Windows (wxc-exec) не відповів на запит щодо можливостей вчасно. %1</translation>
     </message>
@@ -5680,12 +5722,12 @@ Working directory: %2</source>
         <translation>Бекенд пісочниці Windows (wxc-exec) повідомив, що контейнер MXC недоступний (вихід %1): %2 %3</translation>
     </message>
     <message>
-        <location line="+361"/>
+        <location line="+327"/>
         <source>The Windows sandbox could not set up its live isolation probe (temporary directory or home canary). %1</source>
         <translation>Пісочниця Windows не змогла налаштувати пробу ізоляції в реальному часі (тимчасовий каталог або canary-файл у домашньому каталозі). %1</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+19"/>
         <source>The Windows sandbox could not create the canary file of its live isolation probe at %1. %2</source>
         <translation>Пісочниця Windows не змогла створити canary-файл проби ізоляції в реальному часі в %1. %2</translation>
     </message>
@@ -5699,7 +5741,7 @@ Working directory: %2</source>
         <translation type="vanished">bash за адресою &quot;%1&quot; не належить до розпізнаних установок Git for Windows або MSYS2, тому пісочниця Windows не може надати йому вузьке розташування лише для читання. Встановіть Git for Windows (https://git-scm.com/download/win) і помістіть його bash першим у PATH, або зніміть позначку «Команди в пісочниці» в налаштуваннях Llama.</translation>
     </message>
     <message>
-        <location line="+192"/>
+        <location line="+186"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Пісочниці Windows (Microsoft MXC) потрібна Windows 11 24H2 (збірка %1) або новіша; ця система — збірка %2. Зніміть позначку «Команди в пісочниці» в налаштуваннях Llama, щоб виконувати команди без пісочниці.</translation>
     </message>
@@ -5709,22 +5751,22 @@ Working directory: %2</source>
         <translation>wxc-exec.exe (середовище виконання пісочниці Windows Microsoft MXC) не знайдено. %1</translation>
     </message>
     <message>
-        <location line="-162"/>
+        <location line="-158"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Пісочниця Windows (Microsoft MXC) не пройшла перевірку ізоляції: не вдалося перевірити, що команда в пісочниці ізольована. %1</translation>
     </message>
     <message>
-        <location line="-497"/>
+        <location line="-457"/>
         <source>Download it from the Llama.cpp Chat Sandbox settings page (a pinned, checksum-verified Microsoft MXC release); a runtime of one&apos;s own can be pointed to there. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Завантажте його зі сторінки налаштувань пісочниці Llama.cpp Chat (закріплений випуск Microsoft MXC з перевіреною контрольною сумою); там можна вказати й власне середовище виконання. Або зніміть позначку «Команди в пісочниці» в налаштуваннях Llama, щоб виконувати команди без пісочниці.</translation>
     </message>
     <message>
-        <location line="+537"/>
+        <location line="+497"/>
         <source>The bash at &quot;%1&quot; is not part of a recognized niubash, Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or download niubash from the Llama.cpp Chat tools settings page, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation>Баш у &quot;%1&quot; не належить до розпізнаного встановлення niubash, Git for Windows або MSYS2, тому пісочниця Windows не може надати йому вузьке розташування лише для читання. Встановіть Git for Windows (https://git-scm.com/download/win) і поставте його bash на перше місце в PATH, або завантажте niubash зі сторінки налаштувань інструментів Llama.cpp Chat, або зніміть позначку &apos;Команди в пісочниці&apos; в налаштуваннях Llama.</translation>
     </message>
     <message>
-        <location line="+154"/>
+        <location line="+150"/>
         <source>The Windows sandbox (Microsoft MXC) is verifying its isolation for the first time; run the command again in a few seconds.</source>
         <translation>Пісочниця Windows (Microsoft MXC) вперше перевіряє свою ізоляцію; повторіть команду через кілька секунд.</translation>
     </message>
@@ -5775,7 +5817,7 @@ Working directory: %2</source>
         <translation>MCP-інструмент &quot;%1&quot; зупинено користувачем.</translation>
     </message>
     <message>
-        <location filename="../src/tools/niubash.cpp" line="-207"/>
+        <location filename="../src/tools/niubash.cpp" line="-206"/>
         <source>Download niubash</source>
         <translation>Завантажити niubash</translation>
     </message>
@@ -5790,7 +5832,7 @@ Working directory: %2</source>
         <translation>Інструмент bash на Windows зазвичай запускає Git Bash, але його середовище виконання MSYS2 не може ініціалізуватися в пісочниці Windows (microsoft/mxc#1061). niubash — нативний Bash без MSYS2, який може, тому його можна завантажити тут, щоб запускати інструмент bash в пісочниці. niubash оприлюднено під ліцензією MIT.</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+37"/>
         <source>The package holds no niubash shell.</source>
         <translation>У пакеті немає оболонки niubash.</translation>
     </message>
@@ -5830,7 +5872,7 @@ Working directory: %2</source>
         <translation>отримати інформацію про runtime</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+11"/>
         <source>OS: %1
 Working directory: %2</source>
         <translation>ОС: %1

@@ -13,7 +13,7 @@
         <translation>请求 llama.cpp 建议</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.cpp" line="+161"/>
+        <location filename="../src/llamaplugin.cpp" line="+158"/>
         <source>Request llama.cpp suggestion at the current editor&apos;s cursor position.</source>
         <translation>在当前编辑器光标位置请求 llama.cpp 的建议或补全。</translation>
     </message>
@@ -130,7 +130,7 @@
         <translation>聊天所连接的服务器上的模型；选择一个即可加载它，并使其成为当前活动的聊天模型。</translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+53"/>
         <source>Disable FIM</source>
         <translation>禁用 FIM</translation>
     </message>
@@ -142,7 +142,7 @@
         <translation>启用 FIM</translation>
     </message>
     <message>
-        <location line="+185"/>
+        <location line="+180"/>
         <location filename="../src/serversettingswidget.cpp" line="+264"/>
         <location line="+4"/>
         <source>Stop server</source>
@@ -150,10 +150,10 @@
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../src/llamaplugin.h" line="+3"/>
         <location filename="../src/serversettingswidget.cpp" line="-321"/>
         <location line="+313"/>
         <location line="+12"/>
-        <location filename="../src/llamaplugin.h" line="+3"/>
         <source>Start server</source>
         <translation>启动服务器</translation>
     </message>
@@ -184,7 +184,7 @@
         <translation>[llama.cpp] 从 %1 获取 FIM 补全时出错：%2</translation>
     </message>
     <message>
-        <location line="+676"/>
+        <location line="+674"/>
         <source>llama.cpp %1 server (model: %2): invalid endpoint %3</source>
         <translation>llama.cpp %1 服务器（模型：%2）：无效端点 %3</translation>
     </message>
@@ -226,7 +226,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+361"/>
+        <location filename="../src/llamasettingspages.cpp" line="+351"/>
         <source>FIM</source>
         <translation>FIM 补全</translation>
     </message>
@@ -243,7 +243,7 @@
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1470"/>
+        <location filename="../src/llamaplugin.cpp" line="-1457"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-203"/>
         <location line="+7"/>
@@ -253,7 +253,7 @@
         <translation>llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-345"/>
+        <location filename="../src/llamasettingspages.cpp" line="-337"/>
         <source>Tools</source>
         <translation>工具</translation>
     </message>
@@ -972,16 +972,47 @@
         <translation>支持思考的模型的思考（推理）级别。&quot;default&quot; 使用模型的默认值，&quot;off&quot; 禁用思考。具体级别为该模型的聊天模板所支持的级别（以 reasoning_effort 发送），若其不支持任何级别，则为令牌预算 - low 512、medium 2048、high 8192、max 无限制 - 与 llama.cpp 的 Web UI 相同。</translation>
     </message>
     <message>
+        <location line="+509"/>
+        <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
+        <translation>为该项目覆盖全局“沙箱化命令”设置。有关沙箱限制的内容，请参阅 Llama 沙箱页面上的全局设置。</translation>
+    </message>
+    <message>
         <source>Last Selected Model</source>
         <translation type="vanished">上次选择的模型</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="-471"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>用于辅助请求（例如对话标题和后续建议）的模型；使用小模型可以让主聊天模型保持空闲。条目是服务器提供的模型；也可以键入名称。默认使用当前激活的聊天模型。</translation>
     </message>
     <message>
-        <location line="+212"/>
+        <location line="+142"/>
+        <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the working directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable in the Windows runtime section (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured below.</source>
+        <translation>如果选中，聊天工具将被限制在沙箱中：bash 命令在一个阻止写入系统位置的平台沙箱中运行（Linux 上为 bubblewrap/bwrap，macOS 上为 sandbox-exec，Windows 上为 Microsoft MXC 进程容器），而文件工具只能在工作目录和临时位置中写入。凭据位置（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）对任何工具都不可读，且沙箱化命令没有网络访问权限（webfetch 和 websearch 工具不受影响）。在 Windows 上，沙箱使用固定版本的 wxc-exec.exe 运行时，可在 Windows 运行时部分中下载（也可以指向自己的运行时），并且需要 Windows 11 24H2 或更高版本。附加目录和网络策略在下方配置。</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+48"/>
+        <source>Directories the sandboxed tools may write to, in addition to the working directory and the temporary locations.</source>
+        <translation>除工作目录和临时位置外，沙箱化工具可以写入的目录。</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>If checked, sandboxed bash commands may use the network (e.g. &apos;curl&apos; or &apos;npm install&apos;). Off by default: the sandbox has no network access. The webfetch and websearch tools always run outside the sandbox and are not affected.</source>
+        <translation>如果选中，沙箱化 bash 命令可以使用网络（例如 &apos;curl&apos; 或 &apos;npm install&apos;）。默认关闭：沙箱没有网络访问权限。webfetch 和 websearch 工具始终在沙箱外运行，不受影响。</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Sandbox: protect .git directories</source>
+        <translation>沙箱：保护 .git 目录</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>If checked, .git directories are read-only inside the sandbox: the tools cannot modify git hooks, config or the index, so git commands that write to the repository (add, commit, checkout, ...) fail. Off by default, so git works on the project. The .qtcreator directory (the project settings, including the sandbox settings themselves) is always protected.</source>
+        <translation>如果选中，.git 目录在沙箱内为只读：工具无法修改 git hooks、配置或索引，因此会写入仓库的 git 命令（add、commit、checkout、...）会失败。默认关闭，以便 git 在项目上正常工作。.qtcreator 目录（项目设置，包括沙箱设置本身）始终受保护。</translation>
+    </message>
+    <message>
+        <location line="+24"/>
         <source>bash:</source>
         <translation>bash：</translation>
     </message>
@@ -999,7 +1030,7 @@
         <translation type="vanished">在聊天界面中显示每秒的令牌数量。</translation>
     </message>
     <message>
-        <location line="-255"/>
+        <location line="-262"/>
         <source>Thinking Level</source>
         <translation>思考级别</translation>
     </message>
@@ -1008,7 +1039,7 @@
         <translation type="vanished">支持思考的模型的思考（推理）级别。“default” 使用模型的默认值，“off” 禁用思考，具体级别以服务器为该模型的聊天模板报告的级别为准。</translation>
     </message>
     <message>
-        <location line="+245"/>
+        <location line="+252"/>
         <source>ripgrep:</source>
         <translation>ripgrep：</translation>
     </message>
@@ -1030,7 +1061,7 @@
         <translation type="vanished">支持思考的模型的思考（推理）级别：“default”、“off”、“low”、“medium”、“high” 或 “max”。</translation>
     </message>
     <message>
-        <location line="-235"/>
+        <location line="-242"/>
         <source>Chat Font Zoom</source>
         <translation>聊天字体缩放</translation>
     </message>
@@ -1065,7 +1096,7 @@
         <translation>辅助模型：</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+194"/>
+        <location filename="../src/llamasettingspages.cpp" line="+186"/>
         <source>Default: chat model</source>
         <translation>默认：聊天模型</translation>
     </message>
@@ -1110,12 +1141,11 @@
         <translation>当对话历史使用超过模型上下文窗口此百分比时，对话将在新对话中继续。</translation>
     </message>
     <message>
-        <location line="+80"/>
         <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the project directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable from the Sandbox settings page (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured on the Sandbox settings page.</source>
-        <translation>如果选中，聊天工具将被限制在沙箱中：bash 命令在一个阻止写入系统位置的平台沙箱中运行（Linux 上为 bubblewrap/bwrap，macOS 上为 sandbox-exec，Windows 上为 Microsoft MXC 进程容器），而文件工具只能在项目目录和临时位置中写入。凭据位置（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）对任何工具都不可读，且沙箱化命令没有网络访问权限（webfetch 和 websearch 工具不受影响）。在 Windows 上，沙箱使用固定版本的 wxc-exec.exe 运行时，可从沙箱设置页面下载（也可以指向自己的运行时），并且需要 Windows 11 24H2 或更高版本。附加目录和网络策略在沙箱设置页面上配置。</translation>
+        <translation type="vanished">如果选中，聊天工具将被限制在沙箱中：bash 命令在一个阻止写入系统位置的平台沙箱中运行（Linux 上为 bubblewrap/bwrap，macOS 上为 sandbox-exec，Windows 上为 Microsoft MXC 进程容器），而文件工具只能在项目目录和临时位置中写入。凭据位置（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）对任何工具都不可读，且沙箱化命令没有网络访问权限（webfetch 和 websearch 工具不受影响）。在 Windows 上，沙箱使用固定版本的 wxc-exec.exe 运行时，可从沙箱设置页面下载（也可以指向自己的运行时），并且需要 Windows 11 24H2 或更高版本。附加目录和网络策略在沙箱设置页面上配置。</translation>
     </message>
     <message>
-        <location line="+55"/>
+        <location line="+142"/>
         <source>MXC runtime:</source>
         <translation>MXC 运行时：</translation>
     </message>
@@ -1175,7 +1205,7 @@
         <translation type="vanished">用于辅助请求（例如对话标题和后续建议）的模型。使用小模型可以让主聊天模型保持空闲。留空则使用当前激活的聊天模型。</translation>
     </message>
     <message>
-        <location line="-281"/>
+        <location line="-288"/>
         <source>Conversation Title Prompt</source>
         <translation>对话标题提示词</translation>
     </message>
@@ -1242,14 +1272,14 @@
         <translation>“ll” 定位器的内置提示词。菜单中只显示提示词的第一行；完整文本会发送给模型。“{selection}” 会被替换为选中的文本，“{file}” 和 “{line}” 会被替换为当前文件和光标所在行，“{diagnostics}” 会被替换为当前文件的错误和警告，“{git_diff}” 会被替换为其 git 仓库的未提交更改。</translation>
     </message>
     <message>
-        <location line="+7"/>
-        <location line="+1"/>
         <location filename="../src/llamaplugin.h" line="-4"/>
+        <location filename="../src/llamasettings.cpp" line="+7"/>
+        <location line="+1"/>
         <source>Selection prompt button</source>
         <translation>选区提示词按钮</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location filename="../src/llamasettings.cpp" line="+4"/>
         <source>Show a small button at the bottom of a text selection in the editor. Clicking it opens the llama.cpp locator so the selection can be sent to llama.cpp with one of the prompts.</source>
         <translation>在编辑器中文本选区的底部显示一个小按钮。点击它可打开 llama.cpp 定位器，以便使用其中一个提示词将选区发送给 llama.cpp。</translation>
     </message>
@@ -1258,14 +1288,13 @@
         <translation type="vanished">如果选中，聊天工具将被限制在沙箱中：bash 命令在一个阻止写入系统位置的平台沙箱中运行（Linux 上为 bubblewrap/bwrap，macOS 上为 sandbox-exec，Windows 上为 Microsoft MXC 进程容器），而文件工具只能在项目目录和临时位置中写入。凭据位置（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）对任何工具都不可读，且沙箱化命令没有网络访问权限（webfetch 和 websearch 工具不受影响）。在 Windows 上，沙箱使用固定版本的 wxc-exec.exe 运行时，可从工具设置页面下载（LLAMA_WXC_EXEC 可以指向它），并且需要 Windows 11 24H2 或更高版本。附加目录和网络策略在沙箱设置页面上配置。</translation>
     </message>
     <message>
-        <location line="+81"/>
+        <location line="+80"/>
         <source>Sandbox writable directories</source>
         <translation>沙箱可写目录</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Directories the sandboxed tools may write to, in addition to the project directory and the temporary locations. Managed on the Sandbox settings page.</source>
-        <translation>除项目目录和临时位置外，沙箱化工具可以写入的目录。在沙箱设置页面上管理。</translation>
+        <translation type="vanished">除项目目录和临时位置外，沙箱化工具可以写入的目录。在沙箱设置页面上管理。</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -1273,19 +1302,17 @@
         <translation>沙箱只读目录</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows. Managed on the Sandbox settings page.</source>
-        <translation>沙箱内可读的附加目录。只有 Windows 进程容器会限制读取（其他平台已经以只读方式暴露文件系统），因此这仅在 Windows 上生效。在沙箱设置页面上管理。</translation>
+        <translation type="vanished">沙箱内可读的附加目录。只有 Windows 进程容器会限制读取（其他平台已经以只读方式暴露文件系统），因此这仅在 Windows 上生效。在沙箱设置页面上管理。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Sandbox deny-read directories</source>
         <translation>沙箱禁止读取目录</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Additional directories that no tool may read (or write to), on top of the built-in credential locations, which are always protected. Managed on the Sandbox settings page.</source>
-        <translation>任何工具都不得读取（或写入）的附加目录，此外还有内置的凭据位置，后者始终受保护。在沙箱设置页面上管理。</translation>
+        <translation type="vanished">任何工具都不得读取（或写入）的附加目录，此外还有内置的凭据位置，后者始终受保护。在沙箱设置页面上管理。</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -1293,16 +1320,15 @@
         <translation>沙箱：允许网络访问</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>If checked, sandboxed bash commands may use the network (e.g. &apos;curl&apos; or &apos;npm install&apos;). Off by default: the sandbox has no network access. The webfetch and websearch tools always run outside the sandbox and are not affected. Managed on the Sandbox settings page.</source>
-        <translation>如果选中，沙箱化 bash 命令可以使用网络（例如 &apos;curl&apos; 或 &apos;npm install&apos;）。默认关闭：沙箱没有网络访问权限。webfetch 和 websearch 工具始终在沙箱外运行，不受影响。在沙箱设置页面上管理。</translation>
+        <translation type="vanished">如果选中，沙箱化 bash 命令可以使用网络（例如 &apos;curl&apos; 或 &apos;npm install&apos;）。默认关闭：沙箱没有网络访问权限。webfetch 和 websearch 工具始终在沙箱外运行，不受影响。在沙箱设置页面上管理。</translation>
     </message>
     <message>
         <source>Built-in prompts of the &quot;ll&quot; locator. Only the first line of a prompt is shown in the menu; the full text is sent to the model. &quot;{selection}&quot; is replaced with the selected text.</source>
         <translation type="vanished">“ll” 定位器的内置提示词。菜单中只显示提示词的第一行；完整文本会发送给模型。“{selection}” 会被替换为选中的文本。</translation>
     </message>
     <message>
-        <location line="-98"/>
+        <location line="-94"/>
         <source>Skill directories</source>
         <translation>技能目录</translation>
     </message>
@@ -1340,7 +1366,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+326"/>
+        <location line="+327"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>沙箱化命令</translation>
@@ -1354,15 +1380,15 @@
         <translation type="vanished">如果选中，聊天工具将被限制在沙箱中：bash 命令在一个阻止写入系统位置的平台沙箱中运行（Linux 上为 bubblewrap/bwrap，macOS 上为 sandbox-exec，Windows 上为来自 @anthropic-ai/sandbox-runtime 的 srt-win），而文件工具只能在项目目录和临时位置中写入。凭据位置（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）对任何工具都不可读，且沙箱化命令没有网络访问权限（webfetch 和 websearch 工具不受影响）。在 Windows 上，沙箱需要一次性安装：&apos;npx @anthropic-ai/sandbox-runtime windows-install&apos;（会弹出一个 UAC 提示）；srt-win 可执行文件必须在 PATH 中（LLAMA_SRT_WIN 可以指向它）。</translation>
     </message>
     <message>
-        <location line="-245"/>
+        <location line="-239"/>
         <location line="+1"/>
-        <location line="+257"/>
+        <location line="+251"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>加载项目说明</translation>
     </message>
     <message>
-        <location line="-257"/>
+        <location line="-251"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>如果选中，当前项目的项目说明文件会被追加到聊天系统消息中。该文件为 AGENTS.md，回退到 CLAUDE.md，并在项目目录中查找，然后逐级向上查找直到 git 仓库根目录，因此一个 monorepo 可以为所有项目保留单一说明文件。大于 32 KB 的文件会被截断。</translation>
     </message>
@@ -1625,12 +1651,11 @@
         <translation>在可用 llama.cpp 可执行文件时，于启动时启动托管服务器；Qt Creator 退出时服务器再次停止。</translation>
     </message>
     <message>
-        <location line="+55"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Tools page for what the sandbox restricts.</source>
-        <translation>为该项目覆盖全局“沙箱化命令”设置。有关沙箱限制的内容，请参阅 Llama 工具页面上的全局设置。</translation>
+        <translation type="vanished">为该项目覆盖全局“沙箱化命令”设置。有关沙箱限制的内容，请参阅 Llama 工具页面上的全局设置。</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+63"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>为该项目覆盖全局“加载项目说明”设置。有关加载的内容，请参阅 Llama 工具页面上的全局设置。</translation>
     </message>
@@ -1650,7 +1675,7 @@
         <translation>提示词</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+225"/>
+        <location filename="../src/llamachateditor.cpp" line="+248"/>
         <location line="+14"/>
         <location filename="../src/llamasettingspages.cpp" line="-213"/>
         <source>Default</source>
@@ -1697,7 +1722,7 @@
         <translation type="vanished">工作目录：%1</translation>
     </message>
     <message>
-        <location line="+431"/>
+        <location line="+392"/>
         <source>LLM model</source>
         <translation>LLM 模型</translation>
     </message>
@@ -1721,7 +1746,7 @@
         <translation>首次回复后生成对话标题</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+20"/>
         <source>Thinking level</source>
         <translation>思考级别</translation>
     </message>
@@ -1738,7 +1763,7 @@
         <translation type="vanished">上一搜索结果</translation>
     </message>
     <message>
-        <location line="+224"/>
+        <location line="+202"/>
         <source>Send to Llama Chat</source>
         <translation>发送到 Llama 聊天</translation>
     </message>
@@ -1755,7 +1780,7 @@
         <translation type="vanished">视觉功能：%1</translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+218"/>
         <location line="+1"/>
         <source>yes</source>
         <translation>是</translation>
@@ -1767,7 +1792,7 @@
         <translation>否</translation>
     </message>
     <message>
-        <location line="+1112"/>
+        <location line="+1060"/>
         <source>Time: %1</source>
         <translation>时间：%1</translation>
     </message>
@@ -1781,19 +1806,19 @@
         <translation type="vanished">后续问题：</translation>
     </message>
     <message>
-        <location line="-372"/>
+        <location line="-362"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>思考级别：%1（适用于新消息）</translation>
     </message>
     <message>
-        <location line="-916"/>
-        <location line="+949"/>
-        <location line="+91"/>
+        <location line="-857"/>
+        <location line="+888"/>
+        <location line="+89"/>
         <source>Human Editor</source>
         <translation>人工编辑器</translation>
     </message>
     <message>
-        <location line="-1011"/>
+        <location line="-952"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>你已连接到 %1，使用 %2 作为当前目录</translation>
     </message>
@@ -1802,7 +1827,7 @@
         <translation type="vanished">&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;&lt;table&gt;&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+37"/>
         <source>Hello there</source>
         <translation>你好</translation>
     </message>
@@ -1816,7 +1841,7 @@
         <translation type="vanished">点击模型名称可查看其详细信息，点击目录可更改工具的运行位置。</translation>
     </message>
     <message>
-        <location line="-40"/>
+        <location line="-31"/>
         <source>Download definitions</source>
         <translation>下载定义</translation>
     </message>
@@ -1826,7 +1851,7 @@
         <translation>%1 和 %2（以及其他语法定义）缺失，因此匹配的代码片段不会被高亮显示。%3</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+15"/>
         <source>&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;%5&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;%4&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;%5&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;%4&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -1896,7 +1921,7 @@
         <translation>Build:</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+16"/>
         <location line="+2"/>
         <source>Chat template:</source>
         <translation>聊天模板：</translation>
@@ -1919,17 +1944,17 @@
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+126"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+118"/>
         <source>Select Working Directory</source>
         <translation>选择工作目录</translation>
     </message>
     <message>
-        <location line="+245"/>
+        <location line="+237"/>
         <source>Zoom: %1%</source>
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location line="+258"/>
+        <location line="+243"/>
         <source>Stop Task</source>
         <translation>停止任务</translation>
     </message>
@@ -1939,13 +1964,13 @@
         <translation>任务仍在运行。确定要停止它吗？</translation>
     </message>
     <message>
-        <location line="+247"/>
+        <location line="+231"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>无模型</translation>
     </message>
     <message>
-        <location line="+96"/>
+        <location line="+92"/>
         <source>Edit Message</source>
         <translation>编辑消息</translation>
     </message>
@@ -1974,7 +1999,7 @@
         <translation type="vanished">处理中：%1%</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+49"/>
         <source>&lt;b&gt;Prompt Processing:&lt;/b&gt;&lt;br&gt;Total Tokens: %1&lt;br&gt;Processed: %2&lt;br&gt;Cached: %3&lt;br&gt;Time: %4 ms</source>
         <translation>&lt;b&gt;提示词处理：&lt;/b&gt;&lt;br&gt;总令牌数：%1&lt;br&gt;已处理：%2&lt;br&gt;已缓存：%3&lt;br&gt;时间：%4 毫秒</translation>
     </message>
@@ -1983,12 +2008,12 @@
         <translation type="vanished">正在创建新对话以继续此对话 – 正在总结对话...</translation>
     </message>
     <message>
-        <location line="-936"/>
+        <location line="-889"/>
         <source>Follow-up questions:</source>
         <translation>后续问题：</translation>
     </message>
     <message>
-        <location line="-612"/>
+        <location line="-550"/>
         <source>Queued messages - sent after the current step</source>
         <translation>排队消息 - 在当前步骤之后发送</translation>
     </message>
@@ -1997,7 +2022,7 @@
         <translation type="vanished">速度：%1 令牌/秒</translation>
     </message>
     <message>
-        <location line="+1567"/>
+        <location line="+1458"/>
         <source>&lt;b&gt;Prompt:&lt;/b&gt;&lt;br&gt;Tokens: %1&lt;br&gt;Time: %2 ms&lt;br&gt;Speed: %3 t/s&lt;br&gt;&lt;br&gt;&lt;b&gt;Generation:&lt;/b&gt;&lt;br&gt;Tokens: %4&lt;br&gt;Time: %5 ms&lt;br&gt;Speed: %6 t/s</source>
         <translation>&lt;b&gt;提示：&lt;/b&gt;&lt;br&gt;令牌数：%1&lt;br&gt;时间：%2 毫秒&lt;br&gt;速度：%3 令牌/秒&lt;br&gt;&lt;br&gt;&lt;b&gt;生成：&lt;/b&gt;&lt;br&gt;令牌数：%4&lt;br&gt;时间：%5 毫秒&lt;br&gt;速度：%6 令牌/秒</translation>
     </message>
@@ -2006,7 +2031,7 @@
         <translation type="vanished">上下文：已使用 %1%</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+51"/>
         <source>Context: %1% used.&lt;br&gt;  %2 tokens from %3.</source>
         <translation>上下文：已使用 %1%。&lt;br&gt;  来自 %3 的 %2 个令牌。</translation>
     </message>
@@ -2029,7 +2054,7 @@
         <translation type="vanished">*正在创建新对话以继续此对话 – 正在总结对话…</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+20"/>
         <source>LlamaCpp Chat Editor</source>
         <translation>llama.cpp 聊天编辑器</translation>
     </message>
@@ -2051,7 +2076,7 @@
         <translation>启用工具功能</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+9"/>
         <source>Attach file</source>
         <translation>附加文件</translation>
     </message>
@@ -2066,7 +2091,7 @@
         <translation>向助手发送消息</translation>
     </message>
     <message>
-        <location line="+161"/>
+        <location line="+174"/>
         <source>Cut</source>
         <translation>剪切</translation>
     </message>
@@ -2111,7 +2136,7 @@
         <translation type="vanished">点击展开或隐藏思考过程</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmessage.cpp" line="+141"/>
+        <location filename="../src/llamachatmessage.cpp" line="+134"/>
         <source>Attached files</source>
         <translation>已附加文件</translation>
     </message>
@@ -2161,7 +2186,7 @@
         <translation>删除此消息</translation>
     </message>
     <message>
-        <location line="+283"/>
+        <location line="+276"/>
         <source>Image</source>
         <translation>图像</translation>
     </message>
@@ -2213,7 +2238,7 @@ Do you want to overwrite it?</source>
         <translation>刷新</translation>
     </message>
     <message>
-        <location line="+139"/>
+        <location line="+137"/>
         <source>Rename...</source>
         <translation>重命名...</translation>
     </message>
@@ -2305,7 +2330,7 @@ Do you want to overwrite it?</source>
         <translation>llama.cpp 会话</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-911"/>
+        <location filename="../src/llamasettings.cpp" line="-912"/>
         <source>Create a summary of {selection}</source>
         <translation>为所选内容创建摘要</translation>
     </message>
@@ -2340,25 +2365,25 @@ You can type any other prompt – they are remembered for next time.</source>
 您可以输入其他提示 – 这些提示将被记住以备下次使用。</translation>
     </message>
     <message>
-        <location filename="../src/markdownrenderer.cpp" line="+698"/>
+        <location filename="../src/markdownrenderer.cpp" line="+673"/>
         <source>SVG image</source>
         <translation>SVG 图像</translation>
     </message>
     <message>
         <location line="+30"/>
-        <location line="+9"/>
+        <location line="+7"/>
         <source>Mermaid diagram</source>
         <translation>Mermaid 图表</translation>
     </message>
     <message>
-        <location line="+477"/>
+        <location line="+467"/>
         <location line="+34"/>
         <location filename="../src/modeldownloaddialog.cpp" line="-23"/>
         <source>Details</source>
         <translation>详细信息</translation>
     </message>
     <message>
-        <location line="+602"/>
+        <location line="+568"/>
         <source>Copy the code below to Clipboard</source>
         <translation>将下方代码复制到剪贴板</translation>
     </message>
@@ -2810,7 +2835,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">选择一个工具以查看其 JSON 定义</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="-47"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-39"/>
         <source>Select a tool to view its definition</source>
         <translation>选择一个工具以查看其定义</translation>
     </message>
@@ -2832,12 +2857,12 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">沙箱（命令、目录、网络）在沙箱设置页面上配置。</translation>
     </message>
     <message>
-        <location line="+255"/>
+        <location line="+228"/>
         <source>Edit</source>
         <translation>编辑</translation>
     </message>
     <message>
-        <location line="-183"/>
+        <location line="-164"/>
         <source>The search and find tools use ripgrep, which is not installed on this system.</source>
         <translation>search 和 find 工具使用 ripgrep，但本系统未安装 ripgrep。</translation>
     </message>
@@ -2846,7 +2871,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">ripgrep：%1</translation>
     </message>
     <message>
-        <location filename="../src/sandboxsettingswidget.cpp" line="+103"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+51"/>
         <source>The sandboxed bash tool on Windows uses the Microsoft MXC runtime (wxc-exec), which is not installed on this system.</source>
         <translation>Windows 上的沙箱化 bash 工具使用 Microsoft MXC 运行时（wxc-exec），但本系统未安装它。</translation>
     </message>
@@ -2855,7 +2880,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">Windows 沙箱运行时：%1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+390"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+364"/>
         <location line="+11"/>
         <source>URL: %1</source>
         <translation>URL：%1</translation>
@@ -2897,18 +2922,18 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">Qt Creator 内置的 MCP 服务器，由 Qt Creator 本身管理（Qt Creator 设置中的 工具 → MCP）。</translation>
     </message>
     <message>
-        <location line="-445"/>
+        <location line="-419"/>
         <source>Browse...</source>
         <translation>浏览...</translation>
     </message>
     <message>
         <location line="+21"/>
-        <location line="+70"/>
+        <location line="+62"/>
         <source>Reset...</source>
         <translation>重置...</translation>
     </message>
     <message>
-        <location line="-69"/>
+        <location line="-61"/>
         <source>Reset the working directory to the startup project&apos;s directory (clears the override) or to the default projects directory.</source>
         <translation>将工作目录重置为启动项目的目录（清除覆盖）或默认项目目录。</translation>
     </message>
@@ -2935,12 +2960,12 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">niubash（Windows 沙箱 bash）</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+14"/>
         <source>Switch the bash tool between Git Bash (the default, cleared from the field) and the downloaded niubash (the only bash that runs in the Windows sandbox).</source>
         <translation>在 Git Bash（默认，从字段中清除）和已下载的 niubash（唯一能在 Windows 沙箱中运行的 bash）之间切换 bash 工具。</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+12"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash below.</source>
         <translation>未找到 bash shell。请安装 Git for Windows（https://git-scm.com/download/win）或将 bash 添加到 PATH，或在下方下载 niubash。</translation>
     </message>
@@ -2955,12 +2980,12 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>此 bash 可以在 Windows 沙箱内初始化。</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+42"/>
         <source>bash (Windows)</source>
         <translation>bash（Windows）</translation>
     </message>
     <message>
-        <location line="+448"/>
+        <location line="+431"/>
         <location line="+51"/>
         <location line="+254"/>
         <source>MCP Server</source>
@@ -3015,7 +3040,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>请求头：</translation>
     </message>
     <message>
-        <location filename="../src/skillssettingswidget.cpp" line="+69"/>
+        <location filename="../src/skillssettingswidget.cpp" line="+67"/>
         <source>Choose a Skills Directory</source>
         <translation>选择技能目录</translation>
     </message>
@@ -3026,7 +3051,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-970"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-930"/>
         <source>Description</source>
         <translation>描述</translation>
     </message>
@@ -3036,7 +3061,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>技能</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+18"/>
         <source>Skill directories:</source>
         <translation>技能目录：</translation>
     </message>
@@ -3047,7 +3072,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+32"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+450"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+416"/>
         <source>Name: %1</source>
         <translation>名称：%1</translation>
     </message>
@@ -3062,7 +3087,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>文件：%1</translation>
     </message>
     <message>
-        <location line="+141"/>
+        <location line="+138"/>
         <source>1 skill</source>
         <translation>1 个技能</translation>
     </message>
@@ -3072,7 +3097,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>%1 个技能</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="-84"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-81"/>
         <source>No description</source>
         <translation>无描述</translation>
     </message>
@@ -3099,7 +3124,7 @@ You can type any other prompt - they are remembered for next time.</source>
 您可以输入其他提示 - 这些提示将被记住以备下次使用。</translation>
     </message>
     <message>
-        <location line="+146"/>
+        <location line="+138"/>
         <source>Collecting git changes</source>
         <translation>正在收集 git 更改</translation>
     </message>
@@ -3114,9 +3139,9 @@ You can type any other prompt - they are remembered for next time.</source>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/sandboxsettingswidget.cpp" line="+122"/>
-        <location filename="../src/skillssettingswidget.cpp" line="-353"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-129"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+126"/>
+        <location filename="../src/skillssettingswidget.cpp" line="-348"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-125"/>
         <source>Add...</source>
         <translation>添加...</translation>
     </message>
@@ -3167,7 +3192,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">压缩</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1669"/>
+        <location filename="../src/llamachateditor.cpp" line="-1555"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>标题</translation>
@@ -3226,7 +3251,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">名称“%1”与 %2 冲突——保留第一个</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1562"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1510"/>
         <source>Error:</source>
         <translation>错误：</translation>
     </message>
@@ -3271,7 +3296,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">对话已压缩 – 较早的消息已被总结以适配上下文窗口。</translation>
     </message>
     <message>
-        <location line="+1296"/>
+        <location line="+1234"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>对话已超出模型的上下文窗口。</translation>
     </message>
@@ -3316,7 +3341,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">交接请求返回了一个空文档。</translation>
     </message>
     <message>
-        <location line="-876"/>
+        <location line="-838"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>正在创建新对话以继续此对话...</translation>
     </message>
@@ -3335,7 +3360,7 @@ You can type any other prompt - they are remembered for next time.</source>
 </translation>
     </message>
     <message>
-        <location line="+819"/>
+        <location line="+781"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>对话过长，无法交接：历史加上交接文档已超出模型的上下文窗口。</translation>
     </message>
@@ -3354,7 +3379,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">在新对话中继续以推进工作。</translation>
     </message>
     <message>
-        <location line="+60"/>
+        <location line="+58"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**注意：** 回复被截断：模型已达到最大输出令牌数。</translation>
     </message>
@@ -3372,17 +3397,17 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">未安装 Microsoft MXC 运行时（wxc-exec）；请在 Llama.cpp 聊天工具设置页面下载</translation>
     </message>
     <message>
-        <location filename="../src/sandboxstatus.cpp" line="+31"/>
+        <location filename="../src/sandboxstatus.cpp" line="+42"/>
         <source>the Microsoft MXC runtime (wxc-exec) the Windows sandbox uses is available for Windows x86-64 and arm64 only</source>
         <translation>Windows 沙箱所使用的 Microsoft MXC 运行时（wxc-exec）仅适用于 Windows x86-64 和 arm64</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-9"/>
         <source>the Microsoft MXC runtime (wxc-exec) is not installed; download it on the Llama Sandbox settings page</source>
         <translation>未安装 Microsoft MXC 运行时（wxc-exec）；请在 Llama 沙箱设置页面下载</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+17"/>
         <source>the sandbox-exec executable was not found</source>
         <translation>未找到 sandbox-exec 可执行文件</translation>
     </message>
@@ -3412,44 +3437,45 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>llama.cpp 聊天工具沙箱的问题。</translation>
     </message>
     <message>
-        <location filename="../src/sandboxsettingswidget.cpp" line="-181"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="-191"/>
         <source>Writable directories:</source>
         <translation>可写目录：</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Directories the sandboxed tools may write to, in addition to the project directory and the temporary locations.</source>
-        <translation>除项目目录和临时位置外，沙箱化工具可以写入的目录。</translation>
+        <translation type="vanished">除项目目录和临时位置外，沙箱化工具可以写入的目录。</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Read-only directories:</source>
         <translation>只读目录：</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../src/llamasettings.cpp" line="+593"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>沙箱内可读的附加目录。只有 Windows 进程容器会限制读取（其他平台已经以只读方式暴露文件系统），因此这仅在 Windows 上生效。</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+5"/>
         <source>Deny-read directories:</source>
         <translation>禁止读取目录：</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../src/llamasettings.cpp" line="+9"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories that no tool may read (or write to), on top of the built-in credential locations, which are always protected.</source>
         <translation>任何工具都不得读取（或写入）的附加目录，此外还有内置的凭据位置，后者始终受保护。</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+19"/>
         <source>The webfetch and websearch tools always run outside the sandbox and are not affected by this setting.</source>
         <translation>webfetch 和 websearch 工具始终在沙箱外运行，不受此设置影响。</translation>
     </message>
     <message>
-        <location line="+16"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-235"/>
-        <location line="+99"/>
+        <location line="+14"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-211"/>
+        <location line="+86"/>
         <source>Download...</source>
         <translation>下载...</translation>
     </message>
@@ -3459,12 +3485,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Windows 上的沙箱化 bash 工具在 Microsoft MXC 进程容器中运行。</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+33"/>
         <source>Windows runtime</source>
         <translation>Windows 运行时</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+36"/>
         <source>Filesystem</source>
         <translation>文件系统</translation>
     </message>
@@ -3474,7 +3500,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>网络</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+49"/>
         <source>Choose a Directory</source>
         <translation>选择目录</translation>
     </message>
@@ -3484,7 +3510,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>就选区向 llama.cpp 提问（打开 llama.cpp 定位器）</translation>
     </message>
     <message>
-        <location filename="../src/llamasyntaxhighligher.cpp" line="+165"/>
+        <location filename="../src/llamasyntaxhighligher.cpp" line="+163"/>
         <source>Syntax definitions: %1</source>
         <translation>语法定义：%1</translation>
     </message>
@@ -3499,7 +3525,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>语法定义：开始下载</translation>
     </message>
     <message>
-        <location filename="../src/llamamarkdownwidget.cpp" line="+148"/>
+        <location filename="../src/llamamarkdownwidget.cpp" line="+136"/>
         <source>Toggle the details of the tool usage. Ctrl+click (Cmd on macOS) on the content collapses the block.</source>
         <translation>切换工具使用的详细信息。在内容上按 Ctrl+点击（macOS 上为 Cmd）可折叠该块。</translation>
     </message>
@@ -3524,7 +3550,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>安装脚本大于预期大小；下载被拒绝。</translation>
     </message>
     <message>
-        <location line="+106"/>
+        <location line="+104"/>
         <source>Downloading the install script...</source>
         <translation>正在下载安装脚本……</translation>
     </message>
@@ -3574,7 +3600,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>您已使用最新版本的 llama.cpp（b%1）。</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+285"/>
+        <location filename="../src/llamaserver.cpp" line="+283"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>服务器在两分钟内没有响应。原因请查看其输出。</translation>
     </message>
@@ -4676,7 +4702,7 @@ Working directory: %2</source>
 <context>
     <name>Tr</name>
     <message>
-        <location filename="../src/tools/apply_patch_tool.cpp" line="+173"/>
+        <location filename="../src/tools/apply_patch_tool.cpp" line="+170"/>
         <source>Add %1</source>
         <translation>添加 %1</translation>
     </message>
@@ -4727,14 +4753,14 @@ Working directory: %2</source>
         <translation>已删除</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location line="+85"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+399"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+393"/>
         <source>file</source>
         <translation>文件</translation>
     </message>
     <message>
-        <location line="+121"/>
+        <location line="+116"/>
         <source>Success. Updated the following files:</source>
         <translation>成功。已更新以下文件：</translation>
     </message>
@@ -4743,17 +4769,17 @@ Working directory: %2</source>
         <translation type="vanished">未找到 bash shell。请安装 Git for Windows（https://git-scm.com/download/win）或将 bash 添加到 PATH。</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+154"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+150"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash from the Llama.cpp Chat tools settings page.</source>
         <translation>未找到 bash shell。请安装 Git for Windows（https://git-scm.com/download/win）或将 bash 添加到 PATH，或从 Llama.cpp 聊天工具设置页面下载 niubash。</translation>
     </message>
     <message>
-        <location line="+160"/>
+        <location line="+135"/>
         <source>The sandbox-exec executable was not found; sandboxing is unavailable on this system.</source>
         <translation>未找到 sandbox-exec 可执行文件；本系统无法使用沙箱。</translation>
     </message>
     <message>
-        <location filename="../src/tools/linux_sandbox.cpp" line="+66"/>
+        <location filename="../src/tools/linux_sandbox.cpp" line="+61"/>
         <source>bubblewrap (bwrap) is installed, but the kernel refuses to set up its sandbox: %1. On Ubuntu 24.04 and newer this is usually AppArmor&apos;s restriction of unprivileged user namespaces: run &apos;sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0&apos; (add it to /etc/sysctl.d/ to make it permanent), or give bwrap an AppArmor profile with the &apos;userns&apos; attribute. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>bubblewrap（bwrap）已安装，但内核拒绝设置其沙箱：%1。在 Ubuntu 24.04 及更高版本上，这通常是 AppArmor 对非特权用户命名空间的限制：运行 &apos;sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0&apos;（将其添加到 /etc/sysctl.d/ 以使其永久生效），或为 bwrap 提供一个带有 &apos;userns&apos; 属性的 AppArmor 配置文件。或者在 Llama 设置中取消勾选“沙箱化命令”以在无沙箱的情况下运行命令。</translation>
     </message>
@@ -4768,7 +4794,7 @@ Working directory: %2</source>
         <translation>bubblewrap（bwrap）未能设置沙箱：%1。请检查它能否在本系统上运行，或在 Llama 设置中取消勾选“沙箱化命令”以在无沙箱的情况下运行命令。</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+41"/>
         <source>bubblewrap (bwrap) did not set up the sandbox in time. Check that it can run on this system, or uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>bubblewrap（bwrap）未能在限定时间内设置沙箱。请检查它能否在本系统上运行，或在 Llama 设置中取消勾选“沙箱化命令”以在无沙箱的情况下运行命令。</translation>
     </message>
@@ -4778,7 +4804,7 @@ Working directory: %2</source>
         <translation>未找到 bubblewrap（bwrap）。请安装它（例如 &apos;apt install bubblewrap&apos; 或 &apos;dnf install bubblewrap&apos;），或在 Llama 设置中取消勾选“沙箱化命令”以在无沙箱的情况下运行命令。</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+146"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+137"/>
         <source>[Output truncated: %1]</source>
         <translation>[输出已截断：%1]</translation>
     </message>
@@ -4798,12 +4824,12 @@ Working directory: %2</source>
         <translation>完整输出已保存到：%1</translation>
     </message>
     <message>
-        <location line="+122"/>
+        <location line="+123"/>
         <source>running %1</source>
         <translation>正在运行 %1</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+45"/>
         <source>Error: the command must not be empty.</source>
         <translation>错误：命令不能为空。</translation>
     </message>
@@ -4814,8 +4840,8 @@ Working directory: %2</source>
     </message>
     <message>
         <location line="+9"/>
-        <location line="+26"/>
-        <location line="+29"/>
+        <location line="+24"/>
+        <location line="+24"/>
         <location filename="../src/tools/find_tool.cpp" line="+191"/>
         <location filename="../src/tools/ls_tool.cpp" line="+131"/>
         <location filename="../src/tools/search_tool.cpp" line="+262"/>
@@ -4823,12 +4849,16 @@ Working directory: %2</source>
         <translation>错误：%1</translation>
     </message>
     <message>
-        <location line="-43"/>
-        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is (or contains) the home directory or a file system root. Open a project to run commands in its directory.</source>
-        <translation>错误：沙箱无法使“%1”可写：它是（或包含）主目录或文件系统根目录。请打开一个项目，在其目录中运行命令。</translation>
+        <location line="-38"/>
+        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is a file system root or a parent of the home directory. Choose a working directory inside the home directory.</source>
+        <translation>错误：沙箱无法使“%1”可写：它是文件系统根目录或主目录的父目录。请选择主目录内的一个工作目录。</translation>
     </message>
     <message>
-        <location line="+220"/>
+        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is (or contains) the home directory or a file system root. Open a project to run commands in its directory.</source>
+        <translation type="vanished">错误：沙箱无法使“%1”可写：它是（或包含）主目录或文件系统根目录。请打开一个项目，在其目录中运行命令。</translation>
+    </message>
+    <message>
+        <location line="+208"/>
         <source>Command was stopped by the user.</source>
         <translation>命令已被用户停止。</translation>
     </message>
@@ -4844,9 +4874,9 @@ Working directory: %2</source>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/tools/find_tool.cpp" line="+120"/>
+        <location filename="../src/tools/find_tool.cpp" line="+116"/>
         <location line="+7"/>
-        <location filename="../src/tools/search_tool.cpp" line="+120"/>
+        <location filename="../src/tools/search_tool.cpp" line="+116"/>
         <location line="+7"/>
         <source>unknown error</source>
         <translation>未知错误</translation>
@@ -4862,7 +4892,7 @@ Working directory: %2</source>
         <translation>命令以代码 %1 退出。</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+49"/>
         <source>Working directory: %1
 
 </source>
@@ -4871,7 +4901,7 @@ Working directory: %2</source>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-115"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-111"/>
         <source>Edit file</source>
         <translation>编辑文件</translation>
     </message>
@@ -4887,13 +4917,13 @@ Working directory: %2</source>
         <translation>编辑 %1</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+35"/>
         <location filename="../src/tools/write_tool.cpp" line="+135"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>工具错误：“path” 必须是非空字符串。</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+28"/>
         <source>Tool error: every edit needs an &quot;oldText&quot; and a &quot;newText&quot;.</source>
         <translation>工具错误：每个编辑都需要 “oldText” 和 “newText”。</translation>
     </message>
@@ -4929,7 +4959,7 @@ Working directory: %2</source>
         <translation>已在 %2 中成功替换 %1 个块。</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpclient.cpp" line="+94"/>
+        <location filename="../src/tools/mcpclient.cpp" line="+87"/>
         <location line="+27"/>
         <source>Cannot reach the MCP server.</source>
         <translation>无法连接到 MCP 服务器。</translation>
@@ -4945,7 +4975,7 @@ Working directory: %2</source>
         <translation>MCP tools/list 失败：%1</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+51"/>
         <source>Connection to the MCP server was closed.</source>
         <translation>与 MCP 服务器的连接已关闭。</translation>
     </message>
@@ -5145,7 +5175,7 @@ Working directory: %2</source>
         <translation>搜索 %1</translation>
     </message>
     <message>
-        <location line="+196"/>
+        <location line="+192"/>
         <source>Search results for &quot;%1&quot;:</source>
         <translation>“%1” 的搜索结果：</translation>
     </message>
@@ -5227,7 +5257,7 @@ Working directory: %2</source>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/tools/find_tool.cpp" line="-182"/>
+        <location filename="../src/tools/find_tool.cpp" line="-178"/>
         <location line="+8"/>
         <source>find files %1</source>
         <translation>查找文件 %1</translation>
@@ -5238,7 +5268,7 @@ Working directory: %2</source>
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../src/tools/search_tool.cpp" line="-168"/>
+        <location filename="../src/tools/search_tool.cpp" line="-164"/>
         <source>Pattern: %1</source>
         <translation>模式：%1</translation>
     </message>
@@ -5272,8 +5302,8 @@ Working directory: %2</source>
         <translation>错误：路径不是目录：%1</translation>
     </message>
     <message>
-        <location line="+107"/>
-        <location filename="../src/tools/search_tool.cpp" line="+119"/>
+        <location line="+103"/>
+        <location filename="../src/tools/search_tool.cpp" line="+115"/>
         <source>[Search was stopped by the user. The results are incomplete.]</source>
         <translation>[搜索已被用户停止。结果不完整。]</translation>
     </message>
@@ -5340,7 +5370,7 @@ Working directory: %2</source>
         <translation>[已达到 %1 个条目的限制。使用 limit=%2 获取更多条目。]</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpbridge.cpp" line="+120"/>
+        <location filename="../src/tools/mcpbridge.cpp" line="+118"/>
         <source>The MCP tool &quot;%1&quot; is not available (no connected MCP server serves it).</source>
         <translation>MCP 工具“%1”不可用（没有已连接的 MCP 服务器提供它）。</translation>
     </message>
@@ -5360,7 +5390,7 @@ Working directory: %2</source>
         <translation>search 和 find 工具使用 ripgrep 搜索文件内容并按名称定位文件。本系统未安装 ripgrep，因此可以在此处下载。ripgrep 以 MIT 或 Unlicense 许可证发布。</translation>
     </message>
     <message>
-        <location filename="../src/tools/mxc.cpp" line="+87"/>
+        <location filename="../src/tools/mxc.cpp" line="+86"/>
         <source>Download the Windows sandbox runtime (MXC)</source>
         <translation>下载 Windows 沙箱运行时（MXC）</translation>
     </message>
@@ -5461,7 +5491,7 @@ Working directory: %2</source>
     </message>
     <message>
         <location filename="../src/tools/mxc.cpp" line="-16"/>
-        <location filename="../src/tools/niubash.cpp" line="+118"/>
+        <location filename="../src/tools/niubash.cpp" line="+117"/>
         <location filename="../src/tools/ripgrep.cpp" line="+18"/>
         <source>Verifying package integrity...</source>
         <translation>正在验证包的完整性……</translation>
@@ -5484,7 +5514,7 @@ Working directory: %2</source>
         <translation>解压 ripgrep 失败：%1</translation>
     </message>
     <message>
-        <location filename="../src/tools/search_tool.cpp" line="-181"/>
+        <location filename="../src/tools/search_tool.cpp" line="-177"/>
         <location line="+8"/>
         <source>search for %1</source>
         <translation>搜索 %1</translation>
@@ -5513,7 +5543,7 @@ Working directory: %2</source>
         <translation>路径</translation>
     </message>
     <message>
-        <location line="+113"/>
+        <location line="+109"/>
         <source>[Search timed out after %1 ms. The results are incomplete; narrow the path or refine the pattern.]</source>
         <translation>[搜索在 %1 毫秒后超时。结果不完整；请缩小路径范围或优化模式。]</translation>
     </message>
@@ -5548,7 +5578,7 @@ Working directory: %2</source>
         <translation>“name” 参数为必填项。</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+16"/>
         <source>Skill &quot;%1&quot; not found. Available skills: %2</source>
         <translation>未找到技能“%1”。可用技能：%2</translation>
     </message>
@@ -5558,7 +5588,7 @@ Working directory: %2</source>
         <translation>（无）</translation>
     </message>
     <message>
-        <location filename="../src/tools/todowrite_tool.cpp" line="+138"/>
+        <location filename="../src/tools/todowrite_tool.cpp" line="+135"/>
         <location line="+8"/>
         <source>update task list</source>
         <translation>更新任务列表</translation>
@@ -5594,7 +5624,7 @@ Working directory: %2</source>
         <translation>任务列表已更新：%2 个中已完成 %1 个。</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+544"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+552"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>不允许访问“%1”：设备路径和管理共享在沙箱内不可访问。</translation>
     </message>
@@ -5607,7 +5637,7 @@ Working directory: %2</source>
         <translation type="vanished">不允许写入“%1”：沙箱只允许在项目目录和临时位置内写入。</translation>
     </message>
     <message>
-        <location line="-71"/>
+        <location line="-67"/>
         <source>Reset to Project Directory</source>
         <translation>重置为项目目录</translation>
     </message>
@@ -5627,7 +5657,7 @@ Working directory: %2</source>
         <translation>使用默认项目目录，新项目会创建在该目录中。</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+21"/>
         <source>Reset to Git Bash</source>
         <translation>重置为 Git Bash</translation>
     </message>
@@ -5647,22 +5677,34 @@ Working directory: %2</source>
         <translation>使用已下载的 niubash，一种原生的、无需 MSYS2 的 Bash - 与 Git Bash 不同，它可以在 Windows 沙箱中运行。</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+48"/>
+        <source>Writing to &quot;%1&quot; is not allowed: the sandbox only permits writes inside the working directory, temporary locations and the extra writable directories from the Sandbox settings.</source>
+        <translation>不允许写入“%1”：沙箱只允许在工作目录、临时位置和来自沙箱设置的额外可写目录内写入。</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Writing to &quot;%1&quot; is not allowed: .git directories are protected inside the sandbox (&quot;Protect .git directories&quot; is on).</source>
+        <translation>不允许写入“%1”：.git 目录在沙箱内受保护（“保护 .git 目录”已启用）。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Writing to &quot;%1&quot; is not allowed: .qtcreator directories hold the project settings, including the sandbox settings themselves, and are protected inside the sandbox.</source>
+        <translation>不允许写入“%1”：.qtcreator 目录包含项目设置（包括沙箱设置本身），在沙箱内受保护。</translation>
+    </message>
+    <message>
         <source>Writing to &quot;%1&quot; is not allowed: no project is open, so the sandbox only permits writes inside temporary locations and the extra writable directories from the Sandbox settings. Open a project to work on its files.</source>
-        <translation>不允许写入“%1”：未打开项目，因此沙箱只允许在临时位置和来自沙箱设置的额外可写目录内写入。请打开一个项目以操作其文件。</translation>
+        <translation type="vanished">不允许写入“%1”：未打开项目，因此沙箱只允许在临时位置和来自沙箱设置的额外可写目录内写入。请打开一个项目以操作其文件。</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Writing to &quot;%1&quot; is not allowed: the sandbox only permits writes inside the project directory, temporary locations and the extra writable directories from the Sandbox settings.</source>
-        <translation>不允许写入“%1”：沙箱只允许在项目目录、临时位置和来自沙箱设置的额外可写目录内写入。</translation>
+        <translation type="vanished">不允许写入“%1”：沙箱只允许在项目目录、临时位置和来自沙箱设置的额外可写目录内写入。</translation>
     </message>
     <message>
-        <location line="+11"/>
         <source>Writing to &quot;%1&quot; is not allowed: .git, .qtcreator and *.user files are protected inside the sandbox.</source>
-        <translation>不允许写入“%1”：.git、.qtcreator 和 *.user 文件在沙箱内受保护。</translation>
+        <translation type="vanished">不允许写入“%1”：.git、.qtcreator 和 *.user 文件在沙箱内受保护。</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+9"/>
         <source>Writing to &quot;%1&quot; is not allowed: credential locations are protected inside the sandbox.</source>
         <translation>不允许写入“%1”：凭据位置在沙箱内受保护。</translation>
     </message>
@@ -5710,7 +5752,7 @@ Working directory: %2</source>
         <translation type="vanished">请从 Llama.cpp 聊天工具设置页面下载它（一个固定版本、经过校验和验证的 Microsoft MXC 发布版）；LLAMA_WXC_EXEC 可以指向一个 wxc-exec.exe。或者在 Llama 设置中取消勾选&apos;沙箱化命令&apos;以在无沙箱的情况下运行命令。</translation>
     </message>
     <message>
-        <location filename="../src/tools/windows_sandbox.cpp" line="+99"/>
+        <location filename="../src/tools/windows_sandbox.cpp" line="+94"/>
         <source>The Windows sandbox backend (wxc-exec) did not answer its capability probe in time. %1</source>
         <translation>Windows 沙箱后端（wxc-exec）未能及时响应其功能探测。%1</translation>
     </message>
@@ -5720,12 +5762,12 @@ Working directory: %2</source>
         <translation>Windows 沙箱后端（wxc-exec）报告 MXC 容器不可用（退出 %1）：%2 %3</translation>
     </message>
     <message>
-        <location line="+361"/>
+        <location line="+327"/>
         <source>The Windows sandbox could not set up its live isolation probe (temporary directory or home canary). %1</source>
         <translation>Windows 沙箱无法设置其实时隔离探测（临时目录或主目录金丝雀）。%1</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+19"/>
         <source>The Windows sandbox could not create the canary file of its live isolation probe at %1. %2</source>
         <translation>Windows 沙箱无法在 %1 创建其实时隔离探测的金丝雀文件。%2</translation>
     </message>
@@ -5739,7 +5781,7 @@ Working directory: %2</source>
         <translation type="vanished">“%1” 处的 bash 不属于受认可的 Git for Windows 或 MSYS2 安装，因此 Windows 沙箱无法为其授予一个狭窄的只读位置。请安装 Git for Windows（https://git-scm.com/download/win）并将其 bash 放在 PATH 最前，或在 Llama 设置中取消勾选&apos;沙箱化命令&apos;。</translation>
     </message>
     <message>
-        <location line="+192"/>
+        <location line="+186"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Windows 沙箱（Microsoft MXC）需要 Windows 11 24H2（内部版本 %1）或更高版本；本系统为内部版本 %2。请在 Llama 设置中取消勾选&apos;沙箱化命令&apos;以在无沙箱的情况下运行命令。</translation>
     </message>
@@ -5749,22 +5791,22 @@ Working directory: %2</source>
         <translation>未找到 wxc-exec.exe（Microsoft MXC Windows 沙箱运行时）。%1</translation>
     </message>
     <message>
-        <location line="-162"/>
+        <location line="-158"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Windows 沙箱（Microsoft MXC）的实时隔离检查失败：无法验证沙箱化命令已被限制在沙箱内。%1</translation>
     </message>
     <message>
-        <location line="-497"/>
+        <location line="-457"/>
         <source>Download it from the Llama.cpp Chat Sandbox settings page (a pinned, checksum-verified Microsoft MXC release); a runtime of one&apos;s own can be pointed to there. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>请从 Llama.cpp 聊天沙箱设置页面下载（固定版本、经校验和验证的 Microsoft MXC 发布版本）；也可以在那里指向自己的运行时。或者，在 Llama 设置中取消勾选“沙箱化命令”以在无沙箱的情况下运行命令。</translation>
     </message>
     <message>
-        <location line="+537"/>
+        <location line="+497"/>
         <source>The bash at &quot;%1&quot; is not part of a recognized niubash, Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or download niubash from the Llama.cpp Chat tools settings page, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation>“%1” 处的 bash 不属于受认可的 niubash、Git for Windows 或 MSYS2 安装，因此 Windows 沙箱无法为其授予一个窄范围的只读位置。请安装 Git for Windows（https://git-scm.com/download/win）并将其 bash 置于 PATH 最前面，或从 Llama.cpp 聊天工具设置页面下载 niubash，或在 Llama 设置中取消勾选“沙箱化命令”。</translation>
     </message>
     <message>
-        <location line="+154"/>
+        <location line="+150"/>
         <source>The Windows sandbox (Microsoft MXC) is verifying its isolation for the first time; run the command again in a few seconds.</source>
         <translation>Windows 沙箱（Microsoft MXC）正在首次验证其隔离状态；请在几秒后重新运行命令。</translation>
     </message>
@@ -5815,7 +5857,7 @@ Working directory: %2</source>
         <translation>MCP 工具“%1”已被用户停止。</translation>
     </message>
     <message>
-        <location filename="../src/tools/niubash.cpp" line="-207"/>
+        <location filename="../src/tools/niubash.cpp" line="-206"/>
         <source>Download niubash</source>
         <translation>下载 niubash</translation>
     </message>
@@ -5830,7 +5872,7 @@ Working directory: %2</source>
         <translation>Windows 上的 bash 工具通常运行 Git Bash，但其 MSYS2 运行时无法在 Windows 沙箱内初始化（microsoft/mxc#1061）。niubash 是一种原生的、无需 MSYS2 的 Bash，可以在此初始化，因此可以在此处下载它，以便在沙箱中运行 bash 工具。niubash 以 MIT 许可证发布。</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+37"/>
         <source>The package holds no niubash shell.</source>
         <translation>该包中没有 niubash shell。</translation>
     </message>
@@ -5870,7 +5912,7 @@ Working directory: %2</source>
         <translation>获取运行时信息</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+11"/>
         <source>OS: %1
 Working directory: %2</source>
         <translation>操作系统: %1

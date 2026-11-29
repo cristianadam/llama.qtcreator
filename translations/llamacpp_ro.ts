@@ -4,9 +4,9 @@
 <context>
     <name>LlamaCpp</name>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+225"/>
+        <location filename="../src/llamachateditor.cpp" line="+248"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="+193"/>
+        <location filename="../src/llamasettingspages.cpp" line="+183"/>
         <source>Default</source>
         <translation>Implicit</translation>
     </message>
@@ -51,7 +51,7 @@
         <translation type="vanished">Directorul de lucru: %1</translation>
     </message>
     <message>
-        <location line="+431"/>
+        <location line="+392"/>
         <source>LLM model</source>
         <translation>Model LLM</translation>
     </message>
@@ -82,7 +82,7 @@
         <translation>Generează un titlu al conversației după primul răspuns</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+20"/>
         <source>Thinking level</source>
         <translation>Nivel de gândire</translation>
     </message>
@@ -99,7 +99,7 @@
         <translation type="vanished">Rezultatul anterior</translation>
     </message>
     <message>
-        <location line="+224"/>
+        <location line="+202"/>
         <source>Send to Llama Chat</source>
         <translation>Trimite la Llama Chat</translation>
     </message>
@@ -116,7 +116,7 @@
         <translation type="vanished">Viziune: %1</translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+218"/>
         <location line="+1"/>
         <source>yes</source>
         <translation>da</translation>
@@ -128,24 +128,24 @@
         <translation>nu</translation>
     </message>
     <message>
-        <location line="+83"/>
+        <location line="+80"/>
         <source>Follow-up questions:</source>
         <translation>Întrebări de urmărire:</translation>
     </message>
     <message>
-        <location line="+688"/>
+        <location line="+649"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>Nivel de gândire: %1 (se aplică mesajelor noi)</translation>
     </message>
     <message>
-        <location line="-916"/>
-        <location line="+949"/>
-        <location line="+91"/>
+        <location line="-857"/>
+        <location line="+888"/>
+        <location line="+89"/>
         <source>Human Editor</source>
         <translation>Human Editor</translation>
     </message>
     <message>
-        <location line="-1011"/>
+        <location line="-952"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Sunteți conectat la %1, cu %2 ca director curent</translation>
     </message>
@@ -154,7 +154,7 @@
         <translation type="vanished">&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;&lt;table&gt;&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+37"/>
         <source>Hello there</source>
         <translation>Bună!</translation>
     </message>
@@ -168,7 +168,7 @@
         <translation type="vanished">Faceți clic pe numele modelului pentru a vedea detaliile sale sau pe director pentru a modifica unde rulează uneltele.</translation>
     </message>
     <message>
-        <location line="-40"/>
+        <location line="-31"/>
         <source>Download definitions</source>
         <translation>Descarcă definițiile</translation>
     </message>
@@ -178,7 +178,7 @@
         <translation>%1 și %2 (și alte definiții de sintaxă) lipsesc, de aceea fragmentele de cod corespunzătoare nu vor fi evidențiate. %3</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+15"/>
         <source>&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;%5&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;%4&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;%5&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;%4&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -248,7 +248,7 @@
         <translation>Build:</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+16"/>
         <location line="+2"/>
         <source>Chat template:</source>
         <translation>Șablon de chat:</translation>
@@ -271,17 +271,17 @@
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+126"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+118"/>
         <source>Select Working Directory</source>
         <translation>Selectați directorul de lucru</translation>
     </message>
     <message>
-        <location line="+245"/>
+        <location line="+237"/>
         <source>Zoom: %1%</source>
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location line="+258"/>
+        <location line="+243"/>
         <source>Stop Task</source>
         <translation>Oprește sarcina</translation>
     </message>
@@ -291,13 +291,13 @@
         <translation>Sarcina este încă în curs de rulare. Doriți cu adevărat să o opriți?</translation>
     </message>
     <message>
-        <location line="+247"/>
+        <location line="+231"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>Niciun model</translation>
     </message>
     <message>
-        <location line="+96"/>
+        <location line="+92"/>
         <source>Edit Message</source>
         <translation>Editare mesaj</translation>
     </message>
@@ -326,7 +326,7 @@
         <translation type="vanished">Se procesează: %1%</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+49"/>
         <source>&lt;b&gt;Prompt Processing:&lt;/b&gt;&lt;br&gt;Total Tokens: %1&lt;br&gt;Processed: %2&lt;br&gt;Cached: %3&lt;br&gt;Time: %4 ms</source>
         <translation>&lt;b&gt;Procesare prompt:&lt;/b&gt;&lt;br&gt;Tokeni totali: %1&lt;br&gt;Procesate: %2&lt;br&gt;În cache: %3&lt;br&gt;Timp: %4 ms</translation>
     </message>
@@ -344,7 +344,7 @@
         <translation type="vanished">Context: %1% utilizat</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+51"/>
         <source>Context: %1% used.&lt;br&gt;  %2 tokens from %3.</source>
         <translation>Context: %1% utilizat.&lt;br&gt;  %2 tokeni din %3.</translation>
     </message>
@@ -377,7 +377,7 @@
         <translation type="vanished">*Se creează o conversație nouă pentru a continua aceasta – se rezumă conversația…</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+20"/>
         <source>LlamaCpp Chat Editor</source>
         <translation>Editor de chat LlamaCpp</translation>
     </message>
@@ -399,7 +399,7 @@
         <translation>Activează utilizarea uneltelor</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+9"/>
         <source>Attach file</source>
         <translation>Atașează fișier</translation>
     </message>
@@ -414,7 +414,7 @@
         <translation>Trimite mesajul asistentului</translation>
     </message>
     <message>
-        <location line="+161"/>
+        <location line="+174"/>
         <source>Cut</source>
         <translation>Decupare</translation>
     </message>
@@ -450,7 +450,7 @@
         <translation>Doriți să ștergeți toate cele %1 intrări salvate din istoricul de intrare?</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1562"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1510"/>
         <source>Error:</source>
         <translation>Eroare:</translation>
     </message>
@@ -491,7 +491,7 @@
         <translation type="vanished">Conversația a fost compactată - mesajele anterioare au fost rezumate pentru a se încadra în fereastra de context.</translation>
     </message>
     <message>
-        <location line="+1296"/>
+        <location line="+1234"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Conversația nu se mai încadrează în fereastra de context a modelului.</translation>
     </message>
@@ -536,7 +536,7 @@
         <translation type="vanished">Cererea de preluare a returnat un document gol.</translation>
     </message>
     <message>
-        <location line="-876"/>
+        <location line="-838"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Se creează o conversație nouă pentru a continua aceasta...</translation>
     </message>
@@ -555,7 +555,7 @@
 </translation>
     </message>
     <message>
-        <location line="+819"/>
+        <location line="+781"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Conversația este prea lungă pentru a fi preluată: istoricul plus documentul de preluare nu se mai încadrează în fereastra de context a modelului.</translation>
     </message>
@@ -574,7 +574,7 @@
         <translation type="vanished">Continuați într-o conversație nouă pentru a continua lucrul.</translation>
     </message>
     <message>
-        <location line="+60"/>
+        <location line="+58"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Notă:** Răspunsul a fost trunchiat: modelul a atins numărul maxim de tokeni de ieșire.</translation>
     </message>
@@ -584,7 +584,7 @@
         <translation>**Notă:** Modelul a terminat rândul fără un răspuns.</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmessage.cpp" line="+141"/>
+        <location filename="../src/llamachatmessage.cpp" line="+134"/>
         <source>Attached files</source>
         <translation>Fișiere atașate</translation>
     </message>
@@ -634,7 +634,7 @@
         <translation>Șterge acest mesaj</translation>
     </message>
     <message>
-        <location line="+283"/>
+        <location line="+276"/>
         <source>Image</source>
         <translation>Imagine</translation>
     </message>
@@ -650,7 +650,7 @@
         <translation>Reîmprospătează</translation>
     </message>
     <message>
-        <location line="+139"/>
+        <location line="+137"/>
         <source>Rename...</source>
         <translation>Redenumește...</translation>
     </message>
@@ -751,7 +751,7 @@ Prompturi încorporate: %1
 Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</translation>
     </message>
     <message>
-        <location line="+146"/>
+        <location line="+138"/>
         <source>Collecting git changes</source>
         <translation>Se colectează modificările git</translation>
     </message>
@@ -761,7 +761,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="+142"/>
+        <location filename="../src/llamaplugin.cpp" line="+139"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="+154"/>
         <location line="+7"/>
@@ -825,7 +825,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Deschide pagina de setări llama.cpp.</translation>
     </message>
     <message>
-        <location line="+86"/>
+        <location line="+80"/>
         <source>Disable FIM</source>
         <translation>Dezactivează FIM</translation>
     </message>
@@ -845,7 +845,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Activează llama.cpp.</translation>
     </message>
     <message>
-        <location line="-81"/>
+        <location line="-75"/>
         <source>Open the llama.cpp Server settings page.</source>
         <translation>Deschide pagina de setări Server pentru llama.cpp.</translation>
     </message>
@@ -866,7 +866,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Modelele serverului la care este conectat chatul; selectând unul, acesta se încarcă și devine modelul activ al chatului.</translation>
     </message>
     <message>
-        <location line="+244"/>
+        <location line="+233"/>
         <location filename="../src/serversettingswidget.cpp" line="+264"/>
         <location line="+4"/>
         <source>Stop server</source>
@@ -874,10 +874,10 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../src/llamaplugin.h" line="+163"/>
         <location filename="../src/serversettingswidget.cpp" line="-321"/>
         <location line="+313"/>
         <location line="+12"/>
-        <location filename="../src/llamaplugin.h" line="+163"/>
         <source>Start server</source>
         <translation>Pornește serverul</translation>
     </message>
@@ -908,7 +908,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>[llama.cpp] S-a produs o eroare la preluarea completării FIM de la %1: %2</translation>
     </message>
     <message>
-        <location line="+676"/>
+        <location line="+674"/>
         <source>llama.cpp %1 server (model: %2): invalid endpoint %3</source>
         <translation>serverul llama.cpp %1 (model: %2): punct de intrare nevalid %3</translation>
     </message>
@@ -1035,7 +1035,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
 {diagnostics}</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-345"/>
+        <location filename="../src/llamasettingspages.cpp" line="-337"/>
         <source>Tools</source>
         <translation>Instrumente</translation>
     </message>
@@ -1724,6 +1724,11 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Modelul folosit de chat. Intrările sunt modelele servite de server; se poate tasta și un nume. &quot;Niciun model&quot; lasă chatul fără un model activ. Selectarea unui model aici îl încarcă pe server, ca lista derulantă a modelelor din chat.</translation>
     </message>
     <message>
+        <location line="+482"/>
+        <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
+        <translation>Suprascrie setarea globală &apos;Sandbox commands&apos; (Comenzi în sandbox) pentru acest proiect. Vezi setarea globală de pe pagina Llama Sandbox pentru ce restricționează sandbox-ul.</translation>
+    </message>
+    <message>
         <source>Show Tokens Per Second</source>
         <translation type="vanished">Afișează tokeni pe secundă</translation>
     </message>
@@ -1732,7 +1737,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Afișează tokenii pe secundă în interfața chatului.</translation>
     </message>
     <message>
-        <location line="-30"/>
+        <location line="-512"/>
         <source>Thinking Level</source>
         <translation>Nivel de gândire</translation>
     </message>
@@ -1746,7 +1751,33 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Modelul folosit pentru cereri auxiliare, cum ar fi titlurile conversațiilor și sugestiile de întrebări ulterioare; folosiți un model mic pentru a lăsa modelul principal de chat liber. Intrările sunt modelele servite de server; se poate tasta și un nume. Implicit se folosește modelul de chat activ.</translation>
     </message>
     <message>
-        <location line="+212"/>
+        <location line="+142"/>
+        <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the working directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable in the Windows runtime section (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured below.</source>
+        <translation>Dacă este bifat, uneltele de chat sunt limitate la un sandbox: comenzile bash rulează într-un sandbox de platformă care blochează scrierea în locațiile de sistem (bubblewrap/bwrap pe Linux, sandbox-exec pe macOS, un container de proces Microsoft MXC pe Windows), iar uneltele de fișiere pot scrie doar în directorul de lucru și în locațiile temporare. Locațiile de credențiale (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nu pot fi citite de nicio unealtă, iar comenzile din sandbox nu au acces la rețea (uneltele webfetch și websearch nu sunt afectate). Pe Windows, sandbox-ul folosește runtimeul wxc-exec.exe fixat la versiune, descărcabil în secțiunea de runtime pentru Windows (acolo poate fi indicat un runtime propriu), și necesită Windows 11 24H2 sau mai nou. Directoarele suplimentare și politica de rețea se configurează mai jos.</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+48"/>
+        <source>Directories the sandboxed tools may write to, in addition to the working directory and the temporary locations.</source>
+        <translation>Directoarele în care uneltele din sandbox pot scrie, în plus față de directorul de lucru și de locațiile temporare.</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>If checked, sandboxed bash commands may use the network (e.g. &apos;curl&apos; or &apos;npm install&apos;). Off by default: the sandbox has no network access. The webfetch and websearch tools always run outside the sandbox and are not affected.</source>
+        <translation>Dacă este bifat, comenzile bash din sandbox pot folosi rețeaua (de ex. &apos;curl&apos; sau &apos;npm install&apos;). Dezactivat implicit: sandbox-ul nu are acces la rețea. Uneltele webfetch și websearch rulează mereu în afara sandbox-ului și nu sunt afectate.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Sandbox: protect .git directories</source>
+        <translation>Sandbox: protejează directoarele .git</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>If checked, .git directories are read-only inside the sandbox: the tools cannot modify git hooks, config or the index, so git commands that write to the repository (add, commit, checkout, ...) fail. Off by default, so git works on the project. The .qtcreator directory (the project settings, including the sandbox settings themselves) is always protected.</source>
+        <translation>Dacă este bifat, directoarele .git sunt doar pentru citire în interiorul sandbox-ului: uneltele nu pot modifica git hooks, config sau indexul, de aceea comenzi git care scriu în depozit (add, commit, checkout, ...) eșuează. Dezactivat implicit, pentru ca git să funcționeze pe proiect. Directorul .qtcreator (setările proiectului, inclusiv setările însăși ale sandbox-ului) este protejat întotdeauna.</translation>
+    </message>
+    <message>
+        <location line="+24"/>
         <source>bash:</source>
         <translation>bash:</translation>
     </message>
@@ -1765,7 +1796,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Nivel de gândire (raționament) pentru modele capabile de gândire: &quot;default&quot;, &quot;off&quot;, &quot;low&quot;, &quot;medium&quot;, &quot;high&quot; sau &quot;max&quot;.</translation>
     </message>
     <message>
-        <location line="-295"/>
+        <location line="-302"/>
         <source>Chat Font Zoom</source>
         <translation>Zoom font chat</translation>
     </message>
@@ -1789,7 +1820,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Model auxiliar:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+194"/>
+        <location filename="../src/llamasettingspages.cpp" line="+186"/>
         <source>Default: chat model</source>
         <translation>Implicit: modelul de chat</translation>
     </message>
@@ -1854,9 +1885,8 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Conversația este continuată într-una nouă când istoricul ei folosește mai mult decât acest procent din fereastra de context a modelului.</translation>
     </message>
     <message>
-        <location line="+80"/>
         <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the project directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable from the Sandbox settings page (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured on the Sandbox settings page.</source>
-        <translation>Dacă este bifat, uneltele de chat sunt limitate la un sandbox: comenzile bash rulează într-un sandbox de platformă care blochează scrierea în locațiile de sistem (bubblewrap/bwrap pe Linux, sandbox-exec pe macOS, un container de proces Microsoft MXC pe Windows), iar uneltele de fișiere pot scrie doar în directorul proiectului și în locațiile temporare. Locațiile de credențiale (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nu pot fi citite de nicio unealtă, iar comenzile din sandbox nu au acces la rețea (uneltele webfetch și websearch nu sunt afectate). Pe Windows, sandbox-ul folosește timpul de execuție wxc-exec.exe cu versiune fixată, descărcabil din pagina de setări Sandbox (poate fi indicat acolo un runtime propriu), și necesită Windows 11 24H2 sau mai nou. Directoarele suplimentare și politica de rețea se configurează în pagina de setări Sandbox.</translation>
+        <translation type="vanished">Dacă este bifat, uneltele de chat sunt limitate la un sandbox: comenzile bash rulează într-un sandbox de platformă care blochează scrierea în locațiile de sistem (bubblewrap/bwrap pe Linux, sandbox-exec pe macOS, un container de proces Microsoft MXC pe Windows), iar uneltele de fișiere pot scrie doar în directorul proiectului și în locațiile temporare. Locațiile de credențiale (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nu pot fi citite de nicio unealtă, iar comenzile din sandbox nu au acces la rețea (uneltele webfetch și websearch nu sunt afectate). Pe Windows, sandbox-ul folosește timpul de execuție wxc-exec.exe cu versiune fixată, descărcabil din pagina de setări Sandbox (poate fi indicat acolo un runtime propriu), și necesită Windows 11 24H2 sau mai nou. Directoarele suplimentare și politica de rețea se configurează în pagina de setări Sandbox.</translation>
     </message>
     <message>
         <source>Compaction Prompt</source>
@@ -1867,7 +1897,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Prompt trimis modelului pentru a rezuma istoricul conversației când acesta este compactat pentru a se încadra în fereastra de context.</translation>
     </message>
     <message>
-        <location line="-113"/>
+        <location line="-33"/>
         <location filename="../src/promptssettingswidget.cpp" line="+3"/>
         <source>Follow-Up Questions</source>
         <translation>Întrebări ulterioare</translation>
@@ -1918,14 +1948,14 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Prompts încorporate ale localizatorului &quot;ll&quot;. În meniu este afișată doar prima linie a unui prompt; textul complet este trimis modelului. &quot;{selection}&quot; este înlocuit cu textul selectat, &quot;{file}&quot; și &quot;{line}&quot; cu fișierul curent și linia cursorului, &quot;{diagnostics}&quot; cu erorile și avertizările fișierului curent, iar &quot;{git_diff}&quot; cu modificările necommitate ale repositoriului git.</translation>
     </message>
     <message>
-        <location line="+7"/>
-        <location line="+1"/>
         <location filename="../src/llamaplugin.h" line="-4"/>
+        <location filename="../src/llamasettings.cpp" line="+7"/>
+        <location line="+1"/>
         <source>Selection prompt button</source>
         <translation>Buton de prompt pentru selecție</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location filename="../src/llamasettings.cpp" line="+4"/>
         <source>Show a small button at the bottom of a text selection in the editor. Clicking it opens the llama.cpp locator so the selection can be sent to llama.cpp with one of the prompts.</source>
         <translation>Afișează un buton mic sub o selecție de text din editor. Un clic pe el deschide localizatorul llama.cpp, astfel încât selecția poate fi trimisă către llama.cpp cu unul dintre prompts.</translation>
     </message>
@@ -1968,7 +1998,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+326"/>
+        <location line="+327"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Comenzi în sandbox</translation>
@@ -1978,14 +2008,13 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Dacă este bifat, uneltele de chat sunt limitate la un sandbox: comenzile bash rulează într-un sandbox de platformă care blochează scrierea în locațiile de sistem (bubblewrap/bwrap pe Linux, sandbox-exec pe macOS, un container de proces Microsoft MXC pe Windows), iar uneltele de fișiere pot scrie doar în directorul proiectului și în locațiile temporare. Locațiile de credențiale (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nu pot fi citite de nicio unealtă, iar comenzile din sandbox nu au acces la rețea (uneltele webfetch și websearch nu sunt afectate). Pe Windows, sandbox-ul folosește timpul de execuție wxc-exec.exe cu versiune fixată, descărcabil din pagina de setări pentru unelte (LLAMA_WXC_EXEC poate indica acest fișier), și necesită Windows 11 24H2 sau mai nou. Directoarele suplimentare și politica de rețea se configurează în pagina de setări Sandbox.</translation>
     </message>
     <message>
-        <location line="-305"/>
+        <location line="-307"/>
         <source>Sandbox writable directories</source>
         <translation>Directoare scriabile în sandbox</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Directories the sandboxed tools may write to, in addition to the project directory and the temporary locations. Managed on the Sandbox settings page.</source>
-        <translation>Directoare în care uneltele din sandbox pot scrie, în plus față de directorul proiectului și de locațiile temporare. Gestionate în pagina de setări Sandbox.</translation>
+        <translation type="vanished">Directoare în care uneltele din sandbox pot scrie, în plus față de directorul proiectului și de locațiile temporare. Gestionate în pagina de setări Sandbox.</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -1993,19 +2022,17 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Directoare doar citire în sandbox</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows. Managed on the Sandbox settings page.</source>
-        <translation>Directoare suplimentare care pot fi citite în sandbox. Doar containerul de proces de pe Windows restricționează citirea (celelalte platforme expun deja sistemul de fișiere doar în citire), așa că această setare are efect pe Windows. Gestionate în pagina de setări Sandbox.</translation>
+        <translation type="vanished">Directoare suplimentare care pot fi citite în sandbox. Doar containerul de proces de pe Windows restricționează citirea (celelalte platforme expun deja sistemul de fișiere doar în citire), așa că această setare are efect pe Windows. Gestionate în pagina de setări Sandbox.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Sandbox deny-read directories</source>
         <translation>Directoare cu citire refuzată în sandbox</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Additional directories that no tool may read (or write to), on top of the built-in credential locations, which are always protected. Managed on the Sandbox settings page.</source>
-        <translation>Directoare suplimentare pe care nicio unealtă nu le poate citi (sau scrie), în plus față de locațiile de credențiale încorporate, care sunt mereu protejate. Gestionate în pagina de setări Sandbox.</translation>
+        <translation type="vanished">Directoare suplimentare pe care nicio unealtă nu le poate citi (sau scrie), în plus față de locațiile de credențiale încorporate, care sunt mereu protejate. Gestionate în pagina de setări Sandbox.</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -2013,12 +2040,11 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Sandbox: permite accesul la rețea</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>If checked, sandboxed bash commands may use the network (e.g. &apos;curl&apos; or &apos;npm install&apos;). Off by default: the sandbox has no network access. The webfetch and websearch tools always run outside the sandbox and are not affected. Managed on the Sandbox settings page.</source>
-        <translation>Dacă este bifat, comenzile bash din sandbox pot folosi rețeaua (de ex. &apos;curl&apos; sau &apos;npm install&apos;). Dezactivat implicit: sandbox-ul nu are acces la rețea. Uneltele webfetch și websearch rulează mereu în afara sandbox-ului și nu sunt afectate. Gestionate în pagina de setări Sandbox.</translation>
+        <translation type="vanished">Dacă este bifat, comenzile bash din sandbox pot folosi rețeaua (de ex. &apos;curl&apos; sau &apos;npm install&apos;). Dezactivat implicit: sandbox-ul nu are acces la rețea. Uneltele webfetch și websearch rulează mereu în afara sandbox-ului și nu sunt afectate. Gestionate în pagina de setări Sandbox.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+19"/>
         <source>MXC runtime:</source>
         <translation>MXC runtime:</translation>
     </message>
@@ -2048,13 +2074,13 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+17"/>
         <location line="+1"/>
-        <location line="+257"/>
+        <location line="+251"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Încarcă instrucțiunile proiectului</translation>
     </message>
     <message>
-        <location line="-257"/>
+        <location line="-251"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Dacă este bifat, fișierul cu instrucțiunile proiectului curent este adăugat la mesajul de sistem al chatului. Fișierul este AGENTS.md, cu revenire la CLAUDE.md, și este căutat în directorul proiectului, urcând până la rădăcina repositoriului git, astfel încât un monorepo poate păstra un singur fișier de instrucțiuni pentru toate proiectele sale. Fișierele mai mari de 32 KB sunt trunchiate.</translation>
     </message>
@@ -2334,12 +2360,11 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Pornește serverul gestionat la pornire, când este disponibil un binar llama.cpp; serverul se oprește din nou la ieșirea din Qt Creator.</translation>
     </message>
     <message>
-        <location line="+55"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Tools page for what the sandbox restricts.</source>
-        <translation>Suprascrie setarea globală „Sandbox commands” (Comenzi în sandbox) pentru acest proiect. Vezi setarea globală de pe pagina Llama Tools pentru ce restricționează sandbox-ul.</translation>
+        <translation type="vanished">Suprascrie setarea globală „Sandbox commands” (Comenzi în sandbox) pentru acest proiect. Vezi setarea globală de pe pagina Llama Tools pentru ce restricționează sandbox-ul.</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+63"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>Suprascrie setarea globală „Load project instructions” (Încarcă instrucțiunile proiectului) pentru acest proiect. Vezi setarea globală de pe pagina Llama Tools pentru ce se încarcă.</translation>
     </message>
@@ -2369,25 +2394,25 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Gândire</translation>
     </message>
     <message>
-        <location filename="../src/markdownrenderer.cpp" line="+698"/>
+        <location filename="../src/markdownrenderer.cpp" line="+673"/>
         <source>SVG image</source>
         <translation>Imagine SVG</translation>
     </message>
     <message>
         <location line="+30"/>
-        <location line="+9"/>
+        <location line="+7"/>
         <source>Mermaid diagram</source>
         <translation>Diagramă Mermaid</translation>
     </message>
     <message>
-        <location line="+477"/>
+        <location line="+467"/>
         <location line="+34"/>
         <location filename="../src/modeldownloaddialog.cpp" line="-23"/>
         <source>Details</source>
         <translation>Detalii</translation>
     </message>
     <message>
-        <location line="+602"/>
+        <location line="+568"/>
         <source>Copy the code below to Clipboard</source>
         <translation>Copiază codul de mai jos în clipboard</translation>
     </message>
@@ -2403,9 +2428,9 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/sandboxsettingswidget.cpp" line="+225"/>
-        <location filename="../src/skillssettingswidget.cpp" line="+63"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+217"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+177"/>
+        <location filename="../src/skillssettingswidget.cpp" line="+61"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+198"/>
         <source>Add...</source>
         <translation>Adaugă...</translation>
     </message>
@@ -2457,44 +2482,45 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Locator (&quot;ll&quot;)</translation>
     </message>
     <message>
-        <location filename="../src/sandboxsettingswidget.cpp" line="-181"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="-191"/>
         <source>Writable directories:</source>
         <translation>Directoare scriibile:</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Directories the sandboxed tools may write to, in addition to the project directory and the temporary locations.</source>
-        <translation>Directoarele în care uneltele din sandbox pot scrie, în plus față de directorul proiectului și locațiile temporare.</translation>
+        <translation type="vanished">Directoarele în care uneltele din sandbox pot scrie, în plus față de directorul proiectului și locațiile temporare.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Read-only directories:</source>
         <translation>Directoare doar pentru citire:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../src/llamasettings.cpp" line="-315"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Directoare suplimentare citibile în interiorul sandbox-ului. Doar containerul de procese Windows restricționează citirile (celelalte platforme expun deja sistemul de fișiere doar pentru citire), de aceea aceasta are efect doar pe Windows.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+5"/>
         <source>Deny-read directories:</source>
         <translation>Directoare cu citire interzisă:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../src/llamasettings.cpp" line="+9"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories that no tool may read (or write to), on top of the built-in credential locations, which are always protected.</source>
         <translation>Directoare suplimentare care nu pot fi citite (sau scrise) de nicio unelță, în plus față de locațiile de credențiale încorporate, care sunt întotdeauna protejate.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+19"/>
         <source>The webfetch and websearch tools always run outside the sandbox and are not affected by this setting.</source>
         <translation>Uneltele webfetch și websearch rulează întotdeauna în afara sandbox-ului și nu sunt afectate de această setare.</translation>
     </message>
     <message>
-        <location line="+16"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-235"/>
-        <location line="+99"/>
+        <location line="+14"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-211"/>
+        <location line="+86"/>
         <source>Download...</source>
         <translation>Descarcă...</translation>
     </message>
@@ -2504,12 +2530,12 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Unelta bash izolată pe Windows rulează într-un container de proces Microsoft MXC.</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+33"/>
         <source>Windows runtime</source>
         <translation>Runtime Windows</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+36"/>
         <source>Filesystem</source>
         <translation>Sistem de fișiere</translation>
     </message>
@@ -2519,7 +2545,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Rețea</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+49"/>
         <source>Choose a Directory</source>
         <translation>Alegere director</translation>
     </message>
@@ -2532,17 +2558,17 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">runtimeul Microsoft MXC (wxc-exec) nu este instalat; descărcați-l de pe pagina de setări Llama Tools</translation>
     </message>
     <message>
-        <location filename="../src/sandboxstatus.cpp" line="+31"/>
+        <location filename="../src/sandboxstatus.cpp" line="+42"/>
         <source>the Microsoft MXC runtime (wxc-exec) the Windows sandbox uses is available for Windows x86-64 and arm64 only</source>
         <translation>runtimeul Microsoft MXC (wxc-exec) folosit de sandbox-ul Windows este disponibil doar pentru Windows x86-64 și arm64</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-9"/>
         <source>the Microsoft MXC runtime (wxc-exec) is not installed; download it on the Llama Sandbox settings page</source>
         <translation>runtimeul Microsoft MXC (wxc-exec) nu este instalat; descărcați-l de pe pagina de setări Llama Sandbox</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+17"/>
         <source>the sandbox-exec executable was not found</source>
         <translation>executabilul sandbox-exec nu a fost găsit</translation>
     </message>
@@ -2628,12 +2654,12 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-120"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-104"/>
         <source>Description</source>
         <translation>Descriere</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+18"/>
         <source>Skill directories:</source>
         <translation>Directoare de skilluri:</translation>
     </message>
@@ -2644,7 +2670,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="+32"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+450"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+416"/>
         <source>Name: %1</source>
         <translation>Nume: %1</translation>
     </message>
@@ -2659,7 +2685,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Fișier: %1</translation>
     </message>
     <message>
-        <location line="+141"/>
+        <location line="+138"/>
         <source>1 skill</source>
         <translation>1 skill</translation>
     </message>
@@ -2669,7 +2695,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>%1 skilluri</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="-460"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-426"/>
         <source>Select a tool to view its definition</source>
         <translation>Selectați o unelță pentru a-i vizualiza definiția</translation>
     </message>
@@ -2691,12 +2717,12 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Izolarea (comenzi, directoare, rețea) se configurează pe pagina de setări Sandbox.</translation>
     </message>
     <message>
-        <location line="+255"/>
+        <location line="+228"/>
         <source>Edit</source>
         <translation>Modifică</translation>
     </message>
     <message>
-        <location line="+111"/>
+        <location line="+107"/>
         <source>No description</source>
         <translation>Fără descriere</translation>
     </message>
@@ -2706,7 +2732,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Intern</translation>
     </message>
     <message>
-        <location line="-311"/>
+        <location line="-288"/>
         <source>The search and find tools use ripgrep, which is not installed on this system.</source>
         <translation>Uneltele search și find folosesc ripgrep, care nu este instalat pe acest sistem.</translation>
     </message>
@@ -2715,7 +2741,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">ripgrep: %1</translation>
     </message>
     <message>
-        <location filename="../src/sandboxsettingswidget.cpp" line="-125"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="-129"/>
         <source>The sandboxed bash tool on Windows uses the Microsoft MXC runtime (wxc-exec), which is not installed on this system.</source>
         <translation>Unelța bash izolată pe Windows folosește runtimeul Microsoft MXC (wxc-exec), care nu este instalat pe acest sistem.</translation>
     </message>
@@ -2730,12 +2756,12 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="+21"/>
-        <location line="+70"/>
+        <location line="+62"/>
         <source>Reset...</source>
         <translation>Resetează...</translation>
     </message>
     <message>
-        <location line="-69"/>
+        <location line="-61"/>
         <source>Reset the working directory to the startup project&apos;s directory (clears the override) or to the default projects directory.</source>
         <translation>Resetează directorul de lucru la cel al proiectului pornit (șterge suprascrierea) sau la directorul implicit pentru proiecte.</translation>
     </message>
@@ -2762,12 +2788,12 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">niubash (bash pentru sandboxul Windows)</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+14"/>
         <source>Switch the bash tool between Git Bash (the default, cleared from the field) and the downloaded niubash (the only bash that runs in the Windows sandbox).</source>
         <translation>Comută unelta bash între Git Bash (implicitul, șters din câmp) și niubash descărcat (singurul bash care rulează în sandboxul Windows).</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+12"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash below.</source>
         <translation>Niciun shell bash găsit. Instalați Git for Windows (https://git-scm.com/download/win) sau adăugați un bash în PATH, sau descărcați niubash mai jos.</translation>
     </message>
@@ -2782,12 +2808,12 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Acest bash se poate inițializa în sandboxul Windows.</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+42"/>
         <source>bash (Windows)</source>
         <translation>bash (Windows)</translation>
     </message>
     <message>
-        <location line="+269"/>
+        <location line="+258"/>
         <location line="+11"/>
         <source>URL: %1</source>
         <translation>URL: %1</translation>
@@ -2825,7 +2851,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Serverul MCP încorporat în Qt Creator, gestionat de însuși Qt Creator (Tools &gt; MCP în setările Qt Creator).</translation>
     </message>
     <message>
-        <location line="+166"/>
+        <location line="+160"/>
         <location line="+51"/>
         <location line="+254"/>
         <source>MCP Server</source>
@@ -2924,7 +2950,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Preferințe</translation>
     </message>
     <message>
-        <location filename="../src/llamasyntaxhighligher.cpp" line="+165"/>
+        <location filename="../src/llamasyntaxhighligher.cpp" line="+163"/>
         <source>Syntax definitions: %1</source>
         <translation>Definiții de sintaxă: %1</translation>
     </message>
@@ -2939,7 +2965,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Definiții de sintaxă: se începe descărcarea</translation>
     </message>
     <message>
-        <location filename="../src/llamamarkdownwidget.cpp" line="+148"/>
+        <location filename="../src/llamamarkdownwidget.cpp" line="+136"/>
         <source>Toggle the details of the tool usage. Ctrl+click (Cmd on macOS) on the content collapses the block.</source>
         <translation>Comută detaliile utilizării uneltei. Ctrl+click (Cmd pe macOS) pe conținut împachetează blocul.</translation>
     </message>
@@ -2964,7 +2990,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Scriptul de instalare este mai mare decât se aștepta; descărcarea a fost refuzată.</translation>
     </message>
     <message>
-        <location line="+106"/>
+        <location line="+104"/>
         <source>Downloading the install script...</source>
         <translation>Se descarcă scriptul de instalare...</translation>
     </message>
@@ -3014,7 +3040,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Aveți cel mai nou build de llama.cpp (b%1).</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+285"/>
+        <location filename="../src/llamaserver.cpp" line="+283"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>Serverul nu a răspuns în două minute. Consultați ieșirea sa pentru motiv.</translation>
     </message>
@@ -4216,7 +4242,7 @@ Director de lucru: %2</translation>
 <context>
     <name>Tr</name>
     <message>
-        <location filename="../src/tools/apply_patch_tool.cpp" line="+173"/>
+        <location filename="../src/tools/apply_patch_tool.cpp" line="+170"/>
         <source>Add %1</source>
         <translation>Adaugă %1</translation>
     </message>
@@ -4267,14 +4293,14 @@ Director de lucru: %2</translation>
         <translation>șters</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location line="+85"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+399"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+393"/>
         <source>file</source>
         <translation>fișierul</translation>
     </message>
     <message>
-        <location line="+121"/>
+        <location line="+116"/>
         <source>Success. Updated the following files:</source>
         <translation>Succes. Au fost actualizate următoarele fișiere:</translation>
     </message>
@@ -4283,17 +4309,17 @@ Director de lucru: %2</translation>
         <translation type="vanished">Nu a fost găsit niciun shell bash. Instalați Git for Windows (https://git-scm.com/download/win) sau adăugați un bash în PATH.</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+154"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+150"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash from the Llama.cpp Chat tools settings page.</source>
         <translation>Nu a fost găsit niciun shell bash. Instalați Git for Windows (https://git-scm.com/download/win) sau adăugați un bash în PATH, sau descărcați niubash de pe pagina de setări a uneltelor Llama.cpp Chat.</translation>
     </message>
     <message>
-        <location line="+160"/>
+        <location line="+135"/>
         <source>The sandbox-exec executable was not found; sandboxing is unavailable on this system.</source>
         <translation>Executabilul sandbox-exec nu a fost găsit; izolarea nu este disponibilă pe acest sistem.</translation>
     </message>
     <message>
-        <location filename="../src/tools/linux_sandbox.cpp" line="+66"/>
+        <location filename="../src/tools/linux_sandbox.cpp" line="+61"/>
         <source>bubblewrap (bwrap) is installed, but the kernel refuses to set up its sandbox: %1. On Ubuntu 24.04 and newer this is usually AppArmor&apos;s restriction of unprivileged user namespaces: run &apos;sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0&apos; (add it to /etc/sysctl.d/ to make it permanent), or give bwrap an AppArmor profile with the &apos;userns&apos; attribute. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>bubblewrap (bwrap) este instalat, dar nucleul refuză să își configureze sandbox-ul: %1. Pe Ubuntu 24.04 și mai nou, de obicei aceasta este restricția AppArmor privind spațiile de nume de utilizator neprivilegiate: rulați &apos;sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0&apos; (adăugați-l în /etc/sysctl.d/ pentru a fi permanent) sau dați-i bwrap un profil AppArmor cu atributul &apos;userns&apos;. Alternativ, debifați &apos;Sandbox commands&apos; în setările Llama pentru a rula comenzi fără sandbox.</translation>
     </message>
@@ -4308,7 +4334,7 @@ Director de lucru: %2</translation>
         <translation>bubblewrap (bwrap) nu a reușit să configureze sandbox-ul: %1. Verificați că poate rula pe acest sistem, sau debifați &apos;Sandbox commands&apos; în setările Llama pentru a rula comenzi fără sandbox.</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+41"/>
         <source>bubblewrap (bwrap) did not set up the sandbox in time. Check that it can run on this system, or uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>bubblewrap (bwrap) nu a configurat sandbox-ul la timp. Verificați că poate rula pe acest sistem, sau debifați &apos;Sandbox commands&apos; în setările Llama pentru a rula comenzi fără sandbox.</translation>
     </message>
@@ -4318,7 +4344,7 @@ Director de lucru: %2</translation>
         <translation>bubblewrap (bwrap) nu a fost găsit. Instalați-l (de ex. &apos;apt install bubblewrap&apos; sau &apos;dnf install bubblewrap&apos;) sau debifați &apos;Sandbox commands&apos; în setările Llama pentru a rula comenzi fără sandbox.</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+146"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+137"/>
         <source>[Output truncated: %1]</source>
         <translation>[Ieșire trunchiată: %1]</translation>
     </message>
@@ -4338,12 +4364,12 @@ Director de lucru: %2</translation>
         <translation>Ieșirea completă salvată în: %1</translation>
     </message>
     <message>
-        <location line="+122"/>
+        <location line="+123"/>
         <source>running %1</source>
         <translation>rulează %1</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+45"/>
         <source>Error: the command must not be empty.</source>
         <translation>Eroare: comanda nu trebuie să fie goală.</translation>
     </message>
@@ -4354,8 +4380,8 @@ Director de lucru: %2</translation>
     </message>
     <message>
         <location line="+9"/>
-        <location line="+26"/>
-        <location line="+29"/>
+        <location line="+24"/>
+        <location line="+24"/>
         <location filename="../src/tools/find_tool.cpp" line="+191"/>
         <location filename="../src/tools/ls_tool.cpp" line="+131"/>
         <location filename="../src/tools/search_tool.cpp" line="+262"/>
@@ -4363,12 +4389,16 @@ Director de lucru: %2</translation>
         <translation>Eroare: %1</translation>
     </message>
     <message>
-        <location line="-43"/>
-        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is (or contains) the home directory or a file system root. Open a project to run commands in its directory.</source>
-        <translation>Eroare: sandboxul nu poate face &quot;%1&quot; scribil: este (sau conține) directorul home sau rădăcina unui sistem de fișiere. Deschideți un proiect pentru a rula comenzi în directorul său.</translation>
+        <location line="-38"/>
+        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is a file system root or a parent of the home directory. Choose a working directory inside the home directory.</source>
+        <translation>Eroare: sandboxul nu poate face &quot;%1&quot; scribil: este rădăcina unui sistem de fișiere sau un director părinte al directorului home. Alegeți un director de lucru în interiorul directorului home.</translation>
     </message>
     <message>
-        <location line="+220"/>
+        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is (or contains) the home directory or a file system root. Open a project to run commands in its directory.</source>
+        <translation type="vanished">Eroare: sandboxul nu poate face &quot;%1&quot; scribil: este (sau conține) directorul home sau rădăcina unui sistem de fișiere. Deschideți un proiect pentru a rula comenzi în directorul său.</translation>
+    </message>
+    <message>
+        <location line="+208"/>
         <source>Command was stopped by the user.</source>
         <translation>Comanda a fost oprită de utilizator.</translation>
     </message>
@@ -4384,9 +4414,9 @@ Director de lucru: %2</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/tools/find_tool.cpp" line="+120"/>
+        <location filename="../src/tools/find_tool.cpp" line="+116"/>
         <location line="+7"/>
-        <location filename="../src/tools/search_tool.cpp" line="+120"/>
+        <location filename="../src/tools/search_tool.cpp" line="+116"/>
         <location line="+7"/>
         <source>unknown error</source>
         <translation>eroare necunoscută</translation>
@@ -4402,7 +4432,7 @@ Director de lucru: %2</translation>
         <translation>Comanda s-a încheiat cu codul %1.</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+49"/>
         <source>Working directory: %1
 
 </source>
@@ -4411,7 +4441,7 @@ Director de lucru: %2</translation>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-115"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-111"/>
         <source>Edit file</source>
         <translation>Modificare fișier</translation>
     </message>
@@ -4427,13 +4457,13 @@ Director de lucru: %2</translation>
         <translation>modifică %1</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+35"/>
         <location filename="../src/tools/write_tool.cpp" line="+135"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>Eroare de unelță: &quot;path&quot; trebuie să fie un șir nevid.</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+28"/>
         <source>Tool error: every edit needs an &quot;oldText&quot; and a &quot;newText&quot;.</source>
         <translation>Eroare de unelță: fiecare modificare are nevoie de un &quot;oldText&quot; și un &quot;newText&quot;.</translation>
     </message>
@@ -4469,14 +4499,14 @@ Director de lucru: %2</translation>
         <translation>S-a înlocuit cu succes %1 bloc(uri) în %2.</translation>
     </message>
     <message>
-        <location filename="../src/tools/find_tool.cpp" line="-182"/>
+        <location filename="../src/tools/find_tool.cpp" line="-178"/>
         <location line="+8"/>
         <source>find files %1</source>
         <translation>găsește fișiere %1</translation>
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../src/tools/search_tool.cpp" line="-168"/>
+        <location filename="../src/tools/search_tool.cpp" line="-164"/>
         <source>Pattern: %1</source>
         <translation>Șablon: %1</translation>
     </message>
@@ -4510,8 +4540,8 @@ Director de lucru: %2</translation>
         <translation>Eroare: calea nu este un director: %1</translation>
     </message>
     <message>
-        <location line="+107"/>
-        <location filename="../src/tools/search_tool.cpp" line="+119"/>
+        <location line="+103"/>
+        <location filename="../src/tools/search_tool.cpp" line="+115"/>
         <source>[Search was stopped by the user. The results are incomplete.]</source>
         <translation>[Căutarea a fost oprită de utilizator. Rezultatele sunt incomplete.]</translation>
     </message>
@@ -4578,12 +4608,12 @@ Director de lucru: %2</translation>
         <translation>[Limita de %1 intrări a fost atinsă. Folosiți limit=%2 pentru mai multe intrări.]</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpbridge.cpp" line="+120"/>
+        <location filename="../src/tools/mcpbridge.cpp" line="+118"/>
         <source>The MCP tool &quot;%1&quot; is not available (no connected MCP server serves it).</source>
         <translation>Unelta MCP &quot;%1&quot; nu este disponibilă (niciun server MCP conectat nu o servește).</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpclient.cpp" line="+94"/>
+        <location filename="../src/tools/mcpclient.cpp" line="+87"/>
         <location line="+27"/>
         <source>Cannot reach the MCP server.</source>
         <translation>Nu se poate ajunge la serverul MCP.</translation>
@@ -4599,7 +4629,7 @@ Director de lucru: %2</translation>
         <translation>MCP tools/list a eșuat: %1</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+51"/>
         <source>Connection to the MCP server was closed.</source>
         <translation>Conexiunea la serverul MCP a fost închisă.</translation>
     </message>
@@ -4639,7 +4669,7 @@ Director de lucru: %2</translation>
         <translation>Unelta MCP &quot;%1&quot; a fost oprită de utilizator.</translation>
     </message>
     <message>
-        <location filename="../src/tools/mxc.cpp" line="+87"/>
+        <location filename="../src/tools/mxc.cpp" line="+86"/>
         <source>Download the Windows sandbox runtime (MXC)</source>
         <translation>Descarcă runtimeul sandbox Windows (MXC)</translation>
     </message>
@@ -4710,7 +4740,7 @@ Director de lucru: %2</translation>
     </message>
     <message>
         <location line="+18"/>
-        <location filename="../src/tools/niubash.cpp" line="+118"/>
+        <location filename="../src/tools/niubash.cpp" line="+117"/>
         <location filename="../src/tools/ripgrep.cpp" line="+123"/>
         <source>Verifying package integrity...</source>
         <translation>Se verifică integritatea pachetului...</translation>
@@ -4842,7 +4872,7 @@ Director de lucru: %2</translation>
         <translation>Extragerea ripgrep a eșuat: %1</translation>
     </message>
     <message>
-        <location filename="../src/tools/search_tool.cpp" line="-181"/>
+        <location filename="../src/tools/search_tool.cpp" line="-177"/>
         <location line="+8"/>
         <source>search for %1</source>
         <translation>caută %1</translation>
@@ -4867,7 +4897,7 @@ Director de lucru: %2</translation>
         <translation>calea</translation>
     </message>
     <message>
-        <location line="+113"/>
+        <location line="+109"/>
         <source>[Search timed out after %1 ms. The results are incomplete; narrow the path or refine the pattern.]</source>
         <translation>[Căutarea a expirat după %1 ms. Rezultatele sunt incomplete; restrângeți calea sau rafinați șablonul.]</translation>
     </message>
@@ -4902,7 +4932,7 @@ Director de lucru: %2</translation>
         <translation>Argumentul &quot;name&quot; este obligatoriu.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+16"/>
         <source>Skill &quot;%1&quot; not found. Available skills: %2</source>
         <translation>Skillul &quot;%1&quot; nu a fost găsit. Skilluri disponibile: %2</translation>
     </message>
@@ -4961,7 +4991,7 @@ Director de lucru: %2</translation>
 %3</translation>
     </message>
     <message>
-        <location filename="../src/tools/todowrite_tool.cpp" line="+138"/>
+        <location filename="../src/tools/todowrite_tool.cpp" line="+135"/>
         <location line="+8"/>
         <source>update task list</source>
         <translation>actualizare listă de taskuri</translation>
@@ -4997,7 +5027,7 @@ Director de lucru: %2</translation>
         <translation>Lista de taskuri a fost actualizată: %1 din %2 completate.</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+473"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+485"/>
         <source>Reset to Project Directory</source>
         <translation>Resetează la directorul proiectului</translation>
     </message>
@@ -5017,7 +5047,7 @@ Director de lucru: %2</translation>
         <translation>Folosește directorul implicit pentru proiecte, locul în care sunt create proiectele noi.</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+21"/>
         <source>Reset to Git Bash</source>
         <translation>Resetează la Git Bash</translation>
     </message>
@@ -5037,27 +5067,39 @@ Director de lucru: %2</translation>
         <translation>Folosește niubash descărcat, un Bash nativ, fără MSYS2, care - spre deosebire de Git Bash - poate rula în sandboxul Windows.</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+31"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>Accesarea lui &quot;%1&quot; nu este permisă: căile de dispozitiv și partajările administrative nu sunt accesibile în interiorul sandbox-ului.</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+17"/>
+        <source>Writing to &quot;%1&quot; is not allowed: the sandbox only permits writes inside the working directory, temporary locations and the extra writable directories from the Sandbox settings.</source>
+        <translation>Scrierea în &quot;%1&quot; nu este permisă: sandboxul permite scrierea doar în directorul de lucru, în locațiile temporare și în directoarele suplimentare scriibile din setările Sandbox.</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Writing to &quot;%1&quot; is not allowed: .git directories are protected inside the sandbox (&quot;Protect .git directories&quot; is on).</source>
+        <translation>Scrierea în &quot;%1&quot; nu este permisă: directoarele .git sunt protejate în interiorul sandbox-ului (&quot;Protejează directoarele .git&quot; este activat).</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Writing to &quot;%1&quot; is not allowed: .qtcreator directories hold the project settings, including the sandbox settings themselves, and are protected inside the sandbox.</source>
+        <translation>Scrierea în &quot;%1&quot; nu este permisă: directoarele .qtcreator conțin setările proiectului, inclusiv setările însăși ale sandbox-ului, și sunt protejate în interiorul sandbox-ului.</translation>
+    </message>
+    <message>
         <source>Writing to &quot;%1&quot; is not allowed: no project is open, so the sandbox only permits writes inside temporary locations and the extra writable directories from the Sandbox settings. Open a project to work on its files.</source>
-        <translation>Scrierea în &quot;%1&quot; nu este permisă: niciun proiect nu este deschis, de aceea sandboxul permite scrierea doar în locațiile temporare și în directoarele suplimentare scriibile din setările Sandbox. Deschideți un proiect pentru a lucra la fișierele sale.</translation>
+        <translation type="vanished">Scrierea în &quot;%1&quot; nu este permisă: niciun proiect nu este deschis, de aceea sandboxul permite scrierea doar în locațiile temporare și în directoarele suplimentare scriibile din setările Sandbox. Deschideți un proiect pentru a lucra la fișierele sale.</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Writing to &quot;%1&quot; is not allowed: the sandbox only permits writes inside the project directory, temporary locations and the extra writable directories from the Sandbox settings.</source>
-        <translation>Scrierea în &quot;%1&quot; nu este permisă: sandboxul permite scrierea doar în directorul proiectului, în locațiile temporare și în directoarele suplimentare scriibile din setările Sandbox.</translation>
+        <translation type="vanished">Scrierea în &quot;%1&quot; nu este permisă: sandboxul permite scrierea doar în directorul proiectului, în locațiile temporare și în directoarele suplimentare scriibile din setările Sandbox.</translation>
     </message>
     <message>
-        <location line="+11"/>
         <source>Writing to &quot;%1&quot; is not allowed: .git, .qtcreator and *.user files are protected inside the sandbox.</source>
-        <translation>Scrierea în &quot;%1&quot; nu este permisă: fișierele .git, .qtcreator și *.user sunt protejate în interiorul sandbox-ului.</translation>
+        <translation type="vanished">Scrierea în &quot;%1&quot; nu este permisă: fișierele .git, .qtcreator și *.user sunt protejate în interiorul sandbox-ului.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+9"/>
         <source>Writing to &quot;%1&quot; is not allowed: credential locations are protected inside the sandbox.</source>
         <translation>Scrierea în &quot;%1&quot; nu este permisă: locațiile de credențiale sunt protejate în interiorul sandbox-ului.</translation>
     </message>
@@ -5113,7 +5155,7 @@ Director de lucru: %2</translation>
         <translation>caută %1</translation>
     </message>
     <message>
-        <location line="+196"/>
+        <location line="+192"/>
         <source>Search results for &quot;%1&quot;:</source>
         <translation>Rezultate de căutare pentru &quot;%1&quot;:</translation>
     </message>
@@ -5195,12 +5237,12 @@ Director de lucru: %2</translation>
         <translation type="vanished">Descărcați-l de pe pagina de setări a uneltelor Llama.cpp Chat (o variantă Microsoft MXC fixată la versiune, verificată prin sumă de control); LLAMA_WXC_EXEC poate arăta către un wxc-exec.exe. Alternativ, debifați &apos;Sandbox commands&apos; în setările Llama pentru a rula comenzi fără sandbox.</translation>
     </message>
     <message>
-        <location filename="../src/tools/windows_sandbox.cpp" line="+65"/>
+        <location filename="../src/tools/windows_sandbox.cpp" line="+63"/>
         <source>Download it from the Llama.cpp Chat Sandbox settings page (a pinned, checksum-verified Microsoft MXC release); a runtime of one&apos;s own can be pointed to there. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Descărcați-l de pe pagina de setări Llama.cpp Chat Sandbox (o variantă Microsoft MXC fixată la versiune, verificată prin sumă de control); acolo poate fi indicat un runtime propriu. Alternativ, debifați &apos;Sandbox commands&apos; în setările Llama pentru a rula comenzi fără sandbox.</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+31"/>
         <source>The Windows sandbox backend (wxc-exec) did not answer its capability probe in time. %1</source>
         <translation>Backendul sandboxului Windows (wxc-exec) nu a răspuns la proba de capacități la timp. %1</translation>
     </message>
@@ -5210,12 +5252,12 @@ Director de lucru: %2</translation>
         <translation>Backendul sandboxului Windows (wxc-exec) a raportat containerul MXC ca indisponibil (ieșire %1): %2 %3</translation>
     </message>
     <message>
-        <location line="+361"/>
+        <location line="+327"/>
         <source>The Windows sandbox could not set up its live isolation probe (temporary directory or home canary). %1</source>
         <translation>Sandboxul Windows nu și-a putut configura proba de izolare în timp real (director temporar sau canary în home). %1</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+19"/>
         <source>The Windows sandbox could not create the canary file of its live isolation probe at %1. %2</source>
         <translation>Sandboxul Windows nu a putut crea fișierul canary al probei sale de izolare în timp real la %1. %2</translation>
     </message>
@@ -5225,7 +5267,7 @@ Director de lucru: %2</translation>
         <translation>Configurația sandboxului Windows este prea lungă (%1 din %2 caractere); mediul de proces este probabil prea mare. Debifați &apos;Sandbox commands&apos; în setările Llama pentru a rula comenzi fără sandbox.</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+39"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Sandboxul Windows (Microsoft MXC) nu a trecut verificația sa de izolare în timp real: o comandă izolată nu a putut fi verificată ca fiind limitată. %1</translation>
     </message>
@@ -5239,7 +5281,7 @@ Director de lucru: %2</translation>
         <translation type="vanished">bash-ul de la &quot;%1&quot; nu face parte dintr-o instalare recunoscută de Git for Windows sau MSYS2, de aceea sandboxul Windows nu îi poate acorda o locație îngustă doar pentru citire. Instalați Git for Windows (https://git-scm.com/download/win) și puneți bash-ul său primul în PATH sau debifați &apos;Sandbox commands&apos; în setările Llama.</translation>
     </message>
     <message>
-        <location line="+111"/>
+        <location line="+107"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Sandboxul Windows (Microsoft MXC) are nevoie de Windows 11 24H2 (build %1) sau mai nou; acest sistem este build %2. Debifați &apos;Sandbox commands&apos; în setările Llama pentru a rula comenzi fără sandbox.</translation>
     </message>
@@ -5295,7 +5337,7 @@ Director de lucru: %2</translation>
         <translation>S-au scris cu succes %1 octeți în %2.</translation>
     </message>
     <message>
-        <location filename="../src/tools/niubash.cpp" line="-207"/>
+        <location filename="../src/tools/niubash.cpp" line="-206"/>
         <source>Download niubash</source>
         <translation>Descarcă niubash</translation>
     </message>
@@ -5310,7 +5352,7 @@ Director de lucru: %2</translation>
         <translation>Unelța bash pe Windows rulează de obicei Git Bash, dar runtime-ul său MSYS2 nu se poate inițializa în sandboxul Windows (microsoft/mxc#1061). niubash este un Bash nativ, fără MSYS2, care se poate inițializa, de aceea poate fi descărcat aici pentru a rula unelța bash în sandbox. niubash este publicat sub licența MIT.</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+37"/>
         <source>The package holds no niubash shell.</source>
         <translation>Pachetul nu conține niciun shell niubash.</translation>
     </message>
@@ -5350,7 +5392,7 @@ Director de lucru: %2</translation>
         <translation>obține informații de runtime</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+11"/>
         <source>OS: %1
 Working directory: %2</source>
         <translation>Sistem de operare: %1

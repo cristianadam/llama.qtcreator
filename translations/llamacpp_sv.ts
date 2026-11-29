@@ -8,7 +8,7 @@
         <translation type="vanished">llama.cpp konversation</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.cpp" line="+150"/>
+        <location filename="../src/llamaplugin.cpp" line="+147"/>
         <source>llama.cpp coversation</source>
         <translation>llama.cpp konversation</translation>
     </message>
@@ -130,7 +130,7 @@
         <translation>Modellerna på servern chatten är ansluten till; väljer du en laddas den och blir den aktiva chattmodellen.</translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+53"/>
         <source>Disable FIM</source>
         <translation>Inaktivera FIM</translation>
     </message>
@@ -142,7 +142,7 @@
         <translation>Aktivera FIM</translation>
     </message>
     <message>
-        <location line="+185"/>
+        <location line="+180"/>
         <location filename="../src/serversettingswidget.cpp" line="+264"/>
         <location line="+4"/>
         <source>Stop server</source>
@@ -150,10 +150,10 @@
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../src/llamaplugin.h" line="+3"/>
         <location filename="../src/serversettingswidget.cpp" line="-321"/>
         <location line="+313"/>
         <location line="+12"/>
-        <location filename="../src/llamaplugin.h" line="+3"/>
         <source>Start server</source>
         <translation>Starta servern</translation>
     </message>
@@ -184,7 +184,7 @@
         <translation>[llama.cpp] Fel vid hämtning av FIM-komplettering från %1: %2</translation>
     </message>
     <message>
-        <location line="+676"/>
+        <location line="+674"/>
         <source>llama.cpp %1 server (model: %2): invalid endpoint %3</source>
         <translation>llama.cpp %1-server (modell: %2): ogiltig slutpunkt %3</translation>
     </message>
@@ -226,7 +226,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+361"/>
+        <location filename="../src/llamasettingspages.cpp" line="+351"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -239,7 +239,7 @@
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1470"/>
+        <location filename="../src/llamaplugin.cpp" line="-1457"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-203"/>
         <location line="+7"/>
@@ -254,7 +254,7 @@
         <translation>Skriv ett meddelande (Shift+Enter för ny rad)</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+225"/>
+        <location filename="../src/llamachateditor.cpp" line="+248"/>
         <location line="+14"/>
         <location filename="../src/llamasettingspages.cpp" line="-183"/>
         <source>Default</source>
@@ -301,7 +301,7 @@
         <translation type="vanished">Arbetskatalog: %1</translation>
     </message>
     <message>
-        <location line="+431"/>
+        <location line="+392"/>
         <source>LLM model</source>
         <translation>LLM-modell</translation>
     </message>
@@ -325,7 +325,7 @@
         <translation>Generera en konversationstitel efter det första svaret</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+20"/>
         <source>Thinking level</source>
         <translation>Tänknivå</translation>
     </message>
@@ -342,7 +342,7 @@
         <translation type="vanished">Föregående sökträff</translation>
     </message>
     <message>
-        <location line="+224"/>
+        <location line="+202"/>
         <source>Send to Llama Chat</source>
         <translation>Skicka till Llama-chatt</translation>
     </message>
@@ -359,7 +359,7 @@
         <translation type="vanished">Vision: %1</translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+218"/>
         <location line="+1"/>
         <source>yes</source>
         <translation>ja</translation>
@@ -375,12 +375,12 @@
         <translation type="vanished">Uppföljningsfrågor:</translation>
     </message>
     <message>
-        <location line="-529"/>
+        <location line="-470"/>
         <source>Queued messages - sent after the current step</source>
         <translation>Köade meddelanden - skickas efter det aktuella steget</translation>
     </message>
     <message>
-        <location line="+425"/>
+        <location line="+375"/>
         <source>Download definitions</source>
         <translation>Hämta definitioner</translation>
     </message>
@@ -390,7 +390,7 @@
         <translation>%1 och %2 (och andra syntaxdefinitioner) saknas, så matchande kodskenor kommer inte att markeras med färg. %3</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+15"/>
         <source>&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;%5&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;%4&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;%5&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;%4&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -400,24 +400,24 @@
         <translation>Klicka på modellnamnet för att se dess detaljer, eller på katalogen för att ändra var verktygen körs (högerklicka för att återställa katalogen till projektet).</translation>
     </message>
     <message>
-        <location line="+144"/>
+        <location line="+141"/>
         <source>Follow-up questions:</source>
         <translation>Uppföljningsfrågor:</translation>
     </message>
     <message>
-        <location line="+688"/>
+        <location line="+649"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>Tänknivå: %1 (gäller nya meddelanden)</translation>
     </message>
     <message>
-        <location line="-916"/>
-        <location line="+949"/>
-        <location line="+91"/>
+        <location line="-857"/>
+        <location line="+888"/>
+        <location line="+89"/>
         <source>Human Editor</source>
         <translation>Människoredigerare</translation>
     </message>
     <message>
-        <location line="-1011"/>
+        <location line="-952"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Du är ansluten till %1 och använder %2 som aktuell katalog</translation>
     </message>
@@ -426,7 +426,7 @@
         <translation type="vanished">&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;&lt;table&gt;&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+37"/>
         <source>Hello there</source>
         <translation>Hej där</translation>
     </message>
@@ -500,7 +500,7 @@
         <translation>Build:</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+16"/>
         <location line="+2"/>
         <source>Chat template:</source>
         <translation>Chattmall:</translation>
@@ -523,17 +523,17 @@
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+126"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+118"/>
         <source>Select Working Directory</source>
         <translation>Välj arbetskatalog</translation>
     </message>
     <message>
-        <location line="+245"/>
+        <location line="+237"/>
         <source>Zoom: %1%</source>
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location line="+258"/>
+        <location line="+243"/>
         <source>Stop Task</source>
         <translation>Stoppa uppgiften</translation>
     </message>
@@ -543,13 +543,13 @@
         <translation>Uppgiften körs fortfarande. Vill du verkligen stoppa den?</translation>
     </message>
     <message>
-        <location line="+247"/>
+        <location line="+231"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>Ingen modell</translation>
     </message>
     <message>
-        <location line="+96"/>
+        <location line="+92"/>
         <source>Edit Message</source>
         <translation>Redigera meddelande</translation>
     </message>
@@ -578,7 +578,7 @@
         <translation type="vanished">Bearbetar: %1%</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+49"/>
         <source>&lt;b&gt;Prompt Processing:&lt;/b&gt;&lt;br&gt;Total Tokens: %1&lt;br&gt;Processed: %2&lt;br&gt;Cached: %3&lt;br&gt;Time: %4 ms</source>
         <translation>&lt;b&gt;Promptbearbetning:&lt;/b&gt;&lt;br&gt;Totalt antal token: %1&lt;br&gt;Bearbetade: %2&lt;br&gt;Cachade: %3&lt;br&gt;Tid: %4 ms</translation>
     </message>
@@ -596,7 +596,7 @@
         <translation type="vanished">Kontext: %1% använt</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+51"/>
         <source>Context: %1% used.&lt;br&gt;  %2 tokens from %3.</source>
         <translation>Kontext: %1% använt.&lt;br&gt;  %2 token från %3.</translation>
     </message>
@@ -633,7 +633,7 @@
         <translation type="vanished">*Skapar en ny konversation för att fortsätta den här – sammanfattar konversationen…</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+20"/>
         <source>LlamaCpp Chat Editor</source>
         <translation>LlamaCpp-chattredigerare</translation>
     </message>
@@ -650,7 +650,7 @@
         <translation>Aktivera verktyg</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+9"/>
         <source>Attach file</source>
         <translation>Bifoga fil</translation>
     </message>
@@ -665,7 +665,7 @@
         <translation>Skicka meddelande till assistenten</translation>
     </message>
     <message>
-        <location line="+161"/>
+        <location line="+174"/>
         <source>Cut</source>
         <translation>Klipp ut</translation>
     </message>
@@ -710,7 +710,7 @@
         <translation type="vanished">Klicka för att expandera eller dölja tankemönstret</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmessage.cpp" line="+141"/>
+        <location filename="../src/llamachatmessage.cpp" line="+134"/>
         <source>Attached files</source>
         <translation>Bifogade filer</translation>
     </message>
@@ -760,7 +760,7 @@
         <translation>Ta bort detta meddelande</translation>
     </message>
     <message>
-        <location line="+283"/>
+        <location line="+276"/>
         <source>Image</source>
         <translation>Bild</translation>
     </message>
@@ -818,25 +818,25 @@ Fördefinierade prompts: %1
 Du kan ange andra prompts – de sparas för nästa gång.</translation>
     </message>
     <message>
-        <location filename="../src/markdownrenderer.cpp" line="+698"/>
+        <location filename="../src/markdownrenderer.cpp" line="+673"/>
         <source>SVG image</source>
         <translation>SVG-bild</translation>
     </message>
     <message>
         <location line="+30"/>
-        <location line="+9"/>
+        <location line="+7"/>
         <source>Mermaid diagram</source>
         <translation>Mermaid-diagram</translation>
     </message>
     <message>
-        <location line="+477"/>
+        <location line="+467"/>
         <location line="+34"/>
         <location filename="../src/modeldownloaddialog.cpp" line="-23"/>
         <source>Details</source>
         <translation>Detaljer</translation>
     </message>
     <message>
-        <location line="+602"/>
+        <location line="+568"/>
         <source>Copy the code below to Clipboard</source>
         <translation>Kopiera koden nedan till urklipp</translation>
     </message>
@@ -1284,7 +1284,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/llamaconversationsview.cpp" line="+530"/>
+        <location filename="../src/llamaconversationsview.cpp" line="+528"/>
         <source>llama.cpp Conversations</source>
         <translation>Llama.cpp-konversationer</translation>
     </message>
@@ -1341,7 +1341,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Sammanfatta</translation>
     </message>
     <message>
-        <location line="-140"/>
+        <location line="-138"/>
         <location filename="../src/serversettingswidget.cpp" line="-223"/>
         <source>Refresh</source>
         <translation>Uppdatera</translation>
@@ -1351,7 +1351,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">… och %1 till</translation>
     </message>
     <message>
-        <location line="+247"/>
+        <location line="+245"/>
         <source>Are you sure you want to delete the %1 conversations:
 %2</source>
         <translation>Är du säker på att du vill ta bort %1 konversationer:
@@ -1398,12 +1398,12 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Konversations-ID</translation>
     </message>
     <message>
-        <location line="-383"/>
+        <location line="-381"/>
         <source>Creates a new llama.cpp conversation</source>
         <translation>Skapar en ny konversation för llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-214"/>
+        <location filename="../src/llamasettingspages.cpp" line="-206"/>
         <source>Tools</source>
         <translation>Verktyg</translation>
     </message>
@@ -2126,16 +2126,47 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Tänk- (resonerings-)nivå för modeller som kan tänka. &quot;default&quot; använder modellens standardvärde och &quot;off&quot; inaktiverar tänkandet. De konkreta nivåerna är de som modellens chattmall respekterar (skickas som reasoning_effort) eller, om den inte respekterar någon, tokenbudgetar - låg 512, medel 2048, hög 8192, max obegränsad - som i llama.cpp:s webb-UI.</translation>
     </message>
     <message>
+        <location line="+509"/>
+        <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
+        <translation>Överskrider den globala inställningen &apos;Sandboxkommandon&apos; för det här projektet. Se den globala inställningen på sidan Llama Sandbox för vad sandboxen begränsar.</translation>
+    </message>
+    <message>
         <source>Last Selected Model</source>
         <translation type="vanished">Senast valda modell</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="-471"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Modell som används för hjälpfrågor som konversationstitlar och uppföljningsförslag; använd en liten modell för att behålla den huvudsakliga chattmodellen ledig. Posterna är de modeller som serveras av servern; ett namn kan också skrivas in. Som standard används den aktiva chattmodellen.</translation>
     </message>
     <message>
-        <location line="+212"/>
+        <location line="+142"/>
+        <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the working directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable in the Windows runtime section (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured below.</source>
+        <translation>Om markerat är chattverktygen inneslutna i en sandbox: bash-kommandon körs i en plattformssandbox som blockerar skrivningar till systemplatser (bubblewrap/bwrap på Linux, sandbox-exec på macOS, en Microsoft MXC-processbehållare på Windows), och filverktygen kan endast skriva inom arbetskatalogen och tillfälliga platser. Autentiseringsuppgifters platser (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) kan inte läsas av något verktyg, och sandboxade kommandon har ingen nätverksåtkomst (verktygen webfetch och websearch påverkas inte). På Windows använder sandboxen den fastställda wxc-exec.exe-runtime, som kan hämtas i avsnittet för Windows-runtime (där kan man peka på en egen runtime), och kräver Windows 11 24H2 eller nyare. De extra katalogerna och nätverkspolicyn konfigureras nedan.</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+48"/>
+        <source>Directories the sandboxed tools may write to, in addition to the working directory and the temporary locations.</source>
+        <translation>Kataloger som sandboxade verktyg får skriva till, utöver arbetskatalogen och tillfälliga platser.</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>If checked, sandboxed bash commands may use the network (e.g. &apos;curl&apos; or &apos;npm install&apos;). Off by default: the sandbox has no network access. The webfetch and websearch tools always run outside the sandbox and are not affected.</source>
+        <translation>Om markerat får sandboxade bash-kommandon använda nätverket (t.ex. &apos;curl&apos; eller &apos;npm install&apos;). Avstängt som standard: sandboxen har ingen nätverksåtkomst. Verktygen webfetch och websearch körs alltid utanför sandboxen och påverkas inte.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Sandbox: protect .git directories</source>
+        <translation>Sandbox: skydda .git-kataloger</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>If checked, .git directories are read-only inside the sandbox: the tools cannot modify git hooks, config or the index, so git commands that write to the repository (add, commit, checkout, ...) fail. Off by default, so git works on the project. The .qtcreator directory (the project settings, including the sandbox settings themselves) is always protected.</source>
+        <translation>Om markerat är .git-kataloger skrivskyddade inom sandboxen: verktygen kan inte ändra git-hooks, konfigurationen eller indexet, så git-kommandon som skriver till repot (add, commit, checkout, ...) misslyckas. Avstängt som standard, så att git fungerar i projektet. .qtcreator-katalogen (projektingställningarna, inklusive sandboxinställningarna själva) är alltid skyddad.</translation>
+    </message>
+    <message>
+        <location line="+24"/>
         <source>bash:</source>
         <translation>bash:</translation>
     </message>
@@ -2153,7 +2184,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Visa token per sekund i chattens gränssnitt.</translation>
     </message>
     <message>
-        <location line="-255"/>
+        <location line="-262"/>
         <source>Thinking Level</source>
         <translation>Tänknivå</translation>
     </message>
@@ -2162,7 +2193,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Tänk- (resonerings-)nivå för modeller som kan tänka. &quot;default&quot; använder modellens standardvärde, &quot;off&quot; inaktiverar tänkandet, och de konkreta nivåerna är de som servern rapporterar för modellens chattmall.</translation>
     </message>
     <message>
-        <location line="+245"/>
+        <location line="+252"/>
         <source>ripgrep:</source>
         <translation>ripgrep:</translation>
     </message>
@@ -2184,7 +2215,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Tänk- (resonerings-)nivå för modeller som kan tänka: &quot;standard&quot;, &quot;av&quot;, &quot;låg&quot;, &quot;medel&quot;, &quot;hög&quot; eller &quot;max&quot;.</translation>
     </message>
     <message>
-        <location line="-235"/>
+        <location line="-242"/>
         <source>Chat Font Zoom</source>
         <translation>Zoom för chatttypsnitt</translation>
     </message>
@@ -2219,7 +2250,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Hjälpmodell:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+194"/>
+        <location filename="../src/llamasettingspages.cpp" line="+186"/>
         <source>Default: chat model</source>
         <translation>Standard: chattmodell</translation>
     </message>
@@ -2264,12 +2295,11 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Konversationen fortsätts i en ny när dess historik använder mer än denna procentandel av modellens kontextfönster.</translation>
     </message>
     <message>
-        <location line="+80"/>
         <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the project directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable from the Sandbox settings page (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured on the Sandbox settings page.</source>
-        <translation>Om markerat är chattverktygen inneslutna i en sandbox: bash-kommandon körs i en plattformssandbox som blockerar skrivningar till systemplatser (bubblewrap/bwrap på Linux, sandbox-exec på macOS, en Microsoft MXC-processbehållare på Windows), och filverktygen kan endast skriva inom projektkatalogen och tillfälliga platser. Autentiseringsuppgifters platser (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) kan inte läsas av något verktyg, och sandboxade kommandon har ingen nätverksåtkomst (verktygen webfetch och websearch påverkas inte). På Windows använder sandboxen den fastställda wxc-exec.exe-runtime, som kan hämtas från inställningssidan för Sandbox (där kan man peka på en egen runtime), och kräver Windows 11 24H2 eller nyare. De extra katalogerna och nätverkspolicyn konfigureras på inställningssidan för Sandbox.</translation>
+        <translation type="vanished">Om markerat är chattverktygen inneslutna i en sandbox: bash-kommandon körs i en plattformssandbox som blockerar skrivningar till systemplatser (bubblewrap/bwrap på Linux, sandbox-exec på macOS, en Microsoft MXC-processbehållare på Windows), och filverktygen kan endast skriva inom projektkatalogen och tillfälliga platser. Autentiseringsuppgifters platser (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) kan inte läsas av något verktyg, och sandboxade kommandon har ingen nätverksåtkomst (verktygen webfetch och websearch påverkas inte). På Windows använder sandboxen den fastställda wxc-exec.exe-runtime, som kan hämtas från inställningssidan för Sandbox (där kan man peka på en egen runtime), och kräver Windows 11 24H2 eller nyare. De extra katalogerna och nätverkspolicyn konfigureras på inställningssidan för Sandbox.</translation>
     </message>
     <message>
-        <location line="+55"/>
+        <location line="+142"/>
         <source>MXC runtime:</source>
         <translation>MXC-runtime:</translation>
     </message>
@@ -2329,7 +2359,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Modell som används för hjälpfrågor som konversationstitlar och uppföljningsförslag. Använd en liten modell för att behålla den huvudsakliga chattmodellen ledig. Lämna tomt för att använda den aktiva chattmodellen.</translation>
     </message>
     <message>
-        <location line="-281"/>
+        <location line="-288"/>
         <source>Conversation Title Prompt</source>
         <translation>Prompt för konversationstitel</translation>
     </message>
@@ -2396,14 +2426,14 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Inbyggda prompts för &quot;ll&quot;-locatorn. Endast den första raden av en prompt visas i menyn; hela texten skickas till modellen. &quot;{selection}&quot; ersätts med den markerade texten, &quot;{file}&quot; och &quot;{line}&quot; med den aktuella filen och markörraden, &quot;{diagnostics}&quot; med de aktuella filens fel och varningar, och &quot;{git_diff}&quot; med okommittade ändringar i dess git-repo.</translation>
     </message>
     <message>
-        <location line="+7"/>
-        <location line="+1"/>
         <location filename="../src/llamaplugin.h" line="+7"/>
+        <location filename="../src/llamasettings.cpp" line="+7"/>
+        <location line="+1"/>
         <source>Selection prompt button</source>
         <translation>Markeringspromptknapp</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location filename="../src/llamasettings.cpp" line="+4"/>
         <source>Show a small button at the bottom of a text selection in the editor. Clicking it opens the llama.cpp locator so the selection can be sent to llama.cpp with one of the prompts.</source>
         <translation>Visa en liten knapp längst ned i en textmarkering i editorn. Klickar du på den öppnas llama.cpp-locatorn så att markeringen kan skickas till llama.cpp med en av prompts.</translation>
     </message>
@@ -2412,14 +2442,13 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Om markerat är chattverktygen inneslutna i en sandbox: bash-kommandon körs i en plattformssandbox som blockerar skrivningar till systemplatser (bubblewrap/bwrap på Linux, sandbox-exec på macOS, en Microsoft MXC-processbehållare på Windows), och filverktygen kan endast skriva inom projektkatalogen och tillfälliga platser. Autentiseringsuppgifters platser (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) kan inte läsas av något verktyg, och sandboxade kommandon har ingen nätverksåtkomst (verktygen webfetch och websearch påverkas inte). På Windows använder sandboxen den fastställda wxc-exec.exe-runtime, som kan hämtas från inställningssidan för verktyg (LLAMA_WXC_EXEC kan peka på den), och kräver Windows 11 24H2 eller nyare. De extra katalogerna och nätverkspolicyn konfigureras på inställningssidan för Sandbox.</translation>
     </message>
     <message>
-        <location line="+81"/>
+        <location line="+80"/>
         <source>Sandbox writable directories</source>
         <translation>Sandbox: skrivbara kataloger</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Directories the sandboxed tools may write to, in addition to the project directory and the temporary locations. Managed on the Sandbox settings page.</source>
-        <translation>Kataloger som sandboxade verktyg får skriva till, utöver projektkatalogen och tillfälliga platser. Hanteras på inställningssidan för Sandbox.</translation>
+        <translation type="vanished">Kataloger som sandboxade verktyg får skriva till, utöver projektkatalogen och tillfälliga platser. Hanteras på inställningssidan för Sandbox.</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -2427,19 +2456,17 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Sandbox: skrivskyddade kataloger</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows. Managed on the Sandbox settings page.</source>
-        <translation>Ytterligare kataloger som går att läsa inom sandboxen. Endast Windows processbehållare begränsar läsning (andra plattformar exponerar redan filsystemet skrivskyddat), så detta har effekt på Windows. Hanteras på inställningssidan för Sandbox.</translation>
+        <translation type="vanished">Ytterligare kataloger som går att läsa inom sandboxen. Endast Windows processbehållare begränsar läsning (andra plattformar exponerar redan filsystemet skrivskyddat), så detta har effekt på Windows. Hanteras på inställningssidan för Sandbox.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Sandbox deny-read directories</source>
         <translation>Sandbox: kataloger där läsning förbjuds</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Additional directories that no tool may read (or write to), on top of the built-in credential locations, which are always protected. Managed on the Sandbox settings page.</source>
-        <translation>Ytterligare kataloger som inget verktyg får läsa (eller skriva till), utöver de inbyggda autentiseringsuppgifters platserna, som alltid är skyddade. Hanteras på inställningssidan för Sandbox.</translation>
+        <translation type="vanished">Ytterligare kataloger som inget verktyg får läsa (eller skriva till), utöver de inbyggda autentiseringsuppgifters platserna, som alltid är skyddade. Hanteras på inställningssidan för Sandbox.</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -2447,16 +2474,15 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Sandbox: tillåt nätverksåtkomst</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>If checked, sandboxed bash commands may use the network (e.g. &apos;curl&apos; or &apos;npm install&apos;). Off by default: the sandbox has no network access. The webfetch and websearch tools always run outside the sandbox and are not affected. Managed on the Sandbox settings page.</source>
-        <translation>Om markerat får sandboxade bash-kommandon använda nätverket (t.ex. &apos;curl&apos; eller &apos;npm install&apos;). Avstängt som standard: sandboxen har ingen nätverksåtkomst. Verktygen webfetch och websearch körs alltid utanför sandboxen och påverkas inte. Hanteras på inställningssidan för Sandbox.</translation>
+        <translation type="vanished">Om markerat får sandboxade bash-kommandon använda nätverket (t.ex. &apos;curl&apos; eller &apos;npm install&apos;). Avstängt som standard: sandboxen har ingen nätverksåtkomst. Verktygen webfetch och websearch körs alltid utanför sandboxen och påverkas inte. Hanteras på inställningssidan för Sandbox.</translation>
     </message>
     <message>
         <source>Built-in prompts of the &quot;ll&quot; locator. Only the first line of a prompt is shown in the menu; the full text is sent to the model. &quot;{selection}&quot; is replaced with the selected text.</source>
         <translation type="vanished">Inbyggda prompts för &quot;ll&quot;-locatorn. Endast den första raden av en prompt visas i menyn; hela texten skickas till modellen. &quot;{selection}&quot; ersätts med den markerade texten.</translation>
     </message>
     <message>
-        <location line="-98"/>
+        <location line="-94"/>
         <source>Skill directories</source>
         <translation>Färdighetskataloger</translation>
     </message>
@@ -2494,7 +2520,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+326"/>
+        <location line="+327"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Sandboxkommandon</translation>
@@ -2508,15 +2534,15 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Om markerat är chattverktygen innesluta i en sandbox: bash-kommandon körs i en plattformssandbox som blockerar skrivingar till systemplatser (bubblewrap/bwrap på Linux, sandbox-exec på macOS, srt-win från @anthropic-ai/sandbox-runtime på Windows), och filverktygen kan endast skriva inom projektkatalogen och tillfälliga platser. Autentiseringsuppgifters platser (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) kan inte läsas av något verktyg, och sandboxade kommandon har ingen nätverksåtkomst (verktygen webfetch och websearch påverkas inte). På Windows kräver sandboxen en engångsinstallation: &apos;npx @anthropic-ai/sandbox-runtime windows-install&apos; (en UAC-fråga); srt-win-exekverbara filen måste finnas på PATH (LLAMA_SRT_WIN kan peka på den).</translation>
     </message>
     <message>
-        <location line="-245"/>
+        <location line="-239"/>
         <location line="+1"/>
-        <location line="+257"/>
+        <location line="+251"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Ladda projektinstruktioner</translation>
     </message>
     <message>
-        <location line="-257"/>
+        <location line="-251"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Om markerat läggs det aktuella projektets projektinstruktionsfil till i chattens systemmeddelande. Filen är AGENTS.md, med CLAUDE.md som reserv, och söks i projektkatalogen och uppåt till git-repoets rot, så att en monorepo kan behålla en enda instruktionsfil för alla sina projekt. Filer större än 32 KB avklipps.</translation>
     </message>
@@ -2779,12 +2805,11 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Startar den hanterade servern vid start om en llama.cpp-binärfil finns tillgänglig; servern stoppas igen när Qt Creator avslutas.</translation>
     </message>
     <message>
-        <location line="+55"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Tools page for what the sandbox restricts.</source>
-        <translation>Överskrider den globala inställningen &apos;Sandboxkommandon&apos; för det här projektet. Se den globala inställningen på sidan Llama-verktyg för vad sandboxen begränsar.</translation>
+        <translation type="vanished">Överskrider den globala inställningen &apos;Sandboxkommandon&apos; för det här projektet. Se den globala inställningen på sidan Llama-verktyg för vad sandboxen begränsar.</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+63"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>Överskrider den globala inställningen &apos;Ladda projektinstruktioner&apos; för det här projektet. Se den globala inställningen på sidan Llama-verktyg för vad som laddas.</translation>
     </message>
@@ -2821,7 +2846,7 @@ Fördefinierade prompts: %1
 Du kan ange andra prompts - de sparas för nästa gång.</translation>
     </message>
     <message>
-        <location line="+146"/>
+        <location line="+138"/>
         <source>Collecting git changes</source>
         <translation>Samlar in git-ändringar</translation>
     </message>
@@ -2836,9 +2861,9 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/sandboxsettingswidget.cpp" line="+225"/>
-        <location filename="../src/skillssettingswidget.cpp" line="+63"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+217"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+177"/>
+        <location filename="../src/skillssettingswidget.cpp" line="+61"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+198"/>
         <source>Add...</source>
         <translation>Lägg till...</translation>
     </message>
@@ -2889,7 +2914,7 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation type="vanished">Komprimering</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1669"/>
+        <location filename="../src/llamachateditor.cpp" line="-1555"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Titel</translation>
@@ -2900,7 +2925,7 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation>Locator (&quot;ll&quot;)</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="-266"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-239"/>
         <source>Select a tool to view its definition</source>
         <translation>Välj ett verktyg för att visa dess definition</translation>
     </message>
@@ -2922,12 +2947,12 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation type="vanished">Sandboxning (kommandon, kataloger, nätverk) konfigureras på inställningssidan för Sandbox.</translation>
     </message>
     <message>
-        <location line="+255"/>
+        <location line="+228"/>
         <source>Edit</source>
         <translation>Redigera</translation>
     </message>
     <message>
-        <location line="-183"/>
+        <location line="-164"/>
         <source>The search and find tools use ripgrep, which is not installed on this system.</source>
         <translation>Sök- och find-verktygen använder ripgrep, som inte är installerat på det här systemet.</translation>
     </message>
@@ -2936,7 +2961,7 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation type="vanished">ripgrep: %1</translation>
     </message>
     <message>
-        <location filename="../src/sandboxsettingswidget.cpp" line="-135"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="-139"/>
         <source>The sandboxed bash tool on Windows uses the Microsoft MXC runtime (wxc-exec), which is not installed on this system.</source>
         <translation>Sandboxade bash-verktyget på Windows använder Microsofts MXC-runtime (wxc-exec), som inte är installerat på det här systemet.</translation>
     </message>
@@ -2945,7 +2970,7 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation type="vanished">Windows-sandbox-runtime: %1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+390"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+364"/>
         <location line="+11"/>
         <source>URL: %1</source>
         <translation>URL: %1</translation>
@@ -2987,18 +3012,18 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation type="vanished">Den inbyggda Qt Creator MCP-servern, hanterad av själva Qt Creator (Verktyg → MCP i Qt Creator-inställningarna).</translation>
     </message>
     <message>
-        <location line="-445"/>
+        <location line="-419"/>
         <source>Browse...</source>
         <translation>Bläddra...</translation>
     </message>
     <message>
         <location line="+21"/>
-        <location line="+70"/>
+        <location line="+62"/>
         <source>Reset...</source>
         <translation>Återställ...</translation>
     </message>
     <message>
-        <location line="-69"/>
+        <location line="-61"/>
         <source>Reset the working directory to the startup project&apos;s directory (clears the override) or to the default projects directory.</source>
         <translation>Återställ arbetskatalogen till startprojektets katalog (renta överskrivningen) eller till standardkatalogen för projekt.</translation>
     </message>
@@ -3025,12 +3050,12 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation type="vanished">niubash (bash för Windows-sandboxen)</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+14"/>
         <source>Switch the bash tool between Git Bash (the default, cleared from the field) and the downloaded niubash (the only bash that runs in the Windows sandbox).</source>
         <translation>Växla bash-verktyget mellan Git Bash (standard, rensas från fältet) och den hämtade niubash (den enda bash som körs i Windows-sandboxen).</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+12"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash below.</source>
         <translation>Ingen bash-skalc hittades. Installera Git for Windows (https://git-scm.com/download/win) eller lägg till en bash på PATH, eller hämta niubash nedan.</translation>
     </message>
@@ -3045,12 +3070,12 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation>Denna bash kan initialiseras inuti Windows-sandboxen.</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+42"/>
         <source>bash (Windows)</source>
         <translation>bash (Windows)</translation>
     </message>
     <message>
-        <location line="+448"/>
+        <location line="+431"/>
         <location line="+51"/>
         <location line="+254"/>
         <source>MCP Server</source>
@@ -3116,7 +3141,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-970"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-930"/>
         <source>Description</source>
         <translation>Beskrivning</translation>
     </message>
@@ -3126,7 +3151,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Färdighet</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+18"/>
         <source>Skill directories:</source>
         <translation>Färdighetskataloger:</translation>
     </message>
@@ -3137,7 +3162,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+32"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+450"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+416"/>
         <source>Name: %1</source>
         <translation>Namn: %1</translation>
     </message>
@@ -3152,7 +3177,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Fil: %1</translation>
     </message>
     <message>
-        <location line="+141"/>
+        <location line="+138"/>
         <source>1 skill</source>
         <translation>1 färdighet</translation>
     </message>
@@ -3162,7 +3187,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>%1 färdigheter</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="-84"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-81"/>
         <source>No description</source>
         <translation>Ingen beskrivning</translation>
     </message>
@@ -3220,7 +3245,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">namnet &quot;%1&quot; krockar med %2 – behåller den första</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1562"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1510"/>
         <source>Error:</source>
         <translation>Fel:</translation>
     </message>
@@ -3265,7 +3290,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Konversationen komprimerad – tidigare meddelanden sammanfattades för att passa i kontextfönstret.</translation>
     </message>
     <message>
-        <location line="+1296"/>
+        <location line="+1234"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Konversationen passar inte längre i modellens kontextfönster.</translation>
     </message>
@@ -3310,7 +3335,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Överlämningsbegäran returnerade ett tomt dokument.</translation>
     </message>
     <message>
-        <location line="-876"/>
+        <location line="-838"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Skapar en ny konversation för att fortsätta den här...</translation>
     </message>
@@ -3329,7 +3354,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 </translation>
     </message>
     <message>
-        <location line="+819"/>
+        <location line="+781"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Konversationen är för lång för överlämnning: historiken plus överlämningsdokumentet får inte plats i modellens kontextfönster längre.</translation>
     </message>
@@ -3348,7 +3373,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Fortsätt i en ny konversation för att kunna fortsätta arbeta.</translation>
     </message>
     <message>
-        <location line="+60"/>
+        <location line="+58"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Obs:** Svaret avklipptes: modellen nådde maximalt antal producerade token.</translation>
     </message>
@@ -3366,17 +3391,17 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Microsofts MXC-runtime (wxc-exec) är inte installerad; hämta den på inställningssidan för Llama-verktyg</translation>
     </message>
     <message>
-        <location filename="../src/sandboxstatus.cpp" line="+31"/>
+        <location filename="../src/sandboxstatus.cpp" line="+42"/>
         <source>the Microsoft MXC runtime (wxc-exec) the Windows sandbox uses is available for Windows x86-64 and arm64 only</source>
         <translation>den Microsoft MXC-runtime (wxc-exec) som Windows-sandboxen använder finns endast för Windows x86-64 och arm64</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-9"/>
         <source>the Microsoft MXC runtime (wxc-exec) is not installed; download it on the Llama Sandbox settings page</source>
         <translation>den Microsoft MXC-runtime (wxc-exec) är inte installerad; hämta den på inställningssidan för Llama Sandbox</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+17"/>
         <source>the sandbox-exec executable was not found</source>
         <translation>sandbox-exec-exekverbar fil hittades inte</translation>
     </message>
@@ -3406,44 +3431,45 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Problem med sandboxen för llama.cpp-chattverktygen.</translation>
     </message>
     <message>
-        <location filename="../src/sandboxsettingswidget.cpp" line="-46"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="-52"/>
         <source>Writable directories:</source>
         <translation>Skrivbara kataloger:</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Directories the sandboxed tools may write to, in addition to the project directory and the temporary locations.</source>
-        <translation>Kataloger som sandboxade verktyg får skriva till, utöver projektkatalogen och tillfälliga platser.</translation>
+        <translation type="vanished">Kataloger som sandboxade verktyg får skriva till, utöver projektkatalogen och tillfälliga platser.</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Read-only directories:</source>
         <translation>Skrivskyddade kataloger:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../src/llamasettings.cpp" line="-315"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Ytterligare kataloger som går att läsa inom sandboxen. Endast Windows processbehållare begränsar läsning (andra plattformar exponerar redan filsystemet skrivskyddat), så detta har effekt på Windows.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+5"/>
         <source>Deny-read directories:</source>
         <translation>Kataloger där läsning förbjuds:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../src/llamasettings.cpp" line="+9"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories that no tool may read (or write to), on top of the built-in credential locations, which are always protected.</source>
         <translation>Ytterligare kataloger som inget verktyg får läsa (eller skriva till), utöver de inbyggda autentiseringsuppgifters platserna, som alltid är skyddade.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+19"/>
         <source>The webfetch and websearch tools always run outside the sandbox and are not affected by this setting.</source>
         <translation>Verktygen webfetch och websearch körs alltid utanför sandboxen och påverkas inte av den här inställningen.</translation>
     </message>
     <message>
-        <location line="+16"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-362"/>
-        <location line="+99"/>
+        <location line="+14"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-334"/>
+        <location line="+86"/>
         <source>Download...</source>
         <translation>Hämta…</translation>
     </message>
@@ -3453,12 +3479,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Det sandboxade bash-verktyget på Windows körs i en Microsoft MXC-processbehållare.</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+33"/>
         <source>Windows runtime</source>
         <translation>Windows-runtime</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+36"/>
         <source>Filesystem</source>
         <translation>Filsystem</translation>
     </message>
@@ -3468,7 +3494,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Nätverk</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+49"/>
         <source>Choose a Directory</source>
         <translation>Välj en katalog</translation>
     </message>
@@ -3478,7 +3504,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Prompta llama.cpp om markeringen (öppnar llama.cpp-locatorn)</translation>
     </message>
     <message>
-        <location filename="../src/llamasyntaxhighligher.cpp" line="+165"/>
+        <location filename="../src/llamasyntaxhighligher.cpp" line="+163"/>
         <source>Syntax definitions: %1</source>
         <translation>Syntaxdefinitioner: %1</translation>
     </message>
@@ -3493,7 +3519,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Syntaxdefinitioner: hämtning startar</translation>
     </message>
     <message>
-        <location filename="../src/llamamarkdownwidget.cpp" line="+148"/>
+        <location filename="../src/llamamarkdownwidget.cpp" line="+136"/>
         <source>Toggle the details of the tool usage. Ctrl+click (Cmd on macOS) on the content collapses the block.</source>
         <translation>Byta mellan att visa eller dölja detaljerna om verktygsanvändning. Ctrl+klick (Cmd på macOS) på innehållet hopviker blocket.</translation>
     </message>
@@ -3518,7 +3544,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Installationsskriptet är större än förväntat; hämtningen avvisades.</translation>
     </message>
     <message>
-        <location line="+106"/>
+        <location line="+104"/>
         <source>Downloading the install script...</source>
         <translation>Hämtar installationsskriptet...</translation>
     </message>
@@ -3568,7 +3594,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Du har den senaste llama.cpp (b%1).</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+285"/>
+        <location filename="../src/llamaserver.cpp" line="+283"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>Servern svarade inte inom två minuter. Se dess utdata för orsaken.</translation>
     </message>
@@ -4670,7 +4696,7 @@ Arbetskatalog: %2</translation>
 <context>
     <name>Tr</name>
     <message>
-        <location filename="../src/tools/apply_patch_tool.cpp" line="+173"/>
+        <location filename="../src/tools/apply_patch_tool.cpp" line="+170"/>
         <source>Add %1</source>
         <translation>Lägg till %1</translation>
     </message>
@@ -4721,14 +4747,14 @@ Arbetskatalog: %2</translation>
         <translation>raderad</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location line="+85"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+399"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+393"/>
         <source>file</source>
         <translation>fil</translation>
     </message>
     <message>
-        <location line="+121"/>
+        <location line="+116"/>
         <source>Success. Updated the following files:</source>
         <translation>Lyckades. Uppdaterade följande filer:</translation>
     </message>
@@ -4737,17 +4763,17 @@ Arbetskatalog: %2</translation>
         <translation type="vanished">Ingen bash-shell hittades. Installera Git for Windows (https://git-scm.com/download/win) eller lägg till en bash på PATH.</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+154"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+150"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash from the Llama.cpp Chat tools settings page.</source>
         <translation>Ingen bash-shell hittades. Installera Git for Windows (https://git-scm.com/download/win) eller lägg till en bash på PATH, eller hämta niubash från inställningssidan för Llama.cpp-chattverktyg.</translation>
     </message>
     <message>
-        <location line="+160"/>
+        <location line="+135"/>
         <source>The sandbox-exec executable was not found; sandboxing is unavailable on this system.</source>
         <translation>sandbox-exec-exekverbar fil hittades inte; sandbox är inte tillgängligt på det här systemet.</translation>
     </message>
     <message>
-        <location filename="../src/tools/linux_sandbox.cpp" line="+66"/>
+        <location filename="../src/tools/linux_sandbox.cpp" line="+61"/>
         <source>bubblewrap (bwrap) is installed, but the kernel refuses to set up its sandbox: %1. On Ubuntu 24.04 and newer this is usually AppArmor&apos;s restriction of unprivileged user namespaces: run &apos;sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0&apos; (add it to /etc/sysctl.d/ to make it permanent), or give bwrap an AppArmor profile with the &apos;userns&apos; attribute. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>bubblewrap (bwrap) är installerad, men kärnan vägrar sätta upp dess sandbox: %1. På Ubuntu 24.04 och nyare beror detta oftast på AppArmor:s begränsning av oprivilegierade användarnamnrymder: kör &apos;sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0&apos; (lägg till den i /etc/sysctl.d/ för att göra den permanent), eller ge bwrap en AppArmor-profil med attributet &apos;userns&apos;. Alternativt kan du avmarkera &apos;Sandboxkommandon&apos; i Llama-inställningarna för att köra kommandon utan sandbox.</translation>
     </message>
@@ -4762,7 +4788,7 @@ Arbetskatalog: %2</translation>
         <translation>bubblewrap (bwrap) kunde inte sätta upp sandboxen: %1. Kontrollera att den kan köras på detta system, eller avmarkera &apos;Sandboxkommandon&apos; i Llama-inställningarna för att köra kommandon utan sandbox.</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+41"/>
         <source>bubblewrap (bwrap) did not set up the sandbox in time. Check that it can run on this system, or uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>bubblewrap (bwrap) satte inte upp sandboxen i tid. Kontrollera att den kan köras på detta system, eller avmarkera &apos;Sandboxkommandon&apos; i Llama-inställningarna för att köra kommandon utan sandbox.</translation>
     </message>
@@ -4772,7 +4798,7 @@ Arbetskatalog: %2</translation>
         <translation>bubblewrap (bwrap) hittades inte. Installera det (t.ex. &apos;apt install bubblewrap&apos; eller &apos;dnf install bubblewrap&apos;) eller avmarkera &apos;Sandboxkommandon&apos; i Llama-inställningarna för att köra kommandon utan sandbox.</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+146"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+137"/>
         <source>[Output truncated: %1]</source>
         <translation>[Utdata avklippt: %1]</translation>
     </message>
@@ -4792,12 +4818,12 @@ Arbetskatalog: %2</translation>
         <translation>Hela utdata sparad till: %1</translation>
     </message>
     <message>
-        <location line="+122"/>
+        <location line="+123"/>
         <source>running %1</source>
         <translation>kör %1</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+45"/>
         <source>Error: the command must not be empty.</source>
         <translation>Fel: kommandot får inte vara tomt.</translation>
     </message>
@@ -4808,8 +4834,8 @@ Arbetskatalog: %2</translation>
     </message>
     <message>
         <location line="+9"/>
-        <location line="+26"/>
-        <location line="+29"/>
+        <location line="+24"/>
+        <location line="+24"/>
         <location filename="../src/tools/find_tool.cpp" line="+191"/>
         <location filename="../src/tools/ls_tool.cpp" line="+131"/>
         <location filename="../src/tools/search_tool.cpp" line="+262"/>
@@ -4817,12 +4843,16 @@ Arbetskatalog: %2</translation>
         <translation>Fel: %1</translation>
     </message>
     <message>
-        <location line="-43"/>
-        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is (or contains) the home directory or a file system root. Open a project to run commands in its directory.</source>
-        <translation>Fel: sandboxen kan inte göra &quot;%1&quot; skrivbar: det är (eller innehåller) hemkatalogen eller en filsystemrot. Öppna ett projekt för att köra kommandon i dess katalog.</translation>
+        <location line="-38"/>
+        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is a file system root or a parent of the home directory. Choose a working directory inside the home directory.</source>
+        <translation>Fel: sandboxen kan inte göra &quot;%1&quot; skrivbar: det är en filsystemrot eller en överordnad katalog till hemkatalogen. Välj en arbetskatalog inuti hemkatalogen.</translation>
     </message>
     <message>
-        <location line="+220"/>
+        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is (or contains) the home directory or a file system root. Open a project to run commands in its directory.</source>
+        <translation type="vanished">Fel: sandboxen kan inte göra &quot;%1&quot; skrivbar: det är (eller innehåller) hemkatalogen eller en filsystemrot. Öppna ett projekt för att köra kommandon i dess katalog.</translation>
+    </message>
+    <message>
+        <location line="+208"/>
         <source>Command was stopped by the user.</source>
         <translation>Kommandot stoppades av användaren.</translation>
     </message>
@@ -4838,9 +4868,9 @@ Arbetskatalog: %2</translation>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/tools/find_tool.cpp" line="+120"/>
+        <location filename="../src/tools/find_tool.cpp" line="+116"/>
         <location line="+7"/>
-        <location filename="../src/tools/search_tool.cpp" line="+120"/>
+        <location filename="../src/tools/search_tool.cpp" line="+116"/>
         <location line="+7"/>
         <source>unknown error</source>
         <translation>okänt fel</translation>
@@ -4856,7 +4886,7 @@ Arbetskatalog: %2</translation>
         <translation>Kommandot avslutades med koden %1.</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+49"/>
         <source>Working directory: %1
 
 </source>
@@ -4865,7 +4895,7 @@ Arbetskatalog: %2</translation>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-115"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-111"/>
         <source>Edit file</source>
         <translation>Redigera fil</translation>
     </message>
@@ -4881,13 +4911,13 @@ Arbetskatalog: %2</translation>
         <translation>redigera %1</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+35"/>
         <location filename="../src/tools/write_tool.cpp" line="+135"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>Verktygsfel: &quot;path&quot; måste vara en icke-tom sträng.</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+28"/>
         <source>Tool error: every edit needs an &quot;oldText&quot; and a &quot;newText&quot;.</source>
         <translation>Verktygsfel: varje redigering behöver en &quot;oldText&quot; och en &quot;newText&quot;.</translation>
     </message>
@@ -4923,7 +4953,7 @@ Arbetskatalog: %2</translation>
         <translation>Ersatte %1 block i %2.</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpclient.cpp" line="+94"/>
+        <location filename="../src/tools/mcpclient.cpp" line="+87"/>
         <location line="+27"/>
         <source>Cannot reach the MCP server.</source>
         <translation>Kunde inte nå MCP-servern.</translation>
@@ -4939,7 +4969,7 @@ Arbetskatalog: %2</translation>
         <translation>MCP tools/list misslyckades: %1</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+51"/>
         <source>Connection to the MCP server was closed.</source>
         <translation>Anslutningen till MCP-servern stängdes.</translation>
     </message>
@@ -5139,7 +5169,7 @@ Arbetskatalog: %2</translation>
         <translation>sök %1</translation>
     </message>
     <message>
-        <location line="+196"/>
+        <location line="+192"/>
         <source>Search results for &quot;%1&quot;:</source>
         <translation>Sökresultat för &quot;%1&quot;:</translation>
     </message>
@@ -5221,7 +5251,7 @@ Arbetskatalog: %2</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/tools/find_tool.cpp" line="-182"/>
+        <location filename="../src/tools/find_tool.cpp" line="-178"/>
         <location line="+8"/>
         <source>find files %1</source>
         <translation>hitta filer %1</translation>
@@ -5232,7 +5262,7 @@ Arbetskatalog: %2</translation>
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../src/tools/search_tool.cpp" line="-168"/>
+        <location filename="../src/tools/search_tool.cpp" line="-164"/>
         <source>Pattern: %1</source>
         <translation>Mönster: %1</translation>
     </message>
@@ -5266,8 +5296,8 @@ Arbetskatalog: %2</translation>
         <translation>Fel: sökvägen är inte en katalog: %1</translation>
     </message>
     <message>
-        <location line="+107"/>
-        <location filename="../src/tools/search_tool.cpp" line="+119"/>
+        <location line="+103"/>
+        <location filename="../src/tools/search_tool.cpp" line="+115"/>
         <source>[Search was stopped by the user. The results are incomplete.]</source>
         <translation>[Sökningen stoppades av användaren. Resultaten är ofullständiga.]</translation>
     </message>
@@ -5334,7 +5364,7 @@ Arbetskatalog: %2</translation>
         <translation>[Gränsen på %1 poster nådd. Använd limit=%2 för fler poster.]</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpbridge.cpp" line="+120"/>
+        <location filename="../src/tools/mcpbridge.cpp" line="+118"/>
         <source>The MCP tool &quot;%1&quot; is not available (no connected MCP server serves it).</source>
         <translation>MCP-verktyget &quot;%1&quot; är inte tillgängligt (ingen ansluten MCP-server tillhandahåller det).</translation>
     </message>
@@ -5354,7 +5384,7 @@ Arbetskatalog: %2</translation>
         <translation>Sök- och find-verktygen använder ripgrep för att söka i filinnehåll och för att hitta filer efter namn. Det är inte installerat på det här systemet, så det kan hämtas här i stället. ripgrep publiceras under MIT- eller Unlicense-licensen.</translation>
     </message>
     <message>
-        <location filename="../src/tools/mxc.cpp" line="+87"/>
+        <location filename="../src/tools/mxc.cpp" line="+86"/>
         <source>Download the Windows sandbox runtime (MXC)</source>
         <translation>Hämta Windows-sandbox-runtime (MXC)</translation>
     </message>
@@ -5455,7 +5485,7 @@ Arbetskatalog: %2</translation>
     </message>
     <message>
         <location filename="../src/tools/mxc.cpp" line="-16"/>
-        <location filename="../src/tools/niubash.cpp" line="+118"/>
+        <location filename="../src/tools/niubash.cpp" line="+117"/>
         <location filename="../src/tools/ripgrep.cpp" line="+18"/>
         <source>Verifying package integrity...</source>
         <translation>Verifierar paketets integritet...</translation>
@@ -5478,7 +5508,7 @@ Arbetskatalog: %2</translation>
         <translation>Upppackningen av ripgrep misslyckades: %1</translation>
     </message>
     <message>
-        <location filename="../src/tools/search_tool.cpp" line="-181"/>
+        <location filename="../src/tools/search_tool.cpp" line="-177"/>
         <location line="+8"/>
         <source>search for %1</source>
         <translation>sök efter %1</translation>
@@ -5507,7 +5537,7 @@ Arbetskatalog: %2</translation>
         <translation>sökväg</translation>
     </message>
     <message>
-        <location line="+113"/>
+        <location line="+109"/>
         <source>[Search timed out after %1 ms. The results are incomplete; narrow the path or refine the pattern.]</source>
         <translation>[Sökningen tog slut efter %1 ms. Resultaten är ofullständiga; begränsa sökvägen eller förfin mönstret.]</translation>
     </message>
@@ -5542,7 +5572,7 @@ Arbetskatalog: %2</translation>
         <translation>Argumentet &quot;name&quot; krävs.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+16"/>
         <source>Skill &quot;%1&quot; not found. Available skills: %2</source>
         <translation>Färdigheten &quot;%1&quot; hittades inte. Tillgängliga färdigheter: %2</translation>
     </message>
@@ -5552,7 +5582,7 @@ Arbetskatalog: %2</translation>
         <translation>(inga)</translation>
     </message>
     <message>
-        <location filename="../src/tools/todowrite_tool.cpp" line="+138"/>
+        <location filename="../src/tools/todowrite_tool.cpp" line="+135"/>
         <location line="+8"/>
         <source>update task list</source>
         <translation>uppdatera uppgiftslistan</translation>
@@ -5588,7 +5618,7 @@ Arbetskatalog: %2</translation>
         <translation>Uppgiftslistan uppdaterad: %1 av %2 slutförda.</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+544"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+552"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>Åtkomst av &quot;%1&quot; är inte tillåten: enhetssökvägar och administrativa delar är inte åtkomliga inom sandboxen.</translation>
     </message>
@@ -5601,7 +5631,7 @@ Arbetskatalog: %2</translation>
         <translation type="vanished">Skrivning till &quot;%1&quot; är inte tillåten: sandboxen tillåter endast skrivningar inom projektkatalogen och tillfälliga platser.</translation>
     </message>
     <message>
-        <location line="-71"/>
+        <location line="-67"/>
         <source>Reset to Project Directory</source>
         <translation>Återställ till projektkatalogen</translation>
     </message>
@@ -5621,7 +5651,7 @@ Arbetskatalog: %2</translation>
         <translation>Använd standardkatalogen för projekt, där nya projekt skapas.</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+21"/>
         <source>Reset to Git Bash</source>
         <translation>Återställ till Git Bash</translation>
     </message>
@@ -5641,22 +5671,34 @@ Arbetskatalog: %2</translation>
         <translation>Använd den hämtade niubash, en nativ MSYS2-fri Bash som - till skillnad från Git Bash - kan köras i Windows-sandboxen.</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+48"/>
+        <source>Writing to &quot;%1&quot; is not allowed: the sandbox only permits writes inside the working directory, temporary locations and the extra writable directories from the Sandbox settings.</source>
+        <translation>Skrivning till &quot;%1&quot; är inte tillåten: sandboxen tillåter endast skrivningar inom arbetskatalogen, tillfälliga platser och de extra skrivbara katalogerna från Sandbox-inställningarna.</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Writing to &quot;%1&quot; is not allowed: .git directories are protected inside the sandbox (&quot;Protect .git directories&quot; is on).</source>
+        <translation>Skrivning till &quot;%1&quot; är inte tillåten: .git-kataloger är skyddade inom sandboxen (&quot;Skydda .git-kataloger&quot; är aktiverat).</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Writing to &quot;%1&quot; is not allowed: .qtcreator directories hold the project settings, including the sandbox settings themselves, and are protected inside the sandbox.</source>
+        <translation>Skrivning till &quot;%1&quot; är inte tillåten: .qtcreator-kataloger innehåller projektingställningarna, inklusive sandboxinställningarna själva, och är skyddade inom sandboxen.</translation>
+    </message>
+    <message>
         <source>Writing to &quot;%1&quot; is not allowed: no project is open, so the sandbox only permits writes inside temporary locations and the extra writable directories from the Sandbox settings. Open a project to work on its files.</source>
-        <translation>Skrivning till &quot;%1&quot; är inte tillåten: inget projekt är öppet, så sandboxen tillåter endast skrivningar inom tillfälliga platser och de extra skrivbara katalogerna från Sandbox-inställningarna. Öppna ett projekt för att arbeta med dess filer.</translation>
+        <translation type="vanished">Skrivning till &quot;%1&quot; är inte tillåten: inget projekt är öppet, så sandboxen tillåter endast skrivningar inom tillfälliga platser och de extra skrivbara katalogerna från Sandbox-inställningarna. Öppna ett projekt för att arbeta med dess filer.</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Writing to &quot;%1&quot; is not allowed: the sandbox only permits writes inside the project directory, temporary locations and the extra writable directories from the Sandbox settings.</source>
-        <translation>Skrivning till &quot;%1&quot; är inte tillåten: sandboxen tillåter endast skrivningar inom projektkatalogen, tillfälliga platser och de extra skrivbara katalogerna från Sandbox-inställningarna.</translation>
+        <translation type="vanished">Skrivning till &quot;%1&quot; är inte tillåten: sandboxen tillåter endast skrivningar inom projektkatalogen, tillfälliga platser och de extra skrivbara katalogerna från Sandbox-inställningarna.</translation>
     </message>
     <message>
-        <location line="+11"/>
         <source>Writing to &quot;%1&quot; is not allowed: .git, .qtcreator and *.user files are protected inside the sandbox.</source>
-        <translation>Skrivning till &quot;%1&quot; är inte tillåten: .git, .qtcreator och *.user-filer är skyddade inom sandboxen.</translation>
+        <translation type="vanished">Skrivning till &quot;%1&quot; är inte tillåten: .git, .qtcreator och *.user-filer är skyddade inom sandboxen.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+9"/>
         <source>Writing to &quot;%1&quot; is not allowed: credential locations are protected inside the sandbox.</source>
         <translation>Skrivning till &quot;%1&quot; är inte tillåten: autentiseringsuppgifters platser är skyddade inom sandboxen.</translation>
     </message>
@@ -5704,7 +5746,7 @@ Arbetskatalog: %2</translation>
         <translation type="vanished">Hämta den från inställningssidan för Llama.cpp-chattverktyg (en fastställd, kontrollsumma-verifierad Microsoft MXC-utgivning); LLAMA_WXC_EXEC kan peka på en wxc-exec.exe. Avmarkera i stället &apos;Sandboxkommandon&apos; i Llama-inställningarna för att köra kommandon utan sandbox.</translation>
     </message>
     <message>
-        <location filename="../src/tools/windows_sandbox.cpp" line="+99"/>
+        <location filename="../src/tools/windows_sandbox.cpp" line="+94"/>
         <source>The Windows sandbox backend (wxc-exec) did not answer its capability probe in time. %1</source>
         <translation>Windows-sandboxbackenden (wxc-exec) svarade inte på förmågeproben i tid. %1</translation>
     </message>
@@ -5714,12 +5756,12 @@ Arbetskatalog: %2</translation>
         <translation>Windows-sandboxbackenden (wxc-exec) rapporterade MXC-behållaren som otillgänglig (avslut %1): %2 %3</translation>
     </message>
     <message>
-        <location line="+361"/>
+        <location line="+327"/>
         <source>The Windows sandbox could not set up its live isolation probe (temporary directory or home canary). %1</source>
         <translation>Windows-sandboxen kunde inte upprätta sin live-isoleringsproben (tillfällig katalog eller home-canary). %1</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+19"/>
         <source>The Windows sandbox could not create the canary file of its live isolation probe at %1. %2</source>
         <translation>Windows-sandboxen kunde inte skapa canary-filen för sin live-isoleringsproben på %1. %2</translation>
     </message>
@@ -5733,7 +5775,7 @@ Arbetskatalog: %2</translation>
         <translation type="vanished">Bash på &quot;%1&quot; är inte en del av en identifierad Git for Windows- eller MSYS2-installation, så Windows-sandboxen kan inte bevilja den en smal skrivskyddad plats. Installera Git for Windows (https://git-scm.com/download/win) och placera dess bash först på PATH, eller avmarkera &apos;Sandboxkommandon&apos; i Llama-inställningarna.</translation>
     </message>
     <message>
-        <location line="+192"/>
+        <location line="+186"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Windows-sandboxen (Microsoft MXC) kräver Windows 11 24H2 (build %1) eller nyare; det här systemet har build %2. Avmarkera &apos;Sandboxkommandon&apos; i Llama-inställningarna för att köra kommandon utan sandbox.</translation>
     </message>
@@ -5743,22 +5785,22 @@ Arbetskatalog: %2</translation>
         <translation>wxc-exec.exe (Microsofts MXC Windows-sandbox-runtime) hittades inte. %1</translation>
     </message>
     <message>
-        <location line="-162"/>
+        <location line="-158"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Windows-sandboxen (Microsoft MXC) misslyckades med sin live-isoleringskontroll: ett sandboxat kommando kunde inte verifieras som inneslutet. %1</translation>
     </message>
     <message>
-        <location line="-497"/>
+        <location line="-457"/>
         <source>Download it from the Llama.cpp Chat Sandbox settings page (a pinned, checksum-verified Microsoft MXC release); a runtime of one&apos;s own can be pointed to there. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Hämta den från inställningssidan för Llama.cpp Chat Sandbox (en fastställd, kontrollsumma-verifierad Microsoft MXC-utgivning); där kan man peka på en egen runtime. Avmarkera i stället &apos;Sandboxkommandon&apos; i Llama-inställningarna för att köra kommandon utan sandbox.</translation>
     </message>
     <message>
-        <location line="+537"/>
+        <location line="+497"/>
         <source>The bash at &quot;%1&quot; is not part of a recognized niubash, Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or download niubash from the Llama.cpp Chat tools settings page, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation>Bash på &quot;%1&quot; är inte en del av en identifierad niubash-, Git for Windows- eller MSYS2-installation, så Windows-sandboxen kan inte bevilja den en smal skrivskyddad plats. Installera Git for Windows (https://git-scm.com/download/win) och placera dess bash först på PATH, eller hämta niubash från inställningssidan för Llama.cpp-chattverktyg, eller avmarkera &apos;Sandboxkommandon&apos; i Llama-inställningarna.</translation>
     </message>
     <message>
-        <location line="+154"/>
+        <location line="+150"/>
         <source>The Windows sandbox (Microsoft MXC) is verifying its isolation for the first time; run the command again in a few seconds.</source>
         <translation>Windows-sandboxen (Microsoft MXC) verifierar sin isolering för första gången; kör kommandot igen om några sekunder.</translation>
     </message>
@@ -5809,7 +5851,7 @@ Arbetskatalog: %2</translation>
         <translation>MCP-verktyget &quot;%1&quot; stoppades av användaren.</translation>
     </message>
     <message>
-        <location filename="../src/tools/niubash.cpp" line="-207"/>
+        <location filename="../src/tools/niubash.cpp" line="-206"/>
         <source>Download niubash</source>
         <translation>Hämta niubash</translation>
     </message>
@@ -5824,7 +5866,7 @@ Arbetskatalog: %2</translation>
         <translation>Bash-verktyget på Windows kör normalt Git Bash, men dess MSYS2-runtime kan inte initialiseras inuti Windows-sandboxen (microsoft/mxc#1061). niubash är en nativ, MSYS2-fri Bash som kan det, så den kan hämtas här för att köra bash-verktyget i sandboxen. niubash publiceras under MIT-licensen.</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+37"/>
         <source>The package holds no niubash shell.</source>
         <translation>Paketet innehåller ingen niubash-shell.</translation>
     </message>
@@ -5864,7 +5906,7 @@ Arbetskatalog: %2</translation>
         <translation>hämta runtimeinformation</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+11"/>
         <source>OS: %1
 Working directory: %2</source>
         <translation>OS: %1

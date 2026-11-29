@@ -8,7 +8,7 @@
         <translation type="vanished">llama.cpp 会話</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.cpp" line="+150"/>
+        <location filename="../src/llamaplugin.cpp" line="+147"/>
         <source>llama.cpp coversation</source>
         <translation>llama.cpp 会話</translation>
     </message>
@@ -141,7 +141,7 @@
         <translation>チャットが接続しているサーバーのモデルです。選択すると読み込まれ、アクティブなチャットモデルになります。</translation>
     </message>
     <message>
-        <location line="+59"/>
+        <location line="+53"/>
         <source>Disable FIM</source>
         <translation>FIM を無効にする</translation>
     </message>
@@ -153,7 +153,7 @@
         <translation>FIM を有効にする</translation>
     </message>
     <message>
-        <location line="+185"/>
+        <location line="+180"/>
         <location filename="../src/serversettingswidget.cpp" line="+264"/>
         <location line="+4"/>
         <source>Stop server</source>
@@ -161,10 +161,10 @@
     </message>
     <message>
         <location line="+0"/>
+        <location filename="../src/llamaplugin.h" line="+3"/>
         <location filename="../src/serversettingswidget.cpp" line="-321"/>
         <location line="+313"/>
         <location line="+12"/>
-        <location filename="../src/llamaplugin.h" line="+3"/>
         <source>Start server</source>
         <translation>サーバーを開始</translation>
     </message>
@@ -195,7 +195,7 @@
         <translation>[llama.cpp] %1 からの FIM 完成の取得に失敗しました: %2</translation>
     </message>
     <message>
-        <location line="+676"/>
+        <location line="+674"/>
         <source>llama.cpp %1 server (model: %2): invalid endpoint %3</source>
         <translation>llama.cpp %1 サーバー（モデル: %2）: 無効なエンドポイント %3</translation>
     </message>
@@ -237,7 +237,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+361"/>
+        <location filename="../src/llamasettingspages.cpp" line="+351"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -305,7 +305,7 @@
         <translation type="vanished">カーソル位置の後に含めるコード行数を指定します。</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-345"/>
+        <location filename="../src/llamasettingspages.cpp" line="-337"/>
         <source>Tools</source>
         <translation>ツール</translation>
     </message>
@@ -613,7 +613,7 @@
         <translation>ユーティリティモデル:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+221"/>
+        <location filename="../src/llamasettingspages.cpp" line="+213"/>
         <source>Default: chat model</source>
         <translation>デフォルト: チャットモデル</translation>
     </message>
@@ -709,7 +709,7 @@
 {diagnostics}</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-212"/>
+        <location filename="../src/llamasettingspages.cpp" line="-204"/>
         <source>Skills</source>
         <translation>スキル</translation>
     </message>
@@ -1069,16 +1069,47 @@
         <translation>チャットで使用されるモデルです。エントリはサーバーが提供するモデルです。名前は直接入力することもできます。&quot;モデルなし&quot; を選択すると、チャットにアクティブなモデルがなくなります。ここでモデルを選択すると、チャットのモデルコンボボックスと同様にサーバーに読み込まれます。</translation>
     </message>
     <message>
+        <location line="+482"/>
+        <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
+        <translation>このプロジェクトに対して、グローバルの &apos;コマンドをサンドボックス化する&apos; 設定を上書きします。サンドボックスが何を制限するのかは、Llama Sandbox ページのグローバル設定を参照してください。</translation>
+    </message>
+    <message>
         <source>Last Selected Model</source>
         <translation type="vanished">最後に選択したモデル</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="-471"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>会話タイトルやフォローアップ提案などの補助リクエストに使用するモデルです。メインのチャットモデルを空けておくには、小さいモデルを使用してください。エントリはサーバーが提供するモデルです。名前は直接入力することもできます。既定ではアクティブなチャットモデルが使用されます。</translation>
     </message>
     <message>
-        <location line="+212"/>
+        <location line="+142"/>
+        <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the working directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable in the Windows runtime section (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured below.</source>
+        <translation>チェックされている場合、チャットツールはサンドボックス内に限定されます: bash コマンドはシステムへの書き込みをブロックするプラットフォームのサンドボックス（Linux では bubblewrap/bwrap、macOS では sandbox-exec、Windows では Microsoft MXC プロセスコンテナ）で実行され、ファイルツールは作業ディレクトリ内と一時場所への書き込みのみが許可されます。認証情報のある場所（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）はどのツールからも読み取れず、サンドボックス化されたコマンドにはネットワークアクセスがありません（webfetch と websearch ツールには影響しません）。Windows では、サンドボックスは固定された wxc-exec.exe 実行ファイルを使用します。Windows 実行ファイルセクションからダウンロードでき（そちらで自分の実行ファイルを指定できます）、Windows 11 24H2 以降が必要です。追加ディレクトリとネットワークポリシーは以下で設定します。</translation>
+    </message>
+    <message>
+        <location line="+21"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+48"/>
+        <source>Directories the sandboxed tools may write to, in addition to the working directory and the temporary locations.</source>
+        <translation>作業ディレクトリと一時場所に加え、サンドボックス化されたツールが書き込めるディレクトリ。</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>If checked, sandboxed bash commands may use the network (e.g. &apos;curl&apos; or &apos;npm install&apos;). Off by default: the sandbox has no network access. The webfetch and websearch tools always run outside the sandbox and are not affected.</source>
+        <translation>チェックされている場合、サンドボックス化された bash コマンドはネットワークを使用できます（例: &apos;curl&apos; や &apos;npm install&apos;）。既定では無効: サンドボックスにはネットワークアクセスがありません。webfetch と websearch ツールは常にサンドボックスの外で実行され、影響を受けません。</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Sandbox: protect .git directories</source>
+        <translation>サンドボックス: .git ディレクトリを保護</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>If checked, .git directories are read-only inside the sandbox: the tools cannot modify git hooks, config or the index, so git commands that write to the repository (add, commit, checkout, ...) fail. Off by default, so git works on the project. The .qtcreator directory (the project settings, including the sandbox settings themselves) is always protected.</source>
+        <translation>チェックされている場合、.git ディレクトリはサンドボックス内で読み取り専用になります: ツールは git フック、設定、インデックスを変更できないため、リポジトリに書き込む git コマンド（add、commit、checkout など）は失敗します。既定では無効で、プロジェクト上で git が動作します。.qtcreator ディレクトリ（プロジェクト設定、サンドボックス設定自体を含む）は常に保護されます。</translation>
+    </message>
+    <message>
+        <location line="+24"/>
         <source>bash:</source>
         <translation>bash:</translation>
     </message>
@@ -1096,7 +1127,7 @@
         <translation type="vanished">推論対応モデルの思考（reasoning）レベル。&quot;default&quot; はモデルのデフォルトを使用し、&quot;off&quot; は思考を無効にします。具体的なレベルは、サーバーがモデルのチャットテンプレートについて報告するものです。</translation>
     </message>
     <message>
-        <location line="-243"/>
+        <location line="-250"/>
         <source>Chat Font Zoom</source>
         <translation>チャットフォントのズーム</translation>
     </message>
@@ -1110,12 +1141,11 @@
         <translation type="vanished">会話タイトルやフォローアップ提案などの補助リクエストに使用するモデル。メインのチャットモデルを空けておくには、小さいモデルを使用してください。空欄の場合は、アクティブなチャットモデルを使用します。</translation>
     </message>
     <message>
-        <location line="+166"/>
         <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the project directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable from the Sandbox settings page (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured on the Sandbox settings page.</source>
-        <translation>チェックされている場合、チャットツールはサンドボックス内に限定されます: bash コマンドはシステムへの書き込みをブロックするプラットフォームのサンドボックス（Linux では bubblewrap/bwrap、macOS では sandbox-exec、Windows では Microsoft MXC プロセスコンテナ）で実行され、ファイルツールはプロジェクトディレクトリ内と一時場所への書き込みのみが許可されます。認証情報のある場所（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）はどのツールからも読み取れず、サンドボックス化されたコマンドにはネットワークアクセスがありません（webfetch と websearch ツールには影響しません）。Windows では、サンドボックスは固定された wxc-exec.exe 実行ファイルを使用します。サンドボックス設定ページからダウンロードでき（そちらで自分の実行ファイルを指定できます）、Windows 11 24H2 以降が必要です。追加ディレクトリとネットワークポリシーは、サンドボックス設定ページで設定します。</translation>
+        <translation type="vanished">チェックされている場合、チャットツールはサンドボックス内に限定されます: bash コマンドはシステムへの書き込みをブロックするプラットフォームのサンドボックス（Linux では bubblewrap/bwrap、macOS では sandbox-exec、Windows では Microsoft MXC プロセスコンテナ）で実行され、ファイルツールはプロジェクトディレクトリ内と一時場所への書き込みのみが許可されます。認証情報のある場所（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）はどのツールからも読み取れず、サンドボックス化されたコマンドにはネットワークアクセスがありません（webfetch と websearch ツールには影響しません）。Windows では、サンドボックスは固定された wxc-exec.exe 実行ファイルを使用します。サンドボックス設定ページからダウンロードでき（そちらで自分の実行ファイルを指定できます）、Windows 11 24H2 以降が必要です。追加ディレクトリとネットワークポリシーは、サンドボックス設定ページで設定します。</translation>
     </message>
     <message>
-        <location line="+55"/>
+        <location line="+228"/>
         <source>MXC runtime:</source>
         <translation>MXC 実行ファイル:</translation>
     </message>
@@ -1151,7 +1181,7 @@
         <translation type="vanished">会話履歴がコンテキストウィンドウに収まるように圧縮される際に、その履歴を要約するためにモデルに送信されるプロンプト。</translation>
     </message>
     <message>
-        <location line="-177"/>
+        <location line="-184"/>
         <location filename="../src/promptssettingswidget.cpp" line="+3"/>
         <source>Follow-Up Questions</source>
         <translation>フォローアップ質問</translation>
@@ -1176,7 +1206,7 @@
         <translation type="vanished">長い会話を自動圧縮する</translation>
     </message>
     <message>
-        <location line="+196"/>
+        <location line="+203"/>
         <source>A local model can loop tool calls forever, so after this many consecutive tool-only turns the calls are not executed - the model gets a failed result telling it to finish instead. Task (sub-agent) conversations are not limited. Set to 0 for no limit.</source>
         <translation>ローカルモデルはツール呼び出しを永遠にループさせる可能性があるため、ツール呼び出しのみの連続ターンがこの回数に達すると、呼び出しは実行されません - モデルには代わりに終了するよう指示する失敗結果が返されます。タスク（サブエージェント）の会話は制限されません。0 を設定すると無制限です。</translation>
     </message>
@@ -1210,19 +1240,19 @@
         <translation type="vanished">会話がモデルのコンテキストウィンドウの約 80% を使用すると、その履歴はコンパクトなマーカーメッセージとして要約され、以降は要約とその後のメッセージのみがモデルに送信されます。完全な履歴はチャットに表示され続けます。また、コンテキストオーバーフローエラーからの回復にも使用されます: 履歴が圧縮され、リクエストが1回だけ再試行されます。</translation>
     </message>
     <message>
-        <location line="-216"/>
+        <location line="-223"/>
         <source>Built-in prompts of the &quot;ll&quot; locator. Only the first line of a prompt is shown in the menu; the full text is sent to the model. &quot;{selection}&quot; is replaced with the selected text, &quot;{file}&quot; and &quot;{line}&quot; with the current file and cursor line, &quot;{diagnostics}&quot; with the errors and warnings of the current file, and &quot;{git_diff}&quot; with the uncommitted changes of its git repository.</source>
         <translation>&quot;ll&quot; ロケーター組み込みプロンプトです。メニューにはプロンプトの1行目のみが表示されますが、モデルには全文が送信されます。&quot;{selection}&quot; は選択されたテキストに置き換えられ、&quot;{file}&quot; と &quot;{line}&quot; は現在のファイルとカーソル行、&quot;{diagnostics}&quot; は現在のファイルのエラーと警告、&quot;{git_diff}&quot; はその git リポジトリの未コミットの変更になります。</translation>
     </message>
     <message>
-        <location line="+7"/>
-        <location line="+1"/>
         <location filename="../src/llamaplugin.h" line="-4"/>
+        <location filename="../src/llamasettings.cpp" line="+7"/>
+        <location line="+1"/>
         <source>Selection prompt button</source>
         <translation>選択プロンプトボタン</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location filename="../src/llamasettings.cpp" line="+4"/>
         <source>Show a small button at the bottom of a text selection in the editor. Clicking it opens the llama.cpp locator so the selection can be sent to llama.cpp with one of the prompts.</source>
         <translation>エディタのテキスト選択範囲の下部に小さなボタンを表示します。クリックすると llama.cpp ロケーターが開き、選択されたテキストをプロンプトのいずれかを付けて llama.cpp に送信できます。</translation>
     </message>
@@ -1254,7 +1284,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+326"/>
+        <location line="+327"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>コマンドをサンドボックス化する</translation>
@@ -1264,14 +1294,13 @@
         <translation type="vanished">チェックされている場合、チャットツールはサンドボックス内に限定されます: bash コマンドはシステムへの書き込みをブロックするプラットフォームのサンドボックス（Linux では bubblewrap/bwrap、macOS では sandbox-exec、Windows では Microsoft MXC プロセスコンテナ）で実行され、ファイルツールはプロジェクトディレクトリ内と一時場所への書き込みのみが許可されます。認証情報のある場所（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）はどのツールからも読み取れず、サンドボックス化されたコマンドにはネットワークアクセスがありません（webfetch と websearch ツールには影響しません）。Windows では、サンドボックスは固定された wxc-exec.exe 実行ファイルを使用します。ツール設定ページからダウンロードでき（LLAMA_WXC_EXEC でその場所を指定できます）、Windows 11 24H2 以降が必要です。追加ディレクトリとネットワークポリシーは、サンドボックス設定ページで設定します。</translation>
     </message>
     <message>
-        <location line="-305"/>
+        <location line="-307"/>
         <source>Sandbox writable directories</source>
         <translation>サンドボックス書き込み可能ディレクトリ</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Directories the sandboxed tools may write to, in addition to the project directory and the temporary locations. Managed on the Sandbox settings page.</source>
-        <translation>プロジェクトディレクトリと一時場所に加え、サンドボックス化されたツールが書き込めるディレクトリ。サンドボックス設定ページで管理します。</translation>
+        <translation type="vanished">プロジェクトディレクトリと一時場所に加え、サンドボックス化されたツールが書き込めるディレクトリ。サンドボックス設定ページで管理します。</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -1279,19 +1308,17 @@
         <translation>サンドボックス読み取り専用ディレクトリ</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows. Managed on the Sandbox settings page.</source>
-        <translation>サンドボックス内で読み取り可能な追加ディレクトリ。読み取りを制限するのは Windows のプロセスコンテナのみ（他のプラットフォームはすでにファイルシステムを読み取り専用として公開している）ため、これは Windows で有効になります。サンドボックス設定ページで管理します。</translation>
+        <translation type="vanished">サンドボックス内で読み取り可能な追加ディレクトリ。読み取りを制限するのは Windows のプロセスコンテナのみ（他のプラットフォームはすでにファイルシステムを読み取り専用として公開している）ため、これは Windows で有効になります。サンドボックス設定ページで管理します。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Sandbox deny-read directories</source>
         <translation>サンドボックス読み取り拒否ディレクトリ</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Additional directories that no tool may read (or write to), on top of the built-in credential locations, which are always protected. Managed on the Sandbox settings page.</source>
-        <translation>組み込みの認証情報のある場所（常に保護されます）に加え、どのツールも読み取れない（書き込めない）追加ディレクトリ。サンドボックス設定ページで管理します。</translation>
+        <translation type="vanished">組み込みの認証情報のある場所（常に保護されます）に加え、どのツールも読み取れない（書き込めない）追加ディレクトリ。サンドボックス設定ページで管理します。</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -1299,9 +1326,8 @@
         <translation>サンドボックス: ネットワークアクセスを許可</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>If checked, sandboxed bash commands may use the network (e.g. &apos;curl&apos; or &apos;npm install&apos;). Off by default: the sandbox has no network access. The webfetch and websearch tools always run outside the sandbox and are not affected. Managed on the Sandbox settings page.</source>
-        <translation>チェックされている場合、サンドボックス化された bash コマンドはネットワークを使用できます（例: &apos;curl&apos; や &apos;npm install&apos;）。既定では無効: サンドボックスにはネットワークアクセスがありません。webfetch と websearch ツールは常にサンドボックスの外で実行され、影響を受けません。サンドボックス設定ページで管理します。</translation>
+        <translation type="vanished">チェックされている場合、サンドボックス化された bash コマンドはネットワークを使用できます（例: &apos;curl&apos; や &apos;npm install&apos;）。既定では無効: サンドボックスにはネットワークアクセスがありません。webfetch と websearch ツールは常にサンドボックスの外で実行され、影響を受けません。サンドボックス設定ページで管理します。</translation>
     </message>
     <message>
         <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the project directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable from this tools page (LLAMA_WXC_EXEC can point to it), and needs Windows 11 24H2 or newer.</source>
@@ -1312,15 +1338,15 @@
         <translation type="vanished">チェックされている場合、チャットツールはサンドボックス内に限定されます: bash コマンドはシステムへの書き込みをブロックするプラットフォームのサンドボックス（Linux では bubblewrap/bwrap、macOS では sandbox-exec、Windows では @anthropic-ai/sandbox-runtime の srt-win）で実行され、ファイルツールはプロジェクトディレクトリ内と一時場所への書き込みのみが許可されます。認証情報のある場所（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）はどのツールからも読み取れず、サンドボックス化されたコマンドにはネットワークアクセスがありません（webfetch と websearch ツールには影響しません）。Windows ではサンドボックスの初回インストールが必要です: &apos;npx @anthropic-ai/sandbox-runtime windows-install&apos;（UAC プロンプト1回）。srt-win 実行可能ファイルは PATH に含まれている必要があります（LLAMA_SRT_WIN でその場所を指定できます）。</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+45"/>
         <location line="+1"/>
-        <location line="+257"/>
+        <location line="+251"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>プロジェクト指示を読み込む</translation>
     </message>
     <message>
-        <location line="-257"/>
+        <location line="-251"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>チェックされている場合、現在のプロジェクトのプロジェクト指示ファイルがチャットのシステムメッセージに追加されます。ファイルは AGENTS.md（見つからない場合は CLAUDE.md）で、プロジェクトディレクトリから git リポジトリのルートまで上層を探索するため、モノレポではすべてのプロジェクトで単一の指示ファイルを保持できます。32 KB を超えるファイルは切り詰められます。</translation>
     </message>
@@ -1583,17 +1609,16 @@
         <translation>llama.cpp バイナリが利用可能な場合、起動時に管理サーバーを開始します。Qt Creator が終了するとサーバーも停止します。</translation>
     </message>
     <message>
-        <location line="+55"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Tools page for what the sandbox restricts.</source>
-        <translation>このプロジェクトに対して、グローバルの &apos;コマンドをサンドボックス化する&apos; 設定を上書きします。サンドボックスが何を制限するのかは、Llama Tools ページのグローバル設定を参照してください。</translation>
+        <translation type="vanished">このプロジェクトに対して、グローバルの &apos;コマンドをサンドボックス化する&apos; 設定を上書きします。サンドボックスが何を制限するのかは、Llama Tools ページのグローバル設定を参照してください。</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+63"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>このプロジェクトに対して、グローバルの &apos;プロジェクト指示を読み込む&apos; 設定を上書きします。何が読み込まれるのかは、Llama Tools ページのグローバル設定を参照してください。</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+272"/>
+        <location filename="../src/llamasettingspages.cpp" line="+264"/>
         <source>&quot;duckduckgo&quot; needs no API key</source>
         <translation>&quot;duckduckgo&quot; は API キーを必要としません</translation>
     </message>
@@ -1616,7 +1641,7 @@
         <translation type="vanished">チャット UI に秒あたりのトークン数を表示します。</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-465"/>
+        <location filename="../src/llamasettings.cpp" line="-466"/>
         <source>Handoff Prompt</source>
         <translation>引き継ぎプロンプト</translation>
     </message>
@@ -1675,7 +1700,7 @@
         <translation>ツールの使用を有効にする</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+9"/>
         <source>Attach file</source>
         <translation>ファイルを添付する</translation>
     </message>
@@ -1690,7 +1715,7 @@
         <translation>アシスタントにメッセージを送信する</translation>
     </message>
     <message>
-        <location line="+161"/>
+        <location line="+174"/>
         <source>Cut</source>
         <translation>切り取り</translation>
     </message>
@@ -1739,7 +1764,7 @@
         <translation type="vanished">考え中 %1</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmessage.cpp" line="+141"/>
+        <location filename="../src/llamachatmessage.cpp" line="+134"/>
         <source>Attached files</source>
         <translation>添付ファイル</translation>
     </message>
@@ -1789,7 +1814,7 @@
         <translation>このメッセージを削除</translation>
     </message>
     <message>
-        <location line="+283"/>
+        <location line="+276"/>
         <source>Image</source>
         <translation>イメージ</translation>
     </message>
@@ -1837,7 +1862,7 @@ Do you want to overwrite it?</source>
         <translation>更新</translation>
     </message>
     <message>
-        <location line="+139"/>
+        <location line="+137"/>
         <source>Rename...</source>
         <translation>名前を変更...</translation>
     </message>
@@ -1963,25 +1988,25 @@ You can type any other prompt – they are remembered for next time.</source>
 その他のプロンプトも入力できます。入力したプロンプトは次回以降に記憶されます。</translation>
     </message>
     <message>
-        <location filename="../src/markdownrenderer.cpp" line="+698"/>
+        <location filename="../src/markdownrenderer.cpp" line="+673"/>
         <source>SVG image</source>
         <translation>SVG イメージ</translation>
     </message>
     <message>
         <location line="+30"/>
-        <location line="+9"/>
+        <location line="+7"/>
         <source>Mermaid diagram</source>
         <translation>Mermaid 図</translation>
     </message>
     <message>
-        <location line="+477"/>
+        <location line="+467"/>
         <location line="+34"/>
         <location filename="../src/modeldownloaddialog.cpp" line="+87"/>
         <source>Details</source>
         <translation>詳細</translation>
     </message>
     <message>
-        <location line="+602"/>
+        <location line="+568"/>
         <source>Copy the code below to Clipboard</source>
         <translation>以下のコードをクリップボードにコピー</translation>
     </message>
@@ -2029,7 +2054,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">次の結果</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+225"/>
+        <location filename="../src/llamachateditor.cpp" line="+248"/>
         <location line="+14"/>
         <location filename="../src/llamasettingspages.cpp" line="-213"/>
         <source>Default</source>
@@ -2076,7 +2101,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">作業ディレクトリ: %1</translation>
     </message>
     <message>
-        <location line="+431"/>
+        <location line="+392"/>
         <source>LLM model</source>
         <translation>LLM モデル</translation>
     </message>
@@ -2100,7 +2125,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>最初の返信後に会話タイトルを生成</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+20"/>
         <source>Thinking level</source>
         <translation>思考レベル</translation>
     </message>
@@ -2117,7 +2142,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">前の検索結果</translation>
     </message>
     <message>
-        <location line="+224"/>
+        <location line="+202"/>
         <source>Send to Llama Chat</source>
         <translation>Llama チャットに送信</translation>
     </message>
@@ -2134,7 +2159,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">ビジョン: %1</translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+218"/>
         <location line="+1"/>
         <source>yes</source>
         <translation>あり</translation>
@@ -2146,7 +2171,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>なし</translation>
     </message>
     <message>
-        <location line="+1112"/>
+        <location line="+1060"/>
         <source>Time: %1</source>
         <translation>時間: %1</translation>
     </message>
@@ -2160,19 +2185,19 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">フォローアップ質問:</translation>
     </message>
     <message>
-        <location line="-372"/>
+        <location line="-362"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>思考レベル: %1（新しいメッセージに適用）</translation>
     </message>
     <message>
-        <location line="-916"/>
-        <location line="+949"/>
-        <location line="+91"/>
+        <location line="-857"/>
+        <location line="+888"/>
+        <location line="+89"/>
         <source>Human Editor</source>
         <translation>人間エディター</translation>
     </message>
     <message>
-        <location line="-1011"/>
+        <location line="-952"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>%1 に接続しています。現在のディレクトリは %2 です。</translation>
     </message>
@@ -2181,7 +2206,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;&lt;table&gt;&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+37"/>
         <source>Hello there</source>
         <translation>こんにちは</translation>
     </message>
@@ -2195,7 +2220,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">モデル名をクリックするとその詳細を表示でき、ディレクトリをクリックするとツールを実行する場所を変更できます。</translation>
     </message>
     <message>
-        <location line="-40"/>
+        <location line="-31"/>
         <source>Download definitions</source>
         <translation>シンタックス定義をダウンロード</translation>
     </message>
@@ -2205,7 +2230,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>%1 と %2（およびその他のシンタックス定義）が欠けているため、該当するコードスニペットはシンタックスハイライトされません。%3</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+15"/>
         <source>&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;%5&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;%4&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;body style=&quot;color:Token_Text_Muted; font-size:14px&quot;&gt;&lt;div align=&apos;center&apos;&gt;&lt;div style=&quot;font-size:20px; font-weight:bold; color:Token_Text_Default&quot;&gt;%1&lt;/div&gt;%5&lt;tr&gt;&lt;td&gt;&lt;hr/&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%2&lt;/div&gt;&lt;div style=&quot;margin-top: 5px&quot;&gt;%3&lt;/div&gt;%4&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/div&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -2275,7 +2300,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>Build:</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+16"/>
         <location line="+2"/>
         <source>Chat template:</source>
         <translation>チャットテンプレート:</translation>
@@ -2298,17 +2323,17 @@ You can type any other prompt – they are remembered for next time.</source>
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+126"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+118"/>
         <source>Select Working Directory</source>
         <translation>作業ディレクトリを選択</translation>
     </message>
     <message>
-        <location line="+245"/>
+        <location line="+237"/>
         <source>Zoom: %1%</source>
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location line="+258"/>
+        <location line="+243"/>
         <source>Stop Task</source>
         <translation>タスクを停止</translation>
     </message>
@@ -2318,13 +2343,13 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>タスクはまだ実行中です。本当に停止しますか？</translation>
     </message>
     <message>
-        <location line="+247"/>
+        <location line="+231"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>モデルなし</translation>
     </message>
     <message>
-        <location line="+96"/>
+        <location line="+92"/>
         <source>Edit Message</source>
         <translation>メッセージを編集</translation>
     </message>
@@ -2353,7 +2378,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">処理中: %1%</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+49"/>
         <source>&lt;b&gt;Prompt Processing:&lt;/b&gt;&lt;br&gt;Total Tokens: %1&lt;br&gt;Processed: %2&lt;br&gt;Cached: %3&lt;br&gt;Time: %4 ms</source>
         <translation>&lt;b&gt;プロンプト処理:&lt;/b&gt;&lt;br&gt;総トークン数: %1&lt;br&gt;処理済み: %2&lt;br&gt;キャッシュ: %3&lt;br&gt;時間: %4 ミリ秒</translation>
     </message>
@@ -2362,12 +2387,12 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">この会話を継続するために新しい会話を作成しています – 会話を要約しています...</translation>
     </message>
     <message>
-        <location line="-936"/>
+        <location line="-889"/>
         <source>Follow-up questions:</source>
         <translation>続きの質問:</translation>
     </message>
     <message>
-        <location line="-612"/>
+        <location line="-550"/>
         <source>Queued messages - sent after the current step</source>
         <translation>キューに入ったメッセージ - 現在のステップの後に送信されます</translation>
     </message>
@@ -2376,7 +2401,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">速度: %1 トークン/秒</translation>
     </message>
     <message>
-        <location line="+1567"/>
+        <location line="+1458"/>
         <source>&lt;b&gt;Prompt:&lt;/b&gt;&lt;br&gt;Tokens: %1&lt;br&gt;Time: %2 ms&lt;br&gt;Speed: %3 t/s&lt;br&gt;&lt;br&gt;&lt;b&gt;Generation:&lt;/b&gt;&lt;br&gt;Tokens: %4&lt;br&gt;Time: %5 ms&lt;br&gt;Speed: %6 t/s</source>
         <translation>&lt;b&gt;プロンプト:&lt;/b&gt;&lt;br&gt;トークン数: %1&lt;br&gt;処理時間: %2 ミリ秒&lt;br&gt;速度: %3 トークン/秒&lt;br&gt;&lt;br&gt;&lt;b&gt;生成:&lt;/b&gt;&lt;br&gt;トークン数: %4&lt;br&gt;処理時間: %5 ミリ秒&lt;br&gt;速度: %6 トークン/秒</translation>
     </message>
@@ -2385,7 +2410,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">コンテキスト: %1% 使用</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+51"/>
         <source>Context: %1% used.&lt;br&gt;  %2 tokens from %3.</source>
         <translation>コンテキスト: %1% 使用。&lt;br&gt;  %2 トークンが %3 から。</translation>
     </message>
@@ -2408,7 +2433,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">*この会話を継続するために新しい会話を作成しています – 会話を要約しています…</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+20"/>
         <source>LlamaCpp Chat Editor</source>
         <translation>LlamaCpp チャットエディター</translation>
     </message>
@@ -2430,7 +2455,7 @@ You can type any other prompt - they are remembered for next time.</source>
 その他のプロンプトも入力できます。入力したプロンプトは次回以降に記憶されます。</translation>
     </message>
     <message>
-        <location line="+146"/>
+        <location line="+138"/>
         <source>Collecting git changes</source>
         <translation>Git の変更を収集しています</translation>
     </message>
@@ -2445,9 +2470,9 @@ You can type any other prompt - they are remembered for next time.</source>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/sandboxsettingswidget.cpp" line="+225"/>
-        <location filename="../src/skillssettingswidget.cpp" line="+63"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+217"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+177"/>
+        <location filename="../src/skillssettingswidget.cpp" line="+61"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+198"/>
         <source>Add...</source>
         <translation>追加...</translation>
     </message>
@@ -2498,7 +2523,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">圧縮</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1669"/>
+        <location filename="../src/llamachateditor.cpp" line="-1555"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>タイトル</translation>
@@ -2509,7 +2534,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>ロケーター（&quot;ll&quot;）</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="-266"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-239"/>
         <source>Select a tool to view its definition</source>
         <translation>定義を表示するツールを選択してください</translation>
     </message>
@@ -2531,12 +2556,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">サンドボックス化（コマンド、ディレクトリ、ネットワーク）は、サンドボックス設定ページで設定します。</translation>
     </message>
     <message>
-        <location line="+255"/>
+        <location line="+228"/>
         <source>Edit</source>
         <translation>編集</translation>
     </message>
     <message>
-        <location line="-183"/>
+        <location line="-164"/>
         <source>The search and find tools use ripgrep, which is not installed on this system.</source>
         <translation>search ツールと find ツールは ripgrep を使用しますが、このシステムにインストールされていません。</translation>
     </message>
@@ -2545,7 +2570,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">ripgrep: %1</translation>
     </message>
     <message>
-        <location filename="../src/sandboxsettingswidget.cpp" line="-135"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="-139"/>
         <source>The sandboxed bash tool on Windows uses the Microsoft MXC runtime (wxc-exec), which is not installed on this system.</source>
         <translation>Windows のサンドボックス化された bash ツールは Microsoft MXC 実行ファイル（wxc-exec）を使用しますが、このシステムにはインストールされていません。</translation>
     </message>
@@ -2554,7 +2579,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Windows サンドボックス実行ファイル: %1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+390"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+364"/>
         <location line="+11"/>
         <source>URL: %1</source>
         <translation>URL: %1</translation>
@@ -2596,18 +2621,18 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Qt Creator 本体が管理する組み込みの Qt Creator MCP サーバー（Qt Creator 設定の Tools → MCP）。</translation>
     </message>
     <message>
-        <location line="-445"/>
+        <location line="-419"/>
         <source>Browse...</source>
         <translation>参照...</translation>
     </message>
     <message>
         <location line="+21"/>
-        <location line="+70"/>
+        <location line="+62"/>
         <source>Reset...</source>
         <translation>リセット...</translation>
     </message>
     <message>
-        <location line="-69"/>
+        <location line="-61"/>
         <source>Reset the working directory to the startup project&apos;s directory (clears the override) or to the default projects directory.</source>
         <translation>作業ディレクトリを起動プロジェクトのディレクトリ（上書きをクリア）またはデフォルトのプロジェクトディレクトリにリセットします。</translation>
     </message>
@@ -2634,12 +2659,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">niubash（Windows サンドボックス用 bash）</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+14"/>
         <source>Switch the bash tool between Git Bash (the default, cleared from the field) and the downloaded niubash (the only bash that runs in the Windows sandbox).</source>
         <translation>bash ツールを Git Bash（デフォルト。フィールドからクリアされます）と、ダウンロードした niubash（Windows サンドボックス内で実行できる唯一の bash）の間に切り替えます。</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+12"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash below.</source>
         <translation>bash シェルが見つかりません。Git for Windows（https://git-scm.com/download/win）をインストールするか、bash を PATH に追加するか、下から niubash をダウンロードしてください。</translation>
     </message>
@@ -2654,12 +2679,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>この bash は Windows サンドボックス内で初期化できます。</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+42"/>
         <source>bash (Windows)</source>
         <translation>bash（Windows）</translation>
     </message>
     <message>
-        <location line="+448"/>
+        <location line="+431"/>
         <location line="+51"/>
         <location line="+254"/>
         <source>MCP Server</source>
@@ -2725,7 +2750,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-970"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-930"/>
         <source>Description</source>
         <translation>説明</translation>
     </message>
@@ -2735,7 +2760,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>スキル</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+18"/>
         <source>Skill directories:</source>
         <translation>スキルディレクトリ:</translation>
     </message>
@@ -2746,7 +2771,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+32"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+450"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+416"/>
         <source>Name: %1</source>
         <translation>名前: %1</translation>
     </message>
@@ -2761,7 +2786,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>ファイル: %1</translation>
     </message>
     <message>
-        <location line="+141"/>
+        <location line="+138"/>
         <source>1 skill</source>
         <translation>スキル 1 個</translation>
     </message>
@@ -2771,7 +2796,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>スキル %1 個</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="-84"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-81"/>
         <source>No description</source>
         <translation>説明がありません</translation>
     </message>
@@ -2829,7 +2854,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">名前 &quot;%1&quot; が %2 と競合します – 最初に指定された方を保持します</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1562"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1510"/>
         <source>Error:</source>
         <translation>エラー:</translation>
     </message>
@@ -2874,7 +2899,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">会話が圧縮されました – 以前のメッセージはコンテキストウィンドウに収まるよう要約されました。</translation>
     </message>
     <message>
-        <location line="+1296"/>
+        <location line="+1234"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>会話はもはやモデルのコンテキストウィンドウに収まりません。</translation>
     </message>
@@ -2919,7 +2944,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">引き継ぎリクエストは空のドキュメントを返しました。</translation>
     </message>
     <message>
-        <location line="-876"/>
+        <location line="-838"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>この会話を継続するために新しい会話を作成しています...</translation>
     </message>
@@ -2938,7 +2963,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 </translation>
     </message>
     <message>
-        <location line="+819"/>
+        <location line="+781"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>会話が引き継ぎに長すぎます: 履歴と引き継ぎドキュメントでモデルのコンテキストウィンドウに収まらなくなりました。</translation>
     </message>
@@ -2957,7 +2982,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">作業を続けるために、新しい会話で継続してください。</translation>
     </message>
     <message>
-        <location line="+60"/>
+        <location line="+58"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**注意:** 返信は切り詰められました: モデルが出力トークンの最大数に達しました。</translation>
     </message>
@@ -2975,17 +3000,17 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Microsoft MXC 実行ファイル（wxc-exec）がインストールされていません。Llama Tools 設定ページからダウンロードしてください</translation>
     </message>
     <message>
-        <location filename="../src/sandboxstatus.cpp" line="+31"/>
+        <location filename="../src/sandboxstatus.cpp" line="+42"/>
         <source>the Microsoft MXC runtime (wxc-exec) the Windows sandbox uses is available for Windows x86-64 and arm64 only</source>
         <translation>Windows サンドボックスが使用する Microsoft MXC 実行ファイル（wxc-exec）は Windows x86-64 と arm64 のみで利用可能です</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="-9"/>
         <source>the Microsoft MXC runtime (wxc-exec) is not installed; download it on the Llama Sandbox settings page</source>
         <translation>Microsoft MXC 実行ファイル（wxc-exec）がインストールされていません。Llama サンドボックス設定ページからダウンロードしてください</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+17"/>
         <source>the sandbox-exec executable was not found</source>
         <translation>sandbox-exec 実行ファイルが見つかりませんでした</translation>
     </message>
@@ -3015,44 +3040,45 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>llama.cpp チャットツールのサンドボックスの問題。</translation>
     </message>
     <message>
-        <location filename="../src/sandboxsettingswidget.cpp" line="-46"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="-52"/>
         <source>Writable directories:</source>
         <translation>書き込み可能ディレクトリ:</translation>
     </message>
     <message>
-        <location line="+1"/>
         <source>Directories the sandboxed tools may write to, in addition to the project directory and the temporary locations.</source>
-        <translation>プロジェクトディレクトリと一時場所に加え、サンドボックス化されたツールが書き込めるディレクトリ。</translation>
+        <translation type="vanished">プロジェクトディレクトリと一時場所に加え、サンドボックス化されたツールが書き込めるディレクトリ。</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+4"/>
         <source>Read-only directories:</source>
         <translation>読み取り専用ディレクトリ:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../src/llamasettings.cpp" line="+593"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>サンドボックス内で読み取り可能な追加ディレクトリ。読み取りを制限するのは Windows のプロセスコンテナのみ（他のプラットフォームはすでにファイルシステムを読み取り専用として公開している）ため、これは Windows で有効になります。</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+5"/>
         <source>Deny-read directories:</source>
         <translation>読み取り拒否ディレクトリ:</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location filename="../src/llamasettings.cpp" line="+9"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories that no tool may read (or write to), on top of the built-in credential locations, which are always protected.</source>
         <translation>組み込みの認証情報のある場所（常に保護されます）に加え、どのツールも読み取れない（書き込めない）追加ディレクトリ。</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location filename="../src/sandboxsettingswidget.cpp" line="+19"/>
         <source>The webfetch and websearch tools always run outside the sandbox and are not affected by this setting.</source>
         <translation>webfetch と websearch ツールは常にサンドボックスの外で実行され、この設定の影響を受けません。</translation>
     </message>
     <message>
-        <location line="+16"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-362"/>
-        <location line="+99"/>
+        <location line="+14"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-334"/>
+        <location line="+86"/>
         <source>Download...</source>
         <translation>ダウンロード...</translation>
     </message>
@@ -3062,12 +3088,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Windows のサンドボックス化された bash ツールは Microsoft MXC プロセスコンテナ内で実行されます。</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+33"/>
         <source>Windows runtime</source>
         <translation>Windows 実行ファイル</translation>
     </message>
     <message>
-        <location line="+33"/>
+        <location line="+36"/>
         <source>Filesystem</source>
         <translation>ファイルシステム</translation>
     </message>
@@ -3077,7 +3103,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>ネットワーク</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+49"/>
         <source>Choose a Directory</source>
         <translation>ディレクトリを選択</translation>
     </message>
@@ -3087,7 +3113,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>選択中のテキストをプロンプト付きで llama.cpp に送信します（llama.cpp ロケーターを開きます）</translation>
     </message>
     <message>
-        <location filename="../src/llamasyntaxhighligher.cpp" line="+165"/>
+        <location filename="../src/llamasyntaxhighligher.cpp" line="+163"/>
         <source>Syntax definitions: %1</source>
         <translation>シンタックス定義: %1</translation>
     </message>
@@ -3102,7 +3128,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>シンタックス定義: ダウンロードを開始</translation>
     </message>
     <message>
-        <location filename="../src/llamamarkdownwidget.cpp" line="+148"/>
+        <location filename="../src/llamamarkdownwidget.cpp" line="+136"/>
         <source>Toggle the details of the tool usage. Ctrl+click (Cmd on macOS) on the content collapses the block.</source>
         <translation>ツールの使用詳細の表示/非表示を切り替えます。コンテンツを Ctrl+クリック（macOS では Cmd）すると、ブロックが折りたたまれます。</translation>
     </message>
@@ -3127,7 +3153,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>インストールスクリプトが想定より大きいため、ダウンロードは拒否されました。</translation>
     </message>
     <message>
-        <location line="+106"/>
+        <location line="+104"/>
         <source>Downloading the install script...</source>
         <translation>インストールスクリプトをダウンロードしています...</translation>
     </message>
@@ -3177,7 +3203,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>llama.cpp は最新バージョンです（b%1）。</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+285"/>
+        <location filename="../src/llamaserver.cpp" line="+283"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>サーバーが 2 分以内に返答しませんでした。理由はその出力を確認してください。</translation>
     </message>
@@ -4379,7 +4405,7 @@ Working directory: %2</source>
 <context>
     <name>Tr</name>
     <message>
-        <location filename="../src/tools/apply_patch_tool.cpp" line="+173"/>
+        <location filename="../src/tools/apply_patch_tool.cpp" line="+170"/>
         <source>Add %1</source>
         <translation>%1 を追加</translation>
     </message>
@@ -4430,14 +4456,14 @@ Working directory: %2</source>
         <translation>削除済み</translation>
     </message>
     <message>
-        <location line="+90"/>
+        <location line="+85"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+399"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+393"/>
         <source>file</source>
         <translation>ファイル</translation>
     </message>
     <message>
-        <location line="+121"/>
+        <location line="+116"/>
         <source>Success. Updated the following files:</source>
         <translation>成功しました。以下のファイルを更新しました:</translation>
     </message>
@@ -4446,17 +4472,17 @@ Working directory: %2</source>
         <translation type="vanished">bash シェルが見つかりません。Git for Windows（https://git-scm.com/download/win）をインストールするか、bash を PATH に追加してください。</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+154"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+150"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash from the Llama.cpp Chat tools settings page.</source>
         <translation>bash シェルが見つかりません。Git for Windows（https://git-scm.com/download/win）をインストールするか、bash を PATH に追加するか、Llama.cpp チャットツール設定ページから niubash をダウンロードしてください。</translation>
     </message>
     <message>
-        <location line="+160"/>
+        <location line="+135"/>
         <source>The sandbox-exec executable was not found; sandboxing is unavailable on this system.</source>
         <translation>sandbox-exec 実行ファイルが見つかりませんでした。このシステムではサンドボックス化が使用できません。</translation>
     </message>
     <message>
-        <location filename="../src/tools/linux_sandbox.cpp" line="+66"/>
+        <location filename="../src/tools/linux_sandbox.cpp" line="+61"/>
         <source>bubblewrap (bwrap) is installed, but the kernel refuses to set up its sandbox: %1. On Ubuntu 24.04 and newer this is usually AppArmor&apos;s restriction of unprivileged user namespaces: run &apos;sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0&apos; (add it to /etc/sysctl.d/ to make it permanent), or give bwrap an AppArmor profile with the &apos;userns&apos; attribute. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>bubblewrap（bwrap）はインストールされていますが、カーネルがそのサンドボックスのセットアップを拒否しています: %1。Ubuntu 24.04 以降では、これは通常、AppArmor による非特権ユーザーネームスペースの制限です: &apos;sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0&apos; を実行してください（/etc/sysctl.d/ に追加すると永続化されます）。または、bwrap に &apos;userns&apos; 属性のある AppArmor プロファイルを与えてください。代わりに、Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを外して、サンドボックスなしでコマンドを実行できます。</translation>
     </message>
@@ -4471,7 +4497,7 @@ Working directory: %2</source>
         <translation>bubblewrap（bwrap）でサンドボックスのセットアップに失敗しました: %1。このシステムで実行できることを確認するか、Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを外して、サンドボックスなしでコマンドを実行できます。</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+41"/>
         <source>bubblewrap (bwrap) did not set up the sandbox in time. Check that it can run on this system, or uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>bubblewrap（bwrap）がタイムアウトするまでにサンドボックスをセットアップできませんでした。このシステムで実行できることを確認するか、Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを外して、サンドボックスなしでコマンドを実行できます。</translation>
     </message>
@@ -4481,7 +4507,7 @@ Working directory: %2</source>
         <translation>bubblewrap（bwrap）が見つかりませんでした。インストールしてください（例: &apos;apt install bubblewrap&apos; または &apos;dnf install bubblewrap&apos;）。または、Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを外して、サンドボックスなしでコマンドを実行できます。</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+146"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+137"/>
         <source>[Output truncated: %1]</source>
         <translation>［出力が切り詰められました: %1］</translation>
     </message>
@@ -4501,12 +4527,12 @@ Working directory: %2</source>
         <translation>完全な出力を以下に保存しました: %1</translation>
     </message>
     <message>
-        <location line="+122"/>
+        <location line="+123"/>
         <source>running %1</source>
         <translation>%1 を実行中</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+45"/>
         <source>Error: the command must not be empty.</source>
         <translation>エラー: コマンドを空にすることはできません。</translation>
     </message>
@@ -4517,8 +4543,8 @@ Working directory: %2</source>
     </message>
     <message>
         <location line="+9"/>
-        <location line="+26"/>
-        <location line="+29"/>
+        <location line="+24"/>
+        <location line="+24"/>
         <location filename="../src/tools/find_tool.cpp" line="+191"/>
         <location filename="../src/tools/ls_tool.cpp" line="+131"/>
         <location filename="../src/tools/search_tool.cpp" line="+262"/>
@@ -4526,12 +4552,16 @@ Working directory: %2</source>
         <translation>エラー: %1</translation>
     </message>
     <message>
-        <location line="-43"/>
-        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is (or contains) the home directory or a file system root. Open a project to run commands in its directory.</source>
-        <translation>エラー: サンドボックスは &quot;%1&quot; を書き込み可能にできません: これはホームディレクトリまたはファイルシステムのルートであるか、それらを含んでいます。プロジェクトを開いて、そのディレクトリ内でコマンドを実行してください。</translation>
+        <location line="-38"/>
+        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is a file system root or a parent of the home directory. Choose a working directory inside the home directory.</source>
+        <translation>エラー: サンドボックスは &quot;%1&quot; を書き込み可能にできません。ファイルシステムルートまたはホームディレクトリの親ディレクトリです。ホームディレクトリ内の作業ディレクトリを選択してください。</translation>
     </message>
     <message>
-        <location line="+220"/>
+        <source>Error: the sandbox cannot make &quot;%1&quot; writable: it is (or contains) the home directory or a file system root. Open a project to run commands in its directory.</source>
+        <translation type="vanished">エラー: サンドボックスは &quot;%1&quot; を書き込み可能にできません: これはホームディレクトリまたはファイルシステムのルートであるか、それらを含んでいます。プロジェクトを開いて、そのディレクトリ内でコマンドを実行してください。</translation>
+    </message>
+    <message>
+        <location line="+208"/>
         <source>Command was stopped by the user.</source>
         <translation>コマンドはユーザーによって停止されました。</translation>
     </message>
@@ -4547,9 +4577,9 @@ Working directory: %2</source>
     </message>
     <message>
         <location line="+2"/>
-        <location filename="../src/tools/find_tool.cpp" line="+120"/>
+        <location filename="../src/tools/find_tool.cpp" line="+116"/>
         <location line="+7"/>
-        <location filename="../src/tools/search_tool.cpp" line="+120"/>
+        <location filename="../src/tools/search_tool.cpp" line="+116"/>
         <location line="+7"/>
         <source>unknown error</source>
         <translation>不明なエラー</translation>
@@ -4565,7 +4595,7 @@ Working directory: %2</source>
         <translation>コマンドは終了コード %1 で終了しました。</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+49"/>
         <source>Working directory: %1
 
 </source>
@@ -4574,7 +4604,7 @@ Working directory: %2</source>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-115"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-111"/>
         <source>Edit file</source>
         <translation>ファイルを編集</translation>
     </message>
@@ -4590,13 +4620,13 @@ Working directory: %2</source>
         <translation>%1 を編集</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+35"/>
         <location filename="../src/tools/write_tool.cpp" line="+135"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>ツールエラー: &quot;path&quot; は空でない文字列でなければなりません。</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+28"/>
         <source>Tool error: every edit needs an &quot;oldText&quot; and a &quot;newText&quot;.</source>
         <translation>ツールエラー: すべての編集には &quot;oldText&quot; と &quot;newText&quot; が必要です。</translation>
     </message>
@@ -4632,7 +4662,7 @@ Working directory: %2</source>
         <translation>%2 の %1 ブロックを正常に置換しました。</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpclient.cpp" line="+94"/>
+        <location filename="../src/tools/mcpclient.cpp" line="+87"/>
         <location line="+27"/>
         <source>Cannot reach the MCP server.</source>
         <translation>MCP サーバーに到達できません。</translation>
@@ -4648,7 +4678,7 @@ Working directory: %2</source>
         <translation>MCP の tools/list が失敗しました: %1</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+51"/>
         <source>Connection to the MCP server was closed.</source>
         <translation>MCP サーバーへの接続が切断されました。</translation>
     </message>
@@ -4848,7 +4878,7 @@ Working directory: %2</source>
         <translation>%1 を検索</translation>
     </message>
     <message>
-        <location line="+196"/>
+        <location line="+192"/>
         <source>Search results for &quot;%1&quot;:</source>
         <translation>&quot;%1&quot; の検索結果:</translation>
     </message>
@@ -4930,7 +4960,7 @@ Working directory: %2</source>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/tools/find_tool.cpp" line="-182"/>
+        <location filename="../src/tools/find_tool.cpp" line="-178"/>
         <location line="+8"/>
         <source>find files %1</source>
         <translation>ファイル検索 %1</translation>
@@ -4941,7 +4971,7 @@ Working directory: %2</source>
     </message>
     <message>
         <location line="+8"/>
-        <location filename="../src/tools/search_tool.cpp" line="-168"/>
+        <location filename="../src/tools/search_tool.cpp" line="-164"/>
         <source>Pattern: %1</source>
         <translation>パターン: %1</translation>
     </message>
@@ -4975,8 +5005,8 @@ Working directory: %2</source>
         <translation>エラー: パスがディレクトリではありません: %1</translation>
     </message>
     <message>
-        <location line="+107"/>
-        <location filename="../src/tools/search_tool.cpp" line="+119"/>
+        <location line="+103"/>
+        <location filename="../src/tools/search_tool.cpp" line="+115"/>
         <source>[Search was stopped by the user. The results are incomplete.]</source>
         <translation>［検索はユーザーによって停止されました。結果は不完全です。］</translation>
     </message>
@@ -5043,7 +5073,7 @@ Working directory: %2</source>
         <translation>［%1 件エントリの上限に達しました。より多くのエントリを表示するには limit=%2 を使用してください。］</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpbridge.cpp" line="+120"/>
+        <location filename="../src/tools/mcpbridge.cpp" line="+118"/>
         <source>The MCP tool &quot;%1&quot; is not available (no connected MCP server serves it).</source>
         <translation>MCP ツール &quot;%1&quot; は利用できません（接続中の MCP サーバーがこれを提供していません）。</translation>
     </message>
@@ -5063,7 +5093,7 @@ Working directory: %2</source>
         <translation>search ツールと find ツールは ripgrep を使用してファイル内容を検索し、ファイル名でファイルを特定します。このシステムにインストールされていないため、ここでダウンロードできます。ripgrep は MIT ライセンスまたは Unlicense ライセンスで公開されています。</translation>
     </message>
     <message>
-        <location filename="../src/tools/mxc.cpp" line="+87"/>
+        <location filename="../src/tools/mxc.cpp" line="+86"/>
         <source>Download the Windows sandbox runtime (MXC)</source>
         <translation>Windows サンドボックス実行ファイル（MXC）をダウンロード</translation>
     </message>
@@ -5164,7 +5194,7 @@ Working directory: %2</source>
     </message>
     <message>
         <location filename="../src/tools/mxc.cpp" line="-16"/>
-        <location filename="../src/tools/niubash.cpp" line="+118"/>
+        <location filename="../src/tools/niubash.cpp" line="+117"/>
         <location filename="../src/tools/ripgrep.cpp" line="+18"/>
         <source>Verifying package integrity...</source>
         <translation>パッケージの完全性を検証中...</translation>
@@ -5187,7 +5217,7 @@ Working directory: %2</source>
         <translation>ripgrep の展開に失敗しました: %1</translation>
     </message>
     <message>
-        <location filename="../src/tools/search_tool.cpp" line="-181"/>
+        <location filename="../src/tools/search_tool.cpp" line="-177"/>
         <location line="+8"/>
         <source>search for %1</source>
         <translation>%1 を検索</translation>
@@ -5216,7 +5246,7 @@ Working directory: %2</source>
         <translation>パス</translation>
     </message>
     <message>
-        <location line="+113"/>
+        <location line="+109"/>
         <source>[Search timed out after %1 ms. The results are incomplete; narrow the path or refine the pattern.]</source>
         <translation>［検索が %1 ミリ秒後にタイムアウトしました。結果は不完全です。パスを絞るか、パターンを改善してください。］</translation>
     </message>
@@ -5251,7 +5281,7 @@ Working directory: %2</source>
         <translation>&quot;name&quot; 引数が必要です。</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+16"/>
         <source>Skill &quot;%1&quot; not found. Available skills: %2</source>
         <translation>スキル &quot;%1&quot; が見つかりませんでした。利用可能なスキル: %2</translation>
     </message>
@@ -5261,7 +5291,7 @@ Working directory: %2</source>
         <translation>（なし）</translation>
     </message>
     <message>
-        <location filename="../src/tools/todowrite_tool.cpp" line="+138"/>
+        <location filename="../src/tools/todowrite_tool.cpp" line="+135"/>
         <location line="+8"/>
         <source>update task list</source>
         <translation>タスクリストを更新</translation>
@@ -5297,7 +5327,7 @@ Working directory: %2</source>
         <translation>タスクリストを更新しました: %2 件中 %1 件完了。</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+544"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+552"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>&quot;%1&quot; へのアクセスは許可されていません: デバイスパスと管理用共有はサンドボックス内でアクセスできません。</translation>
     </message>
@@ -5310,7 +5340,7 @@ Working directory: %2</source>
         <translation type="vanished">&quot;%1&quot; への書き込みは許可されていません: サンドボックスではプロジェクトディレクトリ内と一時場所への書き込みのみが許可されます。</translation>
     </message>
     <message>
-        <location line="-71"/>
+        <location line="-67"/>
         <source>Reset to Project Directory</source>
         <translation>プロジェクトディレクトリにリセット</translation>
     </message>
@@ -5330,7 +5360,7 @@ Working directory: %2</source>
         <translation>新しいプロジェクトが作成される場所である、デフォルトのプロジェクトディレクトリを使用します。</translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+21"/>
         <source>Reset to Git Bash</source>
         <translation>Git Bash にリセット</translation>
     </message>
@@ -5350,22 +5380,34 @@ Working directory: %2</source>
         <translation>ダウンロードした niubash を使用します。niubash はネイティブで MSYS2 に依存しない Bash で、Git Bash とは異なり Windows サンドボックス内で実行できます。</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+48"/>
+        <source>Writing to &quot;%1&quot; is not allowed: the sandbox only permits writes inside the working directory, temporary locations and the extra writable directories from the Sandbox settings.</source>
+        <translation>&quot;%1&quot; への書き込みは許可されていません: サンドボックスでは作業ディレクトリ、一時場所、およびサンドボックス設定の追加書き込み可能ディレクトリへの書き込みのみが許可されます。</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Writing to &quot;%1&quot; is not allowed: .git directories are protected inside the sandbox (&quot;Protect .git directories&quot; is on).</source>
+        <translation>&quot;%1&quot; への書き込みは許可されていません: .git ディレクトリはサンドボックス内で保護されています（&quot;.git ディレクトリを保護&quot; が有効です）。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Writing to &quot;%1&quot; is not allowed: .qtcreator directories hold the project settings, including the sandbox settings themselves, and are protected inside the sandbox.</source>
+        <translation>&quot;%1&quot; への書き込みは許可されていません: .qtcreator ディレクトリはプロジェクト設定（サンドボックス設定自体を含む）が保存されており、サンドボックス内で保護されています。</translation>
+    </message>
+    <message>
         <source>Writing to &quot;%1&quot; is not allowed: no project is open, so the sandbox only permits writes inside temporary locations and the extra writable directories from the Sandbox settings. Open a project to work on its files.</source>
-        <translation>&quot;%1&quot; への書き込みは許可されていません: プロジェクトが開かれていないため、サンドボックスでは一時場所とサンドボックス設定の追加書き込み可能ディレクトリへの書き込みのみが許可されます。そのファイルで作業するにはプロジェクトを開いてください。</translation>
+        <translation type="vanished">&quot;%1&quot; への書き込みは許可されていません: プロジェクトが開かれていないため、サンドボックスでは一時場所とサンドボックス設定の追加書き込み可能ディレクトリへの書き込みのみが許可されます。そのファイルで作業するにはプロジェクトを開いてください。</translation>
     </message>
     <message>
-        <location line="+7"/>
         <source>Writing to &quot;%1&quot; is not allowed: the sandbox only permits writes inside the project directory, temporary locations and the extra writable directories from the Sandbox settings.</source>
-        <translation>&quot;%1&quot; への書き込みは許可されていません: サンドボックスではプロジェクトディレクトリ内、一時場所、およびサンドボックス設定の追加書き込み可能ディレクトリへの書き込みのみが許可されます。</translation>
+        <translation type="vanished">&quot;%1&quot; への書き込みは許可されていません: サンドボックスではプロジェクトディレクトリ内、一時場所、およびサンドボックス設定の追加書き込み可能ディレクトリへの書き込みのみが許可されます。</translation>
     </message>
     <message>
-        <location line="+11"/>
         <source>Writing to &quot;%1&quot; is not allowed: .git, .qtcreator and *.user files are protected inside the sandbox.</source>
-        <translation>&quot;%1&quot; への書き込みは許可されていません: .git、.qtcreator および *.user ファイルはサンドボックス内で保護されています。</translation>
+        <translation type="vanished">&quot;%1&quot; への書き込みは許可されていません: .git、.qtcreator および *.user ファイルはサンドボックス内で保護されています。</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+9"/>
         <source>Writing to &quot;%1&quot; is not allowed: credential locations are protected inside the sandbox.</source>
         <translation>&quot;%1&quot; への書き込みは許可されていません: 認証情報のある場所はサンドボックス内で保護されています。</translation>
     </message>
@@ -5413,7 +5455,7 @@ Working directory: %2</source>
         <translation type="vanished">Llama.cpp チャットツール設定ページからダウンロードしてください（固定された、チェックサム検証済みの Microsoft MXC リリースです）。LLAMA_WXC_EXEC で wxc-exec.exe の場所を指定できます。または、Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを外して、サンドボックスなしでコマンドを実行できます。</translation>
     </message>
     <message>
-        <location filename="../src/tools/windows_sandbox.cpp" line="+99"/>
+        <location filename="../src/tools/windows_sandbox.cpp" line="+94"/>
         <source>The Windows sandbox backend (wxc-exec) did not answer its capability probe in time. %1</source>
         <translation>Windows サンドバックエンド（wxc-exec）が機能プローブに対して時間内に応答しませんでした。%1</translation>
     </message>
@@ -5423,12 +5465,12 @@ Working directory: %2</source>
         <translation>Windows サンドバックエンド（wxc-exec）が MXC コンテナを利用不可と報告しました（終了コード %1）: %2 %3</translation>
     </message>
     <message>
-        <location line="+361"/>
+        <location line="+327"/>
         <source>The Windows sandbox could not set up its live isolation probe (temporary directory or home canary). %1</source>
         <translation>Windows サンドボックスのライブ分離プローブ（一時ディレクトリまたはホームのキャナリー）を設定できませんでした。%1</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+19"/>
         <source>The Windows sandbox could not create the canary file of its live isolation probe at %1. %2</source>
         <translation>Windows サンドボックスのライブ分離プローブのキャナリーファイルを %1 に作成できませんでした。%2</translation>
     </message>
@@ -5442,7 +5484,7 @@ Working directory: %2</source>
         <translation type="vanished">&quot;%1&quot; の bash は認識された Git for Windows または MSYS2 のインストールの一部ではないため、Windows サンドボックスはそれに狭い読み取り専用領域を与えることができません。Git for Windows（https://git-scm.com/download/win）をインストールしてその bash を PATH の先頭に追加するか、Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを外してください。</translation>
     </message>
     <message>
-        <location line="+192"/>
+        <location line="+186"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Windows サンドボックス（Microsoft MXC）には Windows 11 24H2（ビルド %1）以降が必要です。このシステムはビルド %2 です。Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを外して、サンドボックスなしでコマンドを実行できます。</translation>
     </message>
@@ -5452,22 +5494,22 @@ Working directory: %2</source>
         <translation>wxc-exec.exe（Microsoft MXC Windows サンドボックス実行ファイル）が見つかりませんでした。%1</translation>
     </message>
     <message>
-        <location line="-162"/>
+        <location line="-158"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Windows サンドボックス（Microsoft MXC）のライブ分離チェックに失敗しました: サンドボックス化されたコマンドが隔離されていることを確認できませんでした。%1</translation>
     </message>
     <message>
-        <location line="-497"/>
+        <location line="-457"/>
         <source>Download it from the Llama.cpp Chat Sandbox settings page (a pinned, checksum-verified Microsoft MXC release); a runtime of one&apos;s own can be pointed to there. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Llama.cpp チャットサンドボックス設定ページからダウンロードしてください（固定された、チェックサム検証済みの Microsoft MXC リリースです）。そちらで自分の実行ファイルを指定することもできます。また、Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを解除すると、サンドボックスなしでコマンドを実行できます。</translation>
     </message>
     <message>
-        <location line="+537"/>
+        <location line="+497"/>
         <source>The bash at &quot;%1&quot; is not part of a recognized niubash, Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or download niubash from the Llama.cpp Chat tools settings page, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation>&quot;%1&quot; の bash は、認識された niubash、Git for Windows または MSYS2 のインストールの一部ではないため、Windows サンドボックスはこの bash に限定された読み取り専用場所を許可できません。Git for Windows（https://git-scm.com/download/win）をインストールしてその bash を PATH の先頭に置くか、Llama.cpp チャットツール設定ページから niubash をダウンロードするか、Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを外してください。</translation>
     </message>
     <message>
-        <location line="+154"/>
+        <location line="+150"/>
         <source>The Windows sandbox (Microsoft MXC) is verifying its isolation for the first time; run the command again in a few seconds.</source>
         <translation>Windows サンドボックス（Microsoft MXC）がはじめて分離を検証しています。数秒後にコマンドを再実行してください。</translation>
     </message>
@@ -5518,7 +5560,7 @@ Working directory: %2</source>
         <translation>MCP ツール &quot;%1&quot; はユーザーによって停止されました。</translation>
     </message>
     <message>
-        <location filename="../src/tools/niubash.cpp" line="-207"/>
+        <location filename="../src/tools/niubash.cpp" line="-206"/>
         <source>Download niubash</source>
         <translation>niubash をダウンロード</translation>
     </message>
@@ -5533,7 +5575,7 @@ Working directory: %2</source>
         <translation>Windows の bash ツールは通常 Git Bash を実行しますが、その MSYS2 ランタイムは Windows サンドボックス内で初期化できません（microsoft/mxc#1061）。niubash はこれができるネイティブで MSYS2 に依存しない Bash なので、ここでダウンロードして bash ツールをサンドボックス内で実行できます。niubash は MIT ライセンスで公開されています。</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+37"/>
         <source>The package holds no niubash shell.</source>
         <translation>このパッケージには niubash シェルが含まれていません。</translation>
     </message>
@@ -5573,7 +5615,7 @@ Working directory: %2</source>
         <translation>ランタイム情報を取得</translation>
     </message>
     <message>
-        <location line="+13"/>
+        <location line="+11"/>
         <source>OS: %1
 Working directory: %2</source>
         <translation>OS: %1
