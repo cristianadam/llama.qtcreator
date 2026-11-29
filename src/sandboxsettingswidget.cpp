@@ -294,8 +294,13 @@ void SandboxSettingsWidget::updateBackendWarning()
 
 void SandboxSettingsWidget::apply()
 {
-    // Persist the latest list state (the toggles write on change already).
+    // Persist the latest list state (the toggles only update the in-memory
+    // aspect, which setValue() does not write to disk).
     saveLists();
+    // Apply the whole shared settings container and write it to disk, like
+    // the other llama.cpp pages.
+    settings().apply();
+    settings().writeSettings();
 }
 
 void SandboxSettingsWidget::cancel()

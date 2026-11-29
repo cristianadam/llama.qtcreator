@@ -24,6 +24,7 @@ private slots:
     void constructAndShow();
     void runtimeMissingKeepsPageEnabled();
     void backendMissingDisablesPage();
+    void applyPersistsToggles();
 };
 
 void SandboxWidgetTest::constructAndShow()
@@ -87,6 +88,31 @@ void SandboxWidgetTest::backendMissingDisablesPage()
     Test::unavailableReason.clear();
     Test::backendMissingReason.clear();
     settings().sandboxCommands.setValue(sandboxWasOn);
+}
+
+// Regression: setValue() only updates the in-memory aspect; apply() must
+// write the container to disk (the other llama.cpp pages already do).
+// Without it, the toggles were lost on the next readSettings().
+void SandboxWidgetTest::applyPersistsToggles()
+{
+    const bool wasSandbox = settings().sandboxCommands();
+    const bool wasNetwork = settings().sandboxAllowNetwork();
+
+    auto *widget = new SandboxSettingsWidget;
+    settings().sandboxCommands.setValue(!wasSandbox);
+    settings().sandboxAllowNetwork.setValue(!wasNetwork);
+    widget->apply();
+
+    // Reload from disk; the applied values must survive.
+    settings().readSettings();
+    QCOMPARE(settings().sandboxCommands(), !wasSandbox);
+    QCOMPARE(settings().sandboxAllowNetwork(), !wasNetwork);
+
+    delete widget;
+    // Restore the original values on disk.
+    settings().sandboxCommands.setValue(wasSandbox);
+    settings().sandboxAllowNetwork.setValue(wasNetwork);
+    settings().writeSettings();
 }
 
 } // namespace LlamaCpp
