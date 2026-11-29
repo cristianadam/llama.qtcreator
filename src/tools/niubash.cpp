@@ -29,7 +29,7 @@ namespace LlamaCpp::Tools::Niubash {
 
 // The niubash release the bash tool is pinned to. A published release never
 // changes, so the checksum belongs to this version and no other.
-const char packageVersion[] = "1.5.1";
+const char packageVersion[] = "1.5.2";
 const char packageProject[] = "https://github.com/unixwin/niubash";
 const char packageLicense[] = "https://github.com/unixwin/niubash/blob/master/LICENSE";
 
@@ -46,9 +46,9 @@ static const Asset &asset()
 {
     static const Asset none{nullptr, nullptr};
     static const Asset winX86_64{"win-x64",
-                                 "afc4d6983d3e670d839e20f584d3f5cc6ddc2bef0223c4992020152a7b10dcdd"};
+                                 "31843175e9f9d643384e4465adba719d86e064f4863018f41a2078c9d208a369"};
     static const Asset winAarch64{"win-arm64",
-                                  "4cc1ec4f7cac37b0a13cea0485d4e413fdda70bfc96b89706cd44630d6d6164c"};
+                                  "f55f12608b163c775af809a42ce789d8b30b399233df45310c28e511a4548ce0"};
 
     const QString architecture = QSysInfo::buildCpuArchitecture();
     const bool isAarch64 = (architecture == QLatin1String("arm64")
