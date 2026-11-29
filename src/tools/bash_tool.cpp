@@ -625,18 +625,16 @@ void BashTool::runCommand(const QJsonObject &arguments,
         done(Tr::tr("Error: %1").arg(error), false);
         return;
     }
-    // Belt and braces: never make the home directory or a file system root
-    // (or anything containing them) the writable sandbox location, e.g.
-    // for a project opened there.
+    // Belt and braces: never make a file system root (or a parent of the home
+    // directory) the writable sandbox location; home itself is a valid one.
     if (sandboxed) {
         const QString resolvedCwd = resolvedPath(cwdString);
         const QString home = resolvedPath(QDir::homePath());
         if (resolvedCwd.isEmpty() || QFileInfo(resolvedCwd).isRoot()
-            || (pathCovers(resolvedCwd, home)
-                && !pathCovers(resolvedPath(QDir::tempPath()), resolvedCwd))) {
-            done(Tr::tr("Error: the sandbox cannot make \"%1\" writable: it is (or "
-                        "contains) the home directory or a file system root. Open a "
-                        "project to run commands in its directory.")
+            || (pathCovers(resolvedCwd, home) && !pathCovers(home, resolvedCwd))) {
+            done(Tr::tr("Error: the sandbox cannot make \"%1\" writable: it is a "
+                        "file system root or a parent of the home directory. "
+                        "Choose a working directory inside the home directory.")
                      .arg(cwdString),
                  false);
             return;

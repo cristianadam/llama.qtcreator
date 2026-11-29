@@ -46,7 +46,7 @@ SandboxSettingsWidget::SandboxSettingsWidget()
     m_writable = makeDirList(
         Tr::tr("Writable directories:"),
         Tr::tr("Directories the sandboxed tools may write to, in addition "
-               "to the project directory and the temporary locations."));
+               "to the working directory and the temporary locations."));
     m_readOnly = makeDirList(
         Tr::tr("Read-only directories:"),
         Tr::tr("Additional directories readable inside the sandbox. Only "

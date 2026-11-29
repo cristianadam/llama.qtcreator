@@ -108,7 +108,7 @@ public:
     // default projects directory); changed on the Tools page or in the chat.
     Utils::StringAspect workingDirectory{this};
     // Run the chat tools in a sandbox (bash in a platform sandbox, file tools
-    // restricted to the project directory); details on the "Sandbox" page.
+    // restricted to the working directory); details on the "Sandbox" page.
     Utils::BoolAspect sandboxCommands{this};
     // Sandbox details (Sandbox page): extra writable / read-only / deny-read
     // directories, the network and .git-protection policies (off by default).

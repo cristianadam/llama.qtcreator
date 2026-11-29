@@ -64,7 +64,7 @@ QStringList sandboxDenyReadDirs();
 QList<SecretReadPath> denyReadPaths();
 
 //! The user-configured writable directories (Sandbox settings page): extra
-//! locations the sandboxed tools may write to, on top of the project
+//! locations the sandboxed tools may write to, on top of the working
 //! directory and the temporary locations (cleaned, see sandboxDenyReadDirs).
 QStringList sandboxWritableDirs();
 

@@ -621,7 +621,7 @@ LlamaSettings::LlamaSettings()
         "run in a platform sandbox that blocks writes to system locations "
         "(bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC "
         "process container on Windows), and the file tools may "
-        "only write inside the project directory and temporary locations. "
+        "only write inside the working directory and temporary locations. "
         "Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) "
         "are not readable by any tool, and sandboxed commands have no "
         "network access (the webfetch and websearch tools are not "
@@ -640,7 +640,7 @@ LlamaSettings::LlamaSettings()
     sandboxWritableDirs.setDisplayName(Tr::tr("Sandbox writable directories"));
     sandboxWritableDirs.setToolTip(Tr::tr(
         "Directories the sandboxed tools may write to, in addition to the "
-        "project directory and the temporary locations. Managed on the "
+        "working directory and the temporary locations. Managed on the "
         "Sandbox settings page."));
 
     sandboxReadOnlyDirs.setSettingsKey("SandboxReadOnlyDirs");

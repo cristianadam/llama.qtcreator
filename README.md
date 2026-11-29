@@ -52,7 +52,7 @@ rendered with Markdown, Mermaid and KaTeX, no cloud required.
 - Sandboxing: optionally run the chat tools in a sandbox (per-project
   setting) - `bwrap` on Linux, `sandbox-exec` on macOS and
   [Microsoft MXC](https://github.com/microsoft/mxc) on Windows. Writes are
-  restricted to the project directory and temp locations, credential
+  restricted to the working directory and temp locations, credential
   locations (e.g. `~/.ssh`, `~/.aws`) are denied, and network access is
   blocked by default; extra writable/readable/deny-read directories and the
   network policy are configured on the "Sandbox" settings page

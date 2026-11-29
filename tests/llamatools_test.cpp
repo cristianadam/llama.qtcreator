@@ -488,6 +488,7 @@ private slots:
     void displayMessagesForLeaf();
     void sandboxFileTools();
     void projectSandboxOverride();
+    void sandboxWorkingDirectoryOverride();
     void windowsSandboxSpecProbeFailed();
     void windowsSandboxSpecUnavailable();
     void windowsSandboxSpec();
@@ -3539,7 +3540,7 @@ void LlamaToolsTest::bashLiveOutputHandlerLifetime()
 
 // The file tools run in-process and must honor the same sandbox rules as
 // the bash tool: no reading credential directories, no writes outside the
-// project directory and the temporary locations.
+// working directory and the temporary locations.
 void LlamaToolsTest::sandboxFileTools()
 {
     // File tools run in-process and are platform-independent, so this runs on Windows too.
@@ -3622,8 +3623,8 @@ void LlamaToolsTest::sandboxFileTools()
     QVERIFY(!findRes.second);
     QVERIFY(!findRes.first.contains("id_test"));
 
-    // Writing inside a temporary location keeps working (the sandbox also
-    // allows the project directory, but no project is open in this test).
+    // Writing inside a temporary location keeps working (no project is open
+    // and no working directory override is set in this test).
     QJsonObject okWriteArgs;
     okWriteArgs["path"] = QString(workdir.path() + QStringLiteral("/allowed.txt"));
     okWriteArgs["content"] = QStringLiteral("fine");
@@ -3722,6 +3723,61 @@ void LlamaToolsTest::projectSandboxOverride()
     QVERIFY(!projectSettings.isSandboxEnabled());
 
     ProjectExplorer::ProjectManager::resetStartupProject();
+}
+
+// Without a project the writable sandbox root is the working directory (here
+// an explicit override); writes outside it stay refused.
+void LlamaToolsTest::sandboxWorkingDirectoryOverride()
+{
+    ProjectExplorer::ProjectManager::resetStartupProject();
+
+    QTemporaryDir workdir;
+    QVERIFY(workdir.isValid());
+    const QString savedWorkingDirectory = settings().workingDirectory.value();
+    settings().workingDirectory.setValue(workdir.path());
+    const SandboxTestEnv env;
+
+    // write: a relative path lands in the working directory and is writable.
+    QJsonObject writeArgs;
+    writeArgs["path"] = QStringLiteral("note.txt");
+    writeArgs["content"] = QStringLiteral("in the working dir\n");
+    const auto writeRes = runTool<Tools::WriteTool>(writeArgs);
+    QVERIFY2(writeRes.second, qPrintable(writeRes.first));
+    QCOMPARE(readTextFile(workdir.path() + QStringLiteral("/note.txt")),
+             QString("in the working dir\n"));
+
+    // write outside the working directory is still refused.
+#if defined(Q_OS_WIN)
+    const QString outsidePath = QStringLiteral("C:/llama-sandbox-outside.txt");
+#else
+    const QString outsidePath = QStringLiteral("/usr/llama-sandbox-outside.txt");
+#endif
+    QJsonObject outsideArgs;
+    outsideArgs["path"] = outsidePath;
+    outsideArgs["content"] = QStringLiteral("x");
+    const auto outsideRes = runTool<Tools::WriteTool>(outsideArgs);
+    QVERIFY(!outsideRes.second);
+    QVERIFY(!QFile::exists(outsidePath));
+
+    // bash: the working directory passes the sandbox cwd check without a
+    // project (the guard only refuses file system roots and home parents).
+#if defined(Q_OS_WIN)
+    if (Tools::Mxc::resolvedPath().isEmpty())
+        QSKIP("the Microsoft MXC runtime (wxc-exec) is not installed");
+#elif defined(Q_OS_MACOS)
+    if (QStandardPaths::findExecutable(QStringLiteral("sandbox-exec")).isEmpty())
+        QSKIP("sandbox-exec is not available on this system");
+#else
+    if (QStandardPaths::findExecutable(QStringLiteral("bwrap")).isEmpty())
+        QSKIP("bubblewrap (bwrap) is not installed");
+#endif
+    QJsonObject bashArgs;
+    bashArgs["command"] = QStringLiteral("echo sandbox-working-dir-test");
+    const auto bashRes = runBashTool(bashArgs);
+    QVERIFY2(bashRes.second, qPrintable(bashRes.first));
+    QVERIFY(bashRes.first.contains("sandbox-working-dir-test"));
+
+    settings().workingDirectory.setValue(savedWorkingDirectory);
 }
 
 static QStringList jsonArrayStrings(const QJsonArray &array)

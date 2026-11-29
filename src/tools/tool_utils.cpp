@@ -556,33 +556,22 @@ QString sandboxAccessError(const FilePath &path, bool isWrite)
 #endif
 
     if (isWrite) {
-        // Without a project the projects directory (often the home
-        // directory) would become writable; only the temporary locations
-        // are then.
+        // The working directory (the project's dir, or the override / projects
+        // dir) is writable, matching the bash sandbox.
         QStringList roots;
-        if (project)
-            roots << pathSpellings(project->projectDirectory().toFSPathString());
+        roots << pathSpellings(toolsWorkingDirectory().toFSPathString());
         roots << pathSpellings(QDir::tempPath());
         // Extra writable directories from the Sandbox settings page.
         for (const QString &dir : sandboxWritableDirs())
             roots << pathSpellings(dir);
         // An unresolvable path (a link loop) fails closed.
-        if (!coveredByAny(roots, lexical) || !coveredByAny(roots, resolved)) {
-            if (!project)
-                return Tr::tr(
-                           "Writing to \"%1\" is not allowed: no project is open, "
-                           "so the sandbox only permits writes inside temporary "
-                           "locations and the extra writable directories from "
-                           "the Sandbox settings. Open a project to work on its "
-                           "files.")
-                        .arg(p);
+        if (!coveredByAny(roots, lexical) || !coveredByAny(roots, resolved))
             return Tr::tr(
                        "Writing to \"%1\" is not allowed: the sandbox only permits "
-                       "writes inside the project directory, temporary locations "
+                       "writes inside the working directory, temporary locations "
                        "and the extra writable directories from the Sandbox "
                        "settings.")
-                    .arg(p);
-        }
+                .arg(p);
         // .qtcreator (the project settings, including the sandbox setting)
         // is always protected; .git as well while its protection is on.
         const ProtectedWriteKind lexicalKind = protectedWriteKind(lexical);
