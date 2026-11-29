@@ -2873,14 +2873,14 @@ void LlamaToolsTest::bash_timeout()
     QVERIFY(output.contains("timed out after 500 ms"));
 }
 
-// Restores the global sandbox setting, the HOME and LLAMA_WXC_EXEC
-// environment variables when the scope is left, even when a failing
-// assertion returns early from the test.
+// Restores the global sandbox settings, HOME and LLAMA_WXC_EXEC when the
+// scope is left, even on an early assertion failure.
 class SandboxTestEnv
 {
 public:
     explicit SandboxTestEnv(bool restoreHome = false)
         : m_sandbox(settings().sandboxCommands()),
+          m_protectGitDirs(settings().sandboxProtectGitDirs()),
           m_home(qEnvironmentVariable("HOME")),
           m_hadHome(!m_home.isEmpty()),
           m_restoreHome(restoreHome),
@@ -2893,6 +2893,7 @@ public:
     ~SandboxTestEnv()
     {
         settings().sandboxCommands.setValue(m_sandbox);
+        settings().sandboxProtectGitDirs.setValue(m_protectGitDirs);
         if (m_restoreHome) {
             if (m_hadHome)
                 qputenv("HOME", m_home.toUtf8());
@@ -2908,6 +2909,7 @@ public:
 
 private:
     bool m_sandbox = false;
+    bool m_protectGitDirs = false;
     QString m_home;
     bool m_hadHome = false;
     bool m_restoreHome = false;
@@ -4330,18 +4332,38 @@ void LlamaToolsTest::sandboxPathTraversal()
 
 void LlamaToolsTest::sandboxProtectedWrites()
 {
-    QVERIFY(isProtectedWritePath(QStringLiteral("/p/.git")));
-    QVERIFY(isProtectedWritePath(QStringLiteral("/p/.git/hooks/pre-commit")));
-    QVERIFY(isProtectedWritePath(QStringLiteral("/p/.GIT/config")));
+    // Restores the .git protection setting as well.
+    const SandboxTestEnv env;
+
+    // Off by default: .git is writable (git must work on the project), and
+    // the legacy *.user* files are no longer protected (they live in .qtcreator).
+    QVERIFY(!isProtectedWritePath(QStringLiteral("/p/.git")));
+    QVERIFY(!isProtectedWritePath(QStringLiteral("/p/.git/hooks/pre-commit")));
+    QVERIFY(!isProtectedWritePath(QStringLiteral("/p/.GIT/config")));
     QVERIFY(isProtectedWritePath(QStringLiteral("/p/sub/.qtcreator/settings.json")));
-    QVERIFY(isProtectedWritePath(QStringLiteral("/p/CMakeLists.txt.user")));
-    QVERIFY(isProtectedWritePath(QStringLiteral("/p/app.pro.user.4.8-pre1")));
+    QVERIFY(!isProtectedWritePath(QStringLiteral("/p/CMakeLists.txt.user")));
+    QVERIFY(!isProtectedWritePath(QStringLiteral("/p/app.pro.user.4.8-pre1")));
     QVERIFY(!isProtectedWritePath(QStringLiteral("/p/CMakeLists.txt")));
     QVERIFY(!isProtectedWritePath(QStringLiteral("/p/.github/workflows/ci.yml")));
     QVERIFY(!isProtectedWritePath(QStringLiteral("/p/.gitignore")));
     QVERIFY(!isProtectedWritePath(QStringLiteral("/p/username.txt")));
 #if defined(Q_OS_WIN)
     // Spellings Windows maps onto .git.
+    QVERIFY(!isProtectedWritePath(QStringLiteral("C:/p/.git./config")));
+    QVERIFY(!isProtectedWritePath(QStringLiteral("C:/p/.git::$INDEX_ALLOCATION/config")));
+#endif
+
+    // The setting turns the .git protection back on.
+    settings().sandboxProtectGitDirs.setValue(true);
+    QVERIFY(isProtectedWritePath(QStringLiteral("/p/.git")));
+    QVERIFY(isProtectedWritePath(QStringLiteral("/p/.git/hooks/pre-commit")));
+    QVERIFY(isProtectedWritePath(QStringLiteral("/p/.GIT/config")));
+    QVERIFY(isProtectedWritePath(QStringLiteral("/p/sub/.qtcreator/settings.json")));
+    QVERIFY(!isProtectedWritePath(QStringLiteral("/p/CMakeLists.txt")));
+    QVERIFY(!isProtectedWritePath(QStringLiteral("/p/.github/workflows/ci.yml")));
+    QVERIFY(!isProtectedWritePath(QStringLiteral("/p/.gitignore")));
+    QVERIFY(!isProtectedWritePath(QStringLiteral("/p/username.txt")));
+#if defined(Q_OS_WIN)
     QVERIFY(isProtectedWritePath(QStringLiteral("C:/p/.git./config")));
     QVERIFY(isProtectedWritePath(QStringLiteral("C:/p/.git::$INDEX_ALLOCATION/config")));
 #endif
@@ -4349,14 +4371,16 @@ void LlamaToolsTest::sandboxProtectedWrites()
     QTemporaryDir projectDir;
     QVERIFY(projectDir.isValid());
     ProjectExplorer::ProjectManager::setStartupProject(projectDir.path());
-    const SandboxTestEnv env;
+    settings().sandboxProtectGitDirs.setValue(false);
 
+    // Protection off: the project's .git is writable, and a legacy *.user*
+    // file is a regular file again.
     QJsonObject hookArgs;
     hookArgs["path"] = QStringLiteral(".git/hooks/pre-commit");
     hookArgs["content"] = QStringLiteral("#!/bin/sh\necho pwned\n");
     const auto hookRes = runTool<Tools::WriteTool>(hookArgs);
-    QVERIFY(!hookRes.second);
-    QVERIFY(!QFile::exists(projectDir.filePath(QStringLiteral(".git/hooks/pre-commit"))));
+    QVERIFY2(hookRes.second, qPrintable(hookRes.first));
+    QVERIFY(QFile::exists(projectDir.filePath(QStringLiteral(".git/hooks/pre-commit"))));
 
     QJsonObject userArgs;
     userArgs["patchText"] = QStringLiteral(
@@ -4365,8 +4389,26 @@ void LlamaToolsTest::sandboxProtectedWrites()
         "+<qtcreator/>\n"
         "*** End Patch");
     const auto userRes = runTool(userArgs);
-    QVERIFY(!userRes.second);
-    QVERIFY(!QFile::exists(projectDir.filePath(QStringLiteral("CMakeLists.txt.user"))));
+    QVERIFY2(userRes.second, qPrintable(userRes.first));
+    QVERIFY(QFile::exists(projectDir.filePath(QStringLiteral("CMakeLists.txt.user"))));
+
+    // .qtcreator holds the project settings (including the sandbox setting)
+    // and stays protected.
+    QJsonObject qtcArgs;
+    qtcArgs["path"] = QStringLiteral(".qtcreator/llama.user");
+    qtcArgs["content"] = QStringLiteral("<qtcreator/>\n");
+    const auto qtcRes = runTool<Tools::WriteTool>(qtcArgs);
+    QVERIFY(!qtcRes.second);
+    QVERIFY(!QFile::exists(projectDir.filePath(QStringLiteral(".qtcreator/llama.user"))));
+
+    // With the protection on, .git is refused again.
+    settings().sandboxProtectGitDirs.setValue(true);
+    QJsonObject configArgs;
+    configArgs["path"] = QStringLiteral(".git/config");
+    configArgs["content"] = QStringLiteral("[core]\n");
+    const auto configRes = runTool<Tools::WriteTool>(configArgs);
+    QVERIFY(!configRes.second);
+    QVERIFY(!QFile::exists(projectDir.filePath(QStringLiteral(".git/config"))));
 
     // Regular project files stay writable.
     QJsonObject cmakeArgs;
@@ -4449,14 +4491,17 @@ void LlamaToolsTest::sandboxSymlinkEscape()
                                 /*isWrite=*/true)
                  .isEmpty());
 
-    // A link into the protected .git directory.
+    // A link into the .git directory: writable while the protection is off
+    // (the default), refused with it on.
     QVERIFY(QDir(projectDir.path()).mkpath(QStringLiteral(".git/hooks")));
     QVERIFY(QFile::link(projectDir.filePath(QStringLiteral(".git/hooks")),
                         projectDir.filePath(QStringLiteral("hooks"))));
-    QVERIFY(!sandboxAccessError(Utils::FilePath::fromString(
-                                    projectDir.filePath(QStringLiteral("hooks/pre-commit"))),
-                                /*isWrite=*/true)
-                 .isEmpty());
+    const Utils::FilePath gitLinkPath = Utils::FilePath::fromString(
+        projectDir.filePath(QStringLiteral("hooks/pre-commit")));
+    QVERIFY(sandboxAccessError(gitLinkPath, /*isWrite=*/true).isEmpty());
+    settings().sandboxProtectGitDirs.setValue(true);
+    QVERIFY(!sandboxAccessError(gitLinkPath, /*isWrite=*/true).isEmpty());
+    settings().sandboxProtectGitDirs.setValue(false);
 
     // A RELATIVE link into the credential location, nested one level below
     // the project root (relative targets are resolved against the link's
@@ -4545,18 +4590,20 @@ void LlamaToolsTest::sandboxSettingsHelpers()
     const QStringList oldReadOnly = settings().sandboxReadOnlyDirs();
     const QStringList oldDenyRead = settings().sandboxDenyReadDirs();
     const bool oldNetwork = settings().sandboxAllowNetwork();
+    const bool oldProtectGit = settings().sandboxProtectGitDirs();
     struct Guard
     {
         QStringList w, ro, dr;
-        bool net;
+        bool net, git;
         ~Guard()
         {
             settings().sandboxWritableDirs.setValue(w);
             settings().sandboxReadOnlyDirs.setValue(ro);
             settings().sandboxDenyReadDirs.setValue(dr);
             settings().sandboxAllowNetwork.setValue(net);
+            settings().sandboxProtectGitDirs.setValue(git);
         }
-    } guard{ oldWritable, oldReadOnly, oldDenyRead, oldNetwork };
+    } guard{ oldWritable, oldReadOnly, oldDenyRead, oldNetwork, oldProtectGit };
 
     const QString home = QDir::homePath();
     QTemporaryDir dir;
@@ -4601,6 +4648,13 @@ void LlamaToolsTest::sandboxSettingsHelpers()
     QVERIFY(sandboxAllowsNetwork());
     settings().sandboxAllowNetwork.setValue(false);
     QVERIFY(!sandboxAllowsNetwork());
+
+    // The .git protection flag round-trips (off by default).
+    QVERIFY(!sandboxProtectsGitDirs());
+    settings().sandboxProtectGitDirs.setValue(true);
+    QVERIFY(sandboxProtectsGitDirs());
+    settings().sandboxProtectGitDirs.setValue(false);
+    QVERIFY(!sandboxProtectsGitDirs());
 }
 
 // The file tools honour the extra directories from the Sandbox settings page: a configured writable

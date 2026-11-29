@@ -224,8 +224,8 @@ LinuxSandboxSpec linuxSandboxSpec(const QString &cwd)
             args << QStringLiteral("--ro-bind") << QStringLiteral("/dev/null")
                  << secret.path;
     }
-    // The protected locations in the cwd (git hooks/config, Qt Creator's
-    // per-project settings) stay read-only; last, so they sit on top of the writable cwd bind.
+    // The protected locations in the cwd (.qtcreator, and .git while its
+    // protection is on) stay read-only; last, so they sit on top of the writable cwd bind.
     for (const QString &path : protectedSubpaths(cwd))
         args << QStringLiteral("--ro-bind") << path << path;
     return { exe, args, {} };

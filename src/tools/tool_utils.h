@@ -34,13 +34,12 @@ QString cleanedPath(const QString &path);
 //! to its target. Empty when the path cannot be resolved (link loop).
 QString resolvedPath(const QString &path);
 
-//! True for paths the sandbox never lets tools write: any component named
-//! .git or .qtcreator (case-insensitive) and Qt Creator's *.user* settings files.
+//! True for paths the sandbox does not let tools write to: any component
+//! named .qtcreator (always) or .git (while its protection is on).
 bool isProtectedWritePath(const QString &path);
 
-//! The existing protected locations directly inside \a dir (dir/.git,
-//! dir/.qtcreator, dir/ *.user*) for the platform sandboxes to mount
-//! read-only.
+//! The existing protected locations directly inside \a dir (dir/.qtcreator,
+//! and dir/.git while its protection is on) for the sandboxes to mount read-only.
 QStringList protectedSubpaths(const QString &dir);
 
 //! A credential location that sandboxed tools must not read.
@@ -77,6 +76,10 @@ QStringList sandboxReadOnlyDirs();
 //! page); false by default, in which case the sandbox blocks all network
 //! access.
 bool sandboxAllowsNetwork();
+
+//! True when the sandbox protects .git directories from writes (Sandbox
+//! settings page); off by default, so git works on the project.
+bool sandboxProtectsGitDirs();
 
 //! The deny-read locations (the built-in credential locations plus the
 //! user-configured deny-read directories) in both spellings (cleaned and

@@ -59,6 +59,14 @@ SandboxSettingsWidget::SandboxSettingsWidget()
                "on top of the built-in credential locations, which are "
                "always protected."));
 
+    // .git protection: off by default, so git works on the project.
+    m_gitCheck = new QCheckBox(settings().sandboxProtectGitDirs.displayName(), this);
+    m_gitCheck->setToolTip(settings().sandboxProtectGitDirs.toolTip());
+    m_gitCheck->setChecked(settings().sandboxProtectGitDirs());
+    connect(m_gitCheck, &QCheckBox::toggled, this, [](bool checked) {
+        settings().sandboxProtectGitDirs.setValue(checked);
+    });
+
     // Network policy of the sandboxed commands.
     m_networkCheck = new QCheckBox(settings().sandboxAllowNetwork.displayName(), this);
     m_networkCheck->setToolTip(settings().sandboxAllowNetwork.toolTip());
@@ -156,6 +164,8 @@ SandboxSettingsWidget::SandboxSettingsWidget()
                 m_denyRead.list,
                 Column{m_denyRead.addButton, m_denyRead.removeButton, st},
             },
+            br,
+            m_gitCheck,
         },
     };
     fsGroup.setTitle(Tr::tr("Filesystem"));
@@ -268,6 +278,7 @@ void SandboxSettingsWidget::loadFromSettings()
     fill(m_writable.list, settings().sandboxWritableDirs());
     fill(m_readOnly.list, settings().sandboxReadOnlyDirs());
     fill(m_denyRead.list, settings().sandboxDenyReadDirs());
+    m_gitCheck->setChecked(settings().sandboxProtectGitDirs());
     m_networkCheck->setChecked(settings().sandboxAllowNetwork());
 }
 

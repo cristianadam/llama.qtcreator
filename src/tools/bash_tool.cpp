@@ -236,13 +236,15 @@ QString macSandboxProfile(const QString &cwd)
                                      "(deny file-write*)\n");
     profile += QStringLiteral("(allow file-write*\n") + writable.join(QLatin1Char('\n'))
              + QStringLiteral("\n)\n");
-    // Locations inside the writable ones whose content runs outside the sandbox
-    // (git/.qtcreator config, credential locations); regexes are case-insensitive (APFS default).
-    profile += QStringLiteral(
-        "(deny file-write*\n"
-        "  (regex #\"/\\.[Gg][Ii][Tt](/|$)\")\n"
-        "  (regex #\"/\\.[Qq][Tt][Cc][Rr][Ee][Aa][Tt][Oo][Rr](/|$)\")\n"
-        "  (regex #\"\\.[Uu][Ss][Ee][Rr](\\.[^/]*)?$\")\n");
+    // .qtcreator (the project settings) and, while its protection is on,
+    // .git stay write-denied inside the writable ones; case-insensitive.
+    QStringList protectedDenies = {
+        QStringLiteral("  (regex #\"/\\.[Qq][Tt][Cc][Rr][Ee][Aa][Tt][Oo][Rr](/|$)\")"),
+    };
+    if (sandboxProtectsGitDirs())
+        protectedDenies.prepend(QStringLiteral("  (regex #\"/\\.[Gg][Ii][Tt](/|$)\")"));
+    profile += QStringLiteral("(deny file-write*\n") + protectedDenies.join(QLatin1Char('\n'))
+             + QLatin1Char('\n');
     if (!secretWriteDenies.isEmpty())
         profile += secretWriteDenies.join(QLatin1Char('\n')) + QLatin1Char('\n');
     profile += QStringLiteral(")\n");
@@ -493,9 +495,14 @@ QString BashTool::toolDefinition() const
         QString note = QStringLiteral(
             " Commands run sandboxed: only the working directory, temp locations "
             "and the extra writable dirs (Sandbox settings) are writable (except "
-            ".git, .qtcreator, *.user); credential locations (~/.ssh, ~/.aws, "
-            "~/.gnupg, ~/.kube, ~/.netrc, ~/.git-credentials, ~/.config/gh, ...) "
-            "are not readable, and credential env vars are removed");
+            ".qtcreator");
+        if (sandboxProtectsGitDirs())
+            note += QStringLiteral(" .git is read-only (\"Protect .git "
+                                   "directories\" is on);");
+        note += QStringLiteral(" credential locations (~/.ssh, ~/.aws, "
+                               "~/.gnupg, ~/.kube, ~/.netrc, ~/.git-credentials, "
+                               "~/.config/gh, ...) are not readable, and "
+                               "credential env vars are removed");
         if (!sandboxAllowsNetwork())
             note += QStringLiteral(
                 ". No network access - use the webfetch and websearch tools");

@@ -670,6 +670,17 @@ LlamaSettings::LlamaSettings()
         "outside the sandbox and are not affected. Managed on the Sandbox "
         "settings page."));
 
+    sandboxProtectGitDirs.setSettingsKey("SandboxProtectGitDirs");
+    sandboxProtectGitDirs.setDefaultValue(false);
+    sandboxProtectGitDirs.setDisplayName(Tr::tr("Sandbox: protect .git directories"));
+    sandboxProtectGitDirs.setToolTip(Tr::tr(
+        "If checked, .git directories are read-only inside the sandbox: the "
+        "tools cannot modify git hooks, config or the index, so git commands "
+        "that write to the repository (add, commit, checkout, ...) fail. Off "
+        "by default, so git works on the project. The .qtcreator directory "
+        "(the project settings, including the sandbox settings themselves) is always "
+        "protected. Managed on the Sandbox settings page."));
+
     mxcPath.setSettingsKey("MxcPath");
     mxcPath.setLabelText(Tr::tr("MXC runtime:"));
     mxcPath.setExpectedKind(PathChooserKind::File);

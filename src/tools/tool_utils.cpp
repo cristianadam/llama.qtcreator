@@ -308,6 +308,11 @@ bool sandboxAllowsNetwork()
     return settings().sandboxAllowNetwork();
 }
 
+bool sandboxProtectsGitDirs()
+{
+    return settings().sandboxProtectGitDirs();
+}
+
 QStringList secretPathSpellings()
 {
     QStringList spellings;
@@ -350,37 +355,51 @@ QStringList secretPathsInside(const QString &root)
     return relative;
 }
 
-bool isProtectedWritePath(const QString &path)
+// Which protected component the path carries (case-insensitive); the
+// legacy *.user* files are no longer protected (they live in .qtcreator).
+enum class ProtectedWriteKind
+{
+    None,
+    Git,
+    QtCreator,
+};
+
+static ProtectedWriteKind protectedWriteKind(const QString &path)
 {
     const QStringList components
         = cleanedPath(path).split(QLatin1Char('/'), Qt::SkipEmptyParts);
     for (const QString &component : components) {
         const QString effective = effectiveComponent(component);
-        if (effective.compare(QLatin1String(".git"), Qt::CaseInsensitive) == 0
-            || effective.compare(QLatin1String(".qtcreator"), Qt::CaseInsensitive) == 0)
-            return true;
+        if (effective.compare(QLatin1String(".git"), Qt::CaseInsensitive) == 0)
+            return ProtectedWriteKind::Git;
+        if (effective.compare(QLatin1String(".qtcreator"), Qt::CaseInsensitive) == 0)
+            return ProtectedWriteKind::QtCreator;
     }
-    if (components.isEmpty())
+    return ProtectedWriteKind::None;
+}
+
+bool isProtectedWritePath(const QString &path)
+{
+    const ProtectedWriteKind kind = protectedWriteKind(path);
+    if (kind == ProtectedWriteKind::None)
         return false;
-    // Qt Creator's per-project settings (CMakeLists.txt.user,
-    // foo.pro.user.4.8-pre1, ...).
-    const QString name = effectiveComponent(components.last()).toLower();
-    return name.endsWith(QLatin1String(".user")) || name.contains(QLatin1String(".user."));
+    // .git only while the setting is on (git must work by default);
+    // .qtcreator always (it holds the sandbox settings themselves).
+    return kind == ProtectedWriteKind::QtCreator || sandboxProtectsGitDirs();
 }
 
 QStringList protectedSubpaths(const QString &dir)
 {
     QStringList result;
+    // .git only while its protection is on; .qtcreator always (it holds
+    // the project settings, including the sandbox setting itself).
     for (const QString &name : { QStringLiteral(".git"), QStringLiteral(".qtcreator") }) {
+        if (name == QStringLiteral(".git") && !sandboxProtectsGitDirs())
+            continue;
         const QString path = QDir::cleanPath(dir + QLatin1Char('/') + name);
         if (QFileInfo::exists(path))
             result << path;
     }
-    const QStringList userFiles = QDir(dir).entryList(
-        { QStringLiteral("*.user"), QStringLiteral("*.user.*") },
-        QDir::Files | QDir::Hidden | QDir::NoDotAndDotDot);
-    for (const QString &name : userFiles)
-        result << QDir::cleanPath(dir + QLatin1Char('/') + name);
     return result;
 }
 
@@ -564,14 +583,27 @@ QString sandboxAccessError(const FilePath &path, bool isWrite)
                        "settings.")
                     .arg(p);
         }
-        // Locations whose content is executed or loaded outside the sandbox
-        // (git hooks and config, Qt Creator's per-project settings, which
-        // also hold the sandbox setting itself).
-        if (isProtectedWritePath(lexical) || isProtectedWritePath(resolved))
+        // .qtcreator (the project settings, including the sandbox setting)
+        // is always protected; .git as well while its protection is on.
+        const ProtectedWriteKind lexicalKind = protectedWriteKind(lexical);
+        const ProtectedWriteKind resolvedKind = protectedWriteKind(resolved);
+        if (isProtectedWritePath(lexical) || isProtectedWritePath(resolved)) {
+            const bool gitHit = sandboxProtectsGitDirs()
+                    && (lexicalKind == ProtectedWriteKind::Git
+                        || resolvedKind == ProtectedWriteKind::Git);
+            if (gitHit)
+                return Tr::tr(
+                           "Writing to \"%1\" is not allowed: .git directories "
+                           "are protected inside the sandbox (\"Protect .git "
+                           "directories\" is on).")
+                        .arg(p);
             return Tr::tr(
-                       "Writing to \"%1\" is not allowed: .git, .qtcreator and "
-                       "*.user files are protected inside the sandbox.")
+                       "Writing to \"%1\" is not allowed: .qtcreator "
+                       "directories hold the project settings, including the "
+                       "sandbox settings themselves, and are protected inside "
+                       "the sandbox.")
                     .arg(p);
+        }
         const QStringList secrets = secretPathSpellings();
         if (coveredByAny(secrets, lexical) || coveredByAny(secrets, resolved))
             return Tr::tr(

@@ -97,21 +97,25 @@ void SandboxWidgetTest::applyPersistsToggles()
 {
     const bool wasSandbox = settings().sandboxCommands();
     const bool wasNetwork = settings().sandboxAllowNetwork();
+    const bool wasProtectGit = settings().sandboxProtectGitDirs();
 
     auto *widget = new SandboxSettingsWidget;
     settings().sandboxCommands.setValue(!wasSandbox);
     settings().sandboxAllowNetwork.setValue(!wasNetwork);
+    settings().sandboxProtectGitDirs.setValue(!wasProtectGit);
     widget->apply();
 
     // Reload from disk; the applied values must survive.
     settings().readSettings();
     QCOMPARE(settings().sandboxCommands(), !wasSandbox);
     QCOMPARE(settings().sandboxAllowNetwork(), !wasNetwork);
+    QCOMPARE(settings().sandboxProtectGitDirs(), !wasProtectGit);
 
     delete widget;
     // Restore the original values on disk.
     settings().sandboxCommands.setValue(wasSandbox);
     settings().sandboxAllowNetwork.setValue(wasNetwork);
+    settings().sandboxProtectGitDirs.setValue(wasProtectGit);
     settings().writeSettings();
 }
 

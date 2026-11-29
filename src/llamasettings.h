@@ -111,11 +111,12 @@ public:
     // restricted to the project directory); details on the "Sandbox" page.
     Utils::BoolAspect sandboxCommands{this};
     // Sandbox details (Sandbox page): extra writable / read-only / deny-read
-    // directories and the network policy (off by default).
+    // directories, the network and .git-protection policies (off by default).
     Utils::StringListAspect sandboxWritableDirs{this};
     Utils::StringListAspect sandboxReadOnlyDirs{this};
     Utils::StringListAspect sandboxDenyReadDirs{this};
     Utils::BoolAspect sandboxAllowNetwork{this};
+    Utils::BoolAspect sandboxProtectGitDirs{this};
     // Windows sandbox runtime: a wxc-exec.exe launcher of one's own. When
     // empty, the runtime downloaded from the Sandbox settings page is
     // used.

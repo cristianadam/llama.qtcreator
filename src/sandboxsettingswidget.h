@@ -50,6 +50,7 @@ private:
     // UI
     QCheckBox *m_masterCheck = nullptr;
     Utils::InfoLabel *m_backendWarning = nullptr;
+    QCheckBox *m_gitCheck = nullptr; // protect .git directories (off by default)
     QCheckBox *m_networkCheck = nullptr;
     DirList m_writable;
     DirList m_readOnly;
