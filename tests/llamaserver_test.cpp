@@ -11,6 +11,7 @@
 #include <QProcessEnvironment>
 #include <QTemporaryDir>
 
+#include <utils/environment.h>
 #include <utils/hostosinfo.h>
 
 using namespace LlamaCpp;
@@ -217,13 +218,17 @@ void LlamaServerTest::environment_colorForcing()
 {
     // The server only colorizes its log when it detects a terminal, and it
     // runs with piped output, so the environment must force colors on.
-    const QProcessEnvironment env = serverProcessEnvironment(QString());
+    const Utils::Environment env = serverProcessEnvironment(QString());
     QCOMPARE(env.value(QStringLiteral("LLAMA_ARG_LOG_COLORS")), QStringLiteral("on"));
     // The system environment is carried over (except the overridden keys).
     const QProcessEnvironment systemEnv = QProcessEnvironment::systemEnvironment();
     for (const QString &key : systemEnv.keys()) {
         if (key == QLatin1String("LLAMA_API_KEY")
             || key == QLatin1String("LLAMA_ARG_LOG_COLORS"))
+            continue;
+        // Skip spurious keys (e.g. the Windows cmd.exe "=C:" drive artifact);
+        // real variable names never contain '='.
+        if (key.contains(QLatin1Char('=')))
             continue;
         QCOMPARE(env.value(key), systemEnv.value(key));
     }
@@ -235,7 +240,7 @@ void LlamaServerTest::environment_apiKey()
              QStringLiteral("secret"));
     // No key: nothing is inserted (only assertable when the system has none).
     if (!QProcessEnvironment::systemEnvironment().contains(QStringLiteral("LLAMA_API_KEY")))
-        QVERIFY(!serverProcessEnvironment(QString()).contains(QStringLiteral("LLAMA_API_KEY")));
+        QVERIFY(!serverProcessEnvironment(QString()).hasKey(QStringLiteral("LLAMA_API_KEY")));
 }
 
 void LlamaServerTest::connectAddress_wildcards()

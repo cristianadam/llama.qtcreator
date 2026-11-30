@@ -13,10 +13,11 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
-#include <QProcess>
-#include <QProcessEnvironment>
 #include <QRegularExpression>
 #include <QTimer>
+
+#include <utils/environment.h>
+#include <utils/qtcprocess.h>
 
 #include <QLoggingCategory>
 
@@ -130,14 +131,14 @@ void downloadProgressTotals(const QJsonObject &data, qint64 *done, qint64 *total
     }
 }
 
-QProcessEnvironment serverProcessEnvironment(const QString &apiKey)
+Utils::Environment serverProcessEnvironment(const QString &apiKey)
 {
-    QProcessEnvironment environment = QProcessEnvironment::systemEnvironment();
+    Utils::Environment environment = Utils::Environment::systemEnvironment();
     if (!apiKey.isEmpty())
-        environment.insert(QStringLiteral("LLAMA_API_KEY"), apiKey);
+        environment.set(QStringLiteral("LLAMA_API_KEY"), apiKey);
     // The server colorizes its log only on a tty (isatty check) and we pipe
     // its output, so force colors on; the output pane decodes the ANSI codes.
-    environment.insert(QStringLiteral("LLAMA_ARG_LOG_COLORS"), QStringLiteral("on"));
+    environment.set(QStringLiteral("LLAMA_ARG_LOG_COLORS"), QStringLiteral("on"));
     return environment;
 }
 
@@ -262,10 +263,15 @@ QString formatByteSize(qint64 bytes)
 LlamaServer::LlamaServer(QObject *parent)
     : QObject(parent)
     , m_network(new QNetworkAccessManager(this))
-    , m_process(new QProcess(this))
+    , m_process(new Utils::Process(this))
     , m_healthTimer(new QTimer(this))
     , m_startTimeoutTimer(new QTimer(this))
 {
+    // Router mode spawns a worker per loaded model; the process launcher's
+    // job object (Windows) / process group (Unix) tears the whole tree down.
+    m_process->setUseCtrlCStub(true);
+    m_process->setDisableUnixTerminal();
+
     m_healthTimer->setInterval(2000);
     m_healthTimer->setSingleShot(false);
     connect(m_healthTimer, &QTimer::timeout, this, &LlamaServer::probeHealth);
@@ -284,42 +290,27 @@ LlamaServer::LlamaServer(QObject *parent)
                             "for the reason."));
     });
 
-    connect(m_process, &QProcess::started, this, [this] {
+    connect(m_process, &Utils::Process::started, this, [this] {
         // A stop() raced the start: kill the process as soon as it is up.
         if (m_stopping) {
             m_process->terminate();
-            if (!m_process->waitForFinished(2000)) {
+            if (!m_process->waitForFinished(std::chrono::milliseconds(2000))) {
                 m_process->kill();
-                m_process->waitForFinished(1000);
+                m_process->waitForFinished(std::chrono::milliseconds(1000));
             }
             return;
         }
         m_startTimeoutTimer->start();
         startHealthTimer();
     });
-    connect(m_process,
-            QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished),
-            this,
-            [this](int exitCode, QProcess::ExitStatus exitStatus) {
-                onProcessFinished(exitCode, exitStatus);
-            });
-    connect(m_process, &QProcess::errorOccurred, this, [this](QProcess::ProcessError error) {
-        if (m_state == State::Stopped)
-            return;
-        if (error == QProcess::FailedToStart) {
-            const QString tail = m_outputTail.trimmed();
-            const int keep = 300;
-            setState(State::Failed,
-                     Tr::tr("The server could not be started%1.").arg(
-                         tail.isEmpty() ? QString()
-                                        : (QLatin1Char(' ') + tail.right(keep))));
-        }
+    // done() fires both on a normal exit and on a failed start (the error is
+    // then ProcessError::FailedToStart); onProcessFinished() sorts the two out.
+    connect(m_process, &Utils::Process::done, this, [this] { onProcessFinished(); });
+    connect(m_process, &Utils::Process::readyReadStandardOutput, this, [this] {
+        appendOutput(m_process->readAllStandardOutput());
     });
-    connect(m_process, &QProcess::readyReadStandardOutput, this, [this] {
-        appendOutput(QString::fromLocal8Bit(m_process->readAllStandardOutput()));
-    });
-    connect(m_process, &QProcess::readyReadStandardError, this, [this] {
-        appendOutput(QString::fromLocal8Bit(m_process->readAllStandardError()));
+    connect(m_process, &Utils::Process::readyReadStandardError, this, [this] {
+        appendOutput(m_process->readAllStandardError());
     });
 }
 
@@ -404,9 +395,10 @@ void LlamaServer::start()
                             .arg(config.binaryPath)
                             .arg(arguments.join(QStringLiteral(" "))));
 
-    m_process->setProcessEnvironment(serverProcessEnvironment(config.apiKey));
-    m_process->setWorkingDirectory(QFileInfo(config.binaryPath).absolutePath());
-    m_process->start(config.binaryPath, arguments);
+    m_process->setEnvironment(serverProcessEnvironment(config.apiKey));
+    m_process->setWorkingDirectory(Utils::FilePath::fromString(QFileInfo(config.binaryPath).absolutePath()));
+    m_process->setCommand(Utils::CommandLine(Utils::FilePath::fromString(config.binaryPath), arguments));
+    m_process->start();
 }
 
 void LlamaServer::stop()
@@ -438,13 +430,13 @@ void LlamaServer::stop()
         m_models.clear();
         emit modelsUpdated(m_models);
     }
-    if (m_process->state() == QProcess::Starting)
-        m_process->waitForStarted(1000);
-    if (m_process->state() != QProcess::NotRunning) {
+    if (m_process->state() == Utils::ProcessState::Starting)
+        m_process->waitForStarted(std::chrono::milliseconds(1000));
+    if (m_process->state() != Utils::ProcessState::NotRunning) {
         m_process->terminate();
-        if (!m_process->waitForFinished(2000)) {
+        if (!m_process->waitForFinished(std::chrono::milliseconds(2000))) {
             m_process->kill();
-            m_process->waitForFinished(1000);
+            m_process->waitForFinished(std::chrono::milliseconds(1000));
         }
     }
     setState(State::Stopped);
@@ -846,17 +838,23 @@ void LlamaServer::inspectDownloadStatus()
     // Not listed yet: still running, keep watching.
 }
 
-void LlamaServer::onProcessFinished(int exitCode, QProcess::ExitStatus exitStatus)
+void LlamaServer::onProcessFinished()
 {
-    Q_UNUSED(exitStatus)
     if (m_stopping)
         return; // stop() reports Stopped itself
     if (m_state == State::Stopped)
         return;
     const QString tail = m_outputTail.trimmed();
+    if (m_process->error() == Utils::ProcessError::FailedToStart) {
+        const int keep = 300;
+        setState(State::Failed,
+                 Tr::tr("The server could not be started%1.").arg(
+                     tail.isEmpty() ? QString() : (QLatin1Char(' ') + tail.right(keep))));
+        return;
+    }
     const int keep = 400;
     QString message = Tr::tr("The server exited unexpectedly (code %1)%2.")
-                          .arg(exitCode)
+                          .arg(m_process->exitCode())
                           .arg(tail.isEmpty() ? QString() : (QLatin1Char(' ') + tail.right(keep)));
     setState(State::Failed, message);
 }

@@ -2,7 +2,6 @@
 
 #include <QNetworkAccessManager>
 #include <QObject>
-#include <QProcess>
 #include <QJsonObject>
 #include <QString>
 #include <QStringList>
@@ -10,7 +9,11 @@
 
 class QNetworkReply;
 class QTimer;
-class QProcessEnvironment;
+
+namespace Utils {
+class Environment;
+class Process;
+}
 
 namespace LlamaCpp {
 
@@ -76,7 +79,7 @@ void downloadProgressTotals(const QJsonObject &data, qint64 *done, qint64 *total
 
 // The server's process environment: system environment, the chat API key
 // (when set), and forced log colors (the server colorizes only on a tty).
-QProcessEnvironment serverProcessEnvironment(const QString &apiKey);
+Utils::Environment serverProcessEnvironment(const QString &apiKey);
 
 // The llama-server process the plugin manages: it runs the binary found by
 // LlamaRuntime, watches /health until it answers, and streams its output to the
@@ -170,7 +173,7 @@ private:
                           const QUrl &url, const QByteArray &body);
     void checkDownloadStatus(); // the /models poll when /models/sse is unavailable
     void inspectDownloadStatus(); // against the fresh listing
-    void onProcessFinished(int exitCode, QProcess::ExitStatus exitStatus);
+    void onProcessFinished();
     void appendOutput(const QString &text);
     void resetOutput();
 
@@ -180,7 +183,7 @@ private:
     LaunchConfig m_activeConfig;
     QString m_outputTail;
 
-    QProcess *m_process = nullptr;
+    Utils::Process *m_process = nullptr;
     QNetworkAccessManager *m_network = nullptr;
     QNetworkReply *m_healthReply = nullptr;
     QNetworkReply *m_modelReply = nullptr;
