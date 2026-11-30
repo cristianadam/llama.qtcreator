@@ -497,8 +497,8 @@ QString BashTool::toolDefinition() const
             "and the extra writable dirs (Sandbox settings) are writable (except "
             ".qtcreator");
         if (sandboxProtectsGitDirs())
-            note += QStringLiteral(" .git is read-only (\"Protect .git "
-                                   "directories\" is on);");
+            note += QStringLiteral(" .git is read-only ('Protect .git "
+                                   "directories' is on);");
         note += QStringLiteral(" credential locations (~/.ssh, ~/.aws, "
                                "~/.gnupg, ~/.kube, ~/.netrc, ~/.git-credentials, "
                                "~/.config/gh, ...) are not readable, and "
