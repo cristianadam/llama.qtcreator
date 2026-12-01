@@ -232,10 +232,20 @@ void LlamaRuntime::install()
                             process->readAllStandardError()
                             + process->readAllStandardOutput());
                         qCWarning(llamaRuntimeLog) << "install script failed:" << output;
-                        emit installFinished(
-                            false,
-                            Tr::tr("The install script failed (exit code %1).").arg(code)
-                                + QLatin1Char(' ') + output.trimmed().right(300));
+                        QString message
+                            = Tr::tr("The install script failed (exit code %1).").arg(code)
+                              + QLatin1Char(' ') + output.trimmed().right(300);
+                        // A build the pipeline never finished publishing fails
+                        // the script's download/version checks.
+                        if (output.contains(QLatin1String("Failed to download"))
+                                || output.contains(QLatin1String("No prebuilt llama binary"))
+                                || output.contains(QLatin1String("Version mismatch")))
+                            message += QLatin1Char(' ')
+                                + Tr::tr(
+                                      "The published build may be incomplete. Wait a bit "
+                                      "and try again, or download a release from "
+                                      "https://github.com/ggml-org/llama.cpp/releases.");
+                        emit installFinished(false, message);
                     }
                 });
         connect(process, &QProcess::errorOccurred, this,
@@ -294,8 +304,8 @@ void LlamaRuntime::checkForUpdates()
     connect(reply, &QNetworkReply::finished, this, [this, reply] {
         reply->deleteLater();
         m_updateReply = nullptr;
-        m_checkingUpdates = false;
         if (reply->error() != QNetworkReply::NoError) {
+            m_checkingUpdates = false;
             emit updateCheckFinished(false, Tr::tr("The update check failed (network)."));
             return;
         }
@@ -303,6 +313,7 @@ void LlamaRuntime::checkForUpdates()
         static const QRegularExpression re(QStringLiteral("b(\\d+)"));
         const auto match = re.match(text);
         if (!match.hasMatch()) {
+            m_checkingUpdates = false;
             emit updateCheckFinished(
                 false, Tr::tr("The latest build could not be determined."));
             return;
@@ -310,14 +321,44 @@ void LlamaRuntime::checkForUpdates()
         const int latest = match.captured(1).toInt();
         const int installed
             = m_versionTag.startsWith(QLatin1Char('b')) ? m_versionTag.mid(1).toInt() : 0;
-        if (latest > installed)
-            emit updateCheckFinished(true,
-                                     Tr::tr("A newer llama.cpp is available (b%1 → b%2).")
-                                         .arg(installed)
-                                         .arg(latest));
-        else
-            emit updateCheckFinished(false,
-                                     Tr::tr("You have the latest llama.cpp (b%1).").arg(installed));
+        if (latest <= installed) {
+            m_checkingUpdates = false;
+            emit updateCheckFinished(
+                false, Tr::tr("You have the latest llama.cpp (b%1).").arg(installed));
+            return;
+        }
+        // The marker can transiently point at a build the pipeline never
+        // published, so don't offer installing a build with no release.
+        QNetworkRequest tagRequest(QUrl(QStringLiteral(
+            "https://github.com/ggml-org/llama.cpp/releases/tag/b%1")
+            .arg(latest)));
+        QNetworkReply *tagReply = m_network->get(tagRequest);
+        m_updateReply = tagReply;
+        connect(tagReply, &QNetworkReply::finished, this,
+                [this, tagReply, latest, installed] {
+                    tagReply->deleteLater();
+                    m_updateReply = nullptr;
+                    m_checkingUpdates = false;
+                    if (tagReply->error() != QNetworkReply::NoError) {
+                        emit updateCheckFinished(false,
+                                                 Tr::tr("The update check failed (network)."));
+                        return;
+                    }
+                    const int statusCode = tagReply->attribute(
+                        QNetworkRequest::HttpStatusCodeAttribute).toInt();
+                    if (statusCode != 200) {
+                        emit updateCheckFinished(
+                            false,
+                            Tr::tr("The update marker points to b%1, which does not exist "
+                                   "yet. Wait a bit and check again.")
+                                .arg(latest));
+                        return;
+                    }
+                    emit updateCheckFinished(true,
+                                             Tr::tr("A newer llama.cpp is available (b%1 -> b%2).")
+                                                 .arg(installed)
+                                                 .arg(latest));
+                });
     });
 }
 
