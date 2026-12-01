@@ -100,6 +100,7 @@ add_qtc_plugin(LlamaCpp
     src/llamasettings.cpp src/llamasettings.h
     src/llamasettingspages.cpp
     src/llamastorage.cpp src/llamastorage.h
+    src/memindex.cpp src/memindex.h
     src/llamathinkingsectionparser.cpp src/llamathinkingsectionparser.h
     src/llamatheme.cpp src/llamatheme.h
     src/llamatr.h
@@ -127,6 +128,7 @@ add_qtc_plugin(LlamaCpp
     src/tools/ls_tool.cpp src/tools/ls_tool.h
     src/tools/getdatetime_tool.cpp src/tools/getdatetime_tool.h
     src/tools/getinfo_tool.cpp src/tools/getinfo_tool.h
+    src/tools/memsearch_tool.cpp src/tools/memsearch_tool.h
     src/tools/ripgrep.cpp src/tools/ripgrep.h
     src/tools/niubash.cpp src/tools/niubash.h
     src/tools/mxc.cpp src/tools/mxc.h

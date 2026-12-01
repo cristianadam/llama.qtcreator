@@ -1,3 +1,4 @@
+#include <QByteArray>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QLoggingCategory>
@@ -83,11 +84,21 @@ Storage &Storage::instance()
 }
 
 Storage::Storage()
+    : m_memory(db)
 {
-    const Utils::FilePath cacheResourceDir = Core::ICore::cacheResourcePath(".");
-    cacheResourceDir.ensureWritableDir();
-
-    const QString databasePath = Core::ICore::cacheResourcePath("llamacpp.db").path();
+    // Test hook: point the singleton at a scratch database (the file's
+    // directory must already exist).
+    QString databasePath;
+#ifdef WITH_TESTS
+    const QString testDb = qEnvironmentVariable("LLAMA_CPP_TEST_DB");
+    if (!testDb.isEmpty())
+        databasePath = testDb;
+#endif
+    if (databasePath.isEmpty()) {
+        const Utils::FilePath cacheResourceDir = Core::ICore::cacheResourcePath(".");
+        cacheResourceDir.ensureWritableDir();
+        databasePath = Core::ICore::cacheResourcePath("llamacpp.db").path();
+    }
     qCDebug(llamaStorage) << "Storage path:" << databasePath;
     db = QSqlDatabase::addDatabase("QSQLITE");
     db.setDatabaseName(databasePath);
@@ -138,6 +149,9 @@ Storage::Storage()
     if (!q.exec("CREATE TABLE IF NOT EXISTS input_history "
                 "(id INTEGER PRIMARY KEY AUTOINCREMENT, text TEXT)"))
         qCCritical(llamaStorage) << "Failed to create table \"input_history\"" << q.lastError();
+
+    // The memory-search index over past messages (no-op when FTS5 is missing).
+    m_memory.init();
 }
 
 QList<Conversation> Storage::getAllConversations()
@@ -269,6 +283,8 @@ void Storage::deleteConversation(const QString &convId)
     if (!q.exec())
         qCWarning(llamaStorage) << "removeConversation from messages" << q.lastError();
 
+    m_memory.removeConversation(convId);
+
     emit conversationDeleted(convId);
 }
 
@@ -388,6 +404,7 @@ void Storage::appendMsg(Message &msg, qint64 parentNodeId)
         qCWarning(llamaStorage) << "appendMsg: Failed to update conversations" << q.lastError();
 
     db.commit();
+    m_memory.indexMessage(msg.id, msg.convId, msg.role, msg.timestamp, msg.content);
     emit messageAppended(msg, pendingId);
 }
 
@@ -489,6 +506,9 @@ bool Storage::updateMessageContent(const Message &msg)
         db.rollback();
         return false;
     }
+
+    // Re-index the message (idempotent: removes the old chunks first).
+    m_memory.indexMessage(msg.id, msg.convId, msg.role, msg.timestamp, msg.content);
 
     emit messageContentUpdated(msg);
     return true;
@@ -613,6 +633,9 @@ bool Storage::deleteMessageBranch(qint64 msgId)
         db.rollback();
         return false;
     }
+
+    for (qint64 id : idsToDelete)
+        m_memory.removeMessage(id);
 
     return true;
 }

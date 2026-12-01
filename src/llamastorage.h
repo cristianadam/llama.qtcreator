@@ -5,6 +5,8 @@
 #include <QVariant>
 #include <QVector>
 
+#include "memindex.h"
+
 namespace LlamaCpp {
 
 struct Conversation;
@@ -16,6 +18,11 @@ class Storage : public QObject
 public:
     Storage();
     static Storage &instance(); // singleton
+
+    //! The FTS5 index over past messages (memory search); isAvailable() is
+    //! false when the Qt build's SQLite lacks FTS5.
+    MemoryIndex &memoryIndex() { return m_memory; }
+    bool memoryIndexAvailable() const { return m_memory.isAvailable(); }
 
     QList<Conversation> getAllConversations();
     Conversation getOneConversation(const QString &convId);
@@ -54,6 +61,7 @@ signals:
 
 private:
     QSqlDatabase db;
+    MemoryIndex m_memory;
 };
 
 } // namespace LlamaCpp

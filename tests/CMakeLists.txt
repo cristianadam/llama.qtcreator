@@ -26,6 +26,7 @@ add_qtc_test(llamatools_test
     ../src/mermaidengine.cpp
     ../src/llamasettings.cpp
     ../src/llamastorage.cpp
+    ../src/memindex.cpp
     ../src/llamahtmlexporter.cpp
     ../src/llamatheme.cpp
     ../src/llamathinkingsectionparser.cpp
@@ -67,6 +68,7 @@ add_qtc_test(llamatools_test
     ../src/tools/ls_tool.cpp
     ../src/tools/getdatetime_tool.cpp
     ../src/tools/getinfo_tool.cpp
+    ../src/tools/memsearch_tool.cpp
     ../src/tools/ripgrep.cpp
     ../src/tools/niubash.cpp
     ../src/tools/mxc.cpp

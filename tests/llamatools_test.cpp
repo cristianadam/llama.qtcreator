@@ -18,6 +18,9 @@
 #include <QTcpSocket>
 #include <QProcessEnvironment>
 #include <QRegularExpression>
+#include <QSet>
+#include <QSqlDatabase>
+#include <QSqlQuery>
 #include <QSysInfo>
 #include <QTimeZone>
 #include <QtTest/QtTest>
@@ -32,6 +35,8 @@
 #include <llamachatmanager.h>
 #include <llamahtmlexporter.h>
 #include <llamasettings.h>
+#include <llamastorage.h>
+#include <memindex.h>
 #include <projectinstructions.h>
 #include <skills.h>
 #include <llamathinkingsectionparser.h>
@@ -51,6 +56,7 @@
 #include <tools/ls_tool.h>
 #include <tools/getdatetime_tool.h>
 #include <tools/getinfo_tool.h>
+#include <tools/memsearch_tool.h>
 #include <tools/ripgrep.h>
 #include <tools/mxc.h>
 #include <tools/niubash.h>
@@ -651,6 +657,13 @@ private slots:
     void repairJson_invalidEscapes();
     void repairJson_validUnchanged();
     void repairJson_structureNotFixed();
+
+    // Memory search (FTS5 index over past conversations + tool)
+    void memoryIndex_chunkContent();
+    void memoryIndex_matchExpression();
+    void memoryIndex_search();
+    void memorySearchTool_endToEnd();
+
     void modelLogoPixmap_paintsRequestedColor();
     void modelLogoPixmap_fallbackIsLlamaMark();
 };
@@ -7623,6 +7636,240 @@ void LlamaToolsTest::repairJson_structureNotFixed()
 
     const QString notJson = QStringLiteral("sure, here is the JSON: {\"a\": 1");
     QVERIFY(QJsonDocument::fromJson(repairJson(notJson).toUtf8(), &err).isNull());
+}
+
+// ============================================================================
+// Memory search (FTS5 index over past conversations)
+// ============================================================================
+
+void LlamaToolsTest::memoryIndex_chunkContent()
+{
+    QCOMPARE(MemoryIndex::chunkContent({}).size(), 0);
+    QCOMPARE(MemoryIndex::chunkContent(QStringLiteral("   \n  ")), QStringList());
+
+    // A short message is a single chunk.
+    QCOMPARE(MemoryIndex::chunkContent(QStringLiteral("hello\nworld")),
+             QStringList({QStringLiteral("hello\nworld")}));
+
+    // Long content is split into bounded chunks, none losing a line.
+    QStringList lines;
+    for (int i = 0; i < 200; ++i)
+        lines << QStringLiteral("line %1 is a plain filler line").arg(i);
+    const QStringList chunks = MemoryIndex::chunkContent(lines.join('\n'));
+    QVERIFY(chunks.size() > 1);
+    for (const QString &chunk : chunks) {
+        QVERIFY2(chunk.size() <= 1500, qPrintable(chunk));
+        QVERIFY(chunk.contains(QStringLiteral("filler")));
+    }
+    // The tail of the message ends the last chunk.
+    QVERIFY(chunks.last().endsWith(QStringLiteral("line 199 is a plain filler line")));
+
+    // A single line longer than the cap is hard-split, so every chunk stays
+    // bounded.
+    const QStringList longLine =
+            MemoryIndex::chunkContent(QString(5000, QLatin1Char('x')));
+    QVERIFY(longLine.size() > 1);
+    for (const QString &chunk : longLine)
+        QVERIFY2(chunk.size() <= 1500, qPrintable(QString::number(chunk.size())));
+}
+
+void LlamaToolsTest::memoryIndex_matchExpression()
+{
+    // Plain words become quoted, OR-ed tokens.
+    QCOMPARE(MemoryIndex::matchExpression(QStringLiteral("staging port 8081")),
+             QStringLiteral("\"staging\" OR \"port\" OR \"8081\""));
+
+    // FTS5 operators in the query are neutralized by the quoting.
+    QCOMPARE(MemoryIndex::matchExpression(QStringLiteral("don't \"do\" that AND stuff*")),
+             QStringLiteral("\"don\" OR \"do\" OR \"that\" OR \"AND\" OR \"stuff\""));
+
+    // Single-character tokens are dropped.
+    QCOMPARE(MemoryIndex::matchExpression(QStringLiteral("a b c")), QString());
+
+    // Identifier-looking tokens are split on their camelCase boundaries.
+    QCOMPARE(MemoryIndex::matchExpression(QStringLiteral("getUser data")),
+             QStringLiteral("\"getUser\" OR \"get\" OR \"User\" OR \"data\""));
+
+    // The token list is capped.
+    QStringList many;
+    for (int i = 0; i < 20; ++i)
+        many << QStringLiteral("word%1").arg(i);
+    QCOMPARE(MemoryIndex::matchExpression(many.join(' ')).count(QStringLiteral(" OR ")), 11);
+}
+
+void LlamaToolsTest::memoryIndex_search()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    // db and index live in a scope so the connection object is gone before
+    // removeDatabase() (removing it while the object is alive warns).
+    {
+        QSqlDatabase db = QSqlDatabase::addDatabase("QSQLITE", QStringLiteral("memoryIndexTest"));
+        db.setDatabaseName(dir.path() + QStringLiteral("/mem.db"));
+        QVERIFY(db.open());
+        {
+            QSqlQuery q(db);
+            q.exec("CREATE TABLE conversations (id TEXT PRIMARY KEY, lastModified INTEGER, "
+                   "currNode INTEGER, name TEXT, parent TEXT)");
+            q.exec("CREATE TABLE messages (id INTEGER PRIMARY KEY AUTOINCREMENT, convId TEXT, "
+                   "type TEXT, timestamp INTEGER, role TEXT, content TEXT, timings TEXT, extra TEXT, "
+                   "parent INTEGER, children TEXT)");
+            q.exec("INSERT INTO conversations (id, lastModified, currNode, name, parent) "
+                   "VALUES ('conv-a', 0, 0, 'Server ports', '')");
+            q.exec("INSERT INTO conversations (id, lastModified, currNode, name, parent) "
+                   "VALUES ('conv-b', 0, 0, 'Smoothies', '')");
+        }
+
+        MemoryIndex index(db);
+        index.init();
+        if (!index.isAvailable())
+            QSKIP("This Qt build's SQLite has no FTS5");
+
+        const qint64 now = QDateTime::currentMSecsSinceEpoch();
+        index.indexMessage(1, "conv-a", "user", now,
+                           "The staging llama-server runs on port 8081 because 8080 is taken.");
+        index.indexMessage(2, "conv-a", "assistant", now,
+                           "Got it. I noted the staging server uses port 8081.");
+        index.indexMessage(3, "conv-b", "user", now, "Banana smoothie recipe with oat milk.");
+        // Tool results are not part of the searchable memory.
+        index.indexMessage(4, "conv-b", "tool", now, "top secret tool output");
+
+        const QVector<MemoryHit> stagingHits = index.search("staging port", 5);
+        QCOMPARE(stagingHits.size(), 2);
+        for (const MemoryHit &hit : stagingHits) {
+            QCOMPARE(hit.convId, QString("conv-a"));
+            QCOMPARE(hit.convName, QString("Server ports"));
+            QVERIFY(hit.snippet.contains(QStringLiteral("staging")));
+        }
+
+        const QVector<MemoryHit> bananaHits = index.search("banana", 5);
+        QCOMPARE(bananaHits.size(), 1);
+        QCOMPARE(bananaHits.first().convId, QString("conv-b"));
+
+        QCOMPARE(index.search("top secret tool", 5).size(), 0);
+        QCOMPARE(index.search("", 5).size(), 0);
+
+        // Stemming: porter reduces "searching"/"errors" to the query's forms.
+        index.indexMessage(7, "conv-a", "user", now, "We were searching for errors in the build log");
+        QVERIFY(index.search("search error", 5).size() >= 1);
+
+        // camelCase: the query's identifier hits the index's split tokens column.
+        index.indexMessage(6, "conv-b", "user", now, "the getUserData function caches results");
+        const QVector<MemoryHit> camelHits = index.search("getUser", 5);
+        QVERIFY(camelHits.size() >= 1);
+        QVERIFY(camelHits.first().snippet.contains(QStringLiteral("getUserData")));
+
+        // Re-indexing replaces the old chunks (idempotent).
+        index.indexMessage(1, "conv-a", "user", now, "The port was changed to 9090.");
+        QCOMPARE(index.search("staging", 5).size(), 1); // only the assistant message left
+        QCOMPARE(index.search("9090", 5).size(), 1);
+
+        // Removal.
+        index.removeMessage(2);
+        QCOMPARE(index.search("staging", 5).size(), 0);
+
+        // Special characters in the query must not break the MATCH expression.
+        index.indexMessage(5, "conv-a", "user", now, "Do not ship that build");
+        QVERIFY(index.search("don't \"do\" that AND build*", 5).size() >= 1);
+
+        // At most one hit per message: the chunks of a long message do not
+        // fill the result list.
+        QString many;
+        for (int i = 0; i < 120; ++i)
+            many += QStringLiteral("release step %1 of the rollout\n").arg(i);
+        index.indexMessage(8, "conv-a", "user", now, many);
+        index.indexMessage(9, "conv-a", "user", now, "the release is ready");
+        const QVector<MemoryHit> releaseHits = index.search("release", 5);
+        QCOMPARE(releaseHits.size(), 2);
+        QSet<qint64> releaseIds;
+        for (const MemoryHit &hit : releaseHits) {
+            QVERIFY(!releaseIds.contains(hit.msgId));
+            releaseIds.insert(hit.msgId);
+        }
+
+        // rebuild() repopulates the index from the messages table.
+        {
+            QSqlQuery q(db);
+            q.exec("INSERT INTO messages (convId, type, timestamp, role, content) "
+                   "VALUES ('conv-b', 'text', 0, 'user', 'Rebuilt from the table: kiwi fruit')");
+            q.exec("DELETE FROM message_chunks");
+        }
+        index.rebuild();
+        const QVector<MemoryHit> kiwiHits = index.search("kiwi", 5);
+        QCOMPARE(kiwiHits.size(), 1);
+        QCOMPARE(kiwiHits.first().convId, QString("conv-b"));
+
+        db.close();
+    }
+    QSqlDatabase::removeDatabase(QStringLiteral("memoryIndexTest"));
+}
+
+void LlamaToolsTest::memorySearchTool_endToEnd()
+{
+    // Point the Storage singleton at a scratch database; it must not have
+    // been created earlier in this process.  The singleton keeps the
+    // database open for the rest of the process, so the temporary directory
+    // must outlive this test: it is leaked on purpose.
+    static QTemporaryDir *dir = new QTemporaryDir;
+    QVERIFY(dir->isValid());
+    // Restores the environment when the scope is left, even on an early
+    // assertion failure.
+    struct EnvGuard {
+        ~EnvGuard() { qunsetenv("LLAMA_CPP_TEST_DB"); }
+    } envGuard;
+    Q_UNUSED(envGuard);
+    qputenv("LLAMA_CPP_TEST_DB", (dir->path() + QStringLiteral("/mem.db")).toUtf8());
+    Storage &storage = Storage::instance();
+    if (!storage.memoryIndexAvailable())
+        QSKIP("This Qt build's SQLite has no FTS5");
+
+    const Conversation c1 = storage.createConversation("Server ports");
+    Message m1;
+    m1.convId = c1.id;
+    m1.type = "text";
+    m1.timestamp = QDateTime::currentMSecsSinceEpoch();
+    m1.role = "user";
+    m1.content = "The staging llama-server runs on port 8081 because 8080 is taken.";
+    storage.appendMsg(m1, c1.currNode);
+
+    const Conversation c2 = storage.createConversation("Smoothies");
+    Message m2;
+    m2.convId = c2.id;
+    m2.type = "text";
+    m2.timestamp = QDateTime::currentMSecsSinceEpoch();
+    m2.role = "user";
+    m2.content = "Banana smoothie recipe with oat milk.";
+    storage.appendMsg(m2, c2.currNode);
+
+    Tools::MemSearchTool tool;
+    QString output;
+    bool ok = false;
+    tool.run(QJsonObject{{"query", "staging port"}},
+             [&](const QString &out, bool okFlag) {
+                 output = out;
+                 ok = okFlag;
+             });
+    QVERIFY(ok);
+    QVERIFY(output.contains(QStringLiteral("8081")));
+    QVERIFY(output.contains(QStringLiteral("Server ports")));
+    QVERIFY(!output.contains(QLatin1String("banana")));
+
+    // An empty query fails with a message instead of crashing.
+    tool.run(QJsonObject{{"query", ""}},
+             [&](const QString &, bool okFlag) { ok = okFlag; });
+    QVERIFY(!ok);
+
+    // Deleting a conversation removes it from the memory.
+    storage.deleteConversation(c1.id);
+    tool.run(QJsonObject{{"query", "staging"}},
+             [&](const QString &out, bool okFlag) {
+                 output = out;
+                 ok = okFlag;
+             });
+    QVERIFY(ok);
+    QVERIFY(output.contains(QStringLiteral("No matches")));
+
+    storage.deleteConversation(c2.id);
 }
 
 void LlamaToolsTest::modelLogoPixmap_paintsRequestedColor()

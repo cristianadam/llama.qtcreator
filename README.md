@@ -40,10 +40,11 @@ rendered with Markdown, Mermaid and KaTeX, no cloud required.
 
 - File tools (`read_file`, `write`, `edit_file`, `apply_patch`), code
   navigation (`search`, `find`, `ls`), `bash`, `get_datetime` / `get_info`
-  (current date/time and working environment), `todo_write`, and `task`
-  (delegates a self-contained subtask to a subagent that works in a
-  separate conversation, shown nested under its parent in the conversation
-  list)
+  (current date/time and working environment), `todo_write`,
+  `memory_search` (keyword search over the history of past conversations),
+  and `task` (delegates a self-contained subtask to a subagent that works
+  in a separate conversation, shown nested under its parent in the
+  conversation list)
 - Web access: `webfetch` retrieves and reads pages, `websearch` queries
   Exa, Google, Brave or Tavily (API keys configured on the "Tools" settings
   page)
