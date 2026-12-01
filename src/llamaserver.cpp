@@ -3,8 +3,10 @@
 #include "llamasettings.h"
 #include "llamatr.h"
 #include "llamaruntime.h"
+#include "modelintegrity.h"
 
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QHash>
 #include <QJsonArray>
@@ -13,7 +15,9 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
+#include <QProcessEnvironment>
 #include <QRegularExpression>
+#include <QStorageInfo>
 #include <QTimer>
 
 #include <utils/environment.h>
@@ -131,11 +135,14 @@ void downloadProgressTotals(const QJsonObject &data, qint64 *done, qint64 *total
     }
 }
 
-Utils::Environment serverProcessEnvironment(const QString &apiKey)
+Utils::Environment serverProcessEnvironment(const QString &apiKey,
+                                            const QString &hfToken)
 {
     Utils::Environment environment = Utils::Environment::systemEnvironment();
     if (!apiKey.isEmpty())
         environment.set(QStringLiteral("LLAMA_API_KEY"), apiKey);
+    if (!hfToken.isEmpty())
+        environment.set(QStringLiteral("HF_TOKEN"), hfToken);
     // The server colorizes its log only on a tty (isatty check) and we pipe
     // its output, so force colors on; the output pane decodes the ANSI codes.
     environment.set(QStringLiteral("LLAMA_ARG_LOG_COLORS"), QStringLiteral("on"));
@@ -172,7 +179,12 @@ QList<ServerModel> parseModelsResponse(const QByteArray &json)
         model.id = obj.value("id").toString();
         if (model.id.isEmpty())
             continue;
-        model.status = obj.value("status").toObject().value("value").toString();
+        const QJsonObject status = obj.value("status").toObject();
+        model.status = status.value("value").toString();
+        // A failed load keeps the value "unloaded"; the problem is reported
+        // next to it (the child process's exit code).
+        model.failed = status.value("failed").toBool();
+        model.exitCode = status.value("exit_code").toInt();
         model.contextLength = obj.value("context_length").toInt();
         const QJsonArray modalities = obj.value("architecture")
                                           .toObject()
@@ -187,8 +199,6 @@ QList<ServerModel> parseModelsResponse(const QByteArray &json)
     return out;
 }
 
-namespace {
-// A companion file (projector, calibration, draft model), not a model.
 bool isModelSidecar(const QString &fileName)
 {
     const QString lower = fileName.toLower();
@@ -199,7 +209,6 @@ bool isModelSidecar(const QString &fileName)
            || lower.startsWith(QLatin1String("dspark-"))
            || lower.startsWith(QLatin1String("eagle3-"));
 }
-} // namespace
 
 QList<ServerModel> scanModelsDirectory(const QString &dir)
 {
@@ -243,6 +252,89 @@ QList<ServerModel> scanModelsDirectory(const QString &dir)
         out.append(model);
     }
     return out;
+}
+
+QString hfHubCacheDir()
+{
+    // The same environment resolution as llama.cpp (common/hf-cache.cpp),
+    // in the same order: the first set variable wins.
+    const QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
+    const QString llamaCache = env.value(QStringLiteral("LLAMA_CACHE"));
+    const QString hfHubCache = env.value(QStringLiteral("HF_HUB_CACHE"));
+    const QString hfCache = env.value(QStringLiteral("HUGGINGFACE_HUB_CACHE"));
+    const QString hfHome = env.value(QStringLiteral("HF_HOME"));
+    const QString xdg = env.value(QStringLiteral("XDG_CACHE_HOME"));
+    const QString cache = !llamaCache.isEmpty()
+                              ? llamaCache
+                              : !hfHubCache.isEmpty()
+                                    ? hfHubCache
+                                    : !hfCache.isEmpty()
+                                          ? hfCache
+                                          : !hfHome.isEmpty()
+                                                ? QDir(hfHome).filePath(QStringLiteral("hub"))
+                                                : !xdg.isEmpty()
+                                                      ? QDir(xdg)
+                                                            .filePath(QStringLiteral("huggingface/hub"))
+                                                      : QDir(QDir::homePath())
+                                                            .filePath(QStringLiteral(".cache/huggingface/hub"));
+    return QDir(cache).absolutePath();
+}
+
+QString diskSpaceError(qint64 requiredBytes, const QString &dir)
+{
+    if (requiredBytes <= 0)
+        return {};
+    const QStorageInfo info(dir);
+    const qint64 available = info.bytesAvailable();
+    if (available <= 0 || available >= requiredBytes)
+        return {};
+    return Tr::tr("Not enough disk space: the model needs %1, but only %2 are "
+                  "free on the volume of %3.")
+           .arg(formatByteSize(requiredBytes), formatByteSize(available), dir);
+}
+
+QString classifyDownloadFailure(const QString &message)
+{
+    // Word-boundary matches: "tokenizer" must not trigger the auth hint.
+    static const QRegularExpression kAuth(
+        QStringLiteral("\\b(?:401|403|gated|private|token|auth\\w*|unauthoriz\\w*)\\b"
+                       "|hf[_ ]token"),
+        QRegularExpression::CaseInsensitiveOption);
+    static const QRegularExpression kNotFound(QStringLiteral("\\b404\\b|not found"),
+                                              QRegularExpression::CaseInsensitiveOption);
+    static const QRegularExpression kRateLimit(QStringLiteral("\\b429\\b|rate ?limit"),
+                                               QRegularExpression::CaseInsensitiveOption);
+    static const QRegularExpression kDisk(QStringLiteral("no space left|enospc"
+                                                         "|\\b(?:disk|storage)\\b"),
+                                          QRegularExpression::CaseInsensitiveOption);
+    static const QRegularExpression kNetwork(
+        QStringLiteral("\\b(?:connection|refused|network|unreachable)\\b|time ?d ?out"),
+        QRegularExpression::CaseInsensitiveOption);
+    if (kAuth.match(message).hasMatch())
+        return Tr::tr("%1 This is usually a gated or private repository: set a "
+                      "Hugging Face token on the Server settings page (Models "
+                      "group) and try again; the managed server passes it to "
+                      "the downloader.")
+            .arg(message);
+    if (kNotFound.match(message).hasMatch())
+        return Tr::tr("%1 The model or repository does not exist (anymore): "
+                      "check the id, or the repo may have moved or been "
+                      "removed.")
+            .arg(message);
+    if (kRateLimit.match(message).hasMatch())
+        return Tr::tr("%1 Hugging Face rate-limits anonymous downloads; wait a "
+                      "few minutes and resume, or set a Hugging Face token on "
+                      "the Server settings page to lift the limit.")
+            .arg(message);
+    if (kDisk.match(message).hasMatch())
+        return Tr::tr("%1 Free up space on the model volume, then resume the "
+                      "download: the partial files are kept.")
+            .arg(message);
+    if (kNetwork.match(message).hasMatch())
+        return Tr::tr("%1 Check the network connection, then resume the "
+                      "download: the partial files are kept.")
+            .arg(message);
+    return message;
 }
 
 QString formatByteSize(qint64 bytes)
@@ -325,6 +417,7 @@ LlamaServer::LaunchConfig LlamaServer::currentConfig() const
     config.modelsDir = settings().serverModelsDir.value();
     config.extraArguments = settings().serverArguments.value();
     config.apiKey = settings().chatApiKey.value();
+    config.hfToken = settings().hfToken.value();
     return config;
 }
 
@@ -395,7 +488,7 @@ void LlamaServer::start()
                             .arg(config.binaryPath)
                             .arg(arguments.join(QStringLiteral(" "))));
 
-    m_process->setEnvironment(serverProcessEnvironment(config.apiKey));
+    m_process->setEnvironment(serverProcessEnvironment(config.apiKey, config.hfToken));
     m_process->setWorkingDirectory(Utils::FilePath::fromString(QFileInfo(config.binaryPath).absolutePath()));
     m_process->setCommand(Utils::CommandLine(Utils::FilePath::fromString(config.binaryPath), arguments));
     m_process->start();
@@ -570,7 +663,8 @@ bool isModelRunning(const QString &status)
 void LlamaServer::sendModelRequest(const QString &modelId,
                                    QNetworkAccessManager::Operation op,
                                    const QUrl &url,
-                                   const QByteArray &body)
+                                   const QByteArray &body,
+                                   std::function<void()> onSuccess)
 {
     if (m_state != State::Running) {
         emit modelActionFailed(modelId, Tr::tr("The server is not running."));
@@ -584,6 +678,8 @@ void LlamaServer::sendModelRequest(const QString &modelId,
     if (!m_activeConfig.apiKey.isEmpty())
         request.setRawHeader("Authorization",
                              (QStringLiteral("Bearer ") + m_activeConfig.apiKey).toUtf8());
+    if (op == QNetworkAccessManager::PostOperation)
+        request.setRawHeader("Content-Type", "application/json");
     QNetworkReply *reply = nullptr;
     if (op == QNetworkAccessManager::PostOperation)
         reply = m_network->post(request, body);
@@ -592,7 +688,7 @@ void LlamaServer::sendModelRequest(const QString &modelId,
     else
         reply = m_network->get(request);
     m_actionReply = reply;
-    connect(reply, &QNetworkReply::finished, this, [this, modelId] {
+    connect(reply, &QNetworkReply::finished, this, [this, modelId, onSuccess] {
         QNetworkReply *r = qobject_cast<QNetworkReply *>(sender());
         if (m_actionReply == r)
             m_actionReply = nullptr;
@@ -614,7 +710,12 @@ void LlamaServer::sendModelRequest(const QString &modelId,
             }
             if (!message.isEmpty())
                 emit modelActionFailed(modelId, message);
+        } else if (onSuccess) {
+            onSuccess();
         }
+        // The action moved the model's state: refresh the list right away so
+        // the transition shows without waiting for the poll.
+        refreshModels();
         r->deleteLater();
     });
 }
@@ -660,6 +761,7 @@ void LlamaServer::downloadModel(const QString &modelId)
     }
     m_downloading = true;
     m_downloadingModel = modelId;
+    m_downloadUrls.clear();
     m_sseBuffer.clear();
     emit downloadStarted(modelId);
 
@@ -676,6 +778,7 @@ void LlamaServer::downloadModel(const QString &modelId)
     if (!m_activeConfig.apiKey.isEmpty())
         request.setRawHeader("Authorization",
                              (QStringLiteral("Bearer ") + m_activeConfig.apiKey).toUtf8());
+    request.setRawHeader("Content-Type", "application/json");
     QNetworkReply *reply = m_network->post(
         request, QJsonDocument(QJsonObject{{"model", modelId}}).toJson());
     connect(reply, &QNetworkReply::finished, this, [this, reply] {
@@ -688,7 +791,8 @@ void LlamaServer::downloadModel(const QString &modelId)
         } else if (m_downloading && (code < 200 || code >= 300)) {
             finishDownload(false,
                            Tr::tr("The server rejected the download: %1")
-                               .arg(serverErrorMessage(reply->readAll())));
+                               .arg(classifyDownloadFailure(
+                                   serverErrorMessage(reply->readAll()))));
         }
         reply->deleteLater();
     });
@@ -707,6 +811,7 @@ void LlamaServer::cancelDownload()
     if (!m_activeConfig.apiKey.isEmpty())
         request.setRawHeader("Authorization",
                              (QStringLiteral("Bearer ") + m_activeConfig.apiKey).toUtf8());
+    request.setRawHeader("Content-Type", "application/json");
     QNetworkReply *reply = m_network->post(
         request, QJsonDocument(QJsonObject{{"model", modelId}}).toJson());
     connect(reply, &QNetworkReply::finished, this, [this, reply] {
@@ -778,6 +883,12 @@ void LlamaServer::handleSseEvent(const ModelSseEvent &event)
         qint64 total = 0;
         downloadProgressTotals(event.data, &done, &total);
         emit downloadProgress(done, total);
+        // Remember the files of this download: the integrity check verifies
+        // exactly these after the transfer.
+        const QJsonObject progress = event.data.value("progress").toObject();
+        for (const QString &url : progress.keys())
+            if (!m_downloadUrls.contains(url))
+                m_downloadUrls << url;
     } else if (event.event == QLatin1String("download_finished")) {
         finishDownload(true, Tr::tr("The download is complete."));
     } else if (event.event == QLatin1String("download_failed")) {
@@ -788,6 +899,8 @@ void LlamaServer::handleSseEvent(const ModelSseEvent &event)
             QString detail = event.data.value("message").toString();
             if (detail.isEmpty())
                 detail = event.data.value("error").toString();
+            // Classify the raw server text: the hint keywords are English.
+            detail = classifyDownloadFailure(detail);
             message = Tr::tr("The download failed%1.")
                           .arg(detail.isEmpty() ? QString()
                                                 : (QLatin1Char(' ') + detail));
@@ -800,13 +913,37 @@ void LlamaServer::finishDownload(bool success, const QString &message)
 {
     if (!m_downloading)
         return;
+    const QString modelId = m_downloadingModel;
+    const QStringList urls = m_downloadUrls;
     m_downloading = false;
     m_downloadingModel.clear();
+    m_downloadUrls.clear();
     m_downloadWatchTimer->stop();
     closeSseStream();
     emit downloadFinished(success, message);
     // The finished download resurfaces in the list (a failed one is resumable).
     refreshModels();
+    if (success) {
+        // The server's downloader never checks the content (its etag only),
+        // so verify the files here; a passing check clears the old note.
+        integrity().verifyDownload(modelId, urls);
+    }
+}
+
+void LlamaServer::reDownloadModel(const QString &modelId)
+{
+    if (m_downloading) {
+        emit modelActionFailed(modelId, Tr::tr("A download is already running."));
+        return;
+    }
+    // Remove the files first: a plain download of the same id would find the
+    // existing files and skip the transfer (the etag still matches).
+    const QUrl url(QStringLiteral("http://%1:%2/models?model=%3")
+                       .arg(serverConnectAddress(m_activeConfig.host))
+                       .arg(m_activeConfig.port)
+                       .arg(modelId.toUtf8().toPercentEncoding()));
+    sendModelRequest(modelId, QNetworkAccessManager::DeleteOperation, url, {},
+                     [this, modelId] { downloadModel(modelId); });
 }
 
 void LlamaServer::checkDownloadStatus()

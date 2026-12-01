@@ -6,6 +6,7 @@ add_qtc_test(llamatools_test
   DEPENDS
     Qt::Test Qt::Core Qt::Gui Qt::Network Qt::Sql Qt::Widgets Qt::Svg
     Qt::TaskTree
+    Qt::Concurrent
     QtCreator::Utils
     QtCreator::TextEditor
     QtCreator::Core
@@ -35,6 +36,7 @@ add_qtc_test(llamatools_test
     ../src/llamaicons.cpp
     ../src/llamacatalog.cpp
     ../src/modeldownloaddialog.cpp
+    ../src/modelintegrity.cpp
     ../src/llamaoutputpane.cpp
     ../src/llamaserver.cpp
     ../src/llamaruntime.cpp
@@ -88,6 +90,7 @@ add_qtc_test(sandboxwidget_test
     ${CMAKE_CURRENT_SOURCE_DIR}/.. ${CMAKE_CURRENT_SOURCE_DIR}/../src
   DEPENDS
     Qt::Test Qt::Core Qt::Gui Qt::Widgets Qt::Network Qt::Svg
+    Qt::Concurrent
     QtCreator::Utils
     QtCreator::Core
     QtCreator::ProjectExplorer
@@ -104,6 +107,7 @@ add_qtc_test(sandboxwidget_test
     ../src/llamaicons.cpp
     ../src/llamacatalog.cpp
     ../src/modeldownloaddialog.cpp
+    ../src/modelintegrity.cpp
     ../src/llamaoutputpane.cpp
     ../src/llamaserver.cpp
     ../src/llamaruntime.cpp
@@ -130,6 +134,7 @@ add_qtc_test(llamaserver_test
   DEPENDS
     Qt::Test Qt::Core Qt::Gui Qt::Widgets Qt::Network Qt::Svg
     Qt::TaskTree
+    Qt::Concurrent
     QtCreator::Utils
     QtCreator::Core
     QtCreator::ProjectExplorer
@@ -143,6 +148,7 @@ add_qtc_test(llamaserver_test
     ../src/llamaicons.cpp
     ../src/llamacatalog.cpp
     ../src/modeldownloaddialog.cpp
+    ../src/modelintegrity.cpp
     ../src/llamaoutputpane.cpp
     ../src/llamasettings.cpp
     ../src/promptssettingswidget.cpp

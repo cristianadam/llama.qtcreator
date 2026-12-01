@@ -88,6 +88,9 @@ public:
     Utils::FilePathAspect serverModelsDir{this};
     Utils::StringAspect serverArguments{this};
     Utils::BoolAspect serverAutoStart{this};
+    // Hugging Face token, passed to the managed server as HF_TOKEN (gated or
+    // private repos, anonymous rate limits); a change restarts the server.
+    Utils::StringAspect hfToken{this};
 
     // Skills (see the "Skills" settings page): the directories scanned for
     // SKILL.md files, and the discovered skills the user turned off (by

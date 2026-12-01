@@ -23,6 +23,10 @@ class ModelDownloadDialog : public QDialog
     Q_OBJECT
 public:
     explicit ModelDownloadDialog(QWidget *parent = nullptr);
+    ~ModelDownloadDialog();
+    // Whether an open dialog shows the integrity result of \a modelId (the
+    // settings page skips its own report box for it).
+    static bool isShowingIntegrityResult(const QString &modelId);
 
 private slots:
     void onCatalogReply();
@@ -37,6 +41,7 @@ private:
     void populateTree();
     void applyFilter(const QString &text);
     void setTreeItemStatus(QTreeWidgetItem *item, const QString &text);
+    QTreeWidgetItem *findItem(const QString &id) const;
     void setDownloadUi(bool downloading);
 
     QNetworkAccessManager *m_network = nullptr;
@@ -51,6 +56,12 @@ private:
     QList<CatalogFamily> m_families;
     // The model ids the server already offers (marked installed).
     QSet<QString> m_installedIds;
+    // The ids of interrupted downloads (status "incomplete"): resumable,
+    // not installed.
+    QSet<QString> m_incompleteIds;
+    // The id of the last started download (the integrity result may arrive
+    // after the download's own report).
+    QString m_lastDownloadId;
     bool m_loading = false;
     bool m_downloading = false;
     QTreeWidgetItem *m_downloadItem = nullptr;

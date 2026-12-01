@@ -900,6 +900,18 @@ LlamaSettings::LlamaSettings()
         "Starts the managed server on startup when a llama.cpp binary is "
         "available; the server stops again when Qt Creator exits."));
 
+    hfToken.setSettingsKey("HfToken");
+    hfToken.setDisplayName(Tr::tr("Hugging Face Token"));
+    hfToken.setLabelText(Tr::tr("Hugging Face token:"));
+    hfToken.setDisplayStyle(StringAspect::LineEditDisplay);
+    hfToken.setDefaultValue("");
+    hfToken.setPlaceHolderText(Tr::tr("hf_... (optional)"));
+    hfToken.setToolTip(Tr::tr(
+        "A Hugging Face token (create one at %1), passed to the server as "
+        "HF_TOKEN: it unlocks gated or private model repos and lifts the "
+        "anonymous download rate limit. The managed server restarts when it "
+        "changes.").arg("https://huggingface.co/settings/tokens"));
+
     initEnableAspect(enableFim);
 
     readSettings();

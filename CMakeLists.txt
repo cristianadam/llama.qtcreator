@@ -94,6 +94,7 @@ add_qtc_plugin(LlamaCpp
     src/llamaserver.cpp src/llamaserver.h
     src/llamaruntime.cpp src/llamaruntime.h
     src/modeldownloaddialog.cpp src/modeldownloaddialog.h
+    src/modelintegrity.cpp src/modelintegrity.h
     src/modellogos.h
     src/sandboxstatus.cpp src/sandboxstatus.h
     src/llamasettings.cpp src/llamasettings.h

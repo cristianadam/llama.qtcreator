@@ -5,13 +5,17 @@
 #include "llamacatalog.h"
 #include "llamaserver.h"
 #include "llamaruntime.h"
+#include "modelintegrity.h"
 
 #include <QDir>
 #include <QFile>
+#include <QHash>
 #include <QProcessEnvironment>
 #include <QTemporaryDir>
+#include <QUrl>
 
 #include <utils/environment.h>
+#include <utils/filepath.h>
 #include <utils/hostosinfo.h>
 
 using namespace LlamaCpp;
@@ -22,6 +26,43 @@ static void touchFile(const QString &path)
     if (!file.open(QFile::WriteOnly))
         qWarning() << "touchFile: could not create" << path;
 }
+
+// Saves and restores the variables the HF cache resolution looks at (the
+// test machine may set some of them).
+static const char *const kCacheEnvVars[] = {
+    "LLAMA_CACHE",
+    "HF_HUB_CACHE",
+    "HUGGINGFACE_HUB_CACHE",
+    "HF_HOME",
+    "XDG_CACHE_HOME",
+    "HOME"
+};
+
+class CacheEnvGuard
+{
+public:
+    CacheEnvGuard()
+    {
+        for (const char *name : kCacheEnvVars) {
+            const QByteArray value = qgetenv(name);
+            if (!value.isEmpty())
+                m_saved.insert(name, value);
+            qunsetenv(name);
+        }
+    }
+    ~CacheEnvGuard()
+    {
+        for (const char *name : kCacheEnvVars) {
+            qunsetenv(name);
+            const QByteArray value = m_saved.value(name);
+            if (!value.isEmpty())
+                qputenv(name, value.constData());
+        }
+    }
+
+private:
+    QHash<QString, QByteArray> m_saved;
+};
 
 class LlamaServerTest : public QObject
 {
@@ -45,6 +86,7 @@ private slots:
 
     void environment_colorForcing();
     void environment_apiKey();
+    void environment_hfToken();
 
     void connectAddress_wildcards();
     void connectAddress_unchanged();
@@ -66,6 +108,7 @@ private slots:
     void parseModels_full();
     void parseModels_skipsEmptyEntries();
     void parseModels_malformed();
+    void parseModels_failedLoad();
 
     void scanDir_topLevelFiles();
     void scanDir_subdirectories();
@@ -84,6 +127,24 @@ private slots:
 
     void progressTotals_multipleUrls();
     void progressTotals_empty();
+
+    void hfCacheDir_envResolution();
+    void diskSpace_hugeRequirement();
+    void diskSpace_zeroRequirement();
+
+    void classify_gated();
+    void classify_notFound();
+    void classify_rateLimit();
+    void classify_diskFull();
+    void classify_network();
+    void classify_plain();
+    void classify_tokenizerNotAuth();
+
+    void integrity_expectedSha256();
+    void integrity_localPathForUrl();
+    void integrity_localPathFallbackWithoutRefs();
+    void integrity_sha256OfFile();
+    void integrity_quantFromPath();
 
     void catalog_full();
     void catalog_modalitiesFromFlags();
@@ -705,6 +766,275 @@ void LlamaServerTest::catalog_serverModelId()
              QStringLiteral("a/b:Q4_0"));
     QCOMPARE(families.at(0).sizes.at(0).builds.at(1).serverModelId(),
              QStringLiteral("c/d"));
+}
+
+void LlamaServerTest::parseModels_failedLoad()
+{
+    // A failed load keeps the value "unloaded"; the problem is reported
+    // next to it. An interrupted download is listed as "incomplete".
+    const QByteArray json = R"({
+        "data": [
+            {
+                "id": "org/repo:Q4_K_M",
+                "status": {"value": "unloaded", "failed": true, "exit_code": -11},
+                "source": "cache",
+                "can_remove": true
+            },
+            {
+                "id": "org/repo2:Q8_0",
+                "status": {"value": "incomplete"},
+                "source": "cache",
+                "can_remove": true
+            }
+        ]
+    })";
+    const QList<ServerModel> models = parseModelsResponse(json);
+    QCOMPARE(models.size(), 2);
+    QVERIFY(models.at(0).failed);
+    QCOMPARE(models.at(0).exitCode, -11);
+    QCOMPARE(models.at(0).status, QStringLiteral("unloaded"));
+    QVERIFY(!models.at(1).failed);
+    QCOMPARE(models.at(1).exitCode, 0);
+    QCOMPARE(models.at(1).status, QStringLiteral("incomplete"));
+}
+
+void LlamaServerTest::environment_hfToken()
+{
+    QCOMPARE(serverProcessEnvironment(QString(), QStringLiteral("hf_tok"))
+                 .value(QStringLiteral("HF_TOKEN")),
+             QStringLiteral("hf_tok"));
+    // No token: nothing is inserted (only assertable when the system has none).
+    if (!QProcessEnvironment::systemEnvironment().contains(QStringLiteral("HF_TOKEN")))
+        QVERIFY(!serverProcessEnvironment(QString()).hasKey(QStringLiteral("HF_TOKEN")));
+}
+
+void LlamaServerTest::hfCacheDir_envResolution()
+{
+    QTemporaryDir tmp;
+    QVERIFY(tmp.isValid());
+    {
+        CacheEnvGuard guard;
+        // The default: ~/.cache/huggingface/hub (QDir::homePath follows $HOME).
+        qputenv("HOME", tmp.path().toUtf8());
+        QCOMPARE(hfHubCacheDir(),
+                 tmp.path() + QStringLiteral("/.cache/huggingface/hub"));
+    }
+    {
+        CacheEnvGuard guard;
+        qputenv("XDG_CACHE_HOME", tmp.path().toUtf8());
+        QCOMPARE(hfHubCacheDir(), tmp.path() + QStringLiteral("/huggingface/hub"));
+    }
+    {
+        CacheEnvGuard guard;
+        qputenv("HF_HOME", tmp.path().toUtf8());
+        QCOMPARE(hfHubCacheDir(), tmp.path() + QStringLiteral("/hub"));
+    }
+    {
+        CacheEnvGuard guard;
+        qputenv("HUGGINGFACE_HUB_CACHE", tmp.path().toUtf8());
+        QCOMPARE(hfHubCacheDir(), tmp.path());
+    }
+    {
+        CacheEnvGuard guard;
+        qputenv("HF_HUB_CACHE", tmp.path().toUtf8());
+        qputenv("XDG_CACHE_HOME", tmp.path().toUtf8());
+        QCOMPARE(hfHubCacheDir(), tmp.path()); // HF_HUB_CACHE wins
+    }
+    {
+        CacheEnvGuard guard;
+        qputenv("LLAMA_CACHE", tmp.path().toUtf8());
+        qputenv("HF_HUB_CACHE", tmp.path().toUtf8());
+        QCOMPARE(hfHubCacheDir(), tmp.path()); // LLAMA_CACHE wins
+    }
+}
+
+void LlamaServerTest::diskSpace_hugeRequirement()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    // No volume has 16 PiB free.
+    const QString error = diskSpaceError(16LL * 1024 * 1024 * 1024 * 1024 * 1024,
+                                         dir.path());
+    QVERIFY(!error.isEmpty());
+    QVERIFY(error.contains(QLatin1String("Not enough disk space")));
+}
+
+void LlamaServerTest::diskSpace_zeroRequirement()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    // An unknown size (0) has nothing to check against.
+    QVERIFY(diskSpaceError(0, dir.path()).isEmpty());
+    QVERIFY(diskSpaceError(-1, dir.path()).isEmpty());
+}
+
+void LlamaServerTest::classify_gated()
+{
+    const QString out = classifyDownloadFailure(QStringLiteral(
+        "GET failed (401): access to this resource is disabled"));
+    QVERIFY(out.contains(QLatin1String("401")));
+    QVERIFY(out.contains(QLatin1String("gated")));
+    QVERIFY(out.contains(QLatin1String("Hugging Face token")));
+}
+
+void LlamaServerTest::classify_notFound()
+{
+    const QString out = classifyDownloadFailure(QStringLiteral("GET failed (404): Not Found"));
+    QVERIFY(out.contains(QLatin1String("404")));
+    QVERIFY(out.contains(QLatin1String("does not exist")));
+}
+
+void LlamaServerTest::classify_rateLimit()
+{
+    const QString out = classifyDownloadFailure(QStringLiteral("HTTP status 429 Too Many Requests"));
+    QVERIFY(out.contains(QLatin1String("429")));
+    QVERIFY(out.contains(QLatin1String("rate-limit")));
+}
+
+void LlamaServerTest::classify_diskFull()
+{
+    const QString out = classifyDownloadFailure(QStringLiteral("write failed: No space left on device"));
+    QVERIFY(out.contains(QLatin1String("Free up space")));
+}
+
+void LlamaServerTest::classify_network()
+{
+    const QString out = classifyDownloadFailure(QStringLiteral(
+        "connection to huggingface.co timed out"));
+    QVERIFY(out.contains(QLatin1String("network")));
+}
+
+void LlamaServerTest::classify_plain()
+{
+    QCOMPARE(classifyDownloadFailure(QStringLiteral("some other failure")),
+             QStringLiteral("some other failure"));
+}
+
+void LlamaServerTest::classify_tokenizerNotAuth()
+{
+    // tokenizer must not trigger the gated-repo hint (word boundary).
+    const QString in = QStringLiteral("failed to download the tokenizer file");
+    QCOMPARE(classifyDownloadFailure(in), in);
+}
+
+void LlamaServerTest::integrity_expectedSha256()
+{
+    QTemporaryDir cache;
+    QVERIFY(cache.isValid());
+    const Utils::FilePath blobs = Utils::FilePath::fromString(cache.path()) / "blobs";
+    QVERIFY(blobs.createDir());
+    const Utils::FilePath snapshotDir = blobs.parentDir() / "snapshots" / "abc123";
+    QVERIFY(snapshotDir.createDir());
+    // The real layout: a relative symlink to ../../blobs/<lfs oid>.
+    const QString sha =
+        QStringLiteral("490e8b2163d5ce7f816b41960d8262b733a5edf3cd25b399ccdd1a548a9d2089");
+    const Utils::FilePath blob = blobs / sha;
+    QVERIFY(blob.writeFileContents(QByteArrayLiteral("data")).has_value());
+    const Utils::FilePath snapshot = snapshotDir / "model.gguf";
+    QVERIFY(blob.createSymLink(snapshot).has_value());
+    QCOMPARE(expectedSha256For(snapshot.path()), sha);
+    // A git object's 40-hex oid is not a content sha256: not verifiable.
+    const QString git = QStringLiteral("72b34cd01fb85bcf75a1ed7eda28ca84eae77ca8");
+    const Utils::FilePath smallBlob = blobs / git;
+    QVERIFY(smallBlob.writeFileContents(QByteArrayLiteral("data")).has_value());
+    const Utils::FilePath small = snapshotDir / "README.md";
+    QVERIFY(smallBlob.createSymLink(small).has_value());
+    QVERIFY(expectedSha256For(small.path()).isEmpty());
+    // A plain file (no link to a blob) is not verifiable either.
+    const Utils::FilePath plain = snapshotDir / "plain.gguf";
+    QVERIFY(plain.writeFileContents(QByteArrayLiteral("data")).has_value());
+    QVERIFY(expectedSha256For(plain.path()).isEmpty());
+}
+
+void LlamaServerTest::integrity_localPathForUrl()
+{
+    QTemporaryDir cache;
+    QVERIFY(cache.isValid());
+    const QString repoDir = cache.filePath(QStringLiteral("models--org--repo"));
+    QDir().mkpath(repoDir + QStringLiteral("/refs"));
+    QDir().mkpath(repoDir + QStringLiteral("/snapshots/abc123/sub"));
+    {
+        QFile ref(repoDir + QStringLiteral("/refs/main"));
+        QVERIFY(ref.open(QFile::WriteOnly));
+        ref.write("abc123\n");
+    }
+    touchFile(repoDir + QStringLiteral("/snapshots/abc123/model-Q4_K_M.gguf"));
+    touchFile(repoDir + QStringLiteral("/snapshots/abc123/sub/other.gguf"));
+
+    QCOMPARE(localPathForResolveUrl(
+                 QUrl(QStringLiteral("https://huggingface.co/org/repo/resolve/main/model-Q4_K_M.gguf")),
+                 cache.path()),
+             repoDir + QStringLiteral("/snapshots/abc123/model-Q4_K_M.gguf"));
+    QCOMPARE(localPathForResolveUrl(
+                 QUrl(QStringLiteral("https://huggingface.co/org/repo/resolve/main/sub/other.gguf")),
+                 cache.path()),
+             repoDir + QStringLiteral("/snapshots/abc123/sub/other.gguf"));
+    // A missing file does not resolve; a mirror host does (same cache layout).
+    QVERIFY(localPathForResolveUrl(
+                QUrl(QStringLiteral("https://huggingface.co/org/repo/resolve/main/nope.gguf")),
+                cache.path())
+                .isEmpty());
+    QCOMPARE(localPathForResolveUrl(
+                 QUrl(QStringLiteral(
+                     "https://hf-mirror.example.org/org/repo/resolve/main/sub/other.gguf")),
+                 cache.path()),
+             repoDir + QStringLiteral("/snapshots/abc123/sub/other.gguf"));
+}
+
+void LlamaServerTest::integrity_localPathFallbackWithoutRefs()
+{
+    QTemporaryDir cache;
+    QVERIFY(cache.isValid());
+    const QString repoDir = cache.filePath(QStringLiteral("models--org--repo"));
+    QDir().mkpath(repoDir + QStringLiteral("/snapshots/def456"));
+    touchFile(repoDir + QStringLiteral("/snapshots/def456/model.gguf"));
+    // No refs/main: the snapshot that contains the file is used.
+    QCOMPARE(localPathForResolveUrl(
+                 QUrl(QStringLiteral("https://huggingface.co/org/repo/resolve/main/model.gguf")),
+                 cache.path()),
+             repoDir + QStringLiteral("/snapshots/def456/model.gguf"));
+}
+
+void LlamaServerTest::integrity_sha256OfFile()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString path = dir.filePath(QStringLiteral("data.bin"));
+    {
+        QFile file(path);
+        QVERIFY(file.open(QFile::WriteOnly));
+        file.write("hello");
+    }
+    // sha256("hello").
+    QCOMPARE(sha256OfFile(path),
+             QStringLiteral("2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824"));
+    QVERIFY(sha256OfFile(dir.filePath(QStringLiteral("missing"))).isEmpty());
+    // The progress callback gets (bytes read, total size), cumulative to the end.
+    {
+        const QString big = dir.filePath(QStringLiteral("big.bin"));
+        QFile file(big);
+        QVERIFY(file.open(QFile::WriteOnly));
+        file.resize(3 * 1024 * 1024); // sparse: size without content
+        qint64 lastRead = 0;
+        qint64 total = -1;
+        const QString sha = sha256OfFile(big, [&lastRead, &total](qint64 read, qint64 size) {
+            QVERIFY(read > lastRead);
+            lastRead = read;
+            total = size;
+        });
+        QVERIFY(!sha.isEmpty());
+        QCOMPARE(lastRead, qint64(3 * 1024 * 1024));
+        QCOMPARE(total, qint64(3 * 1024 * 1024));
+    }
+}
+
+void LlamaServerTest::integrity_quantFromPath()
+{
+    QCOMPARE(quantFromPath(QStringLiteral("model-Q4_K_M.gguf")),
+             QStringLiteral("Q4_K_M"));
+    // Per-quant subdirectories match too.
+    QCOMPARE(quantFromPath(QStringLiteral("Q8_0/model.gguf")), QStringLiteral("Q8_0"));
+    QCOMPARE(quantFromPath(QStringLiteral("model.gguf")), QString());
 }
 
 QTEST_GUILESS_MAIN(LlamaServerTest)

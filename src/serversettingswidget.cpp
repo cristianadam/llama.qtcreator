@@ -8,11 +8,13 @@
 #include "llamaruntime.h"
 #include "llamatr.h"
 #include "modeldownloaddialog.h"
+#include "modelintegrity.h"
 #include "modellogos.h"
 
 #include <coreplugin/icore.h>
 #include <utils/layoutbuilder.h>
 #include <utils/qtcassert.h>
+#include <utils/theme/theme.h>
 
 #include <QCheckBox>
 #include <QHBoxLayout>
@@ -94,6 +96,9 @@ public:
         m_details = new QLabel(column);
         m_details->setStyleSheet(QStringLiteral("color: gray; font-size: 11px;"));
         columnLayout->addWidget(m_details);
+        m_note = new QLabel(column);
+        m_note->setStyleSheet(QStringLiteral("font-size: 11px;"));
+        columnLayout->addWidget(m_note);
         layout->addWidget(column, 1);
 
         // The modality marks (the lucide eye/ear/video glyphs); "text" is
@@ -124,10 +129,44 @@ public:
         const QString details = modelDetails(model);
         m_details->setText(details);
         m_details->setVisible(!details.isEmpty());
+        m_note->setText(model.note);
+        m_note->setVisible(!model.note.isEmpty());
+        if (!model.note.isEmpty()) {
+            // The same alert color the welcome screen uses for its warnings.
+            m_note->setStyleSheet(QStringLiteral("color: %1; font-size: 11px;")
+                                      .arg(Utils::creatorColor(
+                                               Utils::Theme::Token_Notification_Alert_Default)
+                                               .name()));
+            m_note->setToolTip(model.note);
+        }
         setModalities(model.inputModalities);
         m_status->setVisible(live);
         if (live)
-            setStatus(model.status);
+            // A failed load keeps the value "unloaded"; show it as failed.
+            setStatus(model.failed ? QStringLiteral("failed") : model.status,
+                      model.exitCode);
+    }
+
+    // The live status of an integrity check ("verifying integrity [1/5]... N%");
+    // a negative percent leaves the status to updateModel().
+    void setVerifying(const ModelIntegrity::Progress &progress)
+    {
+        if (progress.percent < 0)
+            return;
+        m_status->setVisible(true);
+        m_statusIcon->setVisible(true);
+        m_statusIcon->setPixmap(lucideGlyph(Lucide::LoaderCircle, Qt::gray, 13).pixmap(13, 13));
+        m_statusText->setText(progress.fileCount > 1
+                                  ? Tr::tr("verifying integrity [%1/%2]... %3%")
+                                        .arg(progress.file)
+                                        .arg(progress.fileCount)
+                                        .arg(progress.percent)
+                                  : Tr::tr("verifying integrity... %1%")
+                                        .arg(progress.percent));
+        m_statusText->setStyleSheet(QStringLiteral("color: gray; font-size: 11px;"));
+        m_statusText->setToolTip(Tr::tr(
+            "Checking the model files against the sha256 Hugging Face "
+            "publishes for them."));
     }
 
 protected:
@@ -167,7 +206,7 @@ private:
         m_marks->setVisible(m_marksLayout->count() > 0);
     }
 
-    void setStatus(const QString &status)
+    void setStatus(const QString &status, int exitCode = 0)
     {
         const QChar glyph = statusGlyph(status);
         const QColor color = statusColor(status);
@@ -177,6 +216,20 @@ private:
         m_statusText->setText(statusText(status));
         m_statusText->setStyleSheet(QStringLiteral("color: %1; font-size: 11px;")
                                          .arg(color.name()));
+        if (status == QLatin1String("failed"))
+            m_statusText->setToolTip(
+                Tr::tr("The model failed to load (exit code %1): the file may be "
+                       "corrupt or the model does not fit. Remove it and download "
+                       "it again, or see the server output.")
+                    .arg(exitCode > 0xFFFF
+                             ? QStringLiteral("0x%1").arg(exitCode, 0, 16)
+                             : QString::number(exitCode)));
+        else if (status == QLatin1String("incomplete"))
+            m_statusText->setToolTip(Tr::tr(
+                "The download did not finish: the server kept the partial files. "
+                "Resume it (right-click) or remove the model."));
+        else
+            m_statusText->setToolTip(QString());
     }
 
     static QChar statusGlyph(const QString &status)
@@ -202,8 +255,10 @@ private:
     {
         if (status == QLatin1String("loading"))
             return Tr::tr("loading...");
-        if (status == QLatin1String("downloading") || status == QLatin1String("incomplete"))
+        if (status == QLatin1String("downloading"))
             return Tr::tr("downloading...");
+        if (status == QLatin1String("incomplete"))
+            return Tr::tr("incomplete");
         if (status == QLatin1String("failed"))
             return Tr::tr("failed");
         if (status == QLatin1String("sleeping"))
@@ -215,6 +270,7 @@ private:
 
     QLabel *m_name = nullptr;
     QLabel *m_details = nullptr;
+    QLabel *m_note = nullptr;
     QWidget *m_marks = nullptr;
     QLayout *m_marksLayout = nullptr;
     QWidget *m_status = nullptr;
@@ -342,6 +398,7 @@ ServerSettingsWidget::ServerSettingsWidget()
                 Row {m_modelHint, st, m_modelDownloadButton, m_modelRefreshButton},
                 m_modelList,
                 Row {m_modelLoadButton, m_modelRemoveButton, st},
+                Row {s.hfToken},
             },
         }.emerge(),
         Group {
@@ -478,6 +535,52 @@ ServerSettingsWidget::ServerSettingsWidget()
                              Tr::tr("llama.cpp"),
                              error);
     });
+    // The integrity result lands here: the row's note appears or clears, a
+    // manual check reports itself (a silent pass used to look like a no-op),
+    // and a failure of a listed model is reported (the download dialog shows
+    // its own copy).
+    connect(&integrity(), &ModelIntegrity::finished, this,
+            [this](const QString &modelId, ModelIntegrity::Result result,
+                   const QString &message, bool manual) {
+                updateModelList();
+                if (modelRow(modelId) < 0)
+                    return;
+                if (!manual && result != ModelIntegrity::Result::Failed)
+                    return; // the automatic post-download check reports only a failure
+                if (result == ModelIntegrity::Result::Failed
+                    && ModelDownloadDialog::isShowingIntegrityResult(modelId))
+                    return; // the download dialog reports the failed check itself
+                if (result == ModelIntegrity::Result::Passed) {
+                    QMessageBox::information(
+                        Core::ICore::dialogParent(),
+                        Tr::tr("Integrity check"),
+                        Tr::tr("The model \"%1\" passed the integrity check:\n%2")
+                            .arg(modelId, message));
+                } else if (result == ModelIntegrity::Result::Unverifiable) {
+                    QMessageBox::information(
+                        Core::ICore::dialogParent(),
+                        Tr::tr("Integrity check"),
+                        Tr::tr("The model \"%1\" could not be verified:\n%2")
+                            .arg(modelId, message));
+                } else {
+                    QMessageBox::warning(
+                        Core::ICore::dialogParent(),
+                        Tr::tr("Integrity check failed"),
+                        Tr::tr("The model \"%1\" did not pass the integrity "
+                               "check:\n%2\n\nRe-download it (right-click) to "
+                               "replace the broken files.")
+                            .arg(modelId, message));
+                }
+            });
+    // The integrity progress lands on the row's status, without waiting
+    // for the next poll (a single big file's hash moves it for minutes).
+    connect(&integrity(), &ModelIntegrity::progress, this,
+            [this](const QString &modelId, const ModelIntegrity::Progress &progress) {
+                const int row = modelRow(modelId);
+                if (row >= 0)
+                    static_cast<ModelRow *>(m_modelList->itemWidget(m_modelList->item(row)))
+                        ->setVerifying(progress);
+            });
     connect(&s.serverModelsDir, &Utils::BaseAspect::changed, this, [this] {
         updateModelList();
     });
@@ -510,6 +613,8 @@ ServerSettingsWidget::ServerSettingsWidget()
         if (model.id.isEmpty())
             return; // the "no models" placeholder row
         const bool running = server().state() == LlamaServer::State::Running;
+        const bool cached = model.source == QLatin1String("cache");
+        const bool incomplete = model.status == QLatin1String("incomplete");
         if (!running)
             return; // the model actions need the server
         // Select the right-clicked row (a right-click selects it on macOS, but not everywhere).
@@ -518,13 +623,55 @@ ServerSettingsWidget::ServerSettingsWidget()
         const bool modelRunning = isModelRunningStatus(model.status);
         auto *loadAction = menu.addAction(
             modelRunning ? Tr::tr("Unload model") : Tr::tr("Load model"));
+        loadAction->setEnabled(!incomplete); // a partial file cannot load
         connect(loadAction, &QAction::triggered, this, [this] {
             toggleModelLoad();
         });
+        if (incomplete) {
+            auto *resumeAction = menu.addAction(Tr::tr("Resume download"));
+            resumeAction->setToolTip(Tr::tr(
+                "Continues the interrupted download from where it stopped: "
+                "the server kept the partial files."));
+            connect(resumeAction, &QAction::triggered, this, [this, model] {
+                server().downloadModel(model.id);
+            });
+        }
+        if (!model.note.isEmpty() && model.canRemove) {
+            auto *reDownloadAction = menu.addAction(Tr::tr("Re-download"));
+            reDownloadAction->setToolTip(Tr::tr(
+                "The integrity check failed for this model: removes its "
+                "files and downloads it again."));
+            connect(reDownloadAction, &QAction::triggered, this, [this, model] {
+                const int answer = QMessageBox::question(
+                    Core::ICore::dialogParent(),
+                    Tr::tr("Re-download model"),
+                    Tr::tr("The model \"%1\" did not pass the integrity "
+                           "check. Remove its files and download it again?")
+                        .arg(model.id),
+                    QMessageBox::Yes | QMessageBox::No);
+                if (answer == QMessageBox::Yes)
+                    server().reDownloadModel(model.id);
+            });
+        }
         if (model.canRemove) {
-            auto *removeAction = menu.addAction(Tr::tr("Remove model..."));
+            auto *removeAction = menu.addAction(Tr::tr("Remove model"));
             connect(removeAction, &QAction::triggered, this, [this, model] {
                 removeSelectedModel(model);
+            });
+        }
+        if (cached && !incomplete) {
+            auto *verifyAction = menu.addAction(Tr::tr("Verify integrity"));
+            verifyAction->setToolTip(Tr::tr(
+                "Checks the model files against the sha256 Hugging Face "
+                "publishes for them (the server's downloader never does)."));
+            connect(verifyAction, &QAction::triggered, this, [this, model] {
+                // One check at a time: a dropped request keeps the old note.
+                if (!integrity().verifyModel(model.id))
+                    QMessageBox::information(
+                        Core::ICore::dialogParent(),
+                        Tr::tr("Integrity check"),
+                        Tr::tr("An integrity check is already running: it "
+                               "verifies the files of one model at a time."));
             });
         }
         menu.exec(m_modelList->viewport()->mapToGlobal(pos));
@@ -704,7 +851,8 @@ void ServerSettingsWidget::updateModelButtons()
     m_modelLoadButton->setIcon(lucideButtonIcon(modelRunning ? Lucide::Square : Lucide::Play,
                                                 m_modelLoadButton));
     m_modelLoadButton->setEnabled(running && hasModel
-                                  && model.status != QLatin1String("downloading"));
+                                  && model.status != QLatin1String("downloading")
+                                  && model.status != QLatin1String("incomplete"));
     m_modelRemoveButton->setEnabled(running && hasModel && model.canRemove);
 }
 
@@ -725,8 +873,12 @@ void ServerSettingsWidget::updateModelList()
     const QString selectedId = modelAt(m_modelList->currentRow()).id;
 
     m_modelsById.clear();
-    for (const ServerModel &model : models)
+    for (ServerModel &model : models) {
+        // The integrity note is plugin-side state (not in the server's
+        // answer); a scan's models carry no note.
+        model.note = integrity().noteFor(model.id);
         m_modelsById.insert(model.id, model);
+    }
 
     // Drop the rows of the models that are gone (and the empty-state placeholder).
     for (int i = m_modelList->count() - 1; i >= 0; --i) {
@@ -745,12 +897,15 @@ void ServerSettingsWidget::updateModelList()
     for (const ServerModel &model : models) {
         const int existingRow = modelRow(model.id);
         if (existingRow >= 0) {
-            static_cast<ModelRow *>(m_modelList->itemWidget(m_modelList->item(existingRow)))
-                ->updateModel(model, live);
+            auto *row = static_cast<ModelRow *>(
+                m_modelList->itemWidget(m_modelList->item(existingRow)));
+            row->updateModel(model, live);
+            row->setVerifying(integrity().progressFor(model.id));
         } else {
             auto *item = new QListWidgetItem(m_modelList);
             item->setData(ModelIdRole, model.id);
             auto *row = new ModelRow(model, live, m_modelList);
+            row->setVerifying(integrity().progressFor(model.id));
             item->setSizeHint(row->sizeHint());
             m_modelList->addItem(item);
             m_modelList->setItemWidget(item, row);
@@ -782,6 +937,15 @@ void ServerSettingsWidget::updateModelList()
         if (row >= 0)
             m_modelList->setCurrentRow(row);
     }
+
+    // A load or an integrity check is in flight: poll faster so the row's
+    // status ("loading...", "verifying integrity... N%") keeps up.
+    bool busy = integrity().isChecking();
+    for (const ServerModel &model : models)
+        if (model.status == QLatin1String("loading")
+            || model.status == QLatin1String("downloading"))
+            busy = true;
+    m_modelPollTimer->setInterval(busy ? 1000 : 5000);
 
     m_modelHint->setText(live
                              ? Tr::tr("The models the server offers (from the models "

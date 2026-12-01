@@ -4,6 +4,7 @@
 #include "llamasettings.h"
 #include "llamaserver.h"
 #include "llamatr.h"
+#include "modelintegrity.h"
 #include "modellogos.h"
 
 #include <coreplugin/icore.h>
@@ -15,6 +16,7 @@
 #include <QHeaderView>
 #include <QLabel>
 #include <QLineEdit>
+#include <QMessageBox>
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
@@ -66,6 +68,24 @@ static QPixmap modalityMarksPixmap(const QStringList &modalities)
         painter.drawPixmap(i * (size + spacing), 0, glyph);
     }
     return pixmap;
+}
+
+// The ids of the downloads started by the open dialogs (the settings page
+// skips its own report box when one of them shows the integrity result).
+static QSet<QString> &openDialogDownloadIds()
+{
+    static QSet<QString> ids;
+    return ids;
+}
+
+ModelDownloadDialog::~ModelDownloadDialog()
+{
+    openDialogDownloadIds().remove(m_lastDownloadId);
+}
+
+bool ModelDownloadDialog::isShowingIntegrityResult(const QString &modelId)
+{
+    return openDialogDownloadIds().contains(modelId);
 }
 
 ModelDownloadDialog::ModelDownloadDialog(QWidget *parent)
@@ -123,8 +143,12 @@ ModelDownloadDialog::ModelDownloadDialog(QWidget *parent)
     layout->addWidget(m_progress);
     layout->addLayout(buttons);
 
-    for (const ServerModel &model : server().models())
-        m_installedIds.insert(model.id);
+    for (const ServerModel &model : server().models()) {
+        if (model.status == QLatin1String("incomplete"))
+            m_incompleteIds.insert(model.id);
+        else
+            m_installedIds.insert(model.id);
+    }
 
     connect(m_filter, &QLineEdit::textChanged, this, &ModelDownloadDialog::onFilterTextChanged);
     connect(m_tree, &QTreeWidget::currentItemChanged, this, &ModelDownloadDialog::onSelectionChanged);
@@ -142,6 +166,27 @@ ModelDownloadDialog::ModelDownloadDialog(QWidget *parent)
     });
     connect(&server(), &LlamaServer::downloadProgress, this, &ModelDownloadDialog::onDownloadProgress);
     connect(&server(), &LlamaServer::downloadFinished, this, &ModelDownloadDialog::onDownloadFinished);
+    // The integrity check runs after the download's own report; the result
+    // lands here (the dialog may already be closed, then it is dropped).
+    connect(&integrity(), &ModelIntegrity::finished, this,
+            [this](const QString &modelId, ModelIntegrity::Result result,
+                   const QString &message) {
+                if (modelId != m_lastDownloadId)
+                    return;
+                if (result == ModelIntegrity::Result::Failed) {
+                    // The row says "Installed" already; the check says otherwise.
+                    if (QTreeWidgetItem *item = findItem(modelId))
+                        setTreeItemStatus(item, Tr::tr("Verify failed"));
+                    m_status->setText(Tr::tr("The download is complete, but the "
+                                             "integrity check failed: %1 Remove "
+                                             "the model on the Server settings "
+                                             "page and download it again.")
+                                         .arg(message));
+                    return;
+                }
+                // Passed (or nothing verifiable): the message says it all.
+                m_status->setText(message);
+            });
     if (server().isDownloading()) {
         m_downloading = true;
         m_progress->setRange(0, 0);
@@ -230,14 +275,21 @@ void ModelDownloadDialog::populateTree()
                 buildItem->setText(0, build.quant);
                 buildItem->setText(1, build.size);
                 buildItem->setData(0, Qt::UserRole, id);
+                buildItem->setData(0, Qt::UserRole + 1, build.sizeBytes);
                 if (build.goodFirstModel)
                     buildItem->setToolTip(0, Tr::tr(
                                                  "A good first model: small, fast, and "
                                                  "multimodal."));
-                const bool installed = m_installedIds.contains(id)
-                                       || m_installedIds.contains(build.repo);
+                // An interrupted download ("incomplete") is resumable, not
+                // installed: the server keeps the partial files.
+                const bool incomplete = m_incompleteIds.contains(id);
+                const bool installed = !incomplete
+                                       && (m_installedIds.contains(id)
+                                           || m_installedIds.contains(build.repo));
                 setTreeItemStatus(buildItem,
-                                  installed ? Tr::tr("Installed") : Tr::tr("Download"));
+                                  incomplete ? Tr::tr("Resume")
+                                            : installed ? Tr::tr("Installed")
+                                                        : Tr::tr("Download"));
             }
         }
         familyItem->setExpanded(true);
@@ -248,6 +300,19 @@ void ModelDownloadDialog::populateTree()
 void ModelDownloadDialog::setTreeItemStatus(QTreeWidgetItem *item, const QString &text)
 {
     item->setText(2, text);
+}
+
+QTreeWidgetItem *ModelDownloadDialog::findItem(const QString &id) const
+{
+    for (int i = 0; i < m_tree->topLevelItemCount(); ++i) {
+        QTreeWidgetItem *family = m_tree->topLevelItem(i);
+        for (int j = 0; j < family->childCount(); ++j) {
+            QTreeWidgetItem *child = family->child(j);
+            if (child->data(0, Qt::UserRole).toString() == id)
+                return child;
+        }
+    }
+    return nullptr;
 }
 
 void ModelDownloadDialog::applyFilter(const QString &text)
@@ -292,12 +357,14 @@ void ModelDownloadDialog::onSelectionChanged()
         return;
     auto *item = m_tree->currentItem();
     const QString id = item ? item->data(0, Qt::UserRole).toString() : QString();
-    // Only build rows (the ones carrying a "repo:quant" id) are downloadable,
-    // and a build the server already offers is not downloaded again.
-    const bool installed = !id.isEmpty()
+    // Only build rows (the ones carrying a "repo:quant" id) are downloadable.
+    // An interrupted download is resumable; a fully offered model is not.
+    const bool incomplete = !id.isEmpty() && m_incompleteIds.contains(id);
+    const bool installed = !incomplete
                            && (m_installedIds.contains(id)
                                || m_installedIds.contains(id.section(QLatin1Char(':'), 0, 0)));
-    m_downloadButton->setEnabled(!id.isEmpty() && !installed);
+    m_downloadButton->setEnabled(!id.isEmpty() && (incomplete || !installed));
+    m_downloadButton->setText(incomplete ? Tr::tr("Resume") : Tr::tr("Download"));
 }
 
 void ModelDownloadDialog::setDownloadUi(bool downloading)
@@ -312,8 +379,19 @@ void ModelDownloadDialog::downloadSelected()
     const QString modelId = item->data(0, Qt::UserRole).toString();
     if (modelId.isEmpty())
         return;
+    // The volume check before a multi-GB transfer: the server downloads into
+    // the Hugging Face cache.
+    const qint64 sizeBytes = item->data(0, Qt::UserRole + 1).toLongLong();
+    const QString diskError = diskSpaceError(sizeBytes, hfHubCacheDir());
+    if (!diskError.isEmpty()) {
+        QMessageBox::warning(this, Tr::tr("Not enough disk space"), diskError);
+        return;
+    }
+    const bool resuming = m_incompleteIds.contains(modelId);
     m_downloadItem = item;
-    setTreeItemStatus(item, Tr::tr("Starting..."));
+    m_lastDownloadId = modelId;
+    openDialogDownloadIds().insert(modelId);
+    setTreeItemStatus(item, resuming ? Tr::tr("Resuming...") : Tr::tr("Starting..."));
     server().downloadModel(modelId);
 }
 
@@ -348,7 +426,9 @@ void ModelDownloadDialog::onDownloadFinished(bool success, const QString &messag
     if (m_downloadItem) {
         if (success) {
             setTreeItemStatus(m_downloadItem, Tr::tr("Installed"));
-            m_installedIds.insert(m_downloadItem->data(0, Qt::UserRole).toString());
+            const QString id = m_downloadItem->data(0, Qt::UserRole).toString();
+            m_installedIds.insert(id);
+            m_incompleteIds.remove(id);
             server().refreshModels();
         } else {
             setTreeItemStatus(m_downloadItem, Tr::tr("Failed"));

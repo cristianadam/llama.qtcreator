@@ -7,6 +7,8 @@
 #include <QStringList>
 #include <QUrl>
 
+#include <functional>
+
 class QNetworkReply;
 class QTimer;
 
@@ -22,13 +24,20 @@ namespace LlamaCpp {
 struct ServerModel
 {
     QString id;
-    QString status; // unloaded|loading|loaded|sleeping|downloading|incomplete|failed
+    QString status; // unloaded|loading|loaded|sleeping|downloading|incomplete
     int contextLength = 0;
     QStringList inputModalities;
-    QString source;
+    QString source; // local|models_dir|cache|preset
     bool canRemove = false;
     QString path;
     qint64 sizeBytes = 0;
+    // A failed load: the server keeps the value "unloaded" and reports
+    // status.failed/exit_code next to it (the child process crashed).
+    bool failed = false;
+    int exitCode = 0;
+    // A plugin-side problem (the integrity check failed), filled in from
+    // ModelIntegrity; empty when the model is fine or unknown.
+    QString note;
 };
 
 // The quantization label of a .gguf file name ("" when none is recognized;
@@ -41,6 +50,21 @@ QList<ServerModel> parseModelsResponse(const QByteArray &json);
 // The .gguf models of a --models-dir, the way the server lists them
 // (top-level files by stem, subdirectories by name).
 QList<ServerModel> scanModelsDirectory(const QString &dir);
+
+// A companion file (projector, calibration, draft model), not a model.
+bool isModelSidecar(const QString &fileName);
+
+// The Hugging Face cache the server downloads into: the same environment
+// resolution as llama.cpp (LLAMA_CACHE, HF_HUB_CACHE, ...).
+QString hfHubCacheDir();
+
+// "" when \a dir's volume has at least \a requiredBytes free (or the size is
+// unknown); otherwise the "needs X, only Y free" message.
+QString diskSpaceError(qint64 requiredBytes, const QString &dir);
+
+// An actionable version of a raw download failure (a gated or missing repo,
+// a rate limit, a full disk, a lost connection); the input when none matches.
+QString classifyDownloadFailure(const QString &message);
 
 QString formatByteSize(qint64 bytes);
 
@@ -77,9 +101,10 @@ QList<ModelSseEvent> parseModelSseChunk(QString &buffer, const QByteArray &chunk
 // The done/total bytes of a download_progress event, summed over the urls of its "progress" map.
 void downloadProgressTotals(const QJsonObject &data, qint64 *done, qint64 *total);
 
-// The server's process environment: system environment, the chat API key
-// (when set), and forced log colors (the server colorizes only on a tty).
-Utils::Environment serverProcessEnvironment(const QString &apiKey);
+// The server's process environment: system environment, the chat API key and
+// HF token (when set), and forced log colors (the server colorizes on a tty).
+Utils::Environment serverProcessEnvironment(const QString &apiKey,
+                                            const QString &hfToken = {});
 
 // The llama-server process the plugin manages: it runs the binary found by
 // LlamaRuntime, watches /health until it answers, and streams its output to the
@@ -119,6 +144,9 @@ public:
     void cancelDownload();
     bool isDownloading() const { return m_downloading; }
     QString downloadingModel() const { return m_downloadingModel; }
+    // Removes the model's files and downloads it again: a plain download of a
+    // broken model would skip the transfer (the etag still matches).
+    void reDownloadModel(const QString &modelId);
 
     void start();
     void stop();
@@ -149,13 +177,14 @@ private:
         QString modelsDir;
         QString extraArguments;
         QString apiKey;
+        QString hfToken;
 
         bool operator==(const LaunchConfig &other) const
         {
             return binaryPath == other.binaryPath && host == other.host
                    && port == other.port && modelsDir == other.modelsDir
                    && extraArguments == other.extraArguments
-                   && apiKey == other.apiKey;
+                   && apiKey == other.apiKey && hfToken == other.hfToken;
         }
     };
     LaunchConfig currentConfig() const;
@@ -170,7 +199,8 @@ private:
     void handleSseEvent(const ModelSseEvent &event);
     void finishDownload(bool success, const QString &message);
     void sendModelRequest(const QString &modelId, QNetworkAccessManager::Operation op,
-                          const QUrl &url, const QByteArray &body);
+                          const QUrl &url, const QByteArray &body,
+                          std::function<void()> onSuccess = {});
     void checkDownloadStatus(); // the /models poll when /models/sse is unavailable
     void inspectDownloadStatus(); // against the fresh listing
     void onProcessFinished();
@@ -196,6 +226,7 @@ private:
     QList<ServerModel> m_models;
     bool m_downloading = false;
     QString m_downloadingModel;
+    QStringList m_downloadUrls; // the files of the running download (progress events), for the integrity check
     QString m_sseBuffer;
     bool m_sseAvailable = true; // the last /models/sse open succeeded
 };
