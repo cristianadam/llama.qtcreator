@@ -69,6 +69,7 @@ public:
     // backs the in-chat "Find" bar, see llamachateditor.cpp).
     const QVector<ChatMessage *> &messageWidgets() const { return m_messageWidgets; }
     AutoScrollArea *scrollArea() const { return m_scrollArea; }
+    QWidget *messageContainer() const { return m_messageContainer; }
 
 public slots:
     void onMessageAppended(const LlamaCpp::Message &msg, qint64 pendingId);

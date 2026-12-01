@@ -4,6 +4,7 @@
 #include <coreplugin/editormanager/documentmodel.h>
 #include <coreplugin/editormanager/ieditorfactory.h>
 #include <coreplugin/find/findplugin.h>
+#include <coreplugin/find/highlightscrollbarcontroller.h>
 #include <coreplugin/find/ifindsupport.h>
 #include <coreplugin/findplaceholder.h>
 #include <coreplugin/icore.h>
@@ -16,6 +17,7 @@
 #include <utils/fadingindicator.h>
 #include <utils/fsengine/fileiconprovider.h>
 #include <utils/icon.h>
+#include <utils/id.h>
 #include <utils/mimeutils.h>
 #include <utils/theme/theme.h>
 #include <utils/utilsicons.h>
@@ -324,26 +326,39 @@ static QString formatDurationMs(qint64 ms)
 
 } // namespace
 
-// ---------------------------------------------------------------------------
-// ChatEditorFindSupport: the Core::IFindSupport backing the in-chat "Find" bar
-// ---------------------------------------------------------------------------
+// Scroll-bar marker category for the search results (see
+// ChatEditorFindSupport::updateScrollMarkers()).
+static const Utils::Id kChatFindScrollMarkerCategory("LlamaChat.FindMarkers");
 
+// The Core::IFindSupport backing the in-chat "Find" bar.
 class ChatEditorFindSupport : public Core::IFindSupport
 {
 public:
     explicit ChatEditorFindSupport(ChatEditor *editor)
         : m_editor(editor)
-    {}
+    {
+        // Scroll-bar markers for the matches, like the text editor's: the
+        // controller paints an overlay over the scroll bar's groove.
+        m_scrollMarkers = new Core::HighlightScrollBarController;
+        m_scrollMarkers->setScrollArea(m_editor->scrollArea());
+        m_scrollMarkers->setVisibleRange(m_editor->scrollArea()->viewport()->height());
+        // Scrolling does not invalidate the overlay, so re-adding the markers
+        // on every value change schedules its re-paint (see updateScrollMarkers()).
+        connect(m_editor->scrollArea()->verticalScrollBar(), &QScrollBar::valueChanged,
+                this, [this](int) { updateScrollMarkers(); });
+    }
+
+    ~ChatEditorFindSupport() override { delete m_scrollMarkers; }
 
     bool supportsReplace() const override { return false; }
 
     Utils::FindFlags supportedFindFlags() const override
     {
-        return Utils::FindCaseSensitively | Utils::FindWholeWords
-               | Utils::FindRegularExpression;
+        return Utils::FindBackward | Utils::FindCaseSensitively
+               | Utils::FindWholeWords | Utils::FindRegularExpression;
     }
 
-    void resetIncrementalSearch() override { m_incrementalStart = {nullptr, {}}; }
+    void resetIncrementalSearch() override { m_incrementalStart = {nullptr, 0}; }
 
     void highlightAll(const QString &txt, Utils::FindFlags findFlags) override
     {
@@ -351,36 +366,26 @@ public:
             clearHighlights();
             return;
         }
-        m_active = true;
         m_lastFindText = txt;
-
-        const QTextDocument::FindFlags docFlags = toDocFlags(findFlags);
-        QTextCharFormat format;
-        format.setBackground(Utils::creatorColor(
-            Utils::Theme::OutputPanes_SearchResultBackgroundColor));
-        for (ChatMessage *msg : messages()) {
-            auto *label = msg->markdownLabel();
-            if (!label)
-                continue;
-            QList<QTextEdit::ExtraSelection> selections;
-            QTextCursor found = findInLabel(label, txt, 0, findFlags, docFlags);
-            while (!found.isNull()) {
-                selections.append({found, format});
-                int pos = found.selectionEnd();
-                if (found.position() == found.anchor())
-                    ++pos; // avoid an infinite loop on a zero-length match
-                found = findInLabel(label, txt, pos, findFlags, docFlags);
-            }
-            label->setExtraSelections(selections);
-        }
+        m_lastFindFlags = findFlags;
+        // Keep the current match if it still matches the (re)searched text;
+        // this only (re)applies the highlights, it does not scroll.
+        const Match previous = currentMatch();
+        m_matches = collectMatches(txt, findFlags);
+        m_currentMatch = indexOfMatch(m_matches, previous);
+        applyHighlights();
+        updateScrollMarkers();
     }
 
     void clearHighlights() override
     {
-        m_active = false;
+        m_lastFindText.clear();
+        m_matches.clear();
+        m_currentMatch = -1;
         for (ChatMessage *msg : messages())
             if (auto *label = msg->markdownLabel())
                 label->setExtraSelections({});
+        m_scrollMarkers->removeHighlights(kChatFindScrollMarkerCategory);
     }
 
     QString currentFindString() const override { return m_lastFindText; }
@@ -393,9 +398,8 @@ public:
             return NotFound;
         }
 
-        // The first keystroke of a fresh search starts from the top of the
-        // message that is currently visible, so the first hit is not scrolled
-        // far away from where the user is reading.
+        // A fresh search starts from the top of the currently visible message,
+        // so the first hit is not scrolled far away from where the user reads.
         if (m_incrementalStart.first == nullptr) {
             if (ChatMessage *msg = topmostVisibleMessage()) {
                 auto *label = msg->markdownLabel();
@@ -403,14 +407,31 @@ public:
                     QWidget *viewport = m_editor->scrollArea()->viewport();
                     const int labelTopInViewport = label->mapTo(viewport, QPoint(0, 0)).y();
                     const QPoint visibleTopInLabel(0, qMax(0, -labelTopInViewport));
-                    m_incrementalStart = {msg, label->cursorForPosition(visibleTopInLabel)};
+                    m_incrementalStart = {msg,
+                                          label->cursorForPosition(visibleTopInLabel).selectionStart()};
                 }
             }
         }
 
-        const Result result = findText(txt, findFlags, true);
-        highlightAll(result == Found ? txt : QString(), findFlags);
-        return result;
+        m_lastFindText = txt;
+        m_lastFindFlags = findFlags;
+        // Re-collect the matches on every call: the conversation keeps
+        // changing underneath an active search (streaming, rebuilds).
+        m_matches = collectMatches(txt, findFlags);
+        if (m_matches.isEmpty()) {
+            m_currentMatch = -1;
+            applyHighlights();
+            updateScrollMarkers();
+            return NotFound;
+        }
+
+        // First match at or after the incremental start; when the start
+        // message is gone (a rebuild), fall back to the visible area.
+        int index = indexOfMatchAtOrAfter(m_incrementalStart.first, m_incrementalStart.second);
+        if (index < 0)
+            index = firstMatchAtOrAfterViewportTop();
+        selectMatch(index);
+        return Found;
     }
 
     Result findStep(const QString &txt, Utils::FindFlags findFlags) override
@@ -418,21 +439,241 @@ public:
         if (txt.isEmpty())
             return NotFound;
         m_lastFindText = txt;
-        return findText(txt, findFlags, false);
+        m_lastFindFlags = findFlags;
+
+        const Match previous = currentMatch();
+        m_matches = collectMatches(txt, findFlags);
+        if (m_matches.isEmpty()) {
+            m_currentMatch = -1;
+            applyHighlights();
+            updateScrollMarkers();
+            return NotFound;
+        }
+
+        const bool backward = findFlags & Utils::FindBackward;
+        const int start = indexOfMatch(m_matches, previous);
+        int next;
+        if (start >= 0) {
+            // Step to the next (or previous) match, wrapping around: with at
+            // least one match, stepping always finds one.
+            next = backward ? (start - 1 + m_matches.size()) % m_matches.size()
+                            : (start + 1) % m_matches.size();
+            if (backward ? next > start : next < start)
+                showWrapIndicator(m_editor->scrollArea()->viewport());
+        } else {
+            // No current match (a rebuild or text edit dropped it): select the
+            // first match at or below the visible area.
+            next = firstMatchAtOrAfterViewportTop();
+        }
+        selectMatch(next);
+        return Found;
     }
 
-    //! Re-applies the current highlights; message rebuilds drop the extra
-    //! selections, so call this after a rebuild while a find is active.
+    //! Re-applies the highlights and scrollbar markers after a message rebuild
+    //! while a find is active (the rebuild dropped the extra selections).
     void reapplyHighlights()
     {
-        if (m_active && !m_lastFindText.isEmpty())
-            highlightAll(m_lastFindText, Core::Find::findFlags());
+        if (m_lastFindText.isEmpty())
+            return;
+        highlightAll(m_lastFindText, m_lastFindFlags);
+    }
+
+    //! Drops the cached matches without clearing the search state: the message
+    //! widgets (and the documents the matches point into) are about to be deleted.
+    void dropMatches()
+    {
+        m_matches.clear();
+        m_currentMatch = -1;
+        m_scrollMarkers->removeHighlights(kChatFindScrollMarkerCategory);
+    }
+
+    //! The conversation viewport was resized (the messages re-wrap, which
+    //! moves the match positions): refresh the scrollbar markers.
+    void viewportResized()
+    {
+        m_scrollMarkers->setVisibleRange(m_editor->scrollArea()->viewport()->height());
+        if (!m_matches.isEmpty())
+            updateScrollMarkers();
     }
 
 private:
+    //! A single match: the message it is in and the selected cursor. The
+    //! message is a QPointer, so a deleted message reads back as null.
+    struct Match
+    {
+        QPointer<ChatMessage> message;
+        QTextCursor cursor;
+    };
+
     QList<ChatMessage *> messages() const
     {
         return m_editor->messageWidgets().toList();
+    }
+
+    Match currentMatch() const
+    {
+        return (m_currentMatch >= 0 && m_currentMatch < m_matches.size())
+                ? m_matches[m_currentMatch]
+                : Match{};
+    }
+
+    //! The match's markdown label, or null when the message was deleted.
+    MarkdownLabel *labelOf(const Match &match) const
+    {
+        ChatMessage *msg = match.message;
+        return msg ? msg->markdownLabel() : nullptr;
+    }
+
+    //! All matches of \a txt in document order (message order, then position
+    //! within the message); \a txt must not be empty.
+    QVector<Match> collectMatches(const QString &txt, Utils::FindFlags findFlags) const
+    {
+        QVector<Match> matches;
+        const QTextDocument::FindFlags docFlags = toDocFlags(findFlags);
+        for (ChatMessage *msg : messages()) {
+            if (!msg->isVisible())
+                continue;
+            auto *label = msg->markdownLabel();
+            if (!label)
+                continue;
+            QTextCursor found = findInLabel(label, txt, 0, findFlags, docFlags);
+            while (!found.isNull()) {
+                matches.append({msg, found});
+                int pos = found.selectionEnd();
+                if (found.position() == found.anchor())
+                    ++pos; // avoid an infinite loop on a zero-length match
+                found = findInLabel(label, txt, pos, findFlags, docFlags);
+            }
+        }
+        return matches;
+    }
+
+    //! Index of \a candidate in \a matches (same message and position), or -1;
+    //! pointer comparisons only, so a deleted message is simply not found.
+    static int indexOfMatch(const QVector<Match> &matches, const Match &candidate)
+    {
+        if (!candidate.message)
+            return -1;
+        for (int i = 0; i < matches.size(); ++i)
+            if (matches[i].message == candidate.message
+                    && matches[i].cursor.selectionStart() == candidate.cursor.selectionStart())
+                return i;
+        return -1;
+    }
+
+    //! Index of the first match at or after (\a startMsg, \a startPos), or
+    //! -1 when there is none (or the start message is gone).
+    int indexOfMatchAtOrAfter(const ChatMessage *startMsg, int startPos) const
+    {
+        if (!startMsg)
+            return -1;
+        const QList<ChatMessage *> allMsgs = messages();
+        const int startMsgIdx = allMsgs.indexOf(startMsg);
+        if (startMsgIdx < 0)
+            return -1;
+        QHash<const ChatMessage *, int> msgIndex;
+        msgIndex.reserve(allMsgs.size());
+        for (int i = 0; i < allMsgs.size(); ++i)
+            msgIndex.insert(allMsgs.at(i), i);
+        for (int i = 0; i < m_matches.size(); ++i) {
+            const int msgIdx = msgIndex.value(m_matches[i].message, -1);
+            if (msgIdx > startMsgIdx
+                    || (msgIdx == startMsgIdx && m_matches[i].cursor.selectionStart() >= startPos))
+                return i;
+        }
+        return -1;
+    }
+
+    //! Index of the first match at or below the top of the visible area, or
+    //! 0 (wrap to the top) when all matches are above it.
+    int firstMatchAtOrAfterViewportTop() const
+    {
+        const int viewportTop = m_editor->scrollArea()->verticalScrollBar()->value();
+        for (int i = 0; i < m_matches.size(); ++i) {
+            if (matchTopInContent(m_matches[i]) >= viewportTop)
+                return i;
+        }
+        return 0;
+    }
+
+    //! The match's top edge in pixels from the top of the conversation
+    //! content (the scroll area's widget).
+    int matchTopInContent(const Match &match) const
+    {
+        if (auto *label = labelOf(match))
+            return label->mapTo(m_editor->messageContainer(), QPoint(0, 0)).y()
+                   + label->cursorRect(match.cursor).top();
+        return 0;
+    }
+
+    //! Selects the \a index-th match: scrolls it into view (centred) and
+    //! updates the highlights and the scrollbar markers.
+    void selectMatch(int index)
+    {
+        m_currentMatch = index;
+        const Match &match = m_matches[index];
+        if (auto *label = labelOf(match)) {
+            // Scroll target is in content coordinates (the scrollbar's value),
+            // not viewport coordinates: mixing them clamped to 0 above the viewport.
+            const QRect selRect = label->cursorRect(match.cursor);
+            QScrollBar *vbar = m_editor->scrollArea()->verticalScrollBar();
+            const int targetY = matchTopInContent(match) + selRect.height() / 2
+                                - vbar->pageStep() / 2; // centre vertically
+            vbar->setValue(qBound(0, targetY, vbar->maximum()));
+        }
+        applyHighlights();
+        updateScrollMarkers();
+    }
+
+    //! Highlights all matches: the current one in the plain search-result colour,
+    //! the others translucent (a cursor selection would not paint without focus).
+    void applyHighlights()
+    {
+        const QColor currentColor = creatorColor(
+            Utils::Theme::OutputPanes_SearchResultBackgroundColor);
+        QColor otherColor = currentColor;
+        otherColor.setAlpha(OtherMatchAlpha);
+
+        QTextCharFormat currentFormat;
+        currentFormat.setBackground(currentColor);
+        QTextCharFormat otherFormat;
+        otherFormat.setBackground(otherColor);
+
+        // m_matches is in document order, so the matches of one message are
+        // contiguous.
+        int matchIdx = 0;
+        for (ChatMessage *msg : messages()) {
+            auto *label = msg->markdownLabel();
+            if (!label)
+                continue;
+            QList<QTextEdit::ExtraSelection> selections;
+            while (matchIdx < m_matches.size() && m_matches[matchIdx].message == msg) {
+                const QTextCharFormat &format =
+                    (matchIdx == m_currentMatch) ? currentFormat : otherFormat;
+                selections.append({m_matches[matchIdx].cursor, format});
+                ++matchIdx;
+            }
+            label->setExtraSelections(selections);
+        }
+    }
+
+    //! (Re)adds the scrollbar markers for the current matches; also called
+    //! on every scroll, where it only serves to schedule the overlay's re-paint.
+    void updateScrollMarkers()
+    {
+        if (!m_scrollMarkers)
+            return;
+        m_scrollMarkers->removeHighlights(kChatFindScrollMarkerCategory);
+        for (const Match &match : m_matches) {
+            auto *label = labelOf(match);
+            if (!label)
+                continue;
+            const int height = qMax(2, label->cursorRect(match.cursor).height());
+            m_scrollMarkers->addHighlight(
+                {kChatFindScrollMarkerCategory, matchTopInContent(match), height,
+                 Theme::TextEditor_SearchResult_ScrollBarColor,
+                 Core::Highlight::HighPriority});
+        }
     }
 
     ChatMessage *topmostVisibleMessage()
@@ -474,91 +715,20 @@ private:
                             const QString &txt,
                             int startPos,
                             Utils::FindFlags findFlags,
-                            QTextDocument::FindFlags docFlags)
+                            QTextDocument::FindFlags docFlags) const
     {
-        if (startPos < 0)
-            startPos = findFlags & Utils::FindBackward ? label->document()->characterCount() - 1
-                                                       : 0;
         return label->document()->find(searchRegex(txt, findFlags), startPos, docFlags);
     }
 
-    void scrollToMatch(const MarkdownLabel *label, const QTextCursor &cursor)
-    {
-        QWidget *outerViewport = m_editor->scrollArea()->viewport();
-        const QRect selRect = label->cursorRect(cursor);
-        const QPoint topLeftInOuter =
-            label->viewport()->mapTo(outerViewport, selRect.topLeft());
-        int targetY = topLeftInOuter.y() + selRect.height() / 2
-                     - outerViewport->height() / 2; // centre vertically
-        QScrollBar *vbar = m_editor->scrollArea()->verticalScrollBar();
-        vbar->setValue(qBound(0, targetY, vbar->maximum()));
-    }
-
-    Result findText(const QString &txt, Utils::FindFlags findFlags, bool incremental)
-    {
-        const QList<ChatMessage *> allMsgs = messages();
-        const int count = allMsgs.size();
-        if (count == 0)
-            return NotFound;
-
-        const bool backward = findFlags & Utils::FindBackward;
-        QTextDocument::FindFlags docFlags = toDocFlags(findFlags);
-        if (backward)
-            docFlags |= QTextDocument::FindBackward;
-
-        int startIdx = -1;
-
-        auto findIn = [&](int msgIdx, int startPos = -1) -> bool {
-            ChatMessage *msg = allMsgs[msgIdx];
-            auto *label = msg->markdownLabel();
-            if (!label)
-                return false;
-            const QTextCursor found = findInLabel(label, txt, startPos, findFlags, docFlags);
-            if (found.isNull())
-                return false;
-            m_currentResult = {msg, found};
-            label->setTextCursor(found);
-            scrollToMatch(label, found);
-            return true;
-        };
-
-        if (incremental && m_incrementalStart.first != nullptr) {
-            if (startIdx = allMsgs.indexOf(m_incrementalStart.first); startIdx >= 0) {
-                int startPos = backward ? m_incrementalStart.second.selectionEnd()
-                                        : m_incrementalStart.second.selectionStart();
-                if (findIn(startIdx, startPos))
-                    return Found;
-                startIdx = (backward ? startIdx - 1 + count : startIdx + 1) % count;
-            }
-        } else if (!incremental && m_currentResult.first != nullptr) {
-            if (startIdx = allMsgs.indexOf(m_currentResult.first); startIdx >= 0) {
-                int startPos = backward ? m_currentResult.second.selectionStart()
-                                        : m_currentResult.second.selectionEnd();
-                if (findIn(startIdx, startPos))
-                    return Found;
-                startIdx = (backward ? startIdx - 1 + count : startIdx + 1) % count;
-            }
-        }
-
-        if (startIdx < 0)
-            startIdx = backward ? count - 1 : 0;
-
-        // Search from the current position, then wrap around.
-        for (int i = 0; i < count; ++i) {
-            const int idx = backward ? (startIdx - i + count) % count : (startIdx + i) % count;
-            if (findIn(idx))
-                return Found;
-        }
-
-        m_currentResult = {nullptr, QTextCursor()};
-        return NotFound;
-    }
-
     ChatEditor *m_editor;
-    QPair<ChatMessage *, QTextCursor> m_currentResult;
-    QPair<ChatMessage *, QTextCursor> m_incrementalStart;
+    QVector<Match> m_matches;
+    int m_currentMatch = -1;
+    QPair<ChatMessage *, int> m_incrementalStart{nullptr, 0};
     QString m_lastFindText;
-    bool m_active{false};
+    Utils::FindFlags m_lastFindFlags = {};
+    Core::HighlightScrollBarController *m_scrollMarkers{nullptr};
+    // Alpha of the non-current matches (see applyHighlights()).
+    static constexpr int OtherMatchAlpha = 0x55;
 };
 
 QSet<ChatEditor *> ChatEditor::s_instances;
@@ -948,6 +1118,14 @@ ChatEditor::~ChatEditor()
             m_connectionLabel->removeEventFilter(this);
     }
     m_thinkingButton->removeEventFilter(this);
+    // The aggregate would delete the find support only after the widget tree
+    // (and the scrollbar overlay in it) is gone; delete it while it is alive.
+    if (m_findSupport) {
+        if (Utils::Aggregation::Aggregate *agg =
+                Utils::Aggregation::Aggregate::parentAggregate(m_findSupport))
+            agg->remove(m_findSupport);
+        delete m_findSupport;
+    }
     delete widget();
     // The tool bar detaches (never deletes) the status bar when the editor
     // leaves a view; the QPointer guard covers deletion with its parent.
@@ -1270,6 +1448,11 @@ void ChatEditor::refreshMessages(const QVector<Message> &messages,
                                  qint64 leafNodeId,
                                  bool pinToBottom)
 {
+    // The message widgets are about to be deleted, and the find support's
+    // matches (and scrollbar markers) point into them.
+    if (m_findSupport)
+        m_findSupport->dropMatches();
+
     // Clean old widgets
     qDeleteAll(m_messageWidgets);
     m_messageWidgets.clear();
@@ -1338,11 +1521,6 @@ void ChatEditor::refreshMessages(const QVector<Message> &messages,
     if (m_messageWidgets.isEmpty() && !m_propsWidget)
         showWelcomeScreen();
 
-    // The message widgets were rebuilt, which dropped any active find
-    // highlights; bring them back if a find is in progress.
-    if (m_findSupport)
-        m_findSupport->reapplyHighlights();
-
     // Only pin the view to the bottom when asked; a font-zoom rebuild
     // (pinToBottom == false) must keep the user where they were reading.
     if (pinToBottom)
@@ -1354,6 +1532,11 @@ void ChatEditor::refreshMessages(const QVector<Message> &messages,
     QCoreApplication::sendPostedEvents(nullptr, QEvent::Resize);
     QCoreApplication::sendPostedEvents(nullptr, QEvent::Paint);
     fixMessageHeights();
+
+    // The message widgets were rebuilt, which dropped any active find
+    // highlights; bring them back, now that the labels have their final size.
+    if (m_findSupport)
+        m_findSupport->reapplyHighlights();
 }
 
 // Explicitly set each message row's height to bypass Qt's heightForWidth
@@ -1701,9 +1884,13 @@ bool ChatEditor::eventFilter(QObject *obj, QEvent *event)
 
     // The welcome screen's table width (see updateConnectionLabel())
     // follows the message area's width.
-    if (obj == m_scrollArea->viewport() && event->type() == QEvent::Resize
-            && m_connectionLabel) {
-        updateConnectionLabel();
+    if (obj == m_scrollArea->viewport() && event->type() == QEvent::Resize) {
+        if (m_connectionLabel)
+            updateConnectionLabel();
+        // The messages re-wrap at the new width, which moves the find
+        // matches; refresh the scrollbar markers.
+        if (m_findSupport)
+            m_findSupport->viewportResized();
     }
 
     // Right-click on the working directory link in the welcome screen: the
