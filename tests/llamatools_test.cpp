@@ -7710,14 +7710,14 @@ void LlamaToolsTest::memoryIndex_search()
         {
             QSqlQuery q(db);
             q.exec("CREATE TABLE conversations (id TEXT PRIMARY KEY, lastModified INTEGER, "
-                   "currNode INTEGER, name TEXT, parent TEXT)");
+                   "currNode INTEGER, name TEXT, parent TEXT, workdir TEXT)");
             q.exec("CREATE TABLE messages (id INTEGER PRIMARY KEY AUTOINCREMENT, convId TEXT, "
                    "type TEXT, timestamp INTEGER, role TEXT, content TEXT, timings TEXT, extra TEXT, "
                    "parent INTEGER, children TEXT)");
-            q.exec("INSERT INTO conversations (id, lastModified, currNode, name, parent) "
-                   "VALUES ('conv-a', 0, 0, 'Server ports', '')");
-            q.exec("INSERT INTO conversations (id, lastModified, currNode, name, parent) "
-                   "VALUES ('conv-b', 0, 0, 'Smoothies', '')");
+            q.exec("INSERT INTO conversations (id, lastModified, currNode, name, parent, workdir) "
+                   "VALUES ('conv-a', 0, 0, 'Server ports', '', '/proj/a')");
+            q.exec("INSERT INTO conversations (id, lastModified, currNode, name, parent, workdir) "
+                   "VALUES ('conv-b', 0, 0, 'Smoothies', '', '/proj/b')");
         }
 
         MemoryIndex index(db);
@@ -7734,7 +7734,7 @@ void LlamaToolsTest::memoryIndex_search()
         // Tool results are not part of the searchable memory.
         index.indexMessage(4, "conv-b", "tool", now, "top secret tool output");
 
-        const QVector<MemoryHit> stagingHits = index.search("staging port", 5);
+        const QVector<MemoryHit> stagingHits = index.search("staging port", 5, "/proj/a");
         QCOMPARE(stagingHits.size(), 2);
         for (const MemoryHit &hit : stagingHits) {
             QCOMPARE(hit.convId, QString("conv-a"));
@@ -7742,35 +7742,39 @@ void LlamaToolsTest::memoryIndex_search()
             QVERIFY(hit.snippet.contains(QStringLiteral("staging")));
         }
 
-        const QVector<MemoryHit> bananaHits = index.search("banana", 5);
+        // The search is scoped to the workdir the conversations happened in.
+        QCOMPARE(index.search("staging port", 5, "/proj/b").size(), 0);
+        QCOMPARE(index.search("staging port", 5, "/proj/none").size(), 0);
+
+        const QVector<MemoryHit> bananaHits = index.search("banana", 5, "/proj/b");
         QCOMPARE(bananaHits.size(), 1);
         QCOMPARE(bananaHits.first().convId, QString("conv-b"));
 
-        QCOMPARE(index.search("top secret tool", 5).size(), 0);
-        QCOMPARE(index.search("", 5).size(), 0);
+        QCOMPARE(index.search("top secret tool", 5, "/proj/b").size(), 0);
+        QCOMPARE(index.search("", 5, "/proj/a").size(), 0);
 
         // Stemming: porter reduces "searching"/"errors" to the query's forms.
         index.indexMessage(7, "conv-a", "user", now, "We were searching for errors in the build log");
-        QVERIFY(index.search("search error", 5).size() >= 1);
+        QVERIFY(index.search("search error", 5, "/proj/a").size() >= 1);
 
         // camelCase: the query's identifier hits the index's split tokens column.
         index.indexMessage(6, "conv-b", "user", now, "the getUserData function caches results");
-        const QVector<MemoryHit> camelHits = index.search("getUser", 5);
+        const QVector<MemoryHit> camelHits = index.search("getUser", 5, "/proj/b");
         QVERIFY(camelHits.size() >= 1);
         QVERIFY(camelHits.first().snippet.contains(QStringLiteral("getUserData")));
 
         // Re-indexing replaces the old chunks (idempotent).
         index.indexMessage(1, "conv-a", "user", now, "The port was changed to 9090.");
-        QCOMPARE(index.search("staging", 5).size(), 1); // only the assistant message left
-        QCOMPARE(index.search("9090", 5).size(), 1);
+        QCOMPARE(index.search("staging", 5, "/proj/a").size(), 1); // only the assistant message left
+        QCOMPARE(index.search("9090", 5, "/proj/a").size(), 1);
 
         // Removal.
         index.removeMessage(2);
-        QCOMPARE(index.search("staging", 5).size(), 0);
+        QCOMPARE(index.search("staging", 5, "/proj/a").size(), 0);
 
         // Special characters in the query must not break the MATCH expression.
         index.indexMessage(5, "conv-a", "user", now, "Do not ship that build");
-        QVERIFY(index.search("don't \"do\" that AND build*", 5).size() >= 1);
+        QVERIFY(index.search("don't \"do\" that AND build*", 5, "/proj/a").size() >= 1);
 
         // At most one hit per message: the chunks of a long message do not
         // fill the result list.
@@ -7779,7 +7783,7 @@ void LlamaToolsTest::memoryIndex_search()
             many += QStringLiteral("release step %1 of the rollout\n").arg(i);
         index.indexMessage(8, "conv-a", "user", now, many);
         index.indexMessage(9, "conv-a", "user", now, "the release is ready");
-        const QVector<MemoryHit> releaseHits = index.search("release", 5);
+        const QVector<MemoryHit> releaseHits = index.search("release", 5, "/proj/a");
         QCOMPARE(releaseHits.size(), 2);
         QSet<qint64> releaseIds;
         for (const MemoryHit &hit : releaseHits) {
@@ -7795,7 +7799,7 @@ void LlamaToolsTest::memoryIndex_search()
             q.exec("DELETE FROM message_chunks");
         }
         index.rebuild();
-        const QVector<MemoryHit> kiwiHits = index.search("kiwi", 5);
+        const QVector<MemoryHit> kiwiHits = index.search("kiwi", 5, "/proj/b");
         QCOMPARE(kiwiHits.size(), 1);
         QCOMPARE(kiwiHits.first().convId, QString("conv-b"));
 
@@ -7823,7 +7827,8 @@ void LlamaToolsTest::memorySearchTool_endToEnd()
     if (!storage.memoryIndexAvailable())
         QSKIP("This Qt build's SQLite has no FTS5");
 
-    const Conversation c1 = storage.createConversation("Server ports");
+    const Conversation c1 = storage.createConversation("Server ports", {},
+                                                       toolsWorkingDirectory().toFSPathString());
     Message m1;
     m1.convId = c1.id;
     m1.type = "text";
@@ -7832,7 +7837,20 @@ void LlamaToolsTest::memorySearchTool_endToEnd()
     m1.content = "The staging llama-server runs on port 8081 because 8080 is taken.";
     storage.appendMsg(m1, c1.currNode);
 
-    const Conversation c2 = storage.createConversation("Smoothies");
+    // A conversation from a different working directory stays out of the
+    // search scope.
+    const Conversation c3 = storage.createConversation("Staging elsewhere", {},
+                                                       QStringLiteral("/some/other/dir"));
+    Message m3;
+    m3.convId = c3.id;
+    m3.type = "text";
+    m3.timestamp = QDateTime::currentMSecsSinceEpoch();
+    m3.role = "user";
+    m3.content = "The staging llama-server here listens on port 9999.";
+    storage.appendMsg(m3, c3.currNode);
+
+    const Conversation c2 = storage.createConversation("Smoothies", {},
+                                                       toolsWorkingDirectory().toFSPathString());
     Message m2;
     m2.convId = c2.id;
     m2.type = "text";
@@ -7853,6 +7871,9 @@ void LlamaToolsTest::memorySearchTool_endToEnd()
     QVERIFY(output.contains(QStringLiteral("8081")));
     QVERIFY(output.contains(QStringLiteral("Server ports")));
     QVERIFY(!output.contains(QLatin1String("banana")));
+    // The same topic in a different working directory is not in scope.
+    QVERIFY(!output.contains(QStringLiteral("9999")));
+    QVERIFY(!output.contains(QStringLiteral("Staging elsewhere")));
 
     // An empty query fails with a message instead of crashing.
     tool.run(QJsonObject{{"query", ""}},
@@ -7870,6 +7891,7 @@ void LlamaToolsTest::memorySearchTool_endToEnd()
     QVERIFY(output.contains(QStringLiteral("No matches")));
 
     storage.deleteConversation(c2.id);
+    storage.deleteConversation(c3.id);
 }
 
 void LlamaToolsTest::modelLogoPixmap_paintsRequestedColor()

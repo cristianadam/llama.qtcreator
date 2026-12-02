@@ -99,6 +99,7 @@ struct Conversation
     qint64 currNode{-1}; // id of the node currently shown
     QString name;
     QString parentId; // id of the parent conversation (empty for top-level); set for task (sub-agent) conversations
+    QString workdir; // working directory the conversation happened in (memory_search scope)
 };
 
 struct ViewingChat

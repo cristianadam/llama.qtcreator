@@ -49,8 +49,9 @@ public:
     void rebuild();
 
     //! Up to \a limit matches for \a query (at most one chunk per message),
-    //! best (BM25) first.
-    QVector<MemoryHit> search(const QString &query, int limit) const;
+    //! best (BM25) first, restricted to the conversations that happened in
+    //! \a workdir (the memory_search scope).
+    QVector<MemoryHit> search(const QString &query, int limit, const QString &workdir) const;
 
     //! Splits \a content into indexable line-based chunks of bounded size;
     //! lines longer than the cap are hard-split.

@@ -26,7 +26,10 @@ public:
 
     QList<Conversation> getAllConversations();
     Conversation getOneConversation(const QString &convId);
-    Conversation createConversation(const QString &name, const QString &parentId = {});
+    //! \a workdir is the working directory the conversation happens in; it
+    //! scopes it for the memory_search tool.
+    Conversation createConversation(const QString &name, const QString &parentId = {},
+                                    const QString &workdir = {});
     void renameConversation(const QString &convId, const QString &name);
     void deleteConversation(const QString &convId);
 

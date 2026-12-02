@@ -32,6 +32,8 @@
 #include "tools/tool_utils.h"
 #include "tools/websearch_tool.h"
 
+#include <utils/filepath.h>
+
 Q_LOGGING_CATEGORY(llamaChatNetwork, "llama.cpp.chat.network", QtWarningMsg)
 Q_LOGGING_CATEGORY(llamaChatTools, "llama.cpp.chat.tools", QtWarningMsg)
 
@@ -1741,7 +1743,7 @@ void ChatManager::setCurrentConversation(const QString &convId)
 
 Conversation ChatManager::createConversation(const QString &name)
 {
-    return m_storage->createConversation(name);
+    return m_storage->createConversation(name, {}, toolsWorkingDirectory().toFSPathString());
 }
 
 Conversation ChatManager::createTaskConversation(const QString &name)
@@ -1749,7 +1751,8 @@ Conversation ChatManager::createTaskConversation(const QString &name)
     m_taskConvCreationPending = true;
     // m_activeConvId is still the spawning conversation (createTaskConversation() does not
     // change it), so it becomes the parent in the conversations tree.
-    Conversation conv = m_storage->createConversation(name, m_activeConvId);
+    Conversation conv = m_storage->createConversation(name, m_activeConvId,
+                                                      toolsWorkingDirectory().toFSPathString());
     m_taskConvCreationPending = false;
     m_taskConversations.insert(conv.id);
     return conv;

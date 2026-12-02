@@ -2,6 +2,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QLoggingCategory>
+#include <QSet>
 #include <QSqlError>
 #include <QSqlQuery>
 #include <QSqlRecord>
@@ -109,25 +110,28 @@ Storage::Storage()
     QSqlQuery q(db);
     if (!q.exec("CREATE TABLE IF NOT EXISTS conversations "
                 "(id TEXT PRIMARY KEY, lastModified INTEGER, currNode INTEGER, name TEXT, "
-                "parent TEXT)"))
+                "parent TEXT, workdir TEXT)"))
         qCCritical(llamaStorage) << "Failed to create table \"conversations\"" << q.lastError();
 
-    // Migrate older databases that lack the parent column (task conversations
-    // nest under their spawner); check the schema via PRAGMA, not the contents.
-    bool hasParentColumn = false;
+    // Migrate older databases that lack the parent or workdir column (task
+    // conversations nest under their spawner; workdir scopes memory_search);
+    // check the schema via PRAGMA, not the contents.
+    QSet<QString> conversationColumns;
     if (q.exec("PRAGMA table_info(conversations)")) {
-        while (q.next()) {
-            if (q.value(1).toString() == "parent") {
-                hasParentColumn = true;
-                break;
-            }
-        }
+        while (q.next())
+            conversationColumns.insert(q.value(1).toString());
     }
-    if (!hasParentColumn) {
+    if (!conversationColumns.contains("parent")) {
         if (q.exec("ALTER TABLE conversations ADD COLUMN parent TEXT"))
             qCDebug(llamaStorage) << "Added \"parent\" column to conversations table";
         else
             qCWarning(llamaStorage) << "Failed to add \"parent\" column" << q.lastError();
+    }
+    if (!conversationColumns.contains("workdir")) {
+        if (q.exec("ALTER TABLE conversations ADD COLUMN workdir TEXT"))
+            qCDebug(llamaStorage) << "Added \"workdir\" column to conversations table";
+        else
+            qCWarning(llamaStorage) << "Failed to add \"workdir\" column" << q.lastError();
     }
 
     if (!q.exec("CREATE TABLE IF NOT EXISTS messages "
@@ -169,6 +173,7 @@ QList<Conversation> Storage::getAllConversations()
         c.currNode = q.value("currNode").toLongLong();
         c.name = q.value("name").toString();
         c.parentId = q.value("parent").toString();
+        c.workdir = q.value("workdir").toString();
         res.append(c);
     }
     return res;
@@ -192,22 +197,25 @@ Conversation Storage::getOneConversation(const QString &convId)
     c.currNode = q.value("currNode").toLongLong();
     c.name = q.value("name").toString();
     c.parentId = q.value("parent").toString();
+    c.workdir = q.value("workdir").toString();
     return c;
 }
 
-Conversation Storage::createConversation(const QString &name, const QString &parentId)
+Conversation Storage::createConversation(const QString &name, const QString &parentId,
+                                         const QString &workdir)
 {
     qint64 now = QDateTime::currentMSecsSinceEpoch() - 1;
 
     QSqlQuery q(db);
-    q.prepare("INSERT INTO conversations (id,lastModified,currNode,name,parent) "
-              "VALUES (:id,:lm,:curr,:name,:parent)");
+    q.prepare("INSERT INTO conversations (id,lastModified,currNode,name,parent,workdir) "
+              "VALUES (:id,:lm,:curr,:name,:parent,:workdir)");
     QString convId = QString("conv-%1").arg(now);
     q.bindValue(":id", convId);
     q.bindValue(":lm", now);
     q.bindValue(":curr", -1); // Will be updated after root message is created
     q.bindValue(":name", name);
     q.bindValue(":parent", parentId);
+    q.bindValue(":workdir", workdir);
     if (!q.exec())
         qCWarning(llamaStorage) << "createConversation insert into conversations" << q.lastError();
 
@@ -243,6 +251,7 @@ Conversation Storage::createConversation(const QString &name, const QString &par
     c.currNode = rootMsgId;
     c.name = name;
     c.parentId = parentId;
+    c.workdir = workdir;
 
     emit conversationCreated(convId);
 

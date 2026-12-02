@@ -2,6 +2,9 @@
 #include "factory.h"
 #include "llamatr.h"
 #include "llamastorage.h"
+#include "tool_utils.h"
+
+#include <utils/filepath.h>
 
 #include <QDateTime>
 
@@ -29,7 +32,7 @@ QString MemSearchTool::toolDefinition() const
         "type": "function",
         "function": {
             "name": "memory_search",
-            "description": "Searches the history of all previous chat conversations on this machine by keyword and returns the best-matching message excerpts with conversation name and date. Use it when the user refers to earlier discussions, past decisions or earlier results (\"what did I say about…\", \"which port did I pick last time?\"). The matching is keyword-based, so use the words the topic was discussed with; re-query with different words if nothing comes up.",
+            "description": "Searches the history of previous chat conversations that happened in the current working directory by keyword and returns the best-matching message excerpts with conversation name and date. Use it when the user refers to earlier discussions, past decisions or earlier results (\"what did I say about…\", \"which port did I pick last time?\"). The matching is keyword-based, so use the words the topic was discussed with; re-query with different words if nothing comes up.",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -94,7 +97,8 @@ void MemSearchTool::run(const QJsonObject &args,
              false);
         return;
     }
-    const QVector<MemoryHit> hits = storage.memoryIndex().search(query, limit);
+    const QVector<MemoryHit> hits =
+        storage.memoryIndex().search(query, limit, toolsWorkingDirectory().toFSPathString());
     done(formatResults(query, hits), true);
 }
 

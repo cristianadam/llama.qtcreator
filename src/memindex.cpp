@@ -215,7 +215,8 @@ void MemoryIndex::rebuild()
     m_db.commit();
 }
 
-QVector<MemoryHit> MemoryIndex::search(const QString &query, int limit) const
+QVector<MemoryHit> MemoryIndex::search(const QString &query, int limit,
+                                       const QString &workdir) const
 {
     QVector<MemoryHit> res;
     if (!m_available)
@@ -226,16 +227,22 @@ QVector<MemoryHit> MemoryIndex::search(const QString &query, int limit) const
 
     // Overfetch, then keep only the best chunk per message, so one long
     // message cannot fill the whole result list.  The bm25() weight favors
-    // the body over the tokens column (the camelCase-split duplicate).
+    // the body over the tokens column (the camelCase-split duplicate).  The
+    // workdir filter goes into the inner query so the overfetch stays within
+    // the scope.
     const int wanted = qBound(1, limit, kMaxSearchLimit);
     QSqlQuery q(m_db);
     q.prepare("SELECT mc.msgId, mc.convId, mc.role, mc.ts, mc.snip, c.name "
-              "FROM (SELECT msgId, convId, role, ts, "
+              "FROM (SELECT message_chunks.msgId, message_chunks.convId, "
+              "       message_chunks.role, message_chunks.ts, "
               "       snippet(message_chunks, 0, '…', '…', '', 24) AS snip "
-              "       FROM message_chunks WHERE message_chunks MATCH :q "
+              "       FROM message_chunks "
+              "       JOIN conversations c ON c.id = message_chunks.convId "
+              "       WHERE message_chunks MATCH :q AND c.workdir = :workdir "
               "       ORDER BY bm25(message_chunks, 1.0, 0.1) LIMIT :lim) mc "
-              "LEFT JOIN conversations c ON c.id = mc.convId");
+              "JOIN conversations c ON c.id = mc.convId");
     q.bindValue(":q", match);
+    q.bindValue(":workdir", workdir);
     q.bindValue(":lim", wanted * kSearchOverfetch);
     if (!q.exec()) {
         qCWarning(llamaMemory) << "search:" << q.lastError();
