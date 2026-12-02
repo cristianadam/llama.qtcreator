@@ -116,7 +116,7 @@
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/serversettingswidget.cpp" line="+340"/>
+        <location filename="../src/serversettingswidget.cpp" line="+396"/>
         <source>Models</source>
         <translation>Modelle</translation>
     </message>
@@ -139,17 +139,17 @@
     </message>
     <message>
         <location line="+180"/>
-        <location filename="../src/serversettingswidget.cpp" line="+264"/>
+        <location filename="../src/serversettingswidget.cpp" line="+355"/>
         <location line="+4"/>
         <source>Stop server</source>
         <translation>Server stoppen</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/llamaplugin.h" line="+3"/>
-        <location filename="../src/serversettingswidget.cpp" line="-321"/>
-        <location line="+313"/>
+        <location filename="../src/serversettingswidget.cpp" line="-412"/>
+        <location line="+404"/>
         <location line="+12"/>
+        <location filename="../src/llamaplugin.h" line="+3"/>
         <source>Start server</source>
         <translation>Server starten</translation>
     </message>
@@ -237,7 +237,7 @@
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
         <location filename="../src/llamaplugin.cpp" line="-1457"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
-        <location filename="../src/serversettingswidget.cpp" line="-203"/>
+        <location filename="../src/serversettingswidget.cpp" line="-293"/>
         <location line="+7"/>
         <location line="+28"/>
         <location line="+34"/>
@@ -486,7 +486,7 @@
     </message>
     <message>
         <location line="+9"/>
-        <location filename="../src/serversettingswidget.cpp" line="-148"/>
+        <location filename="../src/serversettingswidget.cpp" line="-149"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
@@ -960,7 +960,27 @@
         <translation>Denkstufe (Reasoning-Stufe) für Modelle mit Denkfähigkeit. &quot;default&quot; verwendet die Voreinstellung des Modells und &quot;off&quot; deaktiviert das Nachdenken. Die konkreten Stufen sind die, die das Chat-Template des Modells respektiert (gesendet als reasoning_effort) oder, wenn es keine respektiert, Token-Budgets - low 512, medium 2048, high 8192, max unbegrenzt - wie im Web-UI von llama.cpp.</translation>
     </message>
     <message>
-        <location line="+509"/>
+        <location line="+465"/>
+        <source>Hugging Face Token</source>
+        <translation>Hugging Face-Token</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hugging Face token:</source>
+        <translation>Hugging Face-Token:</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>hf_... (optional)</source>
+        <translation>hf_... (optional)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A Hugging Face token (create one at %1), passed to the server as HF_TOKEN: it unlocks gated or private model repos and lifts the anonymous download rate limit. The managed server restarts when it changes.</source>
+        <translation>Ein Hugging Face-Token (erstellen Sie eines unter %1), das an den Server als HF_TOKEN übergeben wird: Es schließt geschützte oder private Modell-Repos auf und hebt die Ratenbegrenzung für anonyme Downloads auf. Der verwaltete Server wird neu gestartet, wenn es sich ändert.</translation>
+    </message>
+    <message>
+        <location line="+51"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
         <translation>Überschreibt die globale Einstellung &apos;Befehle in Sandbox ausführen&apos; für dieses Projekt. Siehe die globale Einstellung auf der Seite Llama-Sandbox für die Einschränkungen der Sandbox.</translation>
     </message>
@@ -969,7 +989,7 @@
         <translation type="vanished">Zuletzt ausgewähltes Modell</translation>
     </message>
     <message>
-        <location line="-471"/>
+        <location line="-483"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Modell, das für Hilfsanfragen wie Konversationstitel und Anschlussvorschläge verwendet wird; verwenden Sie ein kleines Modell, um das Haupt-Chat-Modell frei zu halten. Die Einträge sind die Modelle, die vom Server bereitgestellt werden; ein Name kann auch eingegeben werden. Standardmäßig wird das aktive Chat-Modell verwendet.</translation>
     </message>
@@ -1260,14 +1280,14 @@
         <translation>Eingebaute Prompts des &quot;ll&quot;-Locators. Im Menü wird nur die erste Zeile eines Prompts angezeigt; der vollständige Text wird an das Modell gesendet. &quot;{selection}&quot; wird durch den markierten Text ersetzt, &quot;{file}&quot; und &quot;{line}&quot; durch die aktuelle Datei und die Cursorzeile, &quot;{diagnostics}&quot; durch die Fehler und Warnungen der aktuellen Datei und &quot;{git_diff}&quot; durch die nicht committeten Änderungen des zugehörigen Git-Repositories.</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.h" line="-4"/>
-        <location filename="../src/llamasettings.cpp" line="+7"/>
+        <location line="+7"/>
         <location line="+1"/>
+        <location filename="../src/llamaplugin.h" line="-4"/>
         <source>Selection prompt button</source>
         <translation>Prompt-Button für die Auswahl</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+4"/>
+        <location line="+4"/>
         <source>Show a small button at the bottom of a text selection in the editor. Clicking it opens the llama.cpp locator so the selection can be sent to llama.cpp with one of the prompts.</source>
         <translation>Zeigt einen kleinen Button am unteren Rand einer Textauswahl im Editor an. Ein Klick öffnet den llama.cpp-Locator, sodass die Auswahl mit einem der Prompts an llama.cpp gesendet werden kann.</translation>
     </message>
@@ -1354,7 +1374,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+327"/>
+        <location line="+339"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Befehle in Sandbox ausführen</translation>
@@ -1368,15 +1388,15 @@
         <translation type="vanished">Wenn aktiviert, sind die Chat-Tools auf eine Sandbox beschränkt: Bash-Befehle werden in einer Plattformsandbox ausgeführt, die Schreibvorgänge an Systempositionen blockiert (bubblewrap/bwrap auf Linux, sandbox-exec auf macOS, srt-win von @anthropic-ai/sandbox-runtime auf Windows), und die Dateitools dürfen nur innerhalb des Projektverzeichnisses und in temporären Positionen schreiben. Credential-Positionen (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) sind für kein Tool lesbar, und gesandboxte Befehle haben keinen Netzwerkzugriff (die webfetch- und websearch-Tools sind nicht betroffen). Auf Windows benötigt die Sandbox eine einmalige Installation: &apos;npx @anthropic-ai/sandbox-runtime windows-install&apos; (ein UAC-Dialog); die srt-win-Executabler muss im PATH sein (LLAMA_SRT_WIN kann auf sie verweisen).</translation>
     </message>
     <message>
-        <location line="-239"/>
+        <location line="-251"/>
         <location line="+1"/>
-        <location line="+251"/>
+        <location line="+263"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Projektanweisungen laden</translation>
     </message>
     <message>
-        <location line="-251"/>
+        <location line="-263"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Wenn aktiviert, wird die Projektanweisungsdatei des aktuellen Projekts an die Chat-Systemnachricht angehängt. Die Datei ist AGENTS.md, mit CLAUDE.md als Fallback, und wird im Projektverzeichnis gesucht und bis zur Wurzel des Git-Repositories hochsuchend verfolgt, sodass ein Monorepo eine einzige Anweisungsdatei für alle seine Projekte verwenden kann. Dateien größer als 32 KB werden abgeschnitten.</translation>
     </message>
@@ -1643,7 +1663,7 @@
         <translation type="vanished">Überschreibt die globale Einstellung &apos;Befehle in Sandbox ausführen&apos; für dieses Projekt. Was die Sandbox beschränkt, zeigt die globale Einstellung auf der Llama-Tools-Seite.</translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="+75"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>Überschreibt die globale Einstellung &apos;Projektanweisungen laden&apos; für dieses Projekt. Was geladen wird, zeigt die globale Einstellung auf der Llama-Tools-Seite.</translation>
     </message>
@@ -1663,7 +1683,7 @@
         <translation>Prompts</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+248"/>
+        <location filename="../src/llamachateditor.cpp" line="+250"/>
         <location line="+14"/>
         <location filename="../src/llamasettingspages.cpp" line="-213"/>
         <source>Default</source>
@@ -1710,7 +1730,7 @@
         <translation type="vanished">Arbeitsverzeichnis: %1</translation>
     </message>
     <message>
-        <location line="+392"/>
+        <location line="+560"/>
         <source>LLM model</source>
         <translation>LLM-Modell</translation>
     </message>
@@ -1768,7 +1788,7 @@
         <translation type="vanished">Visionsunterstützung: %1</translation>
     </message>
     <message>
-        <location line="+218"/>
+        <location line="+226"/>
         <location line="+1"/>
         <source>yes</source>
         <translation>ja</translation>
@@ -1784,12 +1804,12 @@
         <translation type="vanished">Nachfragefragen:</translation>
     </message>
     <message>
-        <location line="-470"/>
+        <location line="-478"/>
         <source>Queued messages - sent after the current step</source>
         <translation>In der Warteschlange stehende Nachrichten - gesendet nach dem aktuellen Schritt</translation>
     </message>
     <message>
-        <location line="+375"/>
+        <location line="+383"/>
         <source>Download definitions</source>
         <translation>Definitionen herunterladen</translation>
     </message>
@@ -1814,19 +1834,19 @@
         <translation>Nachfragefragen:</translation>
     </message>
     <message>
-        <location line="+649"/>
+        <location line="+658"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>Denkstufe: %1 (gilt für neue Nachrichten)</translation>
     </message>
     <message>
-        <location line="-857"/>
-        <location line="+888"/>
+        <location line="-866"/>
+        <location line="+897"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>Human Editor</translation>
     </message>
     <message>
-        <location line="-952"/>
+        <location line="-961"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Verbunden mit %1, aktuelles Verzeichnis: %2</translation>
     </message>
@@ -1926,7 +1946,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+110"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+130"/>
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
@@ -1937,7 +1957,7 @@
         <translation>Arbeitsverzeichnis auswählen</translation>
     </message>
     <message>
-        <location line="+237"/>
+        <location line="+242"/>
         <source>Zoom: %1%</source>
         <translation>Zoom: %1%</translation>
     </message>
@@ -1952,7 +1972,7 @@
         <translation>Die Aufgabe läuft noch. Möchten Sie sie wirklich stoppen?</translation>
     </message>
     <message>
-        <location line="+231"/>
+        <location line="+235"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>Kein Modell</translation>
@@ -2324,7 +2344,7 @@ Möchten Sie sie überschreiben?</translation>
         <translation>llama.cpp-Konversationen</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-912"/>
+        <location filename="../src/llamasettings.cpp" line="-924"/>
         <source>Create a summary of {selection}</source>
         <translation>Zusammenfassung von **„{selection}“** erstellen</translation>
     </message>
@@ -3170,7 +3190,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Kompaktierung</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1555"/>
+        <location filename="../src/llamachateditor.cpp" line="-1572"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Titel</translation>
@@ -3548,63 +3568,108 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>llama.cpp installiert.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>The install script failed (exit code %1).</source>
         <translation>Das Installationsskript ist fehlgeschlagen (Exit-Code %1).</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+8"/>
+        <source>The published build may be incomplete. Wait a bit and try again, or download a release from https://github.com/ggml-org/llama.cpp/releases.</source>
+        <translation>Der veröffentlichte Build ist möglicherweise unvollständig. Warten Sie kurz und versuchen Sie es erneut, oder laden Sie ein Release von https://github.com/ggml-org/llama.cpp/releases herunter.</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>The install script could not be run.</source>
         <translation>Das Installationsskript konnte nicht ausgeführt werden.</translation>
     </message>
     <message>
         <location line="+51"/>
+        <location line="+35"/>
         <source>The update check failed (network).</source>
         <translation>Die Update-Prüfung ist fehlgeschlagen (Netzwerk).</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-26"/>
         <source>The latest build could not be determined.</source>
         <translation>Der neueste Build konnte nicht bestimmt werden.</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>A newer llama.cpp is available (b%1 → b%2).</source>
-        <translation>Ein neueres llama.cpp ist verfügbar (b%1 → b%2).</translation>
+        <location line="+34"/>
+        <source>The update marker points to b%1, which does not exist yet. Wait a bit and check again.</source>
+        <translation>Der Update-Marker verweist auf b%1, der noch nicht existiert. Warten Sie kurz und prüfen Sie erneut.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
+        <source>A newer llama.cpp is available (b%1 -&gt; b%2).</source>
+        <translation>Ein neueres llama.cpp ist verfügbar (b%1 -&gt; b%2).</translation>
+    </message>
+    <message>
+        <source>A newer llama.cpp is available (b%1 → b%2).</source>
+        <translation type="vanished">Ein neueres llama.cpp ist verfügbar (b%1 → b%2).</translation>
+    </message>
+    <message>
+        <location line="-31"/>
         <source>You have the latest llama.cpp (b%1).</source>
         <translation>Sie haben das neueste llama.cpp (b%1).</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+283"/>
+        <location filename="../src/llamaserver.cpp" line="+381"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>Der Server hat innerhalb von zwei Minuten nicht geantwortet. Den Grund finden Sie in seiner Ausgabe.</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+607"/>
         <source>The server could not be started%1.</source>
         <translation>Der Server konnte nicht gestartet werden%1.</translation>
     </message>
     <message>
-        <location line="+73"/>
+        <location line="-518"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>Keine llama.cpp-Binärdatei gefunden. Laden Sie sie herunter oder setzen Sie ihren Pfad auf dieser Einstellungsseite.</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="-179"/>
+        <source>Not enough disk space: the model needs %1, but only %2 are free on the volume of %3.</source>
+        <translation>Nicht genug Speicherplatz: Das Modell benötigt %1, aber auf dem Datenträger von %3 sind nur %2 frei.</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>%1 This is usually a gated or private repository: set a Hugging Face token on the Server settings page (Models group) and try again; the managed server passes it to the downloader.</source>
+        <translation>%1 Dies ist in der Regel ein geschütztes oder privates Repository: Setzen Sie ein Hugging Face-Token auf der Server-Einstellungsseite (Gruppen Modelle) und versuchen Sie es erneut; der verwaltete Server übergibt es an den Downloader.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>%1 The model or repository does not exist (anymore): check the id, or the repo may have moved or been removed.</source>
+        <translation>%1 Das Modell oder Repository existiert (nicht) mehr: Prüfen Sie die ID, oder das Repository wurde verschoben oder entfernt.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 Hugging Face rate-limits anonymous downloads; wait a few minutes and resume, or set a Hugging Face token on the Server settings page to lift the limit.</source>
+        <translation>%1 Hugging Face begrenzt anonyme Downloads; warten Sie ein paar Minuten und setzen Sie den Download fort, oder setzen Sie ein Hugging Face-Token auf der Server-Einstellungsseite, um die Begrenzung aufzuheben.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 Free up space on the model volume, then resume the download: the partial files are kept.</source>
+        <translation>%1 Freien Sie Speicherplatz auf dem Modell-Datenträger und setzen Sie den Download fort: Die Teildateien bleiben erhalten.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>%1 Check the network connection, then resume the download: the partial files are kept.</source>
+        <translation>%1 Prüfen Sie die Netzwerkverbindung und setzen Sie den Download fort: Die Teildateien bleiben erhalten.</translation>
+    </message>
+    <message>
+        <location line="+183"/>
         <source>The server was stopped.</source>
         <translation>Der Server wurde gestoppt.</translation>
     </message>
     <message>
-        <location line="+152"/>
-        <location line="+82"/>
+        <location line="+153"/>
+        <location line="+89"/>
         <source>The server is not running.</source>
         <translation>Der Server läuft nicht.</translation>
     </message>
     <message>
-        <location line="-51"/>
+        <location line="-56"/>
         <source>The server does not support this operation: the model endpoints exist only in router mode (start it without a fixed --model).</source>
         <translation>Der Server unterstützt diese Operation nicht: Die Modell-Endpoints existieren nur im Router-Modus (Starten Sie ihn ohne festes --model).</translation>
     </message>
@@ -3614,7 +3679,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Der Server hat die Anfrage abgelehnt: %1</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+82"/>
         <source>The connection to the server was lost.</source>
         <translation>Die Verbindung zum Server wurde getrennt.</translation>
     </message>
@@ -3624,29 +3689,34 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Der Server hat den Download abgelehnt: %1</translation>
     </message>
     <message>
-        <location line="+27"/>
-        <location line="+69"/>
+        <location line="+29"/>
+        <location line="+75"/>
         <source>The download was stopped.</source>
         <translation>Der Download wurde gestoppt.</translation>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+48"/>
+        <location line="+74"/>
         <source>The download is complete.</source>
         <translation>Der Download ist abgeschlossen.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-63"/>
         <source>The download failed%1.</source>
         <translation>Der Download ist fehlgeschlagen%1.</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+32"/>
+        <source>A download is already running.</source>
+        <translation>Ein Download läuft bereits.</translation>
+    </message>
+    <message>
+        <location line="+34"/>
         <source>The download failed; the partial files stay, so downloading again resumes it.</source>
         <translation>Der Download ist fehlgeschlagen; die Teildateien bleiben erhalten, so wird er beim erneuten Herunterladen fortgesetzt.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+23"/>
         <source>The server exited unexpectedly (code %1)%2.</source>
         <translation>Der Server wurde unerwartet beendet (Code %1)%2.</translation>
     </message>
@@ -3672,13 +3742,14 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+14"/>
-        <location line="+139"/>
-        <location filename="../src/serversettingswidget.cpp" line="+137"/>
+        <location line="+171"/>
+        <location line="+75"/>
+        <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>Herunterladen</translation>
     </message>
     <message>
-        <location line="-137"/>
+        <location line="-244"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Der laufende Server lädt das Modell von Hugging Face in seinen Modell-Cache herunter und listet es anschließend auf. Die Quantisierung ist durch den gewählten Build festgelegt.</translation>
     </message>
@@ -3688,13 +3759,23 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Stoppen</translation>
     </message>
     <message>
-        <location line="+33"/>
-        <location line="+9"/>
+        <location line="+37"/>
+        <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>Lade %1 herunter...</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-15"/>
+        <source>Verify failed</source>
+        <translation>Prüfung fehlgeschlagen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The download is complete, but the integrity check failed: %1 Remove the model on the Server settings page and download it again.</source>
+        <translation>Der Download ist abgeschlossen, aber die Integritätsprüfung ist fehlgeschlagen: %1 Entfernen Sie das Modell auf der Server-Einstellungsseite und laden Sie es erneut herunter.</translation>
+    </message>
+    <message>
+        <location line="+19"/>
         <source>Loading the llama.app model catalog...</source>
         <translation>Lade llama.app-Modellkatalog...</translation>
     </message>
@@ -3719,20 +3800,36 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>nicht kommerziell</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+31"/>
         <source>A good first model: small, fast, and multimodal.</source>
         <translation>Ein gutes erstes Modell: klein, schnell und multimodal.</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+110"/>
+        <location line="+10"/>
+        <location line="+77"/>
+        <source>Resume</source>
+        <translation>Fortsetzen</translation>
+    </message>
+    <message>
+        <location line="-76"/>
+        <location line="+137"/>
         <source>Installed</source>
         <translation>Installiert</translation>
     </message>
     <message>
-        <location line="-34"/>
+        <location line="-41"/>
+        <source>Not enough disk space</source>
+        <translation>Nicht genug Speicherplatz</translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>Starting...</source>
         <translation>Startet...</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Resuming...</source>
+        <translation>Wird fortgesetzt...</translation>
     </message>
     <message>
         <location line="+16"/>
@@ -3745,12 +3842,37 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Herunterladen: %1...</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+19"/>
         <source>Failed</source>
         <translation>Fehlgeschlagen</translation>
     </message>
     <message>
-        <location filename="../src/serversettingswidget.cpp" line="-188"/>
+        <location filename="../src/serversettingswidget.cpp" line="-289"/>
+        <source>verifying integrity [%1/%2]... %3%</source>
+        <translation>Integrität wird geprüft [%1/%2]... %3%</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>verifying integrity... %1%</source>
+        <translation>Integrität wird geprüft... %1%</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Checking the model files against the sha256 Hugging Face publishes for them.</source>
+        <translation>Prüft die Modelldateien anhand der von Hugging Face dafür veröffentlichten sha256-Werte.</translation>
+    </message>
+    <message>
+        <location line="+54"/>
+        <source>The model failed to load (exit code %1): the file may be corrupt or the model does not fit. Remove it and download it again, or see the server output.</source>
+        <translation>Das Modell konnte nicht geladen werden (Exit-Code %1): Die Datei ist möglicherweise beschädigt, oder das Modell passt nicht. Entfernen Sie es und laden Sie es erneut herunter, oder sehen Sie sich die Serverausgabe an.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>The download did not finish: the server kept the partial files. Resume it (right-click) or remove the model.</source>
+        <translation>Der Download wurde nicht abgeschlossen: Der Server hat die Teildateien behalten. Setzen Sie ihn fort (Rechtsklick) oder entfernen Sie das Modell.</translation>
+    </message>
+    <message>
+        <location line="+29"/>
         <source>loading...</source>
         <translation>lädt...</translation>
     </message>
@@ -3758,6 +3880,11 @@ Authorization: Bearer &lt;token&gt;</translation>
         <location line="+2"/>
         <source>downloading...</source>
         <translation>lädt herunter...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>incomplete</source>
+        <translation>unvollständig</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -3780,7 +3907,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>nicht geladen</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+23"/>
         <source>Download llama.cpp...</source>
         <translation>llama.cpp herunterladen...</translation>
     </message>
@@ -3821,24 +3948,25 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+250"/>
-        <location line="+183"/>
+        <location line="+299"/>
+        <location line="+225"/>
         <source>Load model</source>
         <translation>Modell laden</translation>
     </message>
     <message>
-        <location line="-432"/>
+        <location line="-523"/>
         <source>Loads the selected model on the server (starts its model process), or unloads it when it is running.</source>
         <translation>Lädt das ausgewählte Modell auf dem Server (startet seinen Modellprozess) oder entlädt es, wenn es läuft.</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+411"/>
+        <location line="+327"/>
+        <location line="+175"/>
         <source>Remove model</source>
         <translation>Modell entfernen</translation>
     </message>
     <message>
-        <location line="-409"/>
+        <location line="-500"/>
         <source>Removes the selected model from the server&apos;s model cache (a model that was downloaded by the server).</source>
         <translation>Entfernt das ausgewählte Modell aus dem Modell-Cache des Servers (ein Modell, das vom Server heruntergeladen wurde).</translation>
     </message>
@@ -3858,7 +3986,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>llama.cpp-Laufzeitumgebung</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+26"/>
         <source>Control</source>
         <translation>Steuerung</translation>
     </message>
@@ -3898,18 +4026,99 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>llama.cpp wird installiert...</translation>
     </message>
     <message>
-        <location line="+98"/>
-        <location line="+183"/>
+        <location line="+77"/>
+        <location line="+6"/>
+        <location line="+110"/>
+        <source>Integrity check</source>
+        <translation>Integritätsprüfung</translation>
+    </message>
+    <message>
+        <location line="-115"/>
+        <source>The model &quot;%1&quot; passed the integrity check:
+%2</source>
+        <translation>Das Modell &quot;%1&quot; hat die Integritätsprüfung bestanden:
+%2</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>The model &quot;%1&quot; could not be verified:
+%2</source>
+        <translation>Das Modell &quot;%1&quot; konnte nicht verifiziert werden:
+%2</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Integrity check failed</source>
+        <translation>Integritätsprüfung fehlgeschlagen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The model &quot;%1&quot; did not pass the integrity check:
+%2
+
+Re-download it (right-click) to replace the broken files.</source>
+        <translation>Das Modell &quot;%1&quot; hat die Integritätsprüfung nicht bestanden:
+%2
+
+Laden Sie es erneut herunter (Rechtsklick), um die beschädigten Dateien zu ersetzen.</translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <location line="+225"/>
         <source>Unload model</source>
         <translation>Modell entladen</translation>
     </message>
     <message>
-        <location line="-178"/>
-        <source>Remove model...</source>
-        <translation>Modell entfernen...</translation>
+        <location line="-219"/>
+        <source>Resume download</source>
+        <translation>Download fortsetzen</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+1"/>
+        <source>Continues the interrupted download from where it stopped: the server kept the partial files.</source>
+        <translation>Setzt den unterbrochenen Download an der Stelle fort, an der er gestoppt wurde: Der Server hat die Teildateien behalten.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Re-download</source>
+        <translation>Erneut herunterladen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The integrity check failed for this model: removes its files and downloads it again.</source>
+        <translation>Die Integritätsprüfung ist für dieses Modell fehlgeschlagen: Entfernt seine Dateien und lädt es erneut herunter.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Re-download model</source>
+        <translation>Modell erneut herunterladen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
+        <translation>Das Modell &quot;%1&quot; hat die Integritätsprüfung nicht bestanden. Sollen seine Dateien entfernt und es erneut heruntergeladen werden?</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Verify integrity</source>
+        <translation>Integrität prüfen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Checks the model files against the sha256 Hugging Face publishes for them (the server&apos;s downloader never does).</source>
+        <translation>Prüft die Modelldateien anhand der von Hugging Face dafür veröffentlichten sha256-Werte (der Downloader des Servers macht das nie).</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>An integrity check is already running: it verifies the files of one model at a time.</source>
+        <translation>Eine Integritätsprüfung läuft bereits: Sie prüft die Dateien eines Modells nach dem anderen.</translation>
+    </message>
+    <message>
+        <source>Remove model...</source>
+        <translation type="vanished">Modell entfernen...</translation>
+    </message>
+    <message>
+        <location line="+46"/>
         <source>No llama.cpp binary was found. Download it, or point the path field below at one of yours (llama or llama-server).</source>
         <translation>Keine llama.cpp-Binärdatei gefunden. Laden Sie sie herunter oder weisen Sie das Pfadfeld unten einer Ihrer eigenen zu (llama oder llama-server).</translation>
     </message>
@@ -3959,7 +4168,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Das Modell &quot;%1&quot; aus dem Modell-Cache des Servers entfernen? Die Dateien des Modells werden gelöscht; ein erneuter Download stellt es wieder her.</translation>
     </message>
     <message>
-        <location line="+83"/>
+        <location line="+91"/>
         <source>The server reports no models.</source>
         <translation>Der Server meldet keine Modelle.</translation>
     </message>
@@ -3969,7 +4178,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Keine Modelle im Modellverzeichnis.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+26"/>
         <source>The models the server offers (from the models directory).</source>
         <translation>Die Modelle, die der Server anbietet (aus dem Modellverzeichnis).</translation>
     </message>
@@ -4675,6 +4884,41 @@ Arbeitsverzeichnis: %2</translation>
     <message>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation type="vanished">Die Windows-Sandbox-Befehlszeile ist zu lang (%1 von %2 Zeichen); die Prozessumgebung ist wahrscheinlich überdimensioniert. Deaktivieren Sie &apos;Befehle in Sandbox ausführen&apos; in den Llama-Einstellungen, um Befehle ohne Sandbox auszuführen.</translation>
+    </message>
+    <message>
+        <location filename="../src/modelintegrity.cpp" line="+247"/>
+        <source>No model files to verify (the files are not in the model cache).</source>
+        <translation>Keine Modelldateien zur Prüfung (die Dateien sind nicht im Modell-Cache).</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <source>No file could be verified by sha256 (%1 not verifiable: the cache does not record the published sha256 for them, e.g. when it stores plain files instead of symlinks to the blobs).</source>
+        <translation>Keine Datei konnte per sha256 verifiziert werden (%1 nicht verifizierbar: Der Cache erfasst die dafür veröffentlichten sha256-Werte nicht, z. B. wenn er normale Dateien anstelle von symbolischen Links zu den Blobs speichert).</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Integrity check passed: %1 file(s) verified by sha256%2.</source>
+        <translation>Integritätsprüfung bestanden: %1 Datei(en) per sha256 verifiziert%2.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>, %1 not verifiable</source>
+        <translation>, %1 nicht verifizierbar</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>%1: the file is not in the model cache</source>
+        <translation>%1: Die Datei ist nicht im Modell-Cache</translation>
+    </message>
+    <message>
+        <location line="+53"/>
+        <source>%1: the file could not be read</source>
+        <translation>%1: Die Datei konnte nicht gelesen werden</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1: the sha256 does not match the published one - the download is corrupt</source>
+        <translation>%1: Die sha256 stimmt nicht mit der veröffentlichten überein - der Download ist beschädigt</translation>
     </message>
 </context>
 <context>
@@ -5895,6 +6139,33 @@ Arbeitsverzeichnis: %2</translation>
 Working directory: %2</source>
         <translation>Betriebssystem: %1
 Arbeitsverzeichnis: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/tools/memsearch_tool.cpp" line="+54"/>
+        <source>search memory: %1</source>
+        <translation>Gedächtnis durchsuchen: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>No matches in previous conversations for: %1</source>
+        <translation>Keine Treffer in früheren Konversationen für: %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 match(es) in previous conversations for: %2
+</source>
+        <translation>%1 Treffer in früheren Konversationen für: %2
+</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>The query argument is empty.</source>
+        <translation>Das Argument query ist leer.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Memory search is unavailable: this Qt build&apos;s SQLite has no FTS5 support.</source>
+        <translation>Die Gedächtnissuche ist nicht verfügbar: Das SQLite dieses Qt-Builds unterstützt kein FTS5.</translation>
     </message>
 </context>
 </TS>

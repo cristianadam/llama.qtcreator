@@ -120,7 +120,7 @@
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/serversettingswidget.cpp" line="+340"/>
+        <location filename="../src/serversettingswidget.cpp" line="+396"/>
         <source>Models</source>
         <translation>模型</translation>
     </message>
@@ -143,17 +143,17 @@
     </message>
     <message>
         <location line="+180"/>
-        <location filename="../src/serversettingswidget.cpp" line="+264"/>
+        <location filename="../src/serversettingswidget.cpp" line="+355"/>
         <location line="+4"/>
         <source>Stop server</source>
         <translation>停止服务器</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/llamaplugin.h" line="+3"/>
-        <location filename="../src/serversettingswidget.cpp" line="-321"/>
-        <location line="+313"/>
+        <location filename="../src/serversettingswidget.cpp" line="-412"/>
+        <location line="+404"/>
         <location line="+12"/>
+        <location filename="../src/llamaplugin.h" line="+3"/>
         <source>Start server</source>
         <translation>启动服务器</translation>
     </message>
@@ -245,7 +245,7 @@
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
         <location filename="../src/llamaplugin.cpp" line="-1457"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
-        <location filename="../src/serversettingswidget.cpp" line="-203"/>
+        <location filename="../src/serversettingswidget.cpp" line="-293"/>
         <location line="+7"/>
         <location line="+28"/>
         <location line="+34"/>
@@ -493,7 +493,7 @@
     </message>
     <message>
         <location line="+9"/>
-        <location filename="../src/serversettingswidget.cpp" line="-148"/>
+        <location filename="../src/serversettingswidget.cpp" line="-149"/>
         <source>Server</source>
         <translation>服务器</translation>
     </message>
@@ -972,7 +972,27 @@
         <translation>支持思考的模型的思考（推理）级别。&quot;default&quot; 使用模型的默认值，&quot;off&quot; 禁用思考。具体级别为该模型的聊天模板所支持的级别（以 reasoning_effort 发送），若其不支持任何级别，则为令牌预算 - low 512、medium 2048、high 8192、max 无限制 - 与 llama.cpp 的 Web UI 相同。</translation>
     </message>
     <message>
-        <location line="+509"/>
+        <location line="+465"/>
+        <source>Hugging Face Token</source>
+        <translation>Hugging Face 令牌</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hugging Face token:</source>
+        <translation>Hugging Face 令牌：</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>hf_... (optional)</source>
+        <translation>hf_...（可选）</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A Hugging Face token (create one at %1), passed to the server as HF_TOKEN: it unlocks gated or private model repos and lifts the anonymous download rate limit. The managed server restarts when it changes.</source>
+        <translation>Hugging Face 令牌（可在 %1 创建），作为 HF_TOKEN 传递给服务器：它可解锁受限或私有的模型仓库，并解除匿名下载的速率限制。托管服务器在其更改时会重启。</translation>
+    </message>
+    <message>
+        <location line="+51"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
         <translation>为该项目覆盖全局“沙箱化命令”设置。有关沙箱限制的内容，请参阅 Llama 沙箱页面上的全局设置。</translation>
     </message>
@@ -981,7 +1001,7 @@
         <translation type="vanished">上次选择的模型</translation>
     </message>
     <message>
-        <location line="-471"/>
+        <location line="-483"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>用于辅助请求（例如对话标题和后续建议）的模型；使用小模型可以让主聊天模型保持空闲。条目是服务器提供的模型；也可以键入名称。默认使用当前激活的聊天模型。</translation>
     </message>
@@ -1272,14 +1292,14 @@
         <translation>“ll” 定位器的内置提示词。菜单中只显示提示词的第一行；完整文本会发送给模型。“{selection}” 会被替换为选中的文本，“{file}” 和 “{line}” 会被替换为当前文件和光标所在行，“{diagnostics}” 会被替换为当前文件的错误和警告，“{git_diff}” 会被替换为其 git 仓库的未提交更改。</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.h" line="-4"/>
-        <location filename="../src/llamasettings.cpp" line="+7"/>
+        <location line="+7"/>
         <location line="+1"/>
+        <location filename="../src/llamaplugin.h" line="-4"/>
         <source>Selection prompt button</source>
         <translation>选区提示词按钮</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+4"/>
+        <location line="+4"/>
         <source>Show a small button at the bottom of a text selection in the editor. Clicking it opens the llama.cpp locator so the selection can be sent to llama.cpp with one of the prompts.</source>
         <translation>在编辑器中文本选区的底部显示一个小按钮。点击它可打开 llama.cpp 定位器，以便使用其中一个提示词将选区发送给 llama.cpp。</translation>
     </message>
@@ -1366,7 +1386,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+327"/>
+        <location line="+339"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>沙箱化命令</translation>
@@ -1380,15 +1400,15 @@
         <translation type="vanished">如果选中，聊天工具将被限制在沙箱中：bash 命令在一个阻止写入系统位置的平台沙箱中运行（Linux 上为 bubblewrap/bwrap，macOS 上为 sandbox-exec，Windows 上为来自 @anthropic-ai/sandbox-runtime 的 srt-win），而文件工具只能在项目目录和临时位置中写入。凭据位置（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）对任何工具都不可读，且沙箱化命令没有网络访问权限（webfetch 和 websearch 工具不受影响）。在 Windows 上，沙箱需要一次性安装：&apos;npx @anthropic-ai/sandbox-runtime windows-install&apos;（会弹出一个 UAC 提示）；srt-win 可执行文件必须在 PATH 中（LLAMA_SRT_WIN 可以指向它）。</translation>
     </message>
     <message>
-        <location line="-239"/>
+        <location line="-251"/>
         <location line="+1"/>
-        <location line="+251"/>
+        <location line="+263"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>加载项目说明</translation>
     </message>
     <message>
-        <location line="-251"/>
+        <location line="-263"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>如果选中，当前项目的项目说明文件会被追加到聊天系统消息中。该文件为 AGENTS.md，回退到 CLAUDE.md，并在项目目录中查找，然后逐级向上查找直到 git 仓库根目录，因此一个 monorepo 可以为所有项目保留单一说明文件。大于 32 KB 的文件会被截断。</translation>
     </message>
@@ -1655,7 +1675,7 @@
         <translation type="vanished">为该项目覆盖全局“沙箱化命令”设置。有关沙箱限制的内容，请参阅 Llama 工具页面上的全局设置。</translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="+75"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>为该项目覆盖全局“加载项目说明”设置。有关加载的内容，请参阅 Llama 工具页面上的全局设置。</translation>
     </message>
@@ -1675,7 +1695,7 @@
         <translation>提示词</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+248"/>
+        <location filename="../src/llamachateditor.cpp" line="+250"/>
         <location line="+14"/>
         <location filename="../src/llamasettingspages.cpp" line="-213"/>
         <source>Default</source>
@@ -1722,7 +1742,7 @@
         <translation type="vanished">工作目录：%1</translation>
     </message>
     <message>
-        <location line="+392"/>
+        <location line="+560"/>
         <source>LLM model</source>
         <translation>LLM 模型</translation>
     </message>
@@ -1780,7 +1800,7 @@
         <translation type="vanished">视觉功能：%1</translation>
     </message>
     <message>
-        <location line="+218"/>
+        <location line="+226"/>
         <location line="+1"/>
         <source>yes</source>
         <translation>是</translation>
@@ -1792,7 +1812,7 @@
         <translation>否</translation>
     </message>
     <message>
-        <location line="+1060"/>
+        <location line="+1069"/>
         <source>Time: %1</source>
         <translation>时间：%1</translation>
     </message>
@@ -1811,14 +1831,14 @@
         <translation>思考级别：%1（适用于新消息）</translation>
     </message>
     <message>
-        <location line="-857"/>
-        <location line="+888"/>
+        <location line="-866"/>
+        <location line="+897"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>人工编辑器</translation>
     </message>
     <message>
-        <location line="-952"/>
+        <location line="-961"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>你已连接到 %1，使用 %2 作为当前目录</translation>
     </message>
@@ -1938,7 +1958,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+110"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+130"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
@@ -1949,7 +1969,7 @@
         <translation>选择工作目录</translation>
     </message>
     <message>
-        <location line="+237"/>
+        <location line="+242"/>
         <source>Zoom: %1%</source>
         <translation>Zoom: %1%</translation>
     </message>
@@ -1964,7 +1984,7 @@
         <translation>任务仍在运行。确定要停止它吗？</translation>
     </message>
     <message>
-        <location line="+231"/>
+        <location line="+235"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>无模型</translation>
@@ -2008,12 +2028,12 @@
         <translation type="vanished">正在创建新对话以继续此对话 – 正在总结对话...</translation>
     </message>
     <message>
-        <location line="-889"/>
+        <location line="-898"/>
         <source>Follow-up questions:</source>
         <translation>后续问题：</translation>
     </message>
     <message>
-        <location line="-550"/>
+        <location line="-558"/>
         <source>Queued messages - sent after the current step</source>
         <translation>排队消息 - 在当前步骤之后发送</translation>
     </message>
@@ -2022,7 +2042,7 @@
         <translation type="vanished">速度：%1 令牌/秒</translation>
     </message>
     <message>
-        <location line="+1458"/>
+        <location line="+1475"/>
         <source>&lt;b&gt;Prompt:&lt;/b&gt;&lt;br&gt;Tokens: %1&lt;br&gt;Time: %2 ms&lt;br&gt;Speed: %3 t/s&lt;br&gt;&lt;br&gt;&lt;b&gt;Generation:&lt;/b&gt;&lt;br&gt;Tokens: %4&lt;br&gt;Time: %5 ms&lt;br&gt;Speed: %6 t/s</source>
         <translation>&lt;b&gt;提示：&lt;/b&gt;&lt;br&gt;令牌数：%1&lt;br&gt;时间：%2 毫秒&lt;br&gt;速度：%3 令牌/秒&lt;br&gt;&lt;br&gt;&lt;b&gt;生成：&lt;/b&gt;&lt;br&gt;令牌数：%4&lt;br&gt;时间：%5 毫秒&lt;br&gt;速度：%6 令牌/秒</translation>
     </message>
@@ -2330,7 +2350,7 @@ Do you want to overwrite it?</source>
         <translation>llama.cpp 会话</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-912"/>
+        <location filename="../src/llamasettings.cpp" line="-924"/>
         <source>Create a summary of {selection}</source>
         <translation>为所选内容创建摘要</translation>
     </message>
@@ -3192,7 +3212,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">压缩</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1555"/>
+        <location filename="../src/llamachateditor.cpp" line="-1572"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>标题</translation>
@@ -3570,63 +3590,108 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>llama.cpp 已安装。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>The install script failed (exit code %1).</source>
         <translation>安装脚本失败（退出代码 %1）。</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+8"/>
+        <source>The published build may be incomplete. Wait a bit and try again, or download a release from https://github.com/ggml-org/llama.cpp/releases.</source>
+        <translation>已发布的构建可能不完整。请稍等片刻后重试，或从 https://github.com/ggml-org/llama.cpp/releases 下载一个发布版本。</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>The install script could not be run.</source>
         <translation>无法运行安装脚本。</translation>
     </message>
     <message>
         <location line="+51"/>
+        <location line="+35"/>
         <source>The update check failed (network).</source>
         <translation>更新检查失败（网络）。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-26"/>
         <source>The latest build could not be determined.</source>
         <translation>无法确定最新的构建版本。</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>A newer llama.cpp is available (b%1 → b%2).</source>
-        <translation>有更新版本的 llama.cpp 可用（b%1 → b%2）。</translation>
+        <location line="+34"/>
+        <source>The update marker points to b%1, which does not exist yet. Wait a bit and check again.</source>
+        <translation>更新标记指向 b%1，但它尚不存在。请稍等片刻后再次检查。</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
+        <source>A newer llama.cpp is available (b%1 -&gt; b%2).</source>
+        <translation>有更新版本的 llama.cpp 可用（b%1 -&gt; b%2）。</translation>
+    </message>
+    <message>
+        <source>A newer llama.cpp is available (b%1 → b%2).</source>
+        <translation type="vanished">有更新版本的 llama.cpp 可用（b%1 → b%2）。</translation>
+    </message>
+    <message>
+        <location line="-31"/>
         <source>You have the latest llama.cpp (b%1).</source>
         <translation>您已使用最新版本的 llama.cpp（b%1）。</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+283"/>
+        <location filename="../src/llamaserver.cpp" line="+381"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>服务器在两分钟内没有响应。原因请查看其输出。</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+607"/>
         <source>The server could not be started%1.</source>
         <translation>无法启动服务器%1。</translation>
     </message>
     <message>
-        <location line="+73"/>
+        <location line="-518"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>未找到 llama.cpp 可执行文件。请下载它，或在本设置页面设置其路径。</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="-179"/>
+        <source>Not enough disk space: the model needs %1, but only %2 are free on the volume of %3.</source>
+        <translation>磁盘空间不足：模型需要 %1，但 %3 所在卷的可用空间只有 %2。</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>%1 This is usually a gated or private repository: set a Hugging Face token on the Server settings page (Models group) and try again; the managed server passes it to the downloader.</source>
+        <translation>%1 这通常是受限或私有仓库：请在服务器设置页面（模型组）设置 Hugging Face 令牌并重试；托管服务器会将其传递给下载器。</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>%1 The model or repository does not exist (anymore): check the id, or the repo may have moved or been removed.</source>
+        <translation>%1 模型或仓库（不再）存在：请检查 id，或者仓库可能已移动或被删除。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 Hugging Face rate-limits anonymous downloads; wait a few minutes and resume, or set a Hugging Face token on the Server settings page to lift the limit.</source>
+        <translation>%1 Hugging Face 对匿名下载进行速率限制；请等待几分钟后再继续，或在服务器设置页面设置 Hugging Face 令牌以解除限制。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 Free up space on the model volume, then resume the download: the partial files are kept.</source>
+        <translation>%1 请释放模型卷上的空间，然后继续下载：部分文件会被保留。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>%1 Check the network connection, then resume the download: the partial files are kept.</source>
+        <translation>%1 请检查网络连接，然后继续下载：部分文件会被保留。</translation>
+    </message>
+    <message>
+        <location line="+183"/>
         <source>The server was stopped.</source>
         <translation>服务器已停止。</translation>
     </message>
     <message>
-        <location line="+152"/>
-        <location line="+82"/>
+        <location line="+153"/>
+        <location line="+89"/>
         <source>The server is not running.</source>
         <translation>服务器未在运行。</translation>
     </message>
     <message>
-        <location line="-51"/>
+        <location line="-56"/>
         <source>The server does not support this operation: the model endpoints exist only in router mode (start it without a fixed --model).</source>
         <translation>服务器不支持此操作：模型端点仅存在于路由器模式下（启动时不要固定 --model）。</translation>
     </message>
@@ -3636,7 +3701,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>服务器拒绝了请求：%1</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+82"/>
         <source>The connection to the server was lost.</source>
         <translation>与服务器的连接已丢失。</translation>
     </message>
@@ -3646,29 +3711,34 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>服务器拒绝了下载：%1</translation>
     </message>
     <message>
-        <location line="+27"/>
-        <location line="+69"/>
+        <location line="+29"/>
+        <location line="+75"/>
         <source>The download was stopped.</source>
         <translation>下载已停止。</translation>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+48"/>
+        <location line="+74"/>
         <source>The download is complete.</source>
         <translation>下载已完成。</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-63"/>
         <source>The download failed%1.</source>
         <translation>下载失败%1。</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+32"/>
+        <source>A download is already running.</source>
+        <translation>已有下载正在运行。</translation>
+    </message>
+    <message>
+        <location line="+34"/>
         <source>The download failed; the partial files stay, so downloading again resumes it.</source>
         <translation>下载失败；已下载的部分文件保留，重新下载时会继续。</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+23"/>
         <source>The server exited unexpectedly (code %1)%2.</source>
         <translation>服务器意外退出（代码 %1）%2。</translation>
     </message>
@@ -3694,13 +3764,14 @@ You can type any other prompt - they are remembered for next time.</source>
     </message>
     <message>
         <location line="+14"/>
-        <location line="+139"/>
-        <location filename="../src/serversettingswidget.cpp" line="+137"/>
+        <location line="+171"/>
+        <location line="+75"/>
+        <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>下载</translation>
     </message>
     <message>
-        <location line="-137"/>
+        <location line="-244"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>运行中的服务器会从 Hugging Face 下载模型到其模型缓存，然后将其列入列表。量化版本由所选的构建固定。</translation>
     </message>
@@ -3710,13 +3781,23 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location line="+33"/>
-        <location line="+9"/>
+        <location line="+37"/>
+        <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>正在下载 %1……</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-15"/>
+        <source>Verify failed</source>
+        <translation>验证失败</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The download is complete, but the integrity check failed: %1 Remove the model on the Server settings page and download it again.</source>
+        <translation>下载已完成，但完整性检查失败：%1 请在服务器设置页面移除该模型并重新下载。</translation>
+    </message>
+    <message>
+        <location line="+19"/>
         <source>Loading the llama.app model catalog...</source>
         <translation>正在加载 llama.app 模型目录……</translation>
     </message>
@@ -3741,20 +3822,36 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>非商业</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+31"/>
         <source>A good first model: small, fast, and multimodal.</source>
         <translation>一个好的入门模型：小巧、快速且多模态。</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+110"/>
+        <location line="+10"/>
+        <location line="+77"/>
+        <source>Resume</source>
+        <translation>继续</translation>
+    </message>
+    <message>
+        <location line="-76"/>
+        <location line="+137"/>
         <source>Installed</source>
         <translation>已安装</translation>
     </message>
     <message>
-        <location line="-34"/>
+        <location line="-41"/>
+        <source>Not enough disk space</source>
+        <translation>磁盘空间不足</translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>Starting...</source>
         <translation>正在启动……</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Resuming...</source>
+        <translation>正在继续……</translation>
     </message>
     <message>
         <location line="+16"/>
@@ -3767,12 +3864,37 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>正在下载：%1……</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+19"/>
         <source>Failed</source>
         <translation>失败</translation>
     </message>
     <message>
-        <location filename="../src/serversettingswidget.cpp" line="-188"/>
+        <location filename="../src/serversettingswidget.cpp" line="-289"/>
+        <source>verifying integrity [%1/%2]... %3%</source>
+        <translation>正在验证完整性 [%1/%2]…… %3%</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>verifying integrity... %1%</source>
+        <translation>正在验证完整性…… %1%</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Checking the model files against the sha256 Hugging Face publishes for them.</source>
+        <translation>将模型文件与 Hugging Face 为其发布的 sha256 进行比对。</translation>
+    </message>
+    <message>
+        <location line="+54"/>
+        <source>The model failed to load (exit code %1): the file may be corrupt or the model does not fit. Remove it and download it again, or see the server output.</source>
+        <translation>模型加载失败（退出代码 %1）：文件可能已损坏，或模型无法装入。请移除它并重新下载，或查看服务器输出。</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>The download did not finish: the server kept the partial files. Resume it (right-click) or remove the model.</source>
+        <translation>下载未完成：服务器保留了部分文件。请继续下载（右键单击）或移除该模型。</translation>
+    </message>
+    <message>
+        <location line="+29"/>
         <source>loading...</source>
         <translation>正在加载……</translation>
     </message>
@@ -3780,6 +3902,11 @@ You can type any other prompt - they are remembered for next time.</source>
         <location line="+2"/>
         <source>downloading...</source>
         <translation>正在下载……</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>incomplete</source>
+        <translation>未完成</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -3802,7 +3929,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>未加载</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+23"/>
         <source>Download llama.cpp...</source>
         <translation>下载 llama.cpp……</translation>
     </message>
@@ -3843,24 +3970,25 @@ You can type any other prompt - they are remembered for next time.</source>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+250"/>
-        <location line="+183"/>
+        <location line="+299"/>
+        <location line="+225"/>
         <source>Load model</source>
         <translation>加载模型</translation>
     </message>
     <message>
-        <location line="-432"/>
+        <location line="-523"/>
         <source>Loads the selected model on the server (starts its model process), or unloads it when it is running.</source>
         <translation>在服务器上加载所选模型（启动其模型进程），如果它正在运行则将其卸载。</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+411"/>
+        <location line="+327"/>
+        <location line="+175"/>
         <source>Remove model</source>
         <translation>移除模型</translation>
     </message>
     <message>
-        <location line="-409"/>
+        <location line="-500"/>
         <source>Removes the selected model from the server&apos;s model cache (a model that was downloaded by the server).</source>
         <translation>从服务器的模型缓存中移除所选模型（由服务器下载的模型）。</translation>
     </message>
@@ -3880,7 +4008,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>llama.cpp 运行时</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+26"/>
         <source>Control</source>
         <translation>控制</translation>
     </message>
@@ -3920,18 +4048,99 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>正在安装 llama.cpp……</translation>
     </message>
     <message>
-        <location line="+98"/>
-        <location line="+183"/>
+        <location line="+77"/>
+        <location line="+6"/>
+        <location line="+110"/>
+        <source>Integrity check</source>
+        <translation>完整性检查</translation>
+    </message>
+    <message>
+        <location line="-115"/>
+        <source>The model &quot;%1&quot; passed the integrity check:
+%2</source>
+        <translation>模型 &quot;%1&quot; 已通过完整性检查：
+%2</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>The model &quot;%1&quot; could not be verified:
+%2</source>
+        <translation>无法验证模型 &quot;%1&quot;：
+%2</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Integrity check failed</source>
+        <translation>完整性检查失败</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The model &quot;%1&quot; did not pass the integrity check:
+%2
+
+Re-download it (right-click) to replace the broken files.</source>
+        <translation>模型 &quot;%1&quot; 未通过完整性检查：
+%2
+
+请重新下载（右键单击）以替换损坏的文件。</translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <location line="+225"/>
         <source>Unload model</source>
         <translation>卸载模型</translation>
     </message>
     <message>
-        <location line="-178"/>
-        <source>Remove model...</source>
-        <translation>移除模型……</translation>
+        <location line="-219"/>
+        <source>Resume download</source>
+        <translation>继续下载</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+1"/>
+        <source>Continues the interrupted download from where it stopped: the server kept the partial files.</source>
+        <translation>从停止处继续中断的下载：服务器保留了部分文件。</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Re-download</source>
+        <translation>重新下载</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The integrity check failed for this model: removes its files and downloads it again.</source>
+        <translation>此模型的完整性检查失败：将移除其文件并重新下载。</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Re-download model</source>
+        <translation>重新下载模型</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
+        <translation>模型 &quot;%1&quot; 未通过完整性检查。是否移除其文件并重新下载？</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Verify integrity</source>
+        <translation>验证完整性</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Checks the model files against the sha256 Hugging Face publishes for them (the server&apos;s downloader never does).</source>
+        <translation>将模型文件与 Hugging Face 为其发布的 sha256 进行比对（服务器的下载器从不这样做）。</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>An integrity check is already running: it verifies the files of one model at a time.</source>
+        <translation>已有一个完整性检查正在运行：它每次只验证一个模型的文件。</translation>
+    </message>
+    <message>
+        <source>Remove model...</source>
+        <translation type="vanished">移除模型……</translation>
+    </message>
+    <message>
+        <location line="+46"/>
         <source>No llama.cpp binary was found. Download it, or point the path field below at one of yours (llama or llama-server).</source>
         <translation>未找到 llama.cpp 可执行文件。请下载它，或将下方的路径字段指向您自己的一个（llama 或 llama-server）。</translation>
     </message>
@@ -3981,7 +4190,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>要从服务器的模型缓存中移除模型“%1”吗？模型的文件将被删除；重新下载可恢复它。</translation>
     </message>
     <message>
-        <location line="+83"/>
+        <location line="+91"/>
         <source>The server reports no models.</source>
         <translation>服务器报告没有模型。</translation>
     </message>
@@ -3991,7 +4200,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>模型目录中没有模型。</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+26"/>
         <source>The models the server offers (from the models directory).</source>
         <translation>服务器提供的模型（来自模型目录）。</translation>
     </message>
@@ -4697,6 +4906,41 @@ Working directory: %2</source>
     <message>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation type="vanished">Windows 沙箱命令行过长（%2 个字符中的 %1 个）；进程环境可能过大。请在 Llama 设置中取消勾选“沙箱化命令”以在无沙箱的情况下运行命令。</translation>
+    </message>
+    <message>
+        <location filename="../src/modelintegrity.cpp" line="+247"/>
+        <source>No model files to verify (the files are not in the model cache).</source>
+        <translation>没有可验证的模型文件（文件不在模型缓存中）。</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <source>No file could be verified by sha256 (%1 not verifiable: the cache does not record the published sha256 for them, e.g. when it stores plain files instead of symlinks to the blobs).</source>
+        <translation>没有文件能通过 sha256 验证（%1 无法验证：缓存未记录为其发布的 sha256，例如当它存储普通文件而非指向 blob 的符号链接时）。</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Integrity check passed: %1 file(s) verified by sha256%2.</source>
+        <translation>完整性检查通过：%1 个文件已通过 sha256 验证%2。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>, %1 not verifiable</source>
+        <translation>，%1 无法验证</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>%1: the file is not in the model cache</source>
+        <translation>%1：该文件不在模型缓存中</translation>
+    </message>
+    <message>
+        <location line="+53"/>
+        <source>%1: the file could not be read</source>
+        <translation>%1：无法读取该文件</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1: the sha256 does not match the published one - the download is corrupt</source>
+        <translation>%1：sha256 与发布的不匹配 - 下载的文件已损坏</translation>
     </message>
 </context>
 <context>
@@ -5917,6 +6161,33 @@ Working directory: %2</source>
 Working directory: %2</source>
         <translation>操作系统: %1
 工作目录: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/tools/memsearch_tool.cpp" line="+54"/>
+        <source>search memory: %1</source>
+        <translation>搜索记忆：%1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>No matches in previous conversations for: %1</source>
+        <translation>之前的对话中没有与 %1 的匹配项</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 match(es) in previous conversations for: %2
+</source>
+        <translation>之前的对话中有 %1 条与 %2 的匹配项
+</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>The query argument is empty.</source>
+        <translation>查询参数为空。</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Memory search is unavailable: this Qt build&apos;s SQLite has no FTS5 support.</source>
+        <translation>记忆搜索不可用：此 Qt 构建的 SQLite 不支持 FTS5。</translation>
     </message>
 </context>
 </TS>

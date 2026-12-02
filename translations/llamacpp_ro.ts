@@ -4,7 +4,7 @@
 <context>
     <name>LlamaCpp</name>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+248"/>
+        <location filename="../src/llamachateditor.cpp" line="+250"/>
         <location line="+14"/>
         <location filename="../src/llamasettingspages.cpp" line="+183"/>
         <source>Default</source>
@@ -51,7 +51,7 @@
         <translation type="vanished">Directorul de lucru: %1</translation>
     </message>
     <message>
-        <location line="+392"/>
+        <location line="+560"/>
         <source>LLM model</source>
         <translation>Model LLM</translation>
     </message>
@@ -116,7 +116,7 @@
         <translation type="vanished">Viziune: %1</translation>
     </message>
     <message>
-        <location line="+218"/>
+        <location line="+226"/>
         <location line="+1"/>
         <source>yes</source>
         <translation>da</translation>
@@ -133,19 +133,19 @@
         <translation>Întrebări de urmărire:</translation>
     </message>
     <message>
-        <location line="+649"/>
+        <location line="+658"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>Nivel de gândire: %1 (se aplică mesajelor noi)</translation>
     </message>
     <message>
-        <location line="-857"/>
-        <location line="+888"/>
+        <location line="-866"/>
+        <location line="+897"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>Human Editor</translation>
     </message>
     <message>
-        <location line="-952"/>
+        <location line="-961"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Sunteți conectat la %1, cu %2 ca director curent</translation>
     </message>
@@ -265,7 +265,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+110"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+130"/>
         <source>Close</source>
         <translation>Închide</translation>
     </message>
@@ -276,7 +276,7 @@
         <translation>Selectați directorul de lucru</translation>
     </message>
     <message>
-        <location line="+237"/>
+        <location line="+242"/>
         <source>Zoom: %1%</source>
         <translation>Zoom: %1%</translation>
     </message>
@@ -291,7 +291,7 @@
         <translation>Sarcina este încă în curs de rulare. Doriți cu adevărat să o opriți?</translation>
     </message>
     <message>
-        <location line="+231"/>
+        <location line="+235"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>Niciun model</translation>
@@ -645,7 +645,7 @@
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../src/serversettingswidget.cpp" line="+255"/>
+        <location filename="../src/serversettingswidget.cpp" line="+311"/>
         <source>Refresh</source>
         <translation>Reîmprospătează</translation>
     </message>
@@ -763,7 +763,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
         <location filename="../src/llamaplugin.cpp" line="+139"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
-        <location filename="../src/serversettingswidget.cpp" line="+154"/>
+        <location filename="../src/serversettingswidget.cpp" line="+155"/>
         <location line="+7"/>
         <location line="+28"/>
         <location line="+34"/>
@@ -856,7 +856,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/serversettingswidget.cpp" line="-138"/>
+        <location filename="../src/serversettingswidget.cpp" line="-139"/>
         <source>Models</source>
         <translation>Modele</translation>
     </message>
@@ -867,17 +867,17 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="+233"/>
-        <location filename="../src/serversettingswidget.cpp" line="+264"/>
+        <location filename="../src/serversettingswidget.cpp" line="+355"/>
         <location line="+4"/>
         <source>Stop server</source>
         <translation>Oprește serverul</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/llamaplugin.h" line="+163"/>
-        <location filename="../src/serversettingswidget.cpp" line="-321"/>
-        <location line="+313"/>
+        <location filename="../src/serversettingswidget.cpp" line="-412"/>
+        <location line="+404"/>
         <location line="+12"/>
+        <location filename="../src/llamaplugin.h" line="+163"/>
         <source>Start server</source>
         <translation>Pornește serverul</translation>
     </message>
@@ -1059,7 +1059,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="+9"/>
-        <location filename="../src/serversettingswidget.cpp" line="-282"/>
+        <location filename="../src/serversettingswidget.cpp" line="-373"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
@@ -1724,7 +1724,27 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Modelul folosit de chat. Intrările sunt modelele servite de server; se poate tasta și un nume. &quot;Niciun model&quot; lasă chatul fără un model activ. Selectarea unui model aici îl încarcă pe server, ca lista derulantă a modelelor din chat.</translation>
     </message>
     <message>
-        <location line="+482"/>
+        <location line="+438"/>
+        <source>Hugging Face Token</source>
+        <translation>Token Hugging Face</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hugging Face token:</source>
+        <translation>Token Hugging Face:</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>hf_... (optional)</source>
+        <translation>hf_... (opțional)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A Hugging Face token (create one at %1), passed to the server as HF_TOKEN: it unlocks gated or private model repos and lifts the anonymous download rate limit. The managed server restarts when it changes.</source>
+        <translation>Un token Hugging Face (creeți unul la %1), transmis serverului ca HF_TOKEN: deblochează depozitele de modele cu acces restricționat sau private și ridică limita de rată a descărcărilor anonime. Serverul gestionat repornește când se modifică.</translation>
+    </message>
+    <message>
+        <location line="+51"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
         <translation>Suprascrie setarea globală &apos;Sandbox commands&apos; (Comenzi în sandbox) pentru acest proiect. Vezi setarea globală de pe pagina Llama Sandbox pentru ce restricționează sandbox-ul.</translation>
     </message>
@@ -1737,7 +1757,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Afișează tokenii pe secundă în interfața chatului.</translation>
     </message>
     <message>
-        <location line="-512"/>
+        <location line="-524"/>
         <source>Thinking Level</source>
         <translation>Nivel de gândire</translation>
     </message>
@@ -1948,14 +1968,14 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Prompts încorporate ale localizatorului &quot;ll&quot;. În meniu este afișată doar prima linie a unui prompt; textul complet este trimis modelului. &quot;{selection}&quot; este înlocuit cu textul selectat, &quot;{file}&quot; și &quot;{line}&quot; cu fișierul curent și linia cursorului, &quot;{diagnostics}&quot; cu erorile și avertizările fișierului curent, iar &quot;{git_diff}&quot; cu modificările necommitate ale repositoriului git.</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.h" line="-4"/>
-        <location filename="../src/llamasettings.cpp" line="+7"/>
+        <location line="+7"/>
         <location line="+1"/>
+        <location filename="../src/llamaplugin.h" line="-4"/>
         <source>Selection prompt button</source>
         <translation>Buton de prompt pentru selecție</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+4"/>
+        <location line="+4"/>
         <source>Show a small button at the bottom of a text selection in the editor. Clicking it opens the llama.cpp locator so the selection can be sent to llama.cpp with one of the prompts.</source>
         <translation>Afișează un buton mic sub o selecție de text din editor. Un clic pe el deschide localizatorul llama.cpp, astfel încât selecția poate fi trimisă către llama.cpp cu unul dintre prompts.</translation>
     </message>
@@ -1998,7 +2018,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+327"/>
+        <location line="+339"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Comenzi în sandbox</translation>
@@ -2008,7 +2028,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Dacă este bifat, uneltele de chat sunt limitate la un sandbox: comenzile bash rulează într-un sandbox de platformă care blochează scrierea în locațiile de sistem (bubblewrap/bwrap pe Linux, sandbox-exec pe macOS, un container de proces Microsoft MXC pe Windows), iar uneltele de fișiere pot scrie doar în directorul proiectului și în locațiile temporare. Locațiile de credențiale (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nu pot fi citite de nicio unealtă, iar comenzile din sandbox nu au acces la rețea (uneltele webfetch și websearch nu sunt afectate). Pe Windows, sandbox-ul folosește timpul de execuție wxc-exec.exe cu versiune fixată, descărcabil din pagina de setări pentru unelte (LLAMA_WXC_EXEC poate indica acest fișier), și necesită Windows 11 24H2 sau mai nou. Directoarele suplimentare și politica de rețea se configurează în pagina de setări Sandbox.</translation>
     </message>
     <message>
-        <location line="-307"/>
+        <location line="-319"/>
         <source>Sandbox writable directories</source>
         <translation>Directoare scriabile în sandbox</translation>
     </message>
@@ -2074,13 +2094,13 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+17"/>
         <location line="+1"/>
-        <location line="+251"/>
+        <location line="+263"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Încarcă instrucțiunile proiectului</translation>
     </message>
     <message>
-        <location line="-251"/>
+        <location line="-263"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Dacă este bifat, fișierul cu instrucțiunile proiectului curent este adăugat la mesajul de sistem al chatului. Fișierul este AGENTS.md, cu revenire la CLAUDE.md, și este căutat în directorul proiectului, urcând până la rădăcina repositoriului git, astfel încât un monorepo poate păstra un singur fișier de instrucțiuni pentru toate proiectele sale. Fișierele mai mari de 32 KB sunt trunchiate.</translation>
     </message>
@@ -2364,7 +2384,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Suprascrie setarea globală „Sandbox commands” (Comenzi în sandbox) pentru acest proiect. Vezi setarea globală de pe pagina Llama Tools pentru ce restricționează sandbox-ul.</translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="+75"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>Suprascrie setarea globală „Load project instructions” (Încarcă instrucțiunile proiectului) pentru acest proiect. Vezi setarea globală de pe pagina Llama Tools pentru ce se încarcă.</translation>
     </message>
@@ -2496,7 +2516,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Directoare doar pentru citire:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-315"/>
+        <location filename="../src/llamasettings.cpp" line="-327"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Directoare suplimentare citibile în interiorul sandbox-ului. Doar containerul de procese Windows restricționează citirile (celelalte platforme expun deja sistemul de fișiere doar pentru citire), de aceea aceasta are efect doar pe Windows.</translation>
@@ -3010,63 +3030,108 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>llama.cpp a fost instalat.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>The install script failed (exit code %1).</source>
         <translation>Scriptul de instalare a eșuat (cod de ieșire %1).</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+8"/>
+        <source>The published build may be incomplete. Wait a bit and try again, or download a release from https://github.com/ggml-org/llama.cpp/releases.</source>
+        <translation>Build-ul publicat poate fi incomplet. Așteptați puțin și încercați din nou, sau descărcați un release de la https://github.com/ggml-org/llama.cpp/releases.</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>The install script could not be run.</source>
         <translation>Scriptul de instalare nu a putut fi rulat.</translation>
     </message>
     <message>
         <location line="+51"/>
+        <location line="+35"/>
         <source>The update check failed (network).</source>
         <translation>Verificarea actualizărilor a eșuat (rețea).</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-26"/>
         <source>The latest build could not be determined.</source>
         <translation>Cel mai nou build nu a putut fi determinat.</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>A newer llama.cpp is available (b%1 → b%2).</source>
-        <translation>Este disponibil un llama.cpp mai nou (b%1 → b%2).</translation>
+        <location line="+34"/>
+        <source>The update marker points to b%1, which does not exist yet. Wait a bit and check again.</source>
+        <translation>Marcatorul de actualizare indică la b%1, care încă nu există. Așteptați puțin și verificați din nou.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
+        <source>A newer llama.cpp is available (b%1 -&gt; b%2).</source>
+        <translation>Este disponibil un llama.cpp mai nou (b%1 -&gt; b%2).</translation>
+    </message>
+    <message>
+        <source>A newer llama.cpp is available (b%1 → b%2).</source>
+        <translation type="vanished">Este disponibil un llama.cpp mai nou (b%1 → b%2).</translation>
+    </message>
+    <message>
+        <location line="-31"/>
         <source>You have the latest llama.cpp (b%1).</source>
         <translation>Aveți cel mai nou build de llama.cpp (b%1).</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+283"/>
+        <location filename="../src/llamaserver.cpp" line="+381"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>Serverul nu a răspuns în două minute. Consultați ieșirea sa pentru motiv.</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+607"/>
         <source>The server could not be started%1.</source>
         <translation>Serverul nu a putut fi pornit%1.</translation>
     </message>
     <message>
-        <location line="+73"/>
+        <location line="-518"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>Nu a fost găsit niciun binar llama.cpp. Descărcați-l sau setați calea sa pe această pagină de setări.</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="-179"/>
+        <source>Not enough disk space: the model needs %1, but only %2 are free on the volume of %3.</source>
+        <translation>Spațiu insuficient pe disc: modelul are nevoie de %1, dar doar %2 sunt liberi pe volumul %3.</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>%1 This is usually a gated or private repository: set a Hugging Face token on the Server settings page (Models group) and try again; the managed server passes it to the downloader.</source>
+        <translation>%1 De obicei este un depozit cu acces restricționat sau privat: setați un token Hugging Face pe pagina de setări Server (grupul Modele) și încercați din nou; serverul gestionat îl transmite descărcătorului.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>%1 The model or repository does not exist (anymore): check the id, or the repo may have moved or been removed.</source>
+        <translation>%1 Modelul sau depozitul nu există (mai): verificați id-ul, sau depozitul s-ar putea să fi fost mutat sau eliminat.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 Hugging Face rate-limits anonymous downloads; wait a few minutes and resume, or set a Hugging Face token on the Server settings page to lift the limit.</source>
+        <translation>%1 Hugging Face limitează rata descărcărilor anonime; așteptați câteva minute și reluați, sau setați un token Hugging Face pe pagina de setări Server pentru a ridica limita.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 Free up space on the model volume, then resume the download: the partial files are kept.</source>
+        <translation>%1 Eliberați spațiu pe volumul modelului, apoi reluați descărcarea: fișierele parțiale sunt păstrate.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>%1 Check the network connection, then resume the download: the partial files are kept.</source>
+        <translation>%1 Verificați conexiunea la rețea, apoi reluați descărcarea: fișierele parțiale sunt păstrate.</translation>
+    </message>
+    <message>
+        <location line="+183"/>
         <source>The server was stopped.</source>
         <translation>Serverul a fost oprit.</translation>
     </message>
     <message>
-        <location line="+152"/>
-        <location line="+82"/>
+        <location line="+153"/>
+        <location line="+89"/>
         <source>The server is not running.</source>
         <translation>Serverul nu rulează.</translation>
     </message>
     <message>
-        <location line="-51"/>
+        <location line="-56"/>
         <source>The server does not support this operation: the model endpoints exist only in router mode (start it without a fixed --model).</source>
         <translation>Serverul nu suportă această operație: punctele de intrare pentru modele există doar în modul router (porniți-l fără un --model fixat).</translation>
     </message>
@@ -3076,7 +3141,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Serverul a refuzat cererea: %1</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+82"/>
         <source>The connection to the server was lost.</source>
         <translation>Conexiunea la server s-a pierdut.</translation>
     </message>
@@ -3086,29 +3151,34 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Serverul a refuzat descărcarea: %1</translation>
     </message>
     <message>
-        <location line="+27"/>
-        <location line="+69"/>
+        <location line="+29"/>
+        <location line="+75"/>
         <source>The download was stopped.</source>
         <translation>Descărcarea a fost oprită.</translation>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+48"/>
+        <location line="+74"/>
         <source>The download is complete.</source>
         <translation>Descărcarea este completă.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-63"/>
         <source>The download failed%1.</source>
         <translation>Descărcarea a eșuat%1.</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+32"/>
+        <source>A download is already running.</source>
+        <translation>O descărcare rulează deja.</translation>
+    </message>
+    <message>
+        <location line="+34"/>
         <source>The download failed; the partial files stay, so downloading again resumes it.</source>
         <translation>Descărcarea a eșuat; fișierele parțiale rămân, astfel încât o nouă descărcare o reia de unde s-a oprit.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+23"/>
         <source>The server exited unexpectedly (code %1)%2.</source>
         <translation>Serverul a ieșit neașteptat (cod %1)%2.</translation>
     </message>
@@ -3134,13 +3204,14 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+14"/>
-        <location line="+139"/>
-        <location filename="../src/serversettingswidget.cpp" line="+62"/>
+        <location line="+171"/>
+        <location line="+75"/>
+        <location filename="../src/serversettingswidget.cpp" line="+63"/>
         <source>Download</source>
         <translation>Descarcă</translation>
     </message>
     <message>
-        <location line="-137"/>
+        <location line="-244"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Serverul în funcțiune descarcă modelul de pe Hugging Face în memoria tampon a modelelor și îl listează ulterior. Cuantizarea este fixată de build-ul selectat.</translation>
     </message>
@@ -3150,13 +3221,23 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Oprește</translation>
     </message>
     <message>
-        <location line="+33"/>
-        <location line="+9"/>
+        <location line="+37"/>
+        <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>Se descarcă %1...</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-15"/>
+        <source>Verify failed</source>
+        <translation>Verificare eșuată</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The download is complete, but the integrity check failed: %1 Remove the model on the Server settings page and download it again.</source>
+        <translation>Descărcarea este completă, dar verificarea integrității a eșuat: %1 Eliminați modelul de pe pagina de setări Server și descărcați-l din nou.</translation>
+    </message>
+    <message>
+        <location line="+19"/>
         <source>Loading the llama.app model catalog...</source>
         <translation>Se încarcă catalogul de modele llama.app...</translation>
     </message>
@@ -3181,20 +3262,36 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>necomercial</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+31"/>
         <source>A good first model: small, fast, and multimodal.</source>
         <translation>Un prim model bun: mic, rapid și multimodal.</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+110"/>
+        <location line="+10"/>
+        <location line="+77"/>
+        <source>Resume</source>
+        <translation>Reluează</translation>
+    </message>
+    <message>
+        <location line="-76"/>
+        <location line="+137"/>
         <source>Installed</source>
         <translation>Instalat</translation>
     </message>
     <message>
-        <location line="-34"/>
+        <location line="-41"/>
+        <source>Not enough disk space</source>
+        <translation>Spațiu insuficient pe disc</translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>Starting...</source>
         <translation>Se pornește...</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Resuming...</source>
+        <translation>Se reluează...</translation>
     </message>
     <message>
         <location line="+16"/>
@@ -3207,12 +3304,37 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Se descarcă: %1...</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+19"/>
         <source>Failed</source>
         <translation>Eșuat</translation>
     </message>
     <message>
-        <location filename="../src/serversettingswidget.cpp" line="-188"/>
+        <location filename="../src/serversettingswidget.cpp" line="-289"/>
+        <source>verifying integrity [%1/%2]... %3%</source>
+        <translation>se verifică integritatea [%1/%2]... %3%</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>verifying integrity... %1%</source>
+        <translation>se verifică integritatea... %1%</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Checking the model files against the sha256 Hugging Face publishes for them.</source>
+        <translation>Verifică fișierele modelului în funcție de sha256-urile publicate de Hugging Face pentru ele.</translation>
+    </message>
+    <message>
+        <location line="+54"/>
+        <source>The model failed to load (exit code %1): the file may be corrupt or the model does not fit. Remove it and download it again, or see the server output.</source>
+        <translation>Încărcarea modelului a eșuat (cod de ieșire %1): fișierul poate fi corupt sau modelul nu se încadrează. Eliminați-l și descărcați-l din nou, sau consultați ieșirea serverului.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>The download did not finish: the server kept the partial files. Resume it (right-click) or remove the model.</source>
+        <translation>Descărcarea nu s-a încheiat: serverul a păstrat fișierele parțiale. Reluați-o (faceți clic cu dreapta) sau eliminați modelul.</translation>
+    </message>
+    <message>
+        <location line="+29"/>
         <source>loading...</source>
         <translation>se încarcă...</translation>
     </message>
@@ -3220,6 +3342,11 @@ Authorization: Bearer &lt;token&gt;</translation>
         <location line="+2"/>
         <source>downloading...</source>
         <translation>se descarcă...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>incomplete</source>
+        <translation>incomplet</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -3242,7 +3369,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>neîncărcat</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+23"/>
         <source>Download llama.cpp...</source>
         <translation>Descarcă llama.cpp...</translation>
     </message>
@@ -3283,24 +3410,25 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+250"/>
-        <location line="+183"/>
+        <location line="+299"/>
+        <location line="+225"/>
         <source>Load model</source>
         <translation>Încarcă model</translation>
     </message>
     <message>
-        <location line="-432"/>
+        <location line="-523"/>
         <source>Loads the selected model on the server (starts its model process), or unloads it when it is running.</source>
         <translation>Încarcă modelul selectat pe server (pornește procesul său de model) sau îl descarcă când este în funcțiune.</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+411"/>
+        <location line="+327"/>
+        <location line="+175"/>
         <source>Remove model</source>
         <translation>Elimină modelul</translation>
     </message>
     <message>
-        <location line="-409"/>
+        <location line="-500"/>
         <source>Removes the selected model from the server&apos;s model cache (a model that was downloaded by the server).</source>
         <translation>Elimină modelul selectat din memoria tampon cu modele a serverului (un model descărcat de server).</translation>
     </message>
@@ -3320,7 +3448,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>runtimeul llama.cpp</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+26"/>
         <source>Control</source>
         <translation>Comenzi</translation>
     </message>
@@ -3360,18 +3488,99 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Se instalează llama.cpp...</translation>
     </message>
     <message>
-        <location line="+98"/>
-        <location line="+183"/>
+        <location line="+77"/>
+        <location line="+6"/>
+        <location line="+110"/>
+        <source>Integrity check</source>
+        <translation>Verificarea integrității</translation>
+    </message>
+    <message>
+        <location line="-115"/>
+        <source>The model &quot;%1&quot; passed the integrity check:
+%2</source>
+        <translation>Modelul &quot;%1&quot; a trecut verificarea integrității:
+%2</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>The model &quot;%1&quot; could not be verified:
+%2</source>
+        <translation>Modelul &quot;%1&quot; nu a putut fi verificat:
+%2</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Integrity check failed</source>
+        <translation>Verificarea integrității a eșuat</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The model &quot;%1&quot; did not pass the integrity check:
+%2
+
+Re-download it (right-click) to replace the broken files.</source>
+        <translation>Modelul &quot;%1&quot; nu a trecut verificarea integrității:
+%2
+
+Descărcați-l din nou (faceți clic cu dreapta) pentru a înlocui fișierele defecte.</translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <location line="+225"/>
         <source>Unload model</source>
         <translation>Descarcă modelul</translation>
     </message>
     <message>
-        <location line="-178"/>
-        <source>Remove model...</source>
-        <translation>Elimină modelul...</translation>
+        <location line="-219"/>
+        <source>Resume download</source>
+        <translation>Reluează descărcarea</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+1"/>
+        <source>Continues the interrupted download from where it stopped: the server kept the partial files.</source>
+        <translation>Continuă descărcarea întreruptă de unde s-a oprit: serverul a păstrat fișierele parțiale.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Re-download</source>
+        <translation>Descarcă din nou</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The integrity check failed for this model: removes its files and downloads it again.</source>
+        <translation>Verificarea integrității a eșuat pentru acest model: elimină fișierele sale și îl descarcă din nou.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Re-download model</source>
+        <translation>Descarcă modelul din nou</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
+        <translation>Modelul &quot;%1&quot; nu a trecut verificarea integrității. Se elimină fișierele sale și se descarcă din nou?</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Verify integrity</source>
+        <translation>Verifică integritatea</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Checks the model files against the sha256 Hugging Face publishes for them (the server&apos;s downloader never does).</source>
+        <translation>Verifică fișierele modelului în funcție de sha256-urile publicate de Hugging Face pentru ele (descărcătorul serverului nu face niciodată acest lucru).</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>An integrity check is already running: it verifies the files of one model at a time.</source>
+        <translation>O verificare a integrității rulează deja: verifică fișierele unui model pe rând.</translation>
+    </message>
+    <message>
+        <source>Remove model...</source>
+        <translation type="vanished">Elimină modelul...</translation>
+    </message>
+    <message>
+        <location line="+46"/>
         <source>No llama.cpp binary was found. Download it, or point the path field below at one of yours (llama or llama-server).</source>
         <translation>Nu a fost găsit niciun binar llama.cpp. Descărcați-l sau indicați în câmpul de cale de mai jos unul dintre ale dumneavoastră (llama sau llama-server).</translation>
     </message>
@@ -3421,7 +3630,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Se elimină modelul &quot;%1&quot; din memoria tampon cu modele a serverului? Fișierele modelului sunt șterse; o nouă descărcare îl restaurează.</translation>
     </message>
     <message>
-        <location line="+83"/>
+        <location line="+91"/>
         <source>The server reports no models.</source>
         <translation>Serverul nu raportează niciun model.</translation>
     </message>
@@ -3431,7 +3640,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Niciun model în directorul de modele.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+26"/>
         <source>The models the server offers (from the models directory).</source>
         <translation>Modelele oferite de server (din directorul de modele).</translation>
     </message>
@@ -4237,6 +4446,41 @@ Director de lucru: %2</translation>
     <message>
         <source>Successfully wrote %1 bytes to %2.</source>
         <translation type="vanished">S-au scris cu succes %1 octeți în %2.</translation>
+    </message>
+    <message>
+        <location filename="../src/modelintegrity.cpp" line="+247"/>
+        <source>No model files to verify (the files are not in the model cache).</source>
+        <translation>Nu sunt fișiere de model de verificat (fișierele nu sunt în memoria tampon a modelelor).</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <source>No file could be verified by sha256 (%1 not verifiable: the cache does not record the published sha256 for them, e.g. when it stores plain files instead of symlinks to the blobs).</source>
+        <translation>Niciun fișier nu a putut fi verificat cu sha256 (%1 neverificabile: memoria tampon nu înregistrează sha256-urile publicate pentru ele, de exemplu când stochează fișiere obișnuite în loc de legături simbolice către blob-uri).</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Integrity check passed: %1 file(s) verified by sha256%2.</source>
+        <translation>Verificarea integrității a reușit: %1 fișier(e) verificate cu sha256%2.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>, %1 not verifiable</source>
+        <translation>, %1 neverificabile</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>%1: the file is not in the model cache</source>
+        <translation>%1: fișierul nu este în memoria tampon a modelelor</translation>
+    </message>
+    <message>
+        <location line="+53"/>
+        <source>%1: the file could not be read</source>
+        <translation>%1: fișierul nu a putut fi citit</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1: the sha256 does not match the published one - the download is corrupt</source>
+        <translation>%1: sha256 nu corespunde cu cel publicat - descărcarea este coruptă</translation>
     </message>
 </context>
 <context>
@@ -5397,6 +5641,33 @@ Director de lucru: %2</translation>
 Working directory: %2</source>
         <translation>Sistem de operare: %1
 Director de lucru: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/tools/memsearch_tool.cpp" line="+54"/>
+        <source>search memory: %1</source>
+        <translation>caută în memorie: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>No matches in previous conversations for: %1</source>
+        <translation>Nicio potrivire în conversațiile anterioare pentru: %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 match(es) in previous conversations for: %2
+</source>
+        <translation>%1 potrivire(i) în conversațiile anterioare pentru: %2
+</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>The query argument is empty.</source>
+        <translation>Argumentul de interogare este gol.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Memory search is unavailable: this Qt build&apos;s SQLite has no FTS5 support.</source>
+        <translation>Căutarea în memorie nu este disponibilă: SQLite-ul din build-ul Qt nu are suport pentru FTS5.</translation>
     </message>
 </context>
 </TS>

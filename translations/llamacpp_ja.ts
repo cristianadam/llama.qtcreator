@@ -65,7 +65,7 @@
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
         <location filename="../src/llamaplugin.cpp" line="-28"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
-        <location filename="../src/serversettingswidget.cpp" line="+409"/>
+        <location filename="../src/serversettingswidget.cpp" line="+466"/>
         <location line="+7"/>
         <location line="+28"/>
         <location line="+34"/>
@@ -131,7 +131,7 @@
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/serversettingswidget.cpp" line="-138"/>
+        <location filename="../src/serversettingswidget.cpp" line="-139"/>
         <source>Models</source>
         <translation>モデル</translation>
     </message>
@@ -154,17 +154,17 @@
     </message>
     <message>
         <location line="+180"/>
-        <location filename="../src/serversettingswidget.cpp" line="+264"/>
+        <location filename="../src/serversettingswidget.cpp" line="+355"/>
         <location line="+4"/>
         <source>Stop server</source>
         <translation>サーバーを停止</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/llamaplugin.h" line="+3"/>
-        <location filename="../src/serversettingswidget.cpp" line="-321"/>
-        <location line="+313"/>
+        <location filename="../src/serversettingswidget.cpp" line="-412"/>
+        <location line="+404"/>
         <location line="+12"/>
+        <location filename="../src/llamaplugin.h" line="+3"/>
         <source>Start server</source>
         <translation>サーバーを開始</translation>
     </message>
@@ -720,7 +720,7 @@
     </message>
     <message>
         <location line="+9"/>
-        <location filename="../src/serversettingswidget.cpp" line="-282"/>
+        <location filename="../src/serversettingswidget.cpp" line="-373"/>
         <source>Server</source>
         <translation>サーバー</translation>
     </message>
@@ -1069,7 +1069,27 @@
         <translation>チャットで使用されるモデルです。エントリはサーバーが提供するモデルです。名前は直接入力することもできます。&quot;モデルなし&quot; を選択すると、チャットにアクティブなモデルがなくなります。ここでモデルを選択すると、チャットのモデルコンボボックスと同様にサーバーに読み込まれます。</translation>
     </message>
     <message>
-        <location line="+482"/>
+        <location line="+438"/>
+        <source>Hugging Face Token</source>
+        <translation>Hugging Face トークン</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hugging Face token:</source>
+        <translation>Hugging Face トークン:</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>hf_... (optional)</source>
+        <translation>hf_...（任意）</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A Hugging Face token (create one at %1), passed to the server as HF_TOKEN: it unlocks gated or private model repos and lifts the anonymous download rate limit. The managed server restarts when it changes.</source>
+        <translation>Hugging Face トークン（%1 で作成できます）。サーバーに HF_TOKEN として渡されます: 制限付きまたは非公開のモデルリポジトリへのアクセスを可能にし、匿名ダウンロードのレート制限を解除します。値を変更すると、管理サーバーが再起動されます。</translation>
+    </message>
+    <message>
+        <location line="+51"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
         <translation>このプロジェクトに対して、グローバルの &apos;コマンドをサンドボックス化する&apos; 設定を上書きします。サンドボックスが何を制限するのかは、Llama Sandbox ページのグローバル設定を参照してください。</translation>
     </message>
@@ -1078,7 +1098,7 @@
         <translation type="vanished">最後に選択したモデル</translation>
     </message>
     <message>
-        <location line="-471"/>
+        <location line="-483"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>会話タイトルやフォローアップ提案などの補助リクエストに使用するモデルです。メインのチャットモデルを空けておくには、小さいモデルを使用してください。エントリはサーバーが提供するモデルです。名前は直接入力することもできます。既定ではアクティブなチャットモデルが使用されます。</translation>
     </message>
@@ -1245,14 +1265,14 @@
         <translation>&quot;ll&quot; ロケーター組み込みプロンプトです。メニューにはプロンプトの1行目のみが表示されますが、モデルには全文が送信されます。&quot;{selection}&quot; は選択されたテキストに置き換えられ、&quot;{file}&quot; と &quot;{line}&quot; は現在のファイルとカーソル行、&quot;{diagnostics}&quot; は現在のファイルのエラーと警告、&quot;{git_diff}&quot; はその git リポジトリの未コミットの変更になります。</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.h" line="-4"/>
-        <location filename="../src/llamasettings.cpp" line="+7"/>
+        <location line="+7"/>
         <location line="+1"/>
+        <location filename="../src/llamaplugin.h" line="-4"/>
         <source>Selection prompt button</source>
         <translation>選択プロンプトボタン</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+4"/>
+        <location line="+4"/>
         <source>Show a small button at the bottom of a text selection in the editor. Clicking it opens the llama.cpp locator so the selection can be sent to llama.cpp with one of the prompts.</source>
         <translation>エディタのテキスト選択範囲の下部に小さなボタンを表示します。クリックすると llama.cpp ロケーターが開き、選択されたテキストをプロンプトのいずれかを付けて llama.cpp に送信できます。</translation>
     </message>
@@ -1284,7 +1304,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+327"/>
+        <location line="+339"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>コマンドをサンドボックス化する</translation>
@@ -1294,7 +1314,7 @@
         <translation type="vanished">チェックされている場合、チャットツールはサンドボックス内に限定されます: bash コマンドはシステムへの書き込みをブロックするプラットフォームのサンドボックス（Linux では bubblewrap/bwrap、macOS では sandbox-exec、Windows では Microsoft MXC プロセスコンテナ）で実行され、ファイルツールはプロジェクトディレクトリ内と一時場所への書き込みのみが許可されます。認証情報のある場所（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）はどのツールからも読み取れず、サンドボックス化されたコマンドにはネットワークアクセスがありません（webfetch と websearch ツールには影響しません）。Windows では、サンドボックスは固定された wxc-exec.exe 実行ファイルを使用します。ツール設定ページからダウンロードでき（LLAMA_WXC_EXEC でその場所を指定できます）、Windows 11 24H2 以降が必要です。追加ディレクトリとネットワークポリシーは、サンドボックス設定ページで設定します。</translation>
     </message>
     <message>
-        <location line="-307"/>
+        <location line="-319"/>
         <source>Sandbox writable directories</source>
         <translation>サンドボックス書き込み可能ディレクトリ</translation>
     </message>
@@ -1340,13 +1360,13 @@
     <message>
         <location line="+45"/>
         <location line="+1"/>
-        <location line="+251"/>
+        <location line="+263"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>プロジェクト指示を読み込む</translation>
     </message>
     <message>
-        <location line="-251"/>
+        <location line="-263"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>チェックされている場合、現在のプロジェクトのプロジェクト指示ファイルがチャットのシステムメッセージに追加されます。ファイルは AGENTS.md（見つからない場合は CLAUDE.md）で、プロジェクトディレクトリから git リポジトリのルートまで上層を探索するため、モノレポではすべてのプロジェクトで単一の指示ファイルを保持できます。32 KB を超えるファイルは切り詰められます。</translation>
     </message>
@@ -1613,7 +1633,7 @@
         <translation type="vanished">このプロジェクトに対して、グローバルの &apos;コマンドをサンドボックス化する&apos; 設定を上書きします。サンドボックスが何を制限するのかは、Llama Tools ページのグローバル設定を参照してください。</translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="+75"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>このプロジェクトに対して、グローバルの &apos;プロジェクト指示を読み込む&apos; 設定を上書きします。何が読み込まれるのかは、Llama Tools ページのグローバル設定を参照してください。</translation>
     </message>
@@ -1641,7 +1661,7 @@
         <translation type="vanished">チャット UI に秒あたりのトークン数を表示します。</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-466"/>
+        <location filename="../src/llamasettings.cpp" line="-478"/>
         <source>Handoff Prompt</source>
         <translation>引き継ぎプロンプト</translation>
     </message>
@@ -2001,7 +2021,7 @@ You can type any other prompt – they are remembered for next time.</source>
     <message>
         <location line="+467"/>
         <location line="+34"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+87"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+107"/>
         <source>Details</source>
         <translation>詳細</translation>
     </message>
@@ -2054,7 +2074,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">次の結果</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+248"/>
+        <location filename="../src/llamachateditor.cpp" line="+250"/>
         <location line="+14"/>
         <location filename="../src/llamasettingspages.cpp" line="-213"/>
         <source>Default</source>
@@ -2101,7 +2121,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">作業ディレクトリ: %1</translation>
     </message>
     <message>
-        <location line="+392"/>
+        <location line="+560"/>
         <source>LLM model</source>
         <translation>LLM モデル</translation>
     </message>
@@ -2159,7 +2179,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">ビジョン: %1</translation>
     </message>
     <message>
-        <location line="+218"/>
+        <location line="+226"/>
         <location line="+1"/>
         <source>yes</source>
         <translation>あり</translation>
@@ -2171,7 +2191,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>なし</translation>
     </message>
     <message>
-        <location line="+1060"/>
+        <location line="+1069"/>
         <source>Time: %1</source>
         <translation>時間: %1</translation>
     </message>
@@ -2190,14 +2210,14 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>思考レベル: %1（新しいメッセージに適用）</translation>
     </message>
     <message>
-        <location line="-857"/>
-        <location line="+888"/>
+        <location line="-866"/>
+        <location line="+897"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>人間エディター</translation>
     </message>
     <message>
-        <location line="-952"/>
+        <location line="-961"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>%1 に接続しています。現在のディレクトリは %2 です。</translation>
     </message>
@@ -2328,7 +2348,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>作業ディレクトリを選択</translation>
     </message>
     <message>
-        <location line="+237"/>
+        <location line="+242"/>
         <source>Zoom: %1%</source>
         <translation>Zoom: %1%</translation>
     </message>
@@ -2343,7 +2363,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>タスクはまだ実行中です。本当に停止しますか？</translation>
     </message>
     <message>
-        <location line="+231"/>
+        <location line="+235"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>モデルなし</translation>
@@ -2387,12 +2407,12 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">この会話を継続するために新しい会話を作成しています – 会話を要約しています...</translation>
     </message>
     <message>
-        <location line="-889"/>
+        <location line="-898"/>
         <source>Follow-up questions:</source>
         <translation>続きの質問:</translation>
     </message>
     <message>
-        <location line="-550"/>
+        <location line="-558"/>
         <source>Queued messages - sent after the current step</source>
         <translation>キューに入ったメッセージ - 現在のステップの後に送信されます</translation>
     </message>
@@ -2401,7 +2421,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">速度: %1 トークン/秒</translation>
     </message>
     <message>
-        <location line="+1458"/>
+        <location line="+1475"/>
         <source>&lt;b&gt;Prompt:&lt;/b&gt;&lt;br&gt;Tokens: %1&lt;br&gt;Time: %2 ms&lt;br&gt;Speed: %3 t/s&lt;br&gt;&lt;br&gt;&lt;b&gt;Generation:&lt;/b&gt;&lt;br&gt;Tokens: %4&lt;br&gt;Time: %5 ms&lt;br&gt;Speed: %6 t/s</source>
         <translation>&lt;b&gt;プロンプト:&lt;/b&gt;&lt;br&gt;トークン数: %1&lt;br&gt;処理時間: %2 ミリ秒&lt;br&gt;速度: %3 トークン/秒&lt;br&gt;&lt;br&gt;&lt;b&gt;生成:&lt;/b&gt;&lt;br&gt;トークン数: %4&lt;br&gt;処理時間: %5 ミリ秒&lt;br&gt;速度: %6 トークン/秒</translation>
     </message>
@@ -2523,7 +2543,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">圧縮</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1555"/>
+        <location filename="../src/llamachateditor.cpp" line="-1572"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>タイトル</translation>
@@ -3173,63 +3193,108 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>llama.cpp がインストールされました。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>The install script failed (exit code %1).</source>
         <translation>インストールスクリプトが失敗しました（終了コード %1）。</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+8"/>
+        <source>The published build may be incomplete. Wait a bit and try again, or download a release from https://github.com/ggml-org/llama.cpp/releases.</source>
+        <translation>公開されているビルドが不完全な可能性があります。しばらく待ってから再試行するか、https://github.com/ggml-org/llama.cpp/releases からリリースをダウンロードしてください。</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>The install script could not be run.</source>
         <translation>インストールスクリプトを実行できませんでした。</translation>
     </message>
     <message>
         <location line="+51"/>
+        <location line="+35"/>
         <source>The update check failed (network).</source>
         <translation>更新チェックに失敗しました（ネットワーク）。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-26"/>
         <source>The latest build could not be determined.</source>
         <translation>最新ビルドを特定できませんでした。</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>A newer llama.cpp is available (b%1 → b%2).</source>
-        <translation>新しい llama.cpp が利用可能です（b%1 → b%2）。</translation>
+        <location line="+34"/>
+        <source>The update marker points to b%1, which does not exist yet. Wait a bit and check again.</source>
+        <translation>更新マーカーがまだ存在しない b%1 を指しています。しばらく待ってから再確認してください。</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
+        <source>A newer llama.cpp is available (b%1 -&gt; b%2).</source>
+        <translation>新しい llama.cpp が利用可能です（b%1 -&gt; b%2）。</translation>
+    </message>
+    <message>
+        <source>A newer llama.cpp is available (b%1 → b%2).</source>
+        <translation type="vanished">新しい llama.cpp が利用可能です（b%1 → b%2）。</translation>
+    </message>
+    <message>
+        <location line="-31"/>
         <source>You have the latest llama.cpp (b%1).</source>
         <translation>llama.cpp は最新バージョンです（b%1）。</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+283"/>
+        <location filename="../src/llamaserver.cpp" line="+381"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>サーバーが 2 分以内に返答しませんでした。理由はその出力を確認してください。</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+607"/>
         <source>The server could not be started%1.</source>
         <translation>サーバーを開始できませんでした%1。</translation>
     </message>
     <message>
-        <location line="+73"/>
+        <location line="-518"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>llama.cpp バイナリが見つかりません。ダウンロードするか、この設定ページでそのパスを設定してください。</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="-179"/>
+        <source>Not enough disk space: the model needs %1, but only %2 are free on the volume of %3.</source>
+        <translation>ディスクの空き容量が不足しています: モデルには %1 必要ですが、%3 のボリュームの空きは %2 だけです。</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>%1 This is usually a gated or private repository: set a Hugging Face token on the Server settings page (Models group) and try again; the managed server passes it to the downloader.</source>
+        <translation>%1 通常、これは制限付きまたは非公開のリポジトリです: サーバー設定ページ（モデルグループ）で Hugging Face トークンを設定して再試行してください。管理サーバーはそれをダウンローダーに渡します。</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>%1 The model or repository does not exist (anymore): check the id, or the repo may have moved or been removed.</source>
+        <translation>%1 モデルまたはリポジトリが存在しません（もう存在しない可能性があります）: id を確認するか、リポジトリが移動または削除された可能性があります。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 Hugging Face rate-limits anonymous downloads; wait a few minutes and resume, or set a Hugging Face token on the Server settings page to lift the limit.</source>
+        <translation>%1 Hugging Face は匿名ダウンロードにレート制限を適用しています: 数分待ってから再開するか、サーバー設定ページで Hugging Face トークンを設定して制限を解除してください。</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 Free up space on the model volume, then resume the download: the partial files are kept.</source>
+        <translation>%1 モデルのボリュームの空き容量を確保してから、ダウンロードを再開してください。部分ファイルは保持されます。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>%1 Check the network connection, then resume the download: the partial files are kept.</source>
+        <translation>%1 ネットワーク接続を確認してから、ダウンロードを再開してください。部分ファイルは保持されます。</translation>
+    </message>
+    <message>
+        <location line="+183"/>
         <source>The server was stopped.</source>
         <translation>サーバーは停止しました。</translation>
     </message>
     <message>
-        <location line="+152"/>
-        <location line="+82"/>
+        <location line="+153"/>
+        <location line="+89"/>
         <source>The server is not running.</source>
         <translation>サーバーは実行されていません。</translation>
     </message>
     <message>
-        <location line="-51"/>
+        <location line="-56"/>
         <source>The server does not support this operation: the model endpoints exist only in router mode (start it without a fixed --model).</source>
         <translation>サーバーがこの操作をサポートしていません: モデルのエンドポイントはルーターモードでのみ存在します（固定の --model なしで起動してください）。</translation>
     </message>
@@ -3239,7 +3304,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>サーバーがリクエストを拒否しました: %1</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+82"/>
         <source>The connection to the server was lost.</source>
         <translation>サーバーへの接続が切断されました。</translation>
     </message>
@@ -3249,29 +3314,34 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>サーバーがダウンロードを拒否しました: %1</translation>
     </message>
     <message>
-        <location line="+27"/>
-        <location line="+69"/>
+        <location line="+29"/>
+        <location line="+75"/>
         <source>The download was stopped.</source>
         <translation>ダウンロードは停止しました。</translation>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+48"/>
+        <location line="+74"/>
         <source>The download is complete.</source>
         <translation>ダウンロードが完了しました。</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-63"/>
         <source>The download failed%1.</source>
         <translation>ダウンロードに失敗しました%1。</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+32"/>
+        <source>A download is already running.</source>
+        <translation>ダウンロードが既に実行されています。</translation>
+    </message>
+    <message>
+        <location line="+34"/>
         <source>The download failed; the partial files stay, so downloading again resumes it.</source>
         <translation>ダウンロードに失敗しました。部分ファイルは残されているため、再度ダウンロードすると再開されます。</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+23"/>
         <source>The server exited unexpectedly (code %1)%2.</source>
         <translation>サーバーが予期せず終了しました（コード %1）%2。</translation>
     </message>
@@ -3297,13 +3367,14 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+14"/>
-        <location line="+139"/>
-        <location filename="../src/serversettingswidget.cpp" line="+137"/>
+        <location line="+171"/>
+        <location line="+75"/>
+        <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>ダウンロード</translation>
     </message>
     <message>
-        <location line="-137"/>
+        <location line="-244"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>実行中のサーバーが Hugging Face からモデルをそのモデルキャッシュにダウンロードし、その後一覧に表示します。量子化は選択したビルドによって固定されます。</translation>
     </message>
@@ -3313,13 +3384,23 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>停止</translation>
     </message>
     <message>
-        <location line="+33"/>
-        <location line="+9"/>
+        <location line="+37"/>
+        <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>%1 をダウンロード中...</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-15"/>
+        <source>Verify failed</source>
+        <translation>検証失敗</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The download is complete, but the integrity check failed: %1 Remove the model on the Server settings page and download it again.</source>
+        <translation>ダウンロードは完了しましたが、整合性チェックに失敗しました: %1 サーバー設定ページでモデルを削除して、再度ダウンロードしてください。</translation>
+    </message>
+    <message>
+        <location line="+19"/>
         <source>Loading the llama.app model catalog...</source>
         <translation>llama.app のモデルカタログを読み込んでいます...</translation>
     </message>
@@ -3344,20 +3425,36 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>非商用</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+31"/>
         <source>A good first model: small, fast, and multimodal.</source>
         <translation>最初のモデルとしておすすめです: 小さく、速く、マルチモーダル対応。</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+110"/>
+        <location line="+10"/>
+        <location line="+77"/>
+        <source>Resume</source>
+        <translation>再開</translation>
+    </message>
+    <message>
+        <location line="-76"/>
+        <location line="+137"/>
         <source>Installed</source>
         <translation>インストール済み</translation>
     </message>
     <message>
-        <location line="-34"/>
+        <location line="-41"/>
+        <source>Not enough disk space</source>
+        <translation>ディスクの空き容量不足</translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>Starting...</source>
         <translation>起動中...</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Resuming...</source>
+        <translation>再開中...</translation>
     </message>
     <message>
         <location line="+16"/>
@@ -3370,12 +3467,37 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>ダウンロード中: %1...</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+19"/>
         <source>Failed</source>
         <translation>失敗</translation>
     </message>
     <message>
-        <location filename="../src/serversettingswidget.cpp" line="-188"/>
+        <location filename="../src/serversettingswidget.cpp" line="-289"/>
+        <source>verifying integrity [%1/%2]... %3%</source>
+        <translation>整合性検証中 [%1/%2]... %3%</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>verifying integrity... %1%</source>
+        <translation>整合性検証中... %1%</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Checking the model files against the sha256 Hugging Face publishes for them.</source>
+        <translation>モデルファイルを、Hugging Face が公開している sha256 と照合します。</translation>
+    </message>
+    <message>
+        <location line="+54"/>
+        <source>The model failed to load (exit code %1): the file may be corrupt or the model does not fit. Remove it and download it again, or see the server output.</source>
+        <translation>モデルの読み込みに失敗しました（終了コード %1）: ファイルが破損しているか、モデルが収まらない可能性があります。削除して再度ダウンロードするか、サーバーの出力を確認してください。</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>The download did not finish: the server kept the partial files. Resume it (right-click) or remove the model.</source>
+        <translation>ダウンロードが完了していません: サーバーは部分ファイルを保持しています。再開（右クリック）するか、モデルを削除してください。</translation>
+    </message>
+    <message>
+        <location line="+29"/>
         <source>loading...</source>
         <translation>読み込み中...</translation>
     </message>
@@ -3383,6 +3505,11 @@ Authorization: Bearer &lt;token&gt;</translation>
         <location line="+2"/>
         <source>downloading...</source>
         <translation>ダウンロード中...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>incomplete</source>
+        <translation>未完了</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -3405,7 +3532,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>未読み込み</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+23"/>
         <source>Download llama.cpp...</source>
         <translation>llama.cpp をダウンロード...</translation>
     </message>
@@ -3446,24 +3573,25 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+250"/>
-        <location line="+183"/>
+        <location line="+299"/>
+        <location line="+225"/>
         <source>Load model</source>
         <translation>モデルを読み込む</translation>
     </message>
     <message>
-        <location line="-432"/>
+        <location line="-523"/>
         <source>Loads the selected model on the server (starts its model process), or unloads it when it is running.</source>
         <translation>選択したモデルをサーバーに読み込みます（そのモデルプロセスを開始します）。実行中の場合は読み込みを解除します。</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+411"/>
+        <location line="+327"/>
+        <location line="+175"/>
         <source>Remove model</source>
         <translation>モデルを削除</translation>
     </message>
     <message>
-        <location line="-409"/>
+        <location line="-500"/>
         <source>Removes the selected model from the server&apos;s model cache (a model that was downloaded by the server).</source>
         <translation>選択したモデルをサーバーのモデルキャッシュから削除します（サーバーがダウンロードしたモデル）。</translation>
     </message>
@@ -3483,7 +3611,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>llama.cpp ランタイム</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+26"/>
         <source>Control</source>
         <translation>コントロール</translation>
     </message>
@@ -3523,18 +3651,99 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>llama.cpp をインストール中...</translation>
     </message>
     <message>
-        <location line="+98"/>
-        <location line="+183"/>
+        <location line="+77"/>
+        <location line="+6"/>
+        <location line="+110"/>
+        <source>Integrity check</source>
+        <translation>整合性チェック</translation>
+    </message>
+    <message>
+        <location line="-115"/>
+        <source>The model &quot;%1&quot; passed the integrity check:
+%2</source>
+        <translation>モデル &quot;%1&quot; は整合性チェックに合格しました:
+%2</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>The model &quot;%1&quot; could not be verified:
+%2</source>
+        <translation>モデル &quot;%1&quot; を検証できませんでした:
+%2</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Integrity check failed</source>
+        <translation>整合性チェックに失敗しました</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The model &quot;%1&quot; did not pass the integrity check:
+%2
+
+Re-download it (right-click) to replace the broken files.</source>
+        <translation>モデル &quot;%1&quot; は整合性チェックに合格しませんでした:
+%2
+
+壊れたファイルを置き換えるには、再ダウンロードしてください（右クリック）。</translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <location line="+225"/>
         <source>Unload model</source>
         <translation>モデルの読み込みを解除</translation>
     </message>
     <message>
-        <location line="-178"/>
-        <source>Remove model...</source>
-        <translation>モデルを削除...</translation>
+        <location line="-219"/>
+        <source>Resume download</source>
+        <translation>ダウンロードを再開</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+1"/>
+        <source>Continues the interrupted download from where it stopped: the server kept the partial files.</source>
+        <translation>中断したダウンロードを停止した場所から継続します: サーバーは部分ファイルを保持しています。</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Re-download</source>
+        <translation>再ダウンロード</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The integrity check failed for this model: removes its files and downloads it again.</source>
+        <translation>このモデルの整合性チェックに失敗しました: そのファイルを削除して再度ダウンロードします。</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Re-download model</source>
+        <translation>モデルを再ダウンロード</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
+        <translation>モデル &quot;%1&quot; は整合性チェックに合格しませんでした。そのファイルを削除して再度ダウンロードしますか?</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Verify integrity</source>
+        <translation>整合性を検証</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Checks the model files against the sha256 Hugging Face publishes for them (the server&apos;s downloader never does).</source>
+        <translation>モデルファイルを、Hugging Face が公開している sha256 と照合します（サーバーのダウンローダーはこれを行いません）。</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>An integrity check is already running: it verifies the files of one model at a time.</source>
+        <translation>整合性チェックが既に実行されています: 一度に 1 つのモデルのファイルを検証します。</translation>
+    </message>
+    <message>
+        <source>Remove model...</source>
+        <translation type="vanished">モデルを削除...</translation>
+    </message>
+    <message>
+        <location line="+46"/>
         <source>No llama.cpp binary was found. Download it, or point the path field below at one of yours (llama or llama-server).</source>
         <translation>llama.cpp バイナリが見つかりません。ダウンロードするか、下のパスフィールドを自分のもの（llama または llama-server）に向けるしてください。</translation>
     </message>
@@ -3584,7 +3793,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>モデル &quot;%1&quot; をサーバーのモデルキャッシュから削除しますか? モデルのファイルは削除されます。再度ダウンロードすると復元されます。</translation>
     </message>
     <message>
-        <location line="+83"/>
+        <location line="+91"/>
         <source>The server reports no models.</source>
         <translation>サーバーはモデルが存在しないと報告しています。</translation>
     </message>
@@ -3594,7 +3803,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>モデルディレクトリにモデルがありません。</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+26"/>
         <source>The models the server offers (from the models directory).</source>
         <translation>サーバーが提供するモデルです（モデルディレクトリから）。</translation>
     </message>
@@ -4400,6 +4609,41 @@ Working directory: %2</source>
     <message>
         <source>Successfully wrote %1 bytes to %2.</source>
         <translation type="vanished">%2 に %1 バイトを正常に書き込みました。</translation>
+    </message>
+    <message>
+        <location filename="../src/modelintegrity.cpp" line="+247"/>
+        <source>No model files to verify (the files are not in the model cache).</source>
+        <translation>検証するモデルファイルがありません（ファイルがモデルキャッシュにありません）。</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <source>No file could be verified by sha256 (%1 not verifiable: the cache does not record the published sha256 for them, e.g. when it stores plain files instead of symlinks to the blobs).</source>
+        <translation>sha256 で検証できたファイルはありません（%1 検証不可: キャッシュが公開されている sha256 を記録していないためです。たとえば、キャッシュが blob へのシンボリックリンクではなくプレーンファイルとして保存している場合）。</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Integrity check passed: %1 file(s) verified by sha256%2.</source>
+        <translation>整合性チェックに合格しました: %1 個のファイルを sha256 で検証しました%2。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>, %1 not verifiable</source>
+        <translation>、%1 検証不可</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>%1: the file is not in the model cache</source>
+        <translation>%1: ファイルがモデルキャッシュにありません</translation>
+    </message>
+    <message>
+        <location line="+53"/>
+        <source>%1: the file could not be read</source>
+        <translation>%1: ファイルを読み取れませんでした</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1: the sha256 does not match the published one - the download is corrupt</source>
+        <translation>%1: sha256 が公開されているものと一致しません - ダウンロードが破損しています</translation>
     </message>
 </context>
 <context>
@@ -5620,6 +5864,33 @@ Working directory: %2</source>
 Working directory: %2</source>
         <translation>OS: %1
 作業ディレクトリ: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/tools/memsearch_tool.cpp" line="+54"/>
+        <source>search memory: %1</source>
+        <translation>メモリ検索: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>No matches in previous conversations for: %1</source>
+        <translation>以前の会話に一致がありません: %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 match(es) in previous conversations for: %2
+</source>
+        <translation>以前の会話で %1 件の一致: %2
+</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>The query argument is empty.</source>
+        <translation>クエリ引数が空です。</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Memory search is unavailable: this Qt build&apos;s SQLite has no FTS5 support.</source>
+        <translation>メモリ検索を利用できません: この Qt ビルドの SQLite には FTS5 サポートがありません。</translation>
     </message>
 </context>
 <context>

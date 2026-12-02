@@ -116,7 +116,7 @@
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/serversettingswidget.cpp" line="+340"/>
+        <location filename="../src/serversettingswidget.cpp" line="+396"/>
         <source>Models</source>
         <translation>Modely</translation>
     </message>
@@ -139,17 +139,17 @@
     </message>
     <message>
         <location line="+180"/>
-        <location filename="../src/serversettingswidget.cpp" line="+264"/>
+        <location filename="../src/serversettingswidget.cpp" line="+355"/>
         <location line="+4"/>
         <source>Stop server</source>
         <translation>Zastavit server</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/llamaplugin.h" line="+3"/>
-        <location filename="../src/serversettingswidget.cpp" line="-321"/>
-        <location line="+313"/>
+        <location filename="../src/serversettingswidget.cpp" line="-412"/>
+        <location line="+404"/>
         <location line="+12"/>
+        <location filename="../src/llamaplugin.h" line="+3"/>
         <source>Start server</source>
         <translation>Spustit server</translation>
     </message>
@@ -237,7 +237,7 @@
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
         <location filename="../src/llamaplugin.cpp" line="-1457"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
-        <location filename="../src/serversettingswidget.cpp" line="-203"/>
+        <location filename="../src/serversettingswidget.cpp" line="-293"/>
         <location line="+7"/>
         <location line="+28"/>
         <location line="+34"/>
@@ -494,7 +494,7 @@
     </message>
     <message>
         <location line="+9"/>
-        <location filename="../src/serversettingswidget.cpp" line="-148"/>
+        <location filename="../src/serversettingswidget.cpp" line="-149"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
@@ -968,7 +968,27 @@
         <translation>Úroveň přemýšlení (uvážování) pro modely podporující přemýšlení. &quot;default&quot; používá výchozí hodnotu modelu a &quot;off&quot; přemýšlení vypne. Konkrétní úrovně jsou ty, které šablona chatu modelu respektuje (odesílané jako reasoning_effort) nebo, pokud žádnou nereshpektuje, tokenové rozpočty - low 512, medium 2048, high 8192, max neomezeno - jako v webovém UI llama.cpp.</translation>
     </message>
     <message>
-        <location line="+509"/>
+        <location line="+465"/>
+        <source>Hugging Face Token</source>
+        <translation>Token Hugging Face</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hugging Face token:</source>
+        <translation>Token Hugging Face:</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>hf_... (optional)</source>
+        <translation>hf_... (volitelné)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A Hugging Face token (create one at %1), passed to the server as HF_TOKEN: it unlocks gated or private model repos and lifts the anonymous download rate limit. The managed server restarts when it changes.</source>
+        <translation>Token Hugging Face (vytvořit ho lze na %1), předaný serveru jako HF_TOKEN: odemyká omezené nebo soukromé repozitáře modelů a zruší limit rychlosti stahování pro anonymní stahování. Spravovaný server se při jeho změně restartuje.</translation>
+    </message>
+    <message>
+        <location line="+51"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
         <translation>Přepisuje globální nastavení &apos;Přikazy v pískovišti&apos; pro tento projekt. O tom, co pískoviště omezuje, se dozvíte u globálního nastavení na stránce Pískoviště Llama.</translation>
     </message>
@@ -977,7 +997,7 @@
         <translation type="vanished">Poslední vybraný model</translation>
     </message>
     <message>
-        <location line="-471"/>
+        <location line="-483"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Model používaný pro pomocné požadavky, jako jsou názvy konverzací a doplňující návrhy; použijte malý model, abyste hlavní chatový model ponechali volný. Položky jsou modely poskytované serverem; lze také zadat název. Výchozí použije aktivní chatový model.</translation>
     </message>
@@ -1268,14 +1288,14 @@
         <translation>Vestavěné prompty prohledávače &quot;ll&quot;. V nabídce se zobrazuje pouze první řádek promptu; modelu se odesílá celý text. &quot;{selection}&quot; se nahradí vybraným textem, &quot;{file}&quot; a &quot;{line}&quot; aktuálním souborem a řádkem kurzoru, &quot;{diagnostics}&quot; chybami a varováními aktuálního souboru a &quot;{git_diff}&quot; necommitnutými změnami jeho git repozitáře.</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.h" line="-4"/>
-        <location filename="../src/llamasettings.cpp" line="+7"/>
+        <location line="+7"/>
         <location line="+1"/>
+        <location filename="../src/llamaplugin.h" line="-4"/>
         <source>Selection prompt button</source>
         <translation>Tlačítko promptu výběru</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+4"/>
+        <location line="+4"/>
         <source>Show a small button at the bottom of a text selection in the editor. Clicking it opens the llama.cpp locator so the selection can be sent to llama.cpp with one of the prompts.</source>
         <translation>Zobrazit malé tlačítko pod vybraným textem v editoru. Kliknutím na něj se otevře prohledávač llama.cpp, aby se výběr mohl odeslat do llama.cpp s jedním z promptů.</translation>
     </message>
@@ -1362,7 +1382,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+327"/>
+        <location line="+339"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Přikazy v pískovišti</translation>
@@ -1376,15 +1396,15 @@
         <translation type="vanished">Pokud je zaškrtnuto, chatové nástroje jsou omezeny do pískoviště: příkazy bash se spouštějí v pískovišti platformy, které blokuje zápis do systémových umístění (bubblewrap/bwrap na Linuxu, sandbox-exec na macOS, srt-win z @anthropic-ai/sandbox-runtime na Windows), a nástroje pro soubory mohou zapisovat pouze do adresáře projektu a dočasných umístění. Umístění přihlašovacích údajů (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) není čitelné žádným nástrojem a přikazy v pískovišti nemají přístup k síti (nástroje webfetch a websearch nejsou ovlivněny). Na Windows pískoviště vyžaduje jednorázovou instalaci: &apos;npx @anthropic-ai/sandbox-runtime windows-install&apos; (jedno okno UAC); spustitelný soubor srt-win musí být v proměnné PATH (LLAMA_SRT_WIN na něj může ukazovat).</translation>
     </message>
     <message>
-        <location line="-239"/>
+        <location line="-251"/>
         <location line="+1"/>
-        <location line="+251"/>
+        <location line="+263"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Načíst instrukce projektu</translation>
     </message>
     <message>
-        <location line="-251"/>
+        <location line="-263"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Pokud je zaškrtnuto, soubor s instrukcemi projektu aktuálního projektu se připojí ke systémové zprávě chatu. Souborem je AGENTS.md, případně CLAUDE.md, a hledá se v adresáři projektu a směrem nahoru až ke kořeni git repozitáře, takže monorepo může mít jediný soubor s instrukcemi pro všechny své projekty. Soubory větší než 32 KB se oříznou.</translation>
     </message>
@@ -1651,7 +1671,7 @@
         <translation type="vanished">Přepisuje globální nastavení &apos;Přikazy v pískovišti&apos; pro tento projekt. O tom, co pískoviště omezuje, se dozvíte u globálního nastavení na stránce Nástroje Llama.</translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="+75"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>Přepisuje globální nastavení &apos;Načíst instrukce projektu&apos; pro tento projekt. O tom, co se načte, se dozvíte u globálního nastavení na stránce Nástroje Llama.</translation>
     </message>
@@ -1671,7 +1691,7 @@
         <translation>Prompty</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+248"/>
+        <location filename="../src/llamachateditor.cpp" line="+250"/>
         <location line="+14"/>
         <location filename="../src/llamasettingspages.cpp" line="-213"/>
         <source>Default</source>
@@ -1718,7 +1738,7 @@
         <translation type="vanished">Pracovní adresář: %1</translation>
     </message>
     <message>
-        <location line="+392"/>
+        <location line="+560"/>
         <source>LLM model</source>
         <translation>Model LLM</translation>
     </message>
@@ -1776,7 +1796,7 @@
         <translation type="vanished">Vize: %1</translation>
     </message>
     <message>
-        <location line="+218"/>
+        <location line="+226"/>
         <location line="+1"/>
         <source>yes</source>
         <translation>ano</translation>
@@ -1792,12 +1812,12 @@
         <translation type="vanished">Následující otázky:</translation>
     </message>
     <message>
-        <location line="-470"/>
+        <location line="-478"/>
         <source>Queued messages - sent after the current step</source>
         <translation>Zprávy ve frontě - odešlou se po aktuálním kroku</translation>
     </message>
     <message>
-        <location line="+375"/>
+        <location line="+383"/>
         <source>Download definitions</source>
         <translation>Stáhnout definice</translation>
     </message>
@@ -1822,19 +1842,19 @@
         <translation>Následující otázky:</translation>
     </message>
     <message>
-        <location line="+649"/>
+        <location line="+658"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>Úroveň přemýšlení: %1 (platí pro nové zprávy)</translation>
     </message>
     <message>
-        <location line="-857"/>
-        <location line="+888"/>
+        <location line="-866"/>
+        <location line="+897"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>Lidský editor</translation>
     </message>
     <message>
-        <location line="-952"/>
+        <location line="-961"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Jste připojeni k %1, aktuální adresář je %2</translation>
     </message>
@@ -1934,7 +1954,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+110"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+130"/>
         <source>Close</source>
         <translation>Zavřít</translation>
     </message>
@@ -1945,7 +1965,7 @@
         <translation>Vybrat pracovní adresář</translation>
     </message>
     <message>
-        <location line="+237"/>
+        <location line="+242"/>
         <source>Zoom: %1%</source>
         <translation>Zoom: %1%</translation>
     </message>
@@ -1960,7 +1980,7 @@
         <translation>Úloha stále běží. Opravdu ji chcete zastavit?</translation>
     </message>
     <message>
-        <location line="+231"/>
+        <location line="+235"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>Žádný model</translation>
@@ -2316,7 +2336,7 @@ Chcete ho přepsat?</translation>
         <translation>Konverzace LlamaCpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-912"/>
+        <location filename="../src/llamasettings.cpp" line="-924"/>
         <source>Create a summary of {selection}</source>
         <translation>Vytvořit shrnutí výběru</translation>
     </message>
@@ -3170,7 +3190,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Stlačení</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1555"/>
+        <location filename="../src/llamachateditor.cpp" line="-1572"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Název</translation>
@@ -3548,63 +3568,108 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>llama.cpp nainstalován.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>The install script failed (exit code %1).</source>
         <translation>Skript instalace selhal (ukončovací kód %1).</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+8"/>
+        <source>The published build may be incomplete. Wait a bit and try again, or download a release from https://github.com/ggml-org/llama.cpp/releases.</source>
+        <translation>Zveřejněné sestavení může být nedokončené. Počkejte chvíli a zkuste to znovu, nebo stáhněte vydání z https://github.com/ggml-org/llama.cpp/releases.</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>The install script could not be run.</source>
         <translation>Skript instalace se nepodařilo spustit.</translation>
     </message>
     <message>
         <location line="+51"/>
+        <location line="+35"/>
         <source>The update check failed (network).</source>
         <translation>Kontrola aktualizací selhala (síť).</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-26"/>
         <source>The latest build could not be determined.</source>
         <translation>Nejnovější sestavení se nepodařilo určit.</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>A newer llama.cpp is available (b%1 → b%2).</source>
-        <translation>Je k dispozici novější llama.cpp (b%1 → b%2).</translation>
+        <location line="+34"/>
+        <source>The update marker points to b%1, which does not exist yet. Wait a bit and check again.</source>
+        <translation>Značka aktualizace ukazuje na b%1, která zatím neexistuje. Počkejte chvíli a zkontrolujte to znovu.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
+        <source>A newer llama.cpp is available (b%1 -&gt; b%2).</source>
+        <translation>Je k dispozici novější llama.cpp (b%1 -&gt; b%2).</translation>
+    </message>
+    <message>
+        <source>A newer llama.cpp is available (b%1 → b%2).</source>
+        <translation type="vanished">Je k dispozici novější llama.cpp (b%1 → b%2).</translation>
+    </message>
+    <message>
+        <location line="-31"/>
         <source>You have the latest llama.cpp (b%1).</source>
         <translation>Máte nejnovější llama.cpp (b%1).</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+283"/>
+        <location filename="../src/llamaserver.cpp" line="+381"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>Server neodpověděl do dvou minut. Důvod najdete ve jeho výstupu.</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+607"/>
         <source>The server could not be started%1.</source>
         <translation>Server se nepodařilo spustit%1.</translation>
     </message>
     <message>
-        <location line="+73"/>
+        <location line="-518"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>Nebyl nalezen žádný binární soubor llama.cpp. Stáhněte ho, nebo nastavte jeho cestu na této stránce nastavení.</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="-179"/>
+        <source>Not enough disk space: the model needs %1, but only %2 are free on the volume of %3.</source>
+        <translation>Nedostatek místa na disku: model potřebuje %1, ale na svazku %3 je volných jen %2.</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>%1 This is usually a gated or private repository: set a Hugging Face token on the Server settings page (Models group) and try again; the managed server passes it to the downloader.</source>
+        <translation>%1 Jde obvykle o omezené nebo soukromé repozitář: nastavte token Hugging Face na stránce nastavení Server (skupina Modely) a zkuste to znovu; spravovaný server ho předá stahovači.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>%1 The model or repository does not exist (anymore): check the id, or the repo may have moved or been removed.</source>
+        <translation>%1 Model nebo repozitář neexistuje (již): zkontrolujte id, případně se repozitář mohl přesunout nebo být odstraněn.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 Hugging Face rate-limits anonymous downloads; wait a few minutes and resume, or set a Hugging Face token on the Server settings page to lift the limit.</source>
+        <translation>%1 Hugging Face omezuje rychlost anonymního stahování; počkejte několik minut a pokračujte, nebo nastavte token Hugging Face na stránce nastavení Server a limit zrušíte.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 Free up space on the model volume, then resume the download: the partial files are kept.</source>
+        <translation>%1 Uvolněte místo na svazku modelů a poté pokračujte ve stahování: částečné soubory zůstávají.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>%1 Check the network connection, then resume the download: the partial files are kept.</source>
+        <translation>%1 Zkontrolujte síťové připojení a poté pokračujte ve stahování: částečné soubory zůstávají.</translation>
+    </message>
+    <message>
+        <location line="+183"/>
         <source>The server was stopped.</source>
         <translation>Server byl zastaven.</translation>
     </message>
     <message>
-        <location line="+152"/>
-        <location line="+82"/>
+        <location line="+153"/>
+        <location line="+89"/>
         <source>The server is not running.</source>
         <translation>Server neběží.</translation>
     </message>
     <message>
-        <location line="-51"/>
+        <location line="-56"/>
         <source>The server does not support this operation: the model endpoints exist only in router mode (start it without a fixed --model).</source>
         <translation>Server nepodporuje tuto operaci: konečné body modelů existují pouze v režimu router (spuštěte server bez pevně daného --model).</translation>
     </message>
@@ -3614,7 +3679,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Server požadavek odmítl: %1</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+82"/>
         <source>The connection to the server was lost.</source>
         <translation>Připojení ke serveru bylo ztraceno.</translation>
     </message>
@@ -3624,29 +3689,34 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Server stahování odmítl: %1</translation>
     </message>
     <message>
-        <location line="+27"/>
-        <location line="+69"/>
+        <location line="+29"/>
+        <location line="+75"/>
         <source>The download was stopped.</source>
         <translation>Stahování bylo zastaveno.</translation>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+48"/>
+        <location line="+74"/>
         <source>The download is complete.</source>
         <translation>Stahování je dokončeno.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-63"/>
         <source>The download failed%1.</source>
         <translation>Stahování selhalo%1.</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+32"/>
+        <source>A download is already running.</source>
+        <translation>Stahování už běží.</translation>
+    </message>
+    <message>
+        <location line="+34"/>
         <source>The download failed; the partial files stay, so downloading again resumes it.</source>
         <translation>Stahování selhalo; částečné soubory zůstávají, takže opětovným stahováním se pokračuje tam, kde skončilo.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+23"/>
         <source>The server exited unexpectedly (code %1)%2.</source>
         <translation>Server nečekaně ukončil (kód %1)%2.</translation>
     </message>
@@ -3672,13 +3742,14 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+14"/>
-        <location line="+139"/>
-        <location filename="../src/serversettingswidget.cpp" line="+137"/>
+        <location line="+171"/>
+        <location line="+75"/>
+        <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>Stáhnout</translation>
     </message>
     <message>
-        <location line="-137"/>
+        <location line="-244"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Běžící server stáhne model z Hugging Face do své mezipaměti modelů a poté ho uvede v seznamu. Kvantizaci určuje vybrané sestavení.</translation>
     </message>
@@ -3688,13 +3759,23 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Zastavit</translation>
     </message>
     <message>
-        <location line="+33"/>
-        <location line="+9"/>
+        <location line="+37"/>
+        <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>Stahování %1...</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-15"/>
+        <source>Verify failed</source>
+        <translation>Ověření selhalo</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The download is complete, but the integrity check failed: %1 Remove the model on the Server settings page and download it again.</source>
+        <translation>Stahování je dokončeno, ale ověření integrity selhalo: %1 Odeberte model na stránce nastavení Server a stáhněte ho znovu.</translation>
+    </message>
+    <message>
+        <location line="+19"/>
         <source>Loading the llama.app model catalog...</source>
         <translation>Načítání katalogu modelů llama.app...</translation>
     </message>
@@ -3719,20 +3800,36 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>nekomerční</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+31"/>
         <source>A good first model: small, fast, and multimodal.</source>
         <translation>Dobrý první model: malý, rychlý a multimodální.</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+110"/>
+        <location line="+10"/>
+        <location line="+77"/>
+        <source>Resume</source>
+        <translation>Pokračovat</translation>
+    </message>
+    <message>
+        <location line="-76"/>
+        <location line="+137"/>
         <source>Installed</source>
         <translation>Nainstalováno</translation>
     </message>
     <message>
-        <location line="-34"/>
+        <location line="-41"/>
+        <source>Not enough disk space</source>
+        <translation>Nedostatek místa na disku</translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>Starting...</source>
         <translation>Spuštění...</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Resuming...</source>
+        <translation>Pokračování...</translation>
     </message>
     <message>
         <location line="+16"/>
@@ -3745,12 +3842,37 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Stahování: %1...</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+19"/>
         <source>Failed</source>
         <translation>Selhalo</translation>
     </message>
     <message>
-        <location filename="../src/serversettingswidget.cpp" line="-188"/>
+        <location filename="../src/serversettingswidget.cpp" line="-289"/>
+        <source>verifying integrity [%1/%2]... %3%</source>
+        <translation>ověřování integrity [%1/%2]... %3%</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>verifying integrity... %1%</source>
+        <translation>ověřování integrity... %1%</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Checking the model files against the sha256 Hugging Face publishes for them.</source>
+        <translation>Ověřuje soubory modelu podle hodnot sha256, které pro ně zveřejňuje Hugging Face.</translation>
+    </message>
+    <message>
+        <location line="+54"/>
+        <source>The model failed to load (exit code %1): the file may be corrupt or the model does not fit. Remove it and download it again, or see the server output.</source>
+        <translation>Model se nepodařilo načíst (ukončovací kód %1): soubor může být poškozený nebo model nevměstná. Odeberte ho a stáhněte ho znovu, nebo podívejte se na výstup serveru.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>The download did not finish: the server kept the partial files. Resume it (right-click) or remove the model.</source>
+        <translation>Stahování se nedokončilo: server ponechal částečné soubory. Pokračujte v něm (pravým kliknutím) nebo model odeberte.</translation>
+    </message>
+    <message>
+        <location line="+29"/>
         <source>loading...</source>
         <translation>načítání...</translation>
     </message>
@@ -3758,6 +3880,11 @@ Authorization: Bearer &lt;token&gt;</translation>
         <location line="+2"/>
         <source>downloading...</source>
         <translation>stahování...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>incomplete</source>
+        <translation>nedokončeno</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -3780,7 +3907,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>načteno není</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+23"/>
         <source>Download llama.cpp...</source>
         <translation>Stáhnout llama.cpp...</translation>
     </message>
@@ -3821,24 +3948,25 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+250"/>
-        <location line="+183"/>
+        <location line="+299"/>
+        <location line="+225"/>
         <source>Load model</source>
         <translation>Načíst model</translation>
     </message>
     <message>
-        <location line="-432"/>
+        <location line="-523"/>
         <source>Loads the selected model on the server (starts its model process), or unloads it when it is running.</source>
         <translation>Načte vybraný model na serveru (spustí jeho proces modelu), nebo ho odstaví, pokud běží.</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+411"/>
+        <location line="+327"/>
+        <location line="+175"/>
         <source>Remove model</source>
         <translation>Odebrat model</translation>
     </message>
     <message>
-        <location line="-409"/>
+        <location line="-500"/>
         <source>Removes the selected model from the server&apos;s model cache (a model that was downloaded by the server).</source>
         <translation>Odebere vybraný model z mezipaměti modelů serveru (model stažený serverem).</translation>
     </message>
@@ -3858,7 +3986,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>runtime llama.cpp</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+26"/>
         <source>Control</source>
         <translation>Ovládání</translation>
     </message>
@@ -3898,18 +4026,99 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Instalace llama.cpp...</translation>
     </message>
     <message>
-        <location line="+98"/>
-        <location line="+183"/>
+        <location line="+77"/>
+        <location line="+6"/>
+        <location line="+110"/>
+        <source>Integrity check</source>
+        <translation>Ověření integrity</translation>
+    </message>
+    <message>
+        <location line="-115"/>
+        <source>The model &quot;%1&quot; passed the integrity check:
+%2</source>
+        <translation>Model &quot;%1&quot; ověření integrity prošel:
+%2</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>The model &quot;%1&quot; could not be verified:
+%2</source>
+        <translation>Model &quot;%1&quot; se nepodařilo ověřit:
+%2</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Integrity check failed</source>
+        <translation>Ověření integrity selhalo</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The model &quot;%1&quot; did not pass the integrity check:
+%2
+
+Re-download it (right-click) to replace the broken files.</source>
+        <translation>Model &quot;%1&quot; ověření integrity neprošel:
+%2
+
+Stáhněte ho znovu (pravým kliknutím) a nahraďte tak poškozené soubory.</translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <location line="+225"/>
         <source>Unload model</source>
         <translation>Odstavit model</translation>
     </message>
     <message>
-        <location line="-178"/>
-        <source>Remove model...</source>
-        <translation>Odebrat model...</translation>
+        <location line="-219"/>
+        <source>Resume download</source>
+        <translation>Pokračovat ve stahování</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+1"/>
+        <source>Continues the interrupted download from where it stopped: the server kept the partial files.</source>
+        <translation>Pokračuje v přerušeném stahování tam, kde skončilo: server ponechal částečné soubory.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Re-download</source>
+        <translation>Stáhnout znovu</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The integrity check failed for this model: removes its files and downloads it again.</source>
+        <translation>Ověření integrity tohoto modelu selhalo: odebere jeho soubory a stáhne ho znovu.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Re-download model</source>
+        <translation>Stáhnout model znovu</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
+        <translation>Model &quot;%1&quot; ověření integrity neprošel. Odebrat jeho soubory a stáhnout ho znovu?</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Verify integrity</source>
+        <translation>Ověřit integrity</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Checks the model files against the sha256 Hugging Face publishes for them (the server&apos;s downloader never does).</source>
+        <translation>Ověří soubory modelu podle hodnot sha256, které pro ně zveřejňuje Hugging Face (stahovač serveru to nikdy nedělá).</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>An integrity check is already running: it verifies the files of one model at a time.</source>
+        <translation>Už běží ověření integrity: ověřuje soubory vždy jen jednoho modelu najednou.</translation>
+    </message>
+    <message>
+        <source>Remove model...</source>
+        <translation type="vanished">Odebrat model...</translation>
+    </message>
+    <message>
+        <location line="+46"/>
         <source>No llama.cpp binary was found. Download it, or point the path field below at one of yours (llama or llama-server).</source>
         <translation>Nebyl nalezen žádný binární soubor llama.cpp. Stáhněte ho, nebo uveďte v poli cesty níže cestu k jednomu vašemu (llama nebo llama-server).</translation>
     </message>
@@ -3959,7 +4168,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Odebrat model &quot;%1&quot; z mezipaměti modelů serveru? Soubory modelu se smažou; opětovným stahováním se obnoví.</translation>
     </message>
     <message>
-        <location line="+83"/>
+        <location line="+91"/>
         <source>The server reports no models.</source>
         <translation>Server nenahlásil žádné modely.</translation>
     </message>
@@ -3969,7 +4178,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>V adresáři modelů nejsou žádné modely.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+26"/>
         <source>The models the server offers (from the models directory).</source>
         <translation>Modely, které server nabízí (z adresáře modelů).</translation>
     </message>
@@ -4675,6 +4884,41 @@ Pracovní adresář: %2</translation>
     <message>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation type="vanished">Příkazový řádek pískoviště Windows je příliš dlouhý (%1 z %2 znaků); prostředí procesu je pravděpodobně příliš velké. V nastavení Llama zrušte zaškrtnutí &apos;Přikazy v pískovišti&apos;, abyste příkazy spouštěli bez pískoviště.</translation>
+    </message>
+    <message>
+        <location filename="../src/modelintegrity.cpp" line="+247"/>
+        <source>No model files to verify (the files are not in the model cache).</source>
+        <translation>Nejsou žádné soubory modelu k ověření (soubory nejsou v mezipaměti modelů).</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <source>No file could be verified by sha256 (%1 not verifiable: the cache does not record the published sha256 for them, e.g. when it stores plain files instead of symlinks to the blobs).</source>
+        <translation>Žádný soubor se nepodařilo ověřit pomocí sha256 (%1 nelze ověřit: mezipaměť pro ně nezaznamenává zveřejněné sha256, např. když ukládá obyčejné soubory místo odkazů na blobs).</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Integrity check passed: %1 file(s) verified by sha256%2.</source>
+        <translation>Ověření integrity proběhlo úspěšně: %1 soubor(ů) ověřeno pomocí sha256%2.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>, %1 not verifiable</source>
+        <translation>, %1 nelze ověřit</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>%1: the file is not in the model cache</source>
+        <translation>%1: soubor není v mezipaměti modelů</translation>
+    </message>
+    <message>
+        <location line="+53"/>
+        <source>%1: the file could not be read</source>
+        <translation>%1: soubor se nepodařilo načíst</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1: the sha256 does not match the published one - the download is corrupt</source>
+        <translation>%1: sha256 neodpovídá zveřejněné - stahování je poškozené</translation>
     </message>
 </context>
 <context>
@@ -5895,6 +6139,33 @@ Pracovní adresář: %2</translation>
 Working directory: %2</source>
         <translation>OS: %1
 Pracovní adresář: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/tools/memsearch_tool.cpp" line="+54"/>
+        <source>search memory: %1</source>
+        <translation>prohledat paměť: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>No matches in previous conversations for: %1</source>
+        <translation>V předchozích konverzacích nebyly nalezeny žádné shody pro: %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 match(es) in previous conversations for: %2
+</source>
+        <translation>%1 shoda(v) v předchozích konverzacích pro: %2
+</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>The query argument is empty.</source>
+        <translation>Argument dotazu je prázdný.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Memory search is unavailable: this Qt build&apos;s SQLite has no FTS5 support.</source>
+        <translation>Prohledávání paměti není k dispozici: SQLite tohoto sestavení Qt nepodporuje FTS5.</translation>
     </message>
 </context>
 </TS>

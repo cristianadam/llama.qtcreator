@@ -120,7 +120,7 @@
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/serversettingswidget.cpp" line="+340"/>
+        <location filename="../src/serversettingswidget.cpp" line="+396"/>
         <source>Models</source>
         <translation>Modeller</translation>
     </message>
@@ -143,17 +143,17 @@
     </message>
     <message>
         <location line="+180"/>
-        <location filename="../src/serversettingswidget.cpp" line="+264"/>
+        <location filename="../src/serversettingswidget.cpp" line="+355"/>
         <location line="+4"/>
         <source>Stop server</source>
         <translation>Stoppa servern</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/llamaplugin.h" line="+3"/>
-        <location filename="../src/serversettingswidget.cpp" line="-321"/>
-        <location line="+313"/>
+        <location filename="../src/serversettingswidget.cpp" line="-412"/>
+        <location line="+404"/>
         <location line="+12"/>
+        <location filename="../src/llamaplugin.h" line="+3"/>
         <source>Start server</source>
         <translation>Starta servern</translation>
     </message>
@@ -241,7 +241,7 @@
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
         <location filename="../src/llamaplugin.cpp" line="-1457"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
-        <location filename="../src/serversettingswidget.cpp" line="-203"/>
+        <location filename="../src/serversettingswidget.cpp" line="-293"/>
         <location line="+7"/>
         <location line="+28"/>
         <location line="+34"/>
@@ -254,7 +254,7 @@
         <translation>Skriv ett meddelande (Shift+Enter för ny rad)</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+248"/>
+        <location filename="../src/llamachateditor.cpp" line="+250"/>
         <location line="+14"/>
         <location filename="../src/llamasettingspages.cpp" line="-183"/>
         <source>Default</source>
@@ -301,7 +301,7 @@
         <translation type="vanished">Arbetskatalog: %1</translation>
     </message>
     <message>
-        <location line="+392"/>
+        <location line="+560"/>
         <source>LLM model</source>
         <translation>LLM-modell</translation>
     </message>
@@ -359,7 +359,7 @@
         <translation type="vanished">Vision: %1</translation>
     </message>
     <message>
-        <location line="+218"/>
+        <location line="+226"/>
         <location line="+1"/>
         <source>yes</source>
         <translation>ja</translation>
@@ -375,12 +375,12 @@
         <translation type="vanished">Uppföljningsfrågor:</translation>
     </message>
     <message>
-        <location line="-470"/>
+        <location line="-478"/>
         <source>Queued messages - sent after the current step</source>
         <translation>Köade meddelanden - skickas efter det aktuella steget</translation>
     </message>
     <message>
-        <location line="+375"/>
+        <location line="+383"/>
         <source>Download definitions</source>
         <translation>Hämta definitioner</translation>
     </message>
@@ -405,19 +405,19 @@
         <translation>Uppföljningsfrågor:</translation>
     </message>
     <message>
-        <location line="+649"/>
+        <location line="+658"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>Tänknivå: %1 (gäller nya meddelanden)</translation>
     </message>
     <message>
-        <location line="-857"/>
-        <location line="+888"/>
+        <location line="-866"/>
+        <location line="+897"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>Människoredigerare</translation>
     </message>
     <message>
-        <location line="-952"/>
+        <location line="-961"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Du är ansluten till %1 och använder %2 som aktuell katalog</translation>
     </message>
@@ -517,7 +517,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+110"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+130"/>
         <source>Close</source>
         <translation>Stäng</translation>
     </message>
@@ -528,7 +528,7 @@
         <translation>Välj arbetskatalog</translation>
     </message>
     <message>
-        <location line="+237"/>
+        <location line="+242"/>
         <source>Zoom: %1%</source>
         <translation>Zoom: %1%</translation>
     </message>
@@ -543,7 +543,7 @@
         <translation>Uppgiften körs fortfarande. Vill du verkligen stoppa den?</translation>
     </message>
     <message>
-        <location line="+231"/>
+        <location line="+235"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>Ingen modell</translation>
@@ -1342,7 +1342,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
     </message>
     <message>
         <location line="-138"/>
-        <location filename="../src/serversettingswidget.cpp" line="-223"/>
+        <location filename="../src/serversettingswidget.cpp" line="-224"/>
         <source>Refresh</source>
         <translation>Uppdatera</translation>
     </message>
@@ -2126,7 +2126,27 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Tänk- (resonerings-)nivå för modeller som kan tänka. &quot;default&quot; använder modellens standardvärde och &quot;off&quot; inaktiverar tänkandet. De konkreta nivåerna är de som modellens chattmall respekterar (skickas som reasoning_effort) eller, om den inte respekterar någon, tokenbudgetar - låg 512, medel 2048, hög 8192, max obegränsad - som i llama.cpp:s webb-UI.</translation>
     </message>
     <message>
-        <location line="+509"/>
+        <location line="+465"/>
+        <source>Hugging Face Token</source>
+        <translation>Hugging Face-token</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Hugging Face token:</source>
+        <translation>Hugging Face-token:</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>hf_... (optional)</source>
+        <translation>hf_... (valfritt)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>A Hugging Face token (create one at %1), passed to the server as HF_TOKEN: it unlocks gated or private model repos and lifts the anonymous download rate limit. The managed server restarts when it changes.</source>
+        <translation>Ett Hugging Face-token (skapa ett på %1) som skickas till servern som HF_TOKEN: det låser upp begränsade eller privata modellrepositoryn och lyfter hastighetsgränsen för anonyma hämtningar. Den hanterade servern startas om när det ändras.</translation>
+    </message>
+    <message>
+        <location line="+51"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
         <translation>Överskrider den globala inställningen &apos;Sandboxkommandon&apos; för det här projektet. Se den globala inställningen på sidan Llama Sandbox för vad sandboxen begränsar.</translation>
     </message>
@@ -2135,7 +2155,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Senast valda modell</translation>
     </message>
     <message>
-        <location line="-471"/>
+        <location line="-483"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Modell som används för hjälpfrågor som konversationstitlar och uppföljningsförslag; använd en liten modell för att behålla den huvudsakliga chattmodellen ledig. Posterna är de modeller som serveras av servern; ett namn kan också skrivas in. Som standard används den aktiva chattmodellen.</translation>
     </message>
@@ -2426,14 +2446,14 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Inbyggda prompts för &quot;ll&quot;-locatorn. Endast den första raden av en prompt visas i menyn; hela texten skickas till modellen. &quot;{selection}&quot; ersätts med den markerade texten, &quot;{file}&quot; och &quot;{line}&quot; med den aktuella filen och markörraden, &quot;{diagnostics}&quot; med de aktuella filens fel och varningar, och &quot;{git_diff}&quot; med okommittade ändringar i dess git-repo.</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.h" line="+7"/>
-        <location filename="../src/llamasettings.cpp" line="+7"/>
+        <location line="+7"/>
         <location line="+1"/>
+        <location filename="../src/llamaplugin.h" line="+7"/>
         <source>Selection prompt button</source>
         <translation>Markeringspromptknapp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+4"/>
+        <location line="+4"/>
         <source>Show a small button at the bottom of a text selection in the editor. Clicking it opens the llama.cpp locator so the selection can be sent to llama.cpp with one of the prompts.</source>
         <translation>Visa en liten knapp längst ned i en textmarkering i editorn. Klickar du på den öppnas llama.cpp-locatorn så att markeringen kan skickas till llama.cpp med en av prompts.</translation>
     </message>
@@ -2520,7 +2540,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+327"/>
+        <location line="+339"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Sandboxkommandon</translation>
@@ -2534,15 +2554,15 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Om markerat är chattverktygen innesluta i en sandbox: bash-kommandon körs i en plattformssandbox som blockerar skrivingar till systemplatser (bubblewrap/bwrap på Linux, sandbox-exec på macOS, srt-win från @anthropic-ai/sandbox-runtime på Windows), och filverktygen kan endast skriva inom projektkatalogen och tillfälliga platser. Autentiseringsuppgifters platser (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) kan inte läsas av något verktyg, och sandboxade kommandon har ingen nätverksåtkomst (verktygen webfetch och websearch påverkas inte). På Windows kräver sandboxen en engångsinstallation: &apos;npx @anthropic-ai/sandbox-runtime windows-install&apos; (en UAC-fråga); srt-win-exekverbara filen måste finnas på PATH (LLAMA_SRT_WIN kan peka på den).</translation>
     </message>
     <message>
-        <location line="-239"/>
+        <location line="-251"/>
         <location line="+1"/>
-        <location line="+251"/>
+        <location line="+263"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Ladda projektinstruktioner</translation>
     </message>
     <message>
-        <location line="-251"/>
+        <location line="-263"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Om markerat läggs det aktuella projektets projektinstruktionsfil till i chattens systemmeddelande. Filen är AGENTS.md, med CLAUDE.md som reserv, och söks i projektkatalogen och uppåt till git-repoets rot, så att en monorepo kan behålla en enda instruktionsfil för alla sina projekt. Filer större än 32 KB avklipps.</translation>
     </message>
@@ -2809,7 +2829,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Överskrider den globala inställningen &apos;Sandboxkommandon&apos; för det här projektet. Se den globala inställningen på sidan Llama-verktyg för vad sandboxen begränsar.</translation>
     </message>
     <message>
-        <location line="+63"/>
+        <location line="+75"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>Överskrider den globala inställningen &apos;Ladda projektinstruktioner&apos; för det här projektet. Se den globala inställningen på sidan Llama-verktyg för vad som laddas.</translation>
     </message>
@@ -2914,7 +2934,7 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation type="vanished">Komprimering</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1555"/>
+        <location filename="../src/llamachateditor.cpp" line="-1572"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Titel</translation>
@@ -3445,7 +3465,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Skrivskyddade kataloger:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-315"/>
+        <location filename="../src/llamasettings.cpp" line="-327"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Ytterligare kataloger som går att läsa inom sandboxen. Endast Windows processbehållare begränsar läsning (andra plattformar exponerar redan filsystemet skrivskyddat), så detta har effekt på Windows.</translation>
@@ -3564,63 +3584,108 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>llama.cpp installerad.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+7"/>
         <source>The install script failed (exit code %1).</source>
         <translation>Installationsskriptet misslyckades (avslutningskod %1).</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="+8"/>
+        <source>The published build may be incomplete. Wait a bit and try again, or download a release from https://github.com/ggml-org/llama.cpp/releases.</source>
+        <translation>Den publicerade builden är kanske ofullständig. Vänta en stund och försök igen, eller hämta en utgivning från https://github.com/ggml-org/llama.cpp/releases.</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>The install script could not be run.</source>
         <translation>Installationsskriptet kunde inte köras.</translation>
     </message>
     <message>
         <location line="+51"/>
+        <location line="+35"/>
         <source>The update check failed (network).</source>
         <translation>Uppdateringskontrollen misslyckades (nätverk).</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="-26"/>
         <source>The latest build could not be determined.</source>
         <translation>Den senaste builden kunde inte fastställas.</translation>
     </message>
     <message>
-        <location line="+8"/>
-        <source>A newer llama.cpp is available (b%1 → b%2).</source>
-        <translation>En nyare llama.cpp är tillgänglig (b%1 → b%2).</translation>
+        <location line="+34"/>
+        <source>The update marker points to b%1, which does not exist yet. Wait a bit and check again.</source>
+        <translation>Uppdateringsmarkören pekar på b%1 som inte finns ännu. Vänta en stund och kontrollera igen.</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+6"/>
+        <source>A newer llama.cpp is available (b%1 -&gt; b%2).</source>
+        <translation>En nyare llama.cpp är tillgänglig (b%1 -&gt; b%2).</translation>
+    </message>
+    <message>
+        <source>A newer llama.cpp is available (b%1 → b%2).</source>
+        <translation type="vanished">En nyare llama.cpp är tillgänglig (b%1 → b%2).</translation>
+    </message>
+    <message>
+        <location line="-31"/>
         <source>You have the latest llama.cpp (b%1).</source>
         <translation>Du har den senaste llama.cpp (b%1).</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+283"/>
+        <location filename="../src/llamaserver.cpp" line="+381"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>Servern svarade inte inom två minuter. Se dess utdata för orsaken.</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+607"/>
         <source>The server could not be started%1.</source>
         <translation>Servern kunde inte startas%1.</translation>
     </message>
     <message>
-        <location line="+73"/>
+        <location line="-518"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>Ingen llama.cpp-binärfil hittades. Hämta den eller ange dess sökväg på den här inställningssidan.</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="-179"/>
+        <source>Not enough disk space: the model needs %1, but only %2 are free on the volume of %3.</source>
+        <translation>Inte tillräckligt med diskutrymme: modellen behöver %1, men bara %2 är fritt på volymen för %3.</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>%1 This is usually a gated or private repository: set a Hugging Face token on the Server settings page (Models group) and try again; the managed server passes it to the downloader.</source>
+        <translation>%1 Det är oftast ett begränsat eller privat repository: ange ett Hugging Face-token på inställningssidan Server (gruppen Modeller) och försök igen; den hanterade servern skickar det vidare till hämtaren.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>%1 The model or repository does not exist (anymore): check the id, or the repo may have moved or been removed.</source>
+        <translation>%1 Modellen eller repositoryn finns inte (längre): kontrollera id:t, eller så kan repositoryn ha flyttats eller tagits bort.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 Hugging Face rate-limits anonymous downloads; wait a few minutes and resume, or set a Hugging Face token on the Server settings page to lift the limit.</source>
+        <translation>%1 Hugging Face sätter en hastighetsgräns för anonyma hämtningar; vänta några minuter och fortsätt, eller ange ett Hugging Face-token på inställningssidan Server för att lyfta gränsen.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 Free up space on the model volume, then resume the download: the partial files are kept.</source>
+        <translation>%1 Rensa utrymme på modellvolymen och fortsätt sedan hämtningen: de ofullständiga filerna behålls.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>%1 Check the network connection, then resume the download: the partial files are kept.</source>
+        <translation>%1 Kontrollera nätverksanslutningen och fortsätt sedan hämtningen: de ofullständiga filerna behålls.</translation>
+    </message>
+    <message>
+        <location line="+183"/>
         <source>The server was stopped.</source>
         <translation>Servern stoppades.</translation>
     </message>
     <message>
-        <location line="+152"/>
-        <location line="+82"/>
+        <location line="+153"/>
+        <location line="+89"/>
         <source>The server is not running.</source>
         <translation>Servern körs inte.</translation>
     </message>
     <message>
-        <location line="-51"/>
+        <location line="-56"/>
         <source>The server does not support this operation: the model endpoints exist only in router mode (start it without a fixed --model).</source>
         <translation>Servern stöder inte denna operation: modellslutpunkterna finns endast i routerläge (starta den utan en fast --model).</translation>
     </message>
@@ -3630,7 +3695,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Servern avvisade begäran: %1</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+82"/>
         <source>The connection to the server was lost.</source>
         <translation>Anslutningen till servern förlorades.</translation>
     </message>
@@ -3640,29 +3705,34 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Servern avvisade hämtningen: %1</translation>
     </message>
     <message>
-        <location line="+27"/>
-        <location line="+69"/>
+        <location line="+29"/>
+        <location line="+75"/>
         <source>The download was stopped.</source>
         <translation>Hämtningen stoppades.</translation>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+48"/>
+        <location line="+74"/>
         <source>The download is complete.</source>
         <translation>Hämtningen är klar.</translation>
     </message>
     <message>
-        <location line="-39"/>
+        <location line="-63"/>
         <source>The download failed%1.</source>
         <translation>Hämtningen misslyckades%1.</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+32"/>
+        <source>A download is already running.</source>
+        <translation>En hämtning pågår redan.</translation>
+    </message>
+    <message>
+        <location line="+34"/>
         <source>The download failed; the partial files stay, so downloading again resumes it.</source>
         <translation>Hämtningen misslyckades; de delvis hämtade filerna behålls, så en ny hämtning återupptar den.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+23"/>
         <source>The server exited unexpectedly (code %1)%2.</source>
         <translation>Servern avslutades oväntat (kod %1)%2.</translation>
     </message>
@@ -3688,13 +3758,14 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+14"/>
-        <location line="+139"/>
-        <location filename="../src/serversettingswidget.cpp" line="+62"/>
+        <location line="+171"/>
+        <location line="+75"/>
+        <location filename="../src/serversettingswidget.cpp" line="+63"/>
         <source>Download</source>
         <translation>Hämta</translation>
     </message>
     <message>
-        <location line="-137"/>
+        <location line="-244"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Den körande servern hämtar modellen från Hugging Face till dess modellcache och listar den därefter. Kvantiseringen är fastställd av den valda builden.</translation>
     </message>
@@ -3704,13 +3775,23 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Stoppa</translation>
     </message>
     <message>
-        <location line="+33"/>
-        <location line="+9"/>
+        <location line="+37"/>
+        <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>Hämtar %1...</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-15"/>
+        <source>Verify failed</source>
+        <translation>Verifiering misslyckades</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The download is complete, but the integrity check failed: %1 Remove the model on the Server settings page and download it again.</source>
+        <translation>Hämtningen är klar, men integritetskontrollen misslyckades: %1 Ta bort modellen på inställningssidan Server och hämta den igen.</translation>
+    </message>
+    <message>
+        <location line="+19"/>
         <source>Loading the llama.app model catalog...</source>
         <translation>Laddar llama.app-modellkatalogen...</translation>
     </message>
@@ -3735,20 +3816,36 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>icke-kommersiell</translation>
     </message>
     <message>
-        <location line="+30"/>
+        <location line="+31"/>
         <source>A good first model: small, fast, and multimodal.</source>
         <translation>En bra första modell: liten, snabb och multimodal.</translation>
     </message>
     <message>
-        <location line="+6"/>
-        <location line="+110"/>
+        <location line="+10"/>
+        <location line="+77"/>
+        <source>Resume</source>
+        <translation>Fortsätt</translation>
+    </message>
+    <message>
+        <location line="-76"/>
+        <location line="+137"/>
         <source>Installed</source>
         <translation>Installerad</translation>
     </message>
     <message>
-        <location line="-34"/>
+        <location line="-41"/>
+        <source>Not enough disk space</source>
+        <translation>Inte tillräckligt med diskutrymme</translation>
+    </message>
+    <message>
+        <location line="+7"/>
         <source>Starting...</source>
         <translation>Startar...</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Resuming...</source>
+        <translation>Fortsätter...</translation>
     </message>
     <message>
         <location line="+16"/>
@@ -3761,12 +3858,37 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Hämtar: %1...</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+19"/>
         <source>Failed</source>
         <translation>Misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/serversettingswidget.cpp" line="-188"/>
+        <location filename="../src/serversettingswidget.cpp" line="-289"/>
+        <source>verifying integrity [%1/%2]... %3%</source>
+        <translation>verifierar integritet [%1/%2]... %3%</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>verifying integrity... %1%</source>
+        <translation>verifierar integritet... %1%</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Checking the model files against the sha256 Hugging Face publishes for them.</source>
+        <translation>Jämför modellfilerna mot de sha256-kontrollsummor som Hugging Face publicerar för dem.</translation>
+    </message>
+    <message>
+        <location line="+54"/>
+        <source>The model failed to load (exit code %1): the file may be corrupt or the model does not fit. Remove it and download it again, or see the server output.</source>
+        <translation>Modellen kunde inte laddas (avslutningskod %1): filen kan vara skadad eller så ryms inte modellen. Ta bort den och hämta den igen, eller se serverns utdata.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>The download did not finish: the server kept the partial files. Resume it (right-click) or remove the model.</source>
+        <translation>Hämtningen blev inte klar: servern behöll de ofullständiga filerna. Fortsätt den (högerklicka) eller ta bort modellen.</translation>
+    </message>
+    <message>
+        <location line="+29"/>
         <source>loading...</source>
         <translation>laddar...</translation>
     </message>
@@ -3774,6 +3896,11 @@ Authorization: Bearer &lt;token&gt;</translation>
         <location line="+2"/>
         <source>downloading...</source>
         <translation>hämtar...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>incomplete</source>
+        <translation>ofullständig</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -3796,7 +3923,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>inte laddad</translation>
     </message>
     <message>
-        <location line="+22"/>
+        <location line="+23"/>
         <source>Download llama.cpp...</source>
         <translation>Hämta llama.cpp...</translation>
     </message>
@@ -3837,24 +3964,25 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+250"/>
-        <location line="+183"/>
+        <location line="+299"/>
+        <location line="+225"/>
         <source>Load model</source>
         <translation>Ladda modell</translation>
     </message>
     <message>
-        <location line="-432"/>
+        <location line="-523"/>
         <source>Loads the selected model on the server (starts its model process), or unloads it when it is running.</source>
         <translation>Laddar den valda modellen på servern (startar dess modellprocess) eller avladdar den när den körs.</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+411"/>
+        <location line="+327"/>
+        <location line="+175"/>
         <source>Remove model</source>
         <translation>Ta bort modell</translation>
     </message>
     <message>
-        <location line="-409"/>
+        <location line="-500"/>
         <source>Removes the selected model from the server&apos;s model cache (a model that was downloaded by the server).</source>
         <translation>Tar bort den valda modellen från serverns modellcache (en modell som hämtats av servern).</translation>
     </message>
@@ -3874,7 +4002,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>llama.cpp-runtime</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+26"/>
         <source>Control</source>
         <translation>Kontroll</translation>
     </message>
@@ -3914,18 +4042,99 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Installerar llama.cpp...</translation>
     </message>
     <message>
-        <location line="+98"/>
-        <location line="+183"/>
+        <location line="+77"/>
+        <location line="+6"/>
+        <location line="+110"/>
+        <source>Integrity check</source>
+        <translation>Integritetskontroll</translation>
+    </message>
+    <message>
+        <location line="-115"/>
+        <source>The model &quot;%1&quot; passed the integrity check:
+%2</source>
+        <translation>Modellen &quot;%1&quot; klarade integritetskontrollen:
+%2</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>The model &quot;%1&quot; could not be verified:
+%2</source>
+        <translation>Modellen &quot;%1&quot; kunde inte verifieras:
+%2</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>Integrity check failed</source>
+        <translation>Integritetskontrollen misslyckades</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The model &quot;%1&quot; did not pass the integrity check:
+%2
+
+Re-download it (right-click) to replace the broken files.</source>
+        <translation>Modellen &quot;%1&quot; klarade inte integritetskontrollen:
+%2
+
+Hämta den igen (högerklicka) för att byta ut de skadade filerna.</translation>
+    </message>
+    <message>
+        <location line="+56"/>
+        <location line="+225"/>
         <source>Unload model</source>
         <translation>Avladda modell</translation>
     </message>
     <message>
-        <location line="-178"/>
-        <source>Remove model...</source>
-        <translation>Ta bort modell...</translation>
+        <location line="-219"/>
+        <source>Resume download</source>
+        <translation>Fortsätt hämtning</translation>
     </message>
     <message>
-        <location line="+47"/>
+        <location line="+1"/>
+        <source>Continues the interrupted download from where it stopped: the server kept the partial files.</source>
+        <translation>Fortsätter den avbrutna hämtningen där den slutade: servern behöll de ofullständiga filerna.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Re-download</source>
+        <translation>Hämta igen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The integrity check failed for this model: removes its files and downloads it again.</source>
+        <translation>Integritetskontrollen misslyckades för den här modellen: tar bort dess filer och hämtar den igen.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>Re-download model</source>
+        <translation>Hämta modell igen</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
+        <translation>Modellen &quot;%1&quot; klarade inte integritetskontrollen. Ta bort dess filer och hämta den igen?</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <source>Verify integrity</source>
+        <translation>Verifiera integritet</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Checks the model files against the sha256 Hugging Face publishes for them (the server&apos;s downloader never does).</source>
+        <translation>Jämför modellfilerna mot de sha256-kontrollsummor som Hugging Face publicerar för dem (serverns hämtare gör aldrig det).</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>An integrity check is already running: it verifies the files of one model at a time.</source>
+        <translation>En integritetskontroll pågår redan: den verifierar filerna för en modell i taget.</translation>
+    </message>
+    <message>
+        <source>Remove model...</source>
+        <translation type="vanished">Ta bort modell...</translation>
+    </message>
+    <message>
+        <location line="+46"/>
         <source>No llama.cpp binary was found. Download it, or point the path field below at one of yours (llama or llama-server).</source>
         <translation>Ingen llama.cpp-binärfil hittades. Hämta den, eller peka sökvägsfältet nedan på en av dina egna (llama eller llama-server).</translation>
     </message>
@@ -3975,7 +4184,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Ta bort modellen &quot;%1&quot; från serverns modellcache? Modellens filer raderas; en ny hämtning återställer den.</translation>
     </message>
     <message>
-        <location line="+83"/>
+        <location line="+91"/>
         <source>The server reports no models.</source>
         <translation>Servern rapporterar inga modeller.</translation>
     </message>
@@ -3985,7 +4194,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Inga modeller i modellkatalogen.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+26"/>
         <source>The models the server offers (from the models directory).</source>
         <translation>Modellerna som servern erbjuder (från modellkatalogen).</translation>
     </message>
@@ -4691,6 +4900,41 @@ Arbetskatalog: %2</translation>
     <message>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation type="vanished">Windows-sandboxens kommandorad är för lång (%1 av %2 tecken); processmiljön är troligen för stor. Avmarkera &apos;Sandboxkommandon&apos; i Llama-inställningarna för att köra kommandon utan sandbox.</translation>
+    </message>
+    <message>
+        <location filename="../src/modelintegrity.cpp" line="+247"/>
+        <source>No model files to verify (the files are not in the model cache).</source>
+        <translation>Inga modellfiler att verifiera (filerna finns inte i modellcachen).</translation>
+    </message>
+    <message>
+        <location line="+35"/>
+        <source>No file could be verified by sha256 (%1 not verifiable: the cache does not record the published sha256 for them, e.g. when it stores plain files instead of symlinks to the blobs).</source>
+        <translation>Ingen fil kunde verifieras med sha256 (%1 kan inte verifieras: cachen sparar inte de publicerade sha256-värdena för dem, t.ex. när den lagrar vanliga filer i stället för symboliska länkar till blobbarna).</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Integrity check passed: %1 file(s) verified by sha256%2.</source>
+        <translation>Integritetskontrollen lyckades: %1 fil(er) verifierade med sha256%2.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>, %1 not verifiable</source>
+        <translation>, %1 kan inte verifieras</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>%1: the file is not in the model cache</source>
+        <translation>%1: filen finns inte i modellcachen</translation>
+    </message>
+    <message>
+        <location line="+53"/>
+        <source>%1: the file could not be read</source>
+        <translation>%1: filen kunde inte läsas</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1: the sha256 does not match the published one - the download is corrupt</source>
+        <translation>%1: sha256-värdet matchar inte det publicerade - hämtningen är skadad</translation>
     </message>
 </context>
 <context>
@@ -5911,6 +6155,33 @@ Arbetskatalog: %2</translation>
 Working directory: %2</source>
         <translation>OS: %1
 Arbetskatalog: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/tools/memsearch_tool.cpp" line="+54"/>
+        <source>search memory: %1</source>
+        <translation>sök i minnet: %1</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>No matches in previous conversations for: %1</source>
+        <translation>Inga träffar i tidigare konversationer för: %1</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 match(es) in previous conversations for: %2
+</source>
+        <translation>%1 träff(ar) i tidigare konversationer för: %2
+</translation>
+    </message>
+    <message>
+        <location line="+23"/>
+        <source>The query argument is empty.</source>
+        <translation>Argumentet för frågan är tomt.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Memory search is unavailable: this Qt build&apos;s SQLite has no FTS5 support.</source>
+        <translation>Minnessökning är inte tillgänglig: SQLite i denna Qt-build har inget FTS5-stöd.</translation>
     </message>
 </context>
 </TS>
