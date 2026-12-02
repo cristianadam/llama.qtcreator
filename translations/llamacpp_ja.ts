@@ -2874,7 +2874,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">名前 &quot;%1&quot; が %2 と競合します – 最初に指定された方を保持します</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1510"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1512"/>
         <source>Error:</source>
         <translation>エラー:</translation>
     </message>
@@ -2919,7 +2919,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">会話が圧縮されました – 以前のメッセージはコンテキストウィンドウに収まるよう要約されました。</translation>
     </message>
     <message>
-        <location line="+1234"/>
+        <location line="+1235"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>会話はもはやモデルのコンテキストウィンドウに収まりません。</translation>
     </message>
@@ -5866,7 +5866,7 @@ Working directory: %2</source>
 作業ディレクトリ: %2</translation>
     </message>
     <message>
-        <location filename="../src/tools/memsearch_tool.cpp" line="+54"/>
+        <location filename="../src/tools/memsearch_tool.cpp" line="+57"/>
         <source>search memory: %1</source>
         <translation>メモリ検索: %1</translation>
     </message>

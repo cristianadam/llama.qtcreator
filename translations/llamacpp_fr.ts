@@ -3032,7 +3032,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">le nom « %1 » entre en conflit avec %2 – le premier est conservé</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1510"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1512"/>
         <source>Error:</source>
         <translation>Erreur :</translation>
     </message>
@@ -3077,7 +3077,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Conversation compactée – les messages antérieurs ont été résumés pour tenir dans la fenêtre de contexte.</translation>
     </message>
     <message>
-        <location line="+1234"/>
+        <location line="+1235"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>La conversation ne tient plus dans la fenêtre de contexte du modèle.</translation>
     </message>
@@ -3819,14 +3819,14 @@ Authorization: Bearer &lt;token&gt;</translation>
         <location line="-115"/>
         <source>The model &quot;%1&quot; passed the integrity check:
 %2</source>
-        <translation>Le modèle « %1 » a passé la vérification d&apos;intégrité :
+        <translation>Le modèle «&#xa0;%1&#xa0;» a passé la vérification d&apos;intégrité :
 %2</translation>
     </message>
     <message>
         <location line="+6"/>
         <source>The model &quot;%1&quot; could not be verified:
 %2</source>
-        <translation>Le modèle « %1 » n&apos;a pas pu être vérifié :
+        <translation>Le modèle «&#xa0;%1&#xa0;» n&apos;a pas pu être vérifié :
 %2</translation>
     </message>
     <message>
@@ -3840,7 +3840,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 %2
 
 Re-download it (right-click) to replace the broken files.</source>
-        <translation>Le modèle « %1 » n&apos;a pas passé la vérification d&apos;intégrité :
+        <translation>Le modèle «&#xa0;%1&#xa0;» n&apos;a pas passé la vérification d&apos;intégrité :
 %2
 
 Re-téléchargez-le (clic droit) pour remplacer les fichiers endommagés.</translation>
@@ -3879,7 +3879,7 @@ Re-téléchargez-le (clic droit) pour remplacer les fichiers endommagés.</trans
     <message>
         <location line="+1"/>
         <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
-        <translation>Le modèle « %1 » n&apos;a pas passé la vérification d&apos;intégrité. Supprimer ses fichiers et le télécharger à nouveau ?</translation>
+        <translation>Le modèle «&#xa0;%1&#xa0;» n&apos;a pas passé la vérification d&apos;intégrité. Supprimer ses fichiers et le télécharger à nouveau ?</translation>
     </message>
     <message>
         <location line="+15"/>
@@ -6388,7 +6388,7 @@ Working directory: %2</source>
 Dossier de travail : %2</translation>
     </message>
     <message>
-        <location filename="../src/tools/memsearch_tool.cpp" line="+54"/>
+        <location filename="../src/tools/memsearch_tool.cpp" line="+57"/>
         <source>search memory: %1</source>
         <translation>rechercher dans la mémoire : %1</translation>
     </message>

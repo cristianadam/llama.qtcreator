@@ -3262,7 +3262,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">имя &quot;%1&quot; конфликтует с %2 – сохраняется первое</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1510"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1512"/>
         <source>Error:</source>
         <translation>Ошибка:</translation>
     </message>
@@ -3307,7 +3307,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Разговор свёрнут – предыдущие сообщения были суммированы для размещения в окне контекста.</translation>
     </message>
     <message>
-        <location line="+1234"/>
+        <location line="+1235"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Разговор больше не помещается в окно контекста модели.</translation>
     </message>
@@ -6154,7 +6154,7 @@ Working directory: %2</source>
 Рабочий каталог: %2</translation>
     </message>
     <message>
-        <location filename="../src/tools/memsearch_tool.cpp" line="+54"/>
+        <location filename="../src/tools/memsearch_tool.cpp" line="+57"/>
         <source>search memory: %1</source>
         <translation>поиск по памяти: %1</translation>
     </message>

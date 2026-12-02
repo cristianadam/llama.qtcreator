@@ -3203,7 +3203,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">назва &quot;%1&quot; конфліктує з %2 – збережено першу</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1510"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1512"/>
         <source>Error:</source>
         <translation>Помилка:</translation>
     </message>
@@ -3248,7 +3248,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Розмову стиснено – попередні повідомлення узагальнено, щоб вміститися в контекстне вікно.</translation>
     </message>
     <message>
-        <location line="+1234"/>
+        <location line="+1235"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Розмова більше не вміщується в контекстне вікно моделі.</translation>
     </message>
@@ -6123,7 +6123,7 @@ Working directory: %2</source>
 Робочий каталог: %2</translation>
     </message>
     <message>
-        <location filename="../src/tools/memsearch_tool.cpp" line="+54"/>
+        <location filename="../src/tools/memsearch_tool.cpp" line="+57"/>
         <source>search memory: %1</source>
         <translation>пошук у пам&apos;яті: %1</translation>
     </message>

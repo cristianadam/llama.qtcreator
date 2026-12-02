@@ -3246,7 +3246,7 @@ Du kan skrive enhver anden prompt - de huskes til næste gang.</translation>
         <translation type="vanished">navnet &quot;%1&quot; kolliderer med %2 – den første beholdes</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1510"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1512"/>
         <source>Error:</source>
         <translation>Fejl:</translation>
     </message>
@@ -3291,7 +3291,7 @@ Du kan skrive enhver anden prompt - de huskes til næste gang.</translation>
         <translation type="vanished">Samtalen kompakteret – tidligere beskeder blev sammenfattet for at passe i kontekstvinduet.</translation>
     </message>
     <message>
-        <location line="+1234"/>
+        <location line="+1235"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Samtalen passer ikke længere i modellens kontekstvindue.</translation>
     </message>
@@ -3637,7 +3637,7 @@ Du kan skrive enhver anden prompt - de huskes til næste gang.</translation>
     <message>
         <location line="+6"/>
         <source>%1 The model or repository does not exist (anymore): check the id, or the repo may have moved or been removed.</source>
-        <translation>%1 Modellen eller repositoryet findes ikke (længere): tjek id'et, eller så er repositoryet måske flyttet eller fjernet.</translation>
+        <translation>%1 Modellen eller repositoryet findes ikke (længere): tjek id&apos;et, eller så er repositoryet måske flyttet eller fjernet.</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -4915,7 +4915,7 @@ Arbejdsmappe: %2</translation>
     <message>
         <location line="+5"/>
         <source>%1: the sha256 does not match the published one - the download is corrupt</source>
-        <translation>%1: sha256'en passer ikke med den udgivne - downloaden er beskadiget</translation>
+        <translation>%1: sha256&apos;en passer ikke med den udgivne - downloaden er beskadiget</translation>
     </message>
 </context>
 <context>
@@ -6138,7 +6138,7 @@ Working directory: %2</source>
 Arbejdsmappe: %2</translation>
     </message>
     <message>
-        <location filename="../src/tools/memsearch_tool.cpp" line="+54"/>
+        <location filename="../src/tools/memsearch_tool.cpp" line="+57"/>
         <source>search memory: %1</source>
         <translation>søg i hukommelsen: %1</translation>
     </message>
