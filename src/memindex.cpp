@@ -1,5 +1,7 @@
 #include "memindex.h"
 
+#include "llamathinkingsectionparser.h"
+
 #include <QLoggingCategory>
 #include <QSet>
 #include <QSqlError>
@@ -136,7 +138,10 @@ void MemoryIndex::indexMessage(qint64 msgId, const QString &convId, const QStrin
 bool MemoryIndex::insertMessage(qint64 msgId, const QString &convId, const QString &role,
                                 qint64 timestamp, const QString &content)
 {
-    const QStringList chunks = chunkContent(content);
+    // Only the visible reply is indexed: the thinking text is a rephrasing of
+    // the question and would drown the answer in the ranking.
+    const QString visible = ThinkingSectionParser::stripThinkingSections(content);
+    const QStringList chunks = chunkContent(visible);
     if (chunks.isEmpty())
         return true;
 
@@ -216,7 +221,8 @@ void MemoryIndex::rebuild()
 }
 
 QVector<MemoryHit> MemoryIndex::search(const QString &query, int limit,
-                                       const QString &workdir) const
+                                       const QString &workdir,
+                                       const QString &excludeConvId) const
 {
     QVector<MemoryHit> res;
     if (!m_available)
@@ -225,24 +231,28 @@ QVector<MemoryHit> MemoryIndex::search(const QString &query, int limit,
     if (match.isEmpty())
         return res;
 
-    // Overfetch, then keep only the best chunk per message, so one long
-    // message cannot fill the whole result list.  The bm25() weight favors
-    // the body over the tokens column (the camelCase-split duplicate).  The
-    // workdir filter goes into the inner query so the overfetch stays within
-    // the scope.
+    // Overfetch, then keep only the best chunk per message; the hit carries
+    // the full chunk body, not a snippet window.
     const int wanted = qBound(1, limit, kMaxSearchLimit);
+    QString sql = QStringLiteral(
+        "SELECT mc.msgId, mc.convId, mc.role, mc.ts, mc.body, c.name "
+        "FROM (SELECT message_chunks.msgId, message_chunks.convId, "
+        "       message_chunks.role, message_chunks.ts, message_chunks.body "
+        "       FROM message_chunks "
+        "       JOIN conversations c ON c.id = message_chunks.convId "
+        "       WHERE message_chunks MATCH :q AND c.workdir = :workdir ");
+    if (!excludeConvId.isEmpty())
+        sql += QStringLiteral("AND c.id != :exclude ");
+    // bm25() weights: the body beats the camelCase-split tokens column.
+    sql += QStringLiteral(
+        "ORDER BY bm25(message_chunks, 1.0, 0.1) LIMIT :lim) mc "
+        "JOIN conversations c ON c.id = mc.convId");
     QSqlQuery q(m_db);
-    q.prepare("SELECT mc.msgId, mc.convId, mc.role, mc.ts, mc.snip, c.name "
-              "FROM (SELECT message_chunks.msgId, message_chunks.convId, "
-              "       message_chunks.role, message_chunks.ts, "
-              "       snippet(message_chunks, 0, '…', '…', '', 24) AS snip "
-              "       FROM message_chunks "
-              "       JOIN conversations c ON c.id = message_chunks.convId "
-              "       WHERE message_chunks MATCH :q AND c.workdir = :workdir "
-              "       ORDER BY bm25(message_chunks, 1.0, 0.1) LIMIT :lim) mc "
-              "JOIN conversations c ON c.id = mc.convId");
+    q.prepare(sql);
     q.bindValue(":q", match);
     q.bindValue(":workdir", workdir);
+    if (!excludeConvId.isEmpty())
+        q.bindValue(":exclude", excludeConvId);
     q.bindValue(":lim", wanted * kSearchOverfetch);
     if (!q.exec()) {
         qCWarning(llamaMemory) << "search:" << q.lastError();
@@ -259,7 +269,7 @@ QVector<MemoryHit> MemoryIndex::search(const QString &query, int limit,
         hit.convId = q.value(1).toString();
         hit.role = q.value(2).toString();
         hit.timestamp = q.value(3).toLongLong();
-        hit.snippet = q.value(4).toString();
+        hit.content = q.value(4).toString();
         hit.convName = q.value(5).toString();
         res.append(hit);
     }

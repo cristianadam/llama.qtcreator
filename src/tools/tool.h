@@ -24,6 +24,11 @@ class Tool
 public:
     virtual ~Tool() = default;
 
+    //! The conversation this tool call belongs to; set by the chat manager
+    //! before run() and empty when the tool runs outside a conversation.
+    QString conversationId() const { return m_conversationId; }
+    void setConversationId(const QString &id) { m_conversationId = id; }
+
     /*! Returns the name that appears in the JSON schema, e.g. "bash",
         "apply_patch", ... */
     virtual QString name() const = 0;
@@ -78,6 +83,9 @@ public:
     /*! Aborts an in-flight execution (user pressed Escape); done must eventually be
         called with ok=false. Safe to call any number of times, even before or after run(). */
     virtual void abort() {}
+
+private:
+    QString m_conversationId;
 };
 
 //! Wraps \a content in a markdown code fence (optionally with an \a info string).

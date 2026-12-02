@@ -42,6 +42,27 @@ bool ThinkingSectionParser::hasThinkingSection(const QString &text)
            || (startIdx != -1 && endIdx == -1);
 }
 
+QString ThinkingSectionParser::stripThinkingSections(const QString &src)
+{
+    if (!src.contains(m_startToken))
+        return src;
+
+    QString out;
+    int pos = 0;
+    while (true) {
+        const int start = src.indexOf(m_startToken, pos);
+        if (start == -1) {
+            out.append(src.mid(pos));
+            break;
+        }
+        out.append(src.mid(pos, start - pos));
+        const int end = src.indexOf(m_endToken, start + m_startToken.length());
+        // An unterminated block (a still-streaming reply) consumes the rest.
+        pos = end == -1 ? src.length() : end + m_endToken.length();
+    }
+    return out.trimmed();
+}
+
 QString ThinkingSectionParser::formatThinkingHtml(const QString &content, bool isFinished)
 {
     QString statusIcon;

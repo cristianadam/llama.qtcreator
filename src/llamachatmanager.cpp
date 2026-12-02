@@ -3040,6 +3040,7 @@ void ChatManager::executeToolAndSendResult(const QString &convId,
         sendFailedToolResult(QStringLiteral("Unknown tool: %1").arg(tool.name));
         return;
     }
+    realTool->setConversationId(convId);
 
     // Register the tool so stopGenerating() can abort it (Escape) while it
     // runs; unregistered in toolFinished below.

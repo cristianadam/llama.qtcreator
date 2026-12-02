@@ -32,7 +32,7 @@ QString MemSearchTool::toolDefinition() const
         "type": "function",
         "function": {
             "name": "memory_search",
-            "description": "Searches the history of previous chat conversations that happened in the current working directory by keyword and returns the best-matching message excerpts with conversation name and date. Use it when the user refers to earlier discussions, past decisions or earlier results (\"what did I say about…\", \"which port did I pick last time?\"). The matching is keyword-based, so use the words the topic was discussed with; re-query with different words if nothing comes up.",
+            "description": "Searches the history of previous chat conversations that happened in the current working directory by keyword and returns the best-matching message excerpts with conversation name and date. Use it when the user refers to earlier discussions, past decisions or earlier results (\"what did I say about…\", \"which port did I pick last time?\"). The matching is keyword-based, so use the words the topic was discussed with; re-query with different words if nothing comes up. An excerpt may not cover a whole message: to continue reading one, search again with words from the end of its excerpt.",
             "parameters": {
                 "type": "object",
                 "properties": {
@@ -69,14 +69,17 @@ QString MemSearchTool::formatResults(const QString &query, const QVector<MemoryH
     for (const MemoryHit &hit : hits) {
         const QString date = QDateTime::fromMSecsSinceEpoch(hit.timestamp, Qt::LocalTime)
                                  .toString(QStringLiteral("yyyy-MM-dd"));
-        out += QStringLiteral("\n%1. [%2] \"%3\" (%4, %5)\n   %6")
+        out += QStringLiteral("\n%1. \"%2\" (%3, %4, %5)\n%6")
                    .arg(n++)
-                   .arg(date)
                    .arg(hit.convName)
                    .arg(hit.convId)
+                   .arg(date)
                    .arg(hit.role)
-                   .arg(hit.snippet);
+                   .arg(hit.content);
     }
+    out += Tr::tr(
+        "\nAn excerpt may not cover a whole message: to continue reading one, search "
+        "again with words from the end of its excerpt.");
     return out;
 }
 
@@ -88,7 +91,8 @@ void MemSearchTool::run(const QJsonObject &args,
         done(Tr::tr("The query argument is empty."), false);
         return;
     }
-    // MemoryIndex::search() clamps the limit to its own bound.
+    // The running conversation is excluded (its messages are in the model's
+    // context already); search() clamps the limit.
     const int limit = args.value("limit").toInt(kDefaultLimit);
 
     Storage &storage = Storage::instance();
@@ -97,8 +101,9 @@ void MemSearchTool::run(const QJsonObject &args,
              false);
         return;
     }
-    const QVector<MemoryHit> hits =
-        storage.memoryIndex().search(query, limit, toolsWorkingDirectory().toFSPathString());
+    const QVector<MemoryHit> hits = storage.memoryIndex().search(query, limit,
+                                                                 toolsWorkingDirectory().toFSPathString(),
+                                                                 conversationId());
     done(formatResults(query, hits), true);
 }
 

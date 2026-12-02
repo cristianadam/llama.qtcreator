@@ -7,7 +7,7 @@
 
 namespace LlamaCpp {
 
-//! One hit from a memory search: a chunk of a past message.
+//! One hit from a memory search: the best-matching chunk of a past message.
 struct MemoryHit
 {
     qint64 msgId = -1;
@@ -15,12 +15,13 @@ struct MemoryHit
     QString convName;
     QString role;
     qint64 timestamp = 0; // ms since epoch
-    QString snippet;
+    QString content; //!< the full body of the matched chunk (bounded by the chunk size)
 };
 
 /*! Keyword search over past chat messages, backed by a SQLite FTS5 virtual
-    table (`message_chunks`) that holds line-based chunks of every user and
-    assistant message.  Storage keeps it in sync with the messages table.
+    table (`message_chunks`) that holds line-based chunks of the visible text
+    of every user and assistant message.  Storage keeps it in sync with the
+    messages table.
 
     FTS5 may be missing from the Qt build, so init() probes for it and
     isAvailable() reports the outcome; every other method is a no-op or
@@ -36,8 +37,8 @@ public:
 
     bool isAvailable() const { return m_available; }
 
-    //! (Re)index one message; removes its old chunks first, so this is
-    //! idempotent.  Roles other than user/assistant are skipped.
+    //! (Re)index one message; thinking sections are not indexed.  Removes the
+    //! old chunks first, so this is idempotent.  Other roles are skipped.
     void indexMessage(qint64 msgId, const QString &convId, const QString &role,
                       qint64 timestamp, const QString &content);
     void removeMessage(qint64 msgId);
@@ -49,9 +50,9 @@ public:
     void rebuild();
 
     //! Up to \a limit matches for \a query (at most one chunk per message),
-    //! best (BM25) first, restricted to the conversations that happened in
-    //! \a workdir (the memory_search scope).
-    QVector<MemoryHit> search(const QString &query, int limit, const QString &workdir) const;
+    //! best (BM25) first, in \a workdir conversations; \a excludeConvId is skipped.
+    QVector<MemoryHit> search(const QString &query, int limit, const QString &workdir,
+                              const QString &excludeConvId = {}) const;
 
     //! Splits \a content into indexable line-based chunks of bounded size;
     //! lines longer than the cap are hard-split.

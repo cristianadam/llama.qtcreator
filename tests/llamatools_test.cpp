@@ -7739,7 +7739,7 @@ void LlamaToolsTest::memoryIndex_search()
         for (const MemoryHit &hit : stagingHits) {
             QCOMPARE(hit.convId, QString("conv-a"));
             QCOMPARE(hit.convName, QString("Server ports"));
-            QVERIFY(hit.snippet.contains(QStringLiteral("staging")));
+            QVERIFY(hit.content.contains(QStringLiteral("staging")));
         }
 
         // The search is scoped to the workdir the conversations happened in.
@@ -7749,6 +7749,26 @@ void LlamaToolsTest::memoryIndex_search()
         const QVector<MemoryHit> bananaHits = index.search("banana", 5, "/proj/b");
         QCOMPARE(bananaHits.size(), 1);
         QCOMPARE(bananaHits.first().convId, QString("conv-b"));
+        // The hit carries the full chunk body, not a snippet window.
+        QCOMPARE(bananaHits.first().content,
+                 QStringLiteral("Banana smoothie recipe with oat milk."));
+
+        // The running conversation is excluded from the results.
+        QCOMPARE(index.search("banana", 5, "/proj/b", "conv-b").size(), 0);
+        QCOMPARE(index.search("banana", 5, "/proj/b", "conv-a").size(), 1);
+
+        // Thinking sections are not indexed: the words of the thinking block
+        // are not searchable, and the hit carries no tags.
+        const QString think = ThinkingSectionParser::startToken();
+        const QString endThink = ThinkingSectionParser::endToken();
+        index.indexMessage(10, "conv-b", "assistant", now,
+                           think + QStringLiteral("I should fetch the mango price from the market")
+                           + endThink + QStringLiteral("\nThe mango deal is settled at 3 euros."));
+        QCOMPARE(index.search("market", 5, "/proj/b").size(), 0);
+        const QVector<MemoryHit> mangoHits = index.search("mango settled", 5, "/proj/b");
+        QCOMPARE(mangoHits.size(), 1);
+        QVERIFY(!mangoHits.first().content.contains(think));
+        QVERIFY(mangoHits.first().content.contains(QStringLiteral("3 euros")));
 
         QCOMPARE(index.search("top secret tool", 5, "/proj/b").size(), 0);
         QCOMPARE(index.search("", 5, "/proj/a").size(), 0);
@@ -7761,7 +7781,7 @@ void LlamaToolsTest::memoryIndex_search()
         index.indexMessage(6, "conv-b", "user", now, "the getUserData function caches results");
         const QVector<MemoryHit> camelHits = index.search("getUser", 5, "/proj/b");
         QVERIFY(camelHits.size() >= 1);
-        QVERIFY(camelHits.first().snippet.contains(QStringLiteral("getUserData")));
+        QVERIFY(camelHits.first().content.contains(QStringLiteral("getUserData")));
 
         // Re-indexing replaces the old chunks (idempotent).
         index.indexMessage(1, "conv-a", "user", now, "The port was changed to 9090.");
@@ -7869,11 +7889,44 @@ void LlamaToolsTest::memorySearchTool_endToEnd()
              });
     QVERIFY(ok);
     QVERIFY(output.contains(QStringLiteral("8081")));
+    // The hit carries the full message content, not a snippet window.
+    QVERIFY(output.contains(
+        QStringLiteral("The staging llama-server runs on port 8081 because 8080 is taken.")));
     QVERIFY(output.contains(QStringLiteral("Server ports")));
     QVERIFY(!output.contains(QLatin1String("banana")));
     // The same topic in a different working directory is not in scope.
     QVERIFY(!output.contains(QStringLiteral("9999")));
     QVERIFY(!output.contains(QStringLiteral("Staging elsewhere")));
+
+    // The running conversation is excluded from the search, even though its
+    // messages are indexed as they are stored.
+    Message m4;
+    m4.convId = c2.id;
+    m4.type = "text";
+    m4.timestamp = QDateTime::currentMSecsSinceEpoch();
+    m4.role = "user";
+    m4.content = "The staging port was changed to 8082 in this conversation.";
+    storage.appendMsg(m4, c2.currNode);
+
+    tool.setConversationId(c2.id);
+    tool.run(QJsonObject{{"query", QStringLiteral("staging port 8082")}},
+             [&](const QString &out, bool okFlag) {
+                 output = out;
+                 ok = okFlag;
+             });
+    QVERIFY(ok);
+    QVERIFY(!output.contains(QStringLiteral("The staging port was changed")));
+
+    // Without the exclusion the same message is found.
+    tool.setConversationId(c1.id);
+    tool.run(QJsonObject{{"query", QStringLiteral("staging port 8082")}},
+             [&](const QString &out, bool okFlag) {
+                 output = out;
+                 ok = okFlag;
+             });
+    QVERIFY(ok);
+    QVERIFY(output.contains(QStringLiteral("The staging port was changed")));
+    tool.setConversationId(QString());
 
     // An empty query fails with a message instead of crashing.
     tool.run(QJsonObject{{"query", ""}},
@@ -7882,7 +7935,7 @@ void LlamaToolsTest::memorySearchTool_endToEnd()
 
     // Deleting a conversation removes it from the memory.
     storage.deleteConversation(c1.id);
-    tool.run(QJsonObject{{"query", "staging"}},
+    tool.run(QJsonObject{{"query", "8081"}},
              [&](const QString &out, bool okFlag) {
                  output = out;
                  ok = okFlag;
