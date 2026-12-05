@@ -603,6 +603,7 @@ private slots:
     void thinkingPayload_budgetMode();
     void thinkingPayload_templateMode();
     void thinkingPayload_resolution();
+    void thinkingPayload_auxiliary();
 
     // HtmlExporter
     void htmlExport_conversationDocument();
@@ -6614,6 +6615,44 @@ void LlamaToolsTest::thinkingPayload_resolution()
 
     ChatManager::addThinkingPayloadParams(payload = {}, props,
                                           QStringLiteral("medium"));
+    QVERIFY(payload.isEmpty());
+}
+
+void LlamaToolsTest::thinkingPayload_auxiliary()
+{
+    // Auxiliary requests disable thinking the way the template understands it.
+
+    // A budget-mode template: the boolean kwarg only.
+    QJsonObject payload;
+    ChatManager::addAuxiliaryThinkingParams(payload, QStringLiteral(
+        "{{ bos_token }}{% if enable_thinking %}think"));
+    QCOMPARE(payload.value("chat_template_kwargs").toObject()
+                 .value(QStringLiteral("enable_thinking")).toBool(),
+             false);
+    QVERIFY(!payload.contains(QStringLiteral("reasoning_effort")));
+
+    // A Qwen4-style template exposes both kwargs: both must be turned off, or a
+    // server-default reasoning_effort (presets.ini) survives and is rejected.
+    ChatManager::addAuxiliaryThinkingParams(payload = {}, QStringLiteral(
+        "{%- set enable_thinking = enable_thinking | default(none) -%}"
+        "{%- set reasoning_effort = reasoning_effort | default(none) -%}"
+        "{{- raise_exception('Unexpected reasoning effort ' ~ reasoning_effort) -}}"));
+    QCOMPARE(payload.value("reasoning_effort").toString(),
+             QStringLiteral("none"));
+    QCOMPARE(payload.value("chat_template_kwargs").toObject()
+                 .value(QStringLiteral("enable_thinking")).toBool(),
+             false);
+
+    // A reasoning_effort-only template: the OAI field only.
+    ChatManager::addAuxiliaryThinkingParams(payload = {}, QStringLiteral(
+        "{% if reasoning_effort %}reasoning: {{ reasoning_effort }}{% endif %}"));
+    QCOMPARE(payload.value("reasoning_effort").toString(),
+             QStringLiteral("none"));
+    QVERIFY(!payload.contains(QStringLiteral("chat_template_kwargs")));
+
+    // A template without any thinking kwarg: nothing is sent.
+    ChatManager::addAuxiliaryThinkingParams(payload = {},
+                                            QStringLiteral("{{ content }}"));
     QVERIFY(payload.isEmpty());
 }
 

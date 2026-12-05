@@ -122,6 +122,11 @@ public:
                                          const LlamaCppServerProps &props,
                                          const QString &storedLevel);
 
+    //! Disables thinking in an auxiliary request (title summary, follow-up suggestions)
+    //! the way \a chatTemplate understands it.
+    static void addAuxiliaryThinkingParams(QJsonObject &payload,
+                                           const QString &chatTemplate);
+
     //! The thinking levels the active model's menu offers (see
     //! thinkingMenuLevels()).
     QStringList thinkingLevels() const;

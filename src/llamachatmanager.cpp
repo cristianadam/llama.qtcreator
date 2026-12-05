@@ -43,22 +43,28 @@ using namespace Utils;
 
 namespace LlamaCpp {
 
-// The thinking-control kwarg of the chat template ("enable_thinking", "reasoning_effort"
-// or "thinking"); empty when the template does not expose a known one.
-static QString chatTemplateThinkingKwarg(const QString &tmpl)
+// Whether the chat template references the kwarg in a {{ ... }} or {% ... %} block.
+static bool chatTemplateHasKwarg(const QString &tmpl, const QString &kwarg)
 {
     if (tmpl.isEmpty())
-        return QString();
+        return false;
+    const QRegularExpression re(
+        QStringLiteral("(\\{\\{[^{}]*\\b%1\\b[^{}]*\\}\\}|\\{%[^{}]*\\b%1\\b[^{}]*%\\})")
+            .arg(QRegularExpression::escape(kwarg)),
+        QRegularExpression::CaseInsensitiveOption);
+    return re.match(tmpl).hasMatch();
+}
 
+// The first thinking-control kwarg the template exposes ("enable_thinking", "reasoning_effort"
+// or "thinking"); empty when it exposes none. A template may expose more than one - see
+// chatTemplateHasKwarg().
+static QString chatTemplateThinkingKwarg(const QString &tmpl)
+{
     static const QStringList kwargs{QLatin1String("enable_thinking"),
                                     QLatin1String("reasoning_effort"),
                                     QLatin1String("thinking")};
     for (const QString &kwarg : std::as_const(kwargs)) {
-        const QRegularExpression re(
-            QStringLiteral("(\\{\\{[^{}]*\\b%1\\b[^{}]*\\}\\}|\\{%[^{}]*\\b%1\\b[^{}]*%\\})")
-                .arg(QRegularExpression::escape(kwarg)),
-            QRegularExpression::CaseInsensitiveOption);
-        if (re.match(tmpl).hasMatch())
+        if (chatTemplateHasKwarg(tmpl, kwarg))
             return kwarg;
     }
     return QString();
@@ -126,13 +132,7 @@ void ChatManager::addAuxiliaryPayloadParams(QJsonObject &payload, int maxTokens,
     payload["max_tokens"] = maxTokens;
     payload["temperature"] = 0.2;
     payload["top_p"] = 0.9;
-    // Disable thinking the way the template understands it: boolean kwargs go into
-    // chat_template_kwargs, "reasoning_effort" templates take the OAI field with "none".
-    const QString thinkingKwarg = chatTemplateThinkingKwarg(serverProps().chat_template);
-    if (thinkingKwarg == QLatin1String("reasoning_effort"))
-        payload["reasoning_effort"] = QStringLiteral("none");
-    else if (!thinkingKwarg.isEmpty())
-        payload["chat_template_kwargs"] = QJsonObject{{thinkingKwarg, false}};
+    addAuxiliaryThinkingParams(payload, serverProps().chat_template);
 
     // An optional dedicated (typically smaller) model for these tasks, cf.
     // the "task model" in Open WebUI. Empty falls back to the chat model.
@@ -502,6 +502,24 @@ static bool chatTemplateSupportsThinking(const QString &tmpl)
 bool ChatManager::serverSupportsThinking() const
 {
     return chatTemplateSupportsThinking(serverProps().chat_template);
+}
+
+void ChatManager::addAuxiliaryThinkingParams(QJsonObject &payload,
+                                             const QString &chatTemplate)
+{
+    // Disable thinking the way the template understands it: boolean kwargs go into
+    // chat_template_kwargs, "reasoning_effort" templates take the OAI field with "none".
+    const QString thinkingKwarg = chatTemplateThinkingKwarg(chatTemplate);
+    QJsonObject kwargs;
+    // "reasoning_effort" is not a boolean kwarg - the OAI field below covers it.
+    if (!thinkingKwarg.isEmpty() && thinkingKwarg != QLatin1String("reasoning_effort"))
+        kwargs.insert(thinkingKwarg, false);
+    // Also turn off reasoning_effort when the template exposes it (Qwen4 exposes both):
+    // a server default (presets.ini) would otherwise survive the request merge.
+    if (chatTemplateHasKwarg(chatTemplate, QStringLiteral("reasoning_effort")))
+        payload["reasoning_effort"] = QStringLiteral("none");
+    if (!kwargs.isEmpty())
+        payload["chat_template_kwargs"] = kwargs;
 }
 
 QStringList ChatManager::thinkingMenuLevels(const QStringList &templateLevels,
