@@ -30,6 +30,7 @@
 #include <QApplication>
 #include <QCoreApplication>
 #include <QAction>
+#include <QElapsedTimer>
 #include <limits>
 #include <QDir>
 #include <QDialog>
@@ -64,6 +65,7 @@
 #include <QRegularExpression>
 #include <QScrollArea>
 #include <QScrollBar>
+#include <QTimer>
 #include <QSignalBlocker>
 #include <QSyntaxHighlighter>
 #include <QTextCharFormat>
@@ -84,6 +86,7 @@
 #include "llamastorage.h"
 #include "llamaconstants.h"
 #include "llamaicons.h"
+#include "llamaserver.h"
 #include "llamasettings.h"
 #include "llamasyntaxhighlighter.h"
 #include "llamatheme.h"
@@ -323,6 +326,24 @@ static QString formatDurationMs(qint64 ms)
         return QStringLiteral("%1m %2s").arg(minutes).arg(seconds);
     return QStringLiteral("%1m").arg(minutes);
 }
+
+// A human-readable name of a model load stage (the server's stage ids).
+QString loadStageName(const QString &stage)
+{
+    if (stage == QLatin1String("text_model"))
+        return Tr::tr("model");
+    if (stage == QLatin1String("mmproj_model"))
+        return Tr::tr("multimodal projector");
+    if (stage == QLatin1String("spec_model"))
+        return Tr::tr("draft model");
+    return stage;
+}
+
+// How long a progress event stays the "live story" of the progress label.
+constexpr qint64 kProgressFreshnessMs = 3000;
+// Hide the label after this long without any progress event: the load is
+// stalled or the feed died (loads emit events at least every 200 ms).
+constexpr qint64 kProgressStaleMs = 5 * 60 * 1000;
 
 } // namespace
 
@@ -817,6 +838,18 @@ ChatEditor::ChatEditor()
     m_modelCombo = new ModelComboBox(m_statusBar);
     m_modelCombo->setToolTip(Tr::tr("LLM model"));
     statusLayout->addWidget(m_modelCombo);
+
+    // Load feedback next to the combo while the selected model loads:
+    // "Loading model..." or "Downloading... NN%" for router-side fetches.
+    m_modelProgressLabel = new QLabel(m_statusBar);
+    m_modelProgressLabel->setVisible(false);
+    statusLayout->addWidget(m_modelProgressLabel);
+
+    m_progressRefreshTimer = new QTimer(this);
+    m_progressRefreshTimer->setInterval(1000);
+    connect(m_progressRefreshTimer, &QTimer::timeout,
+            this, &ChatEditor::updateModelProgressLabel);
+
     statusLayout->addStretch();
 
     m_speedLabel = new QLabel(m_statusBar);
@@ -925,6 +958,14 @@ ChatEditor::ChatEditor()
         applyHumanEditorMode();
     });
     connect(&chatManager, &ChatManager::modelsUpdated, this, &ChatEditor::onModelsUpdated);
+    connect(&chatManager,
+            &ChatManager::modelDownloadProgress,
+            this,
+            &ChatEditor::onModelDownloadProgress);
+    connect(&chatManager,
+            &ChatManager::modelLoadProgress,
+            this,
+            &ChatEditor::onModelLoadProgress);
     connect(&chatManager,
             &ChatManager::humanEditorReplyReady,
             this,
@@ -2067,8 +2108,119 @@ void ChatEditor::onModelsUpdated()
 {
     updateModelCombo();
     applyHumanEditorMode();
+    updateModelProgressLabel();
     // The active model is part of the welcome screen's connection line.
     updateConnectionLabel();
+}
+
+void ChatEditor::onModelDownloadProgress(const QString &modelId, qint64 done, qint64 total)
+{
+    if (!m_progressClock.isValid())
+        m_progressClock.start();
+    m_progressModelId = modelId;
+    m_lastDoneBytes = done;
+    m_lastTotalBytes = total;
+    m_lastDonePercent = total > 0 ? int(done * 100 / total) : -1;
+    m_lastDownloadProgressMs = m_progressClock.elapsed();
+    updateModelProgressLabel();
+}
+
+void ChatEditor::onModelLoadProgress(const QString &modelId, const QStringList &stages,
+                                     const QString &current, double value)
+{
+    if (!m_progressClock.isValid())
+        m_progressClock.start();
+    m_progressModelId = modelId;
+    m_lastLoadStages = stages;
+    m_lastLoadStage = current;
+    m_lastLoadValue = value;
+    m_lastLoadProgressMs = m_progressClock.elapsed();
+    updateModelProgressLabel();
+}
+
+void ChatEditor::updateModelProgressLabel()
+{
+    if (!m_modelProgressLabel)
+        return;
+    const QString selected = ChatManager::instance().selectedModel();
+    // Samples from another model's load must not leak into this one's display.
+    if (selected != m_progressModelId)
+        resetModelProgressSamples();
+    const QList<ChatManager::ModelEntry> models = ChatManager::instance().models();
+    QString status;
+    for (const auto &m : models) {
+        if (m.id == selected) {
+            status = m.status;
+            break;
+        }
+    }
+    if (status != QLatin1String("loading")) {
+        // Not loading (loaded, unloaded, or not in the list): no feedback.
+        resetModelProgressSamples();
+        m_modelProgressLabel->setVisible(false);
+        m_progressRefreshTimer->stop();
+        return;
+    }
+    if (!m_progressClock.isValid())
+        m_progressClock.start();
+    const qint64 elapsed = m_progressClock.elapsed();
+    // A stalled load (or a dead feed) must not keep the label up forever;
+    // without any event yet there is nothing to hide, so skip the cap.
+    const qint64 lastEvent = qMax(m_lastDownloadProgressMs, m_lastLoadProgressMs);
+    const qint64 sinceEvent = lastEvent >= 0 ? elapsed - lastEvent : elapsed - m_progressShownMs;
+    if ((lastEvent >= 0 || m_modelProgressLabel->isVisible()) && sinceEvent > kProgressStaleMs) {
+        resetModelProgressSamples();
+        m_modelProgressLabel->setVisible(false);
+        m_progressRefreshTimer->stop();
+        return;
+    }
+    // A download event within the freshness window is still the live story;
+    // after that the transfer is done and the weights are mapping.
+    const bool freshDownload = m_lastDownloadProgressMs >= 0
+                               && elapsed - m_lastDownloadProgressMs < kProgressFreshnessMs;
+    if (freshDownload && m_lastDoneBytes > 0) {
+        const QString text = m_lastDonePercent >= 0
+                                 ? Tr::tr("Downloading... %1%").arg(m_lastDonePercent)
+                                 : Tr::tr("Downloading... %1").arg(formatByteSize(m_lastDoneBytes));
+        m_modelProgressLabel->setText(text);
+        m_modelProgressLabel->setToolTip(
+            Tr::tr("The server is downloading the model's files: %1 of %2")
+                .arg(formatByteSize(m_lastDoneBytes), formatByteSize(m_lastTotalBytes)));
+    } else if (m_lastLoadProgressMs >= 0
+               && elapsed - m_lastLoadProgressMs < kProgressFreshnessMs) {
+        // The server sends the active stage's 0..1 only, so the overall
+        // percent is (stage index + stage value) / stage count.
+        double value = qBound(0.0, m_lastLoadValue, 1.0);
+        const int index = m_lastLoadStages.indexOf(m_lastLoadStage);
+        if (!m_lastLoadStages.isEmpty() && index >= 0)
+            value = (index + value) / m_lastLoadStages.size();
+        m_modelProgressLabel->setText(Tr::tr("Loading model... %1%").arg(int(value * 100)));
+        m_modelProgressLabel->setToolTip(
+            Tr::tr("Loading the %1...").arg(loadStageName(m_lastLoadStage)));
+    } else {
+        m_modelProgressLabel->setText(Tr::tr("Loading model..."));
+        m_modelProgressLabel->setToolTip({});
+    }
+    if (!m_modelProgressLabel->isVisible())
+        m_progressShownMs = elapsed;
+    m_modelProgressLabel->setVisible(true);
+    m_progressRefreshTimer->start();
+}
+
+void ChatEditor::resetModelProgressSamples()
+{
+    m_progressModelId.clear();
+    m_lastDownloadProgressMs = -1;
+    m_lastDoneBytes = 0;
+    m_lastTotalBytes = 0;
+    m_lastDonePercent = -1;
+    m_lastLoadStages.clear();
+    m_lastLoadStage.clear();
+    m_lastLoadValue = 0.0;
+    m_lastLoadProgressMs = -1;
+    // The staleness cap counts from here, so a reset mid-display (e.g. a
+    // model switch) cannot hide the new load's label right away.
+    m_progressShownMs = m_progressClock.isValid() ? m_progressClock.elapsed() : -1;
 }
 
 void ChatEditor::applyHumanEditorMode()

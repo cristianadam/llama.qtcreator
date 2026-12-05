@@ -19,6 +19,7 @@
 
 #include "llamachatmanager.h"
 #include "llamaconstants.h"
+#include "llamaserver.h"
 #include "llamasettings.h"
 #include "projectinstructions.h"
 #include "skills.h"
@@ -994,18 +995,60 @@ void ChatManager::applyModelSseEvent(const QJsonObject &envelope)
         refreshModels();
         return;
     }
+    if (event == QLatin1String("download_progress")) {
+        // A download the server runs for a load: relay the byte progress so
+        // the UI can show it; only for the selected model, the one waited for.
+        const QString model = envelope.value("model").toString();
+        const QString selected = m_selectedModel;
+        if (!selected.isEmpty() && sameModelId(model, selected)) {
+            qint64 done = 0;
+            qint64 total = 0;
+            downloadProgressTotals(envelope.value("data").toObject(), &done, &total);
+            emit modelDownloadProgress(selected, done, total);
+        }
+        return;
+    }
     if (event == QLatin1String("status_change") || event == QLatin1String("model_status")
         || event == QLatin1String("status_update")) {
         // The web UI's live status update: apply it to the matching model
         // instead of waiting for the next /models poll.
         const QString model = envelope.value("model").toString();
-        const QString status = envelope.value("data").toObject().value("status").toString();
-        bool changed = false;
-        for (ModelEntry &m : m_models) {
-            if (m.id == model && m.status != status) {
-                m.status = status;
-                changed = true;
+        const QJsonObject data = envelope.value("data").toObject();
+        const QString status = data.value("status").toString();
+        // While loading, the payload carries {stages, current, value}: relay
+        // it for the selected model so the UI can show the load progress.
+        // An event without a value carries no progress and is ignored.
+        const QJsonObject progress = data.value("progress").toObject();
+        const QJsonValue progressValue = progress.value("value");
+        const QString selected = m_selectedModel;
+        if (!selected.isEmpty() && sameModelId(model, selected) && progressValue.isDouble()) {
+            QStringList stages;
+            for (const QJsonValue &v : progress.value("stages").toArray())
+                stages << v.toString();
+            emit modelLoadProgress(selected, stages, progress.value("current").toString(),
+                                   progressValue.toDouble());
+        }
+        // Prefer an exact id match; only fall back to the loose match when
+        // the list has no exact entry, so a bare-id event hits one model.
+        int match = -1;
+        for (int i = 0; i < m_models.size(); ++i) {
+            if (m_models.at(i).id == model) {
+                match = i;
+                break;
             }
+        }
+        if (match < 0) {
+            for (int i = 0; i < m_models.size(); ++i) {
+                if (sameModelId(m_models.at(i).id, model)) {
+                    match = i;
+                    break;
+                }
+            }
+        }
+        bool changed = false;
+        if (match >= 0 && m_models.at(match).status != status) {
+            m_models[match].status = status;
+            changed = true;
         }
         if (changed) {
             updateModelPolling();

@@ -40,6 +40,10 @@ struct ServerModel
     QString note;
 };
 
+// True when two model ids name the same model: a missing quant suffix is
+// ignored, but two ids that both carry a suffix must match exactly.
+bool sameModelId(const QString &a, const QString &b);
+
 // The quantization label of a .gguf file name ("" when none is recognized;
 // a "Q" only counts when followed by digits, so "Qwen2.5" is not a quant).
 QString quantFromFileName(const QString &fileName);

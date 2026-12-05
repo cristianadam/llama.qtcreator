@@ -149,6 +149,17 @@ Utils::Environment serverProcessEnvironment(const QString &apiKey,
     return environment;
 }
 
+bool sameModelId(const QString &a, const QString &b)
+{
+    if (a == b)
+        return true;
+    if (a.isEmpty() || b.isEmpty())
+        return false;
+    const QString baseA = a.section(QLatin1Char(':'), 0, 0);
+    const QString baseB = b.section(QLatin1Char(':'), 0, 0);
+    return baseA == baseB && (baseA == a || baseB == b);
+}
+
 QString quantFromFileName(const QString &fileName)
 {
     // A "UD-" prefix belongs to the next part (UD-Q4_K_XL), so it is matched

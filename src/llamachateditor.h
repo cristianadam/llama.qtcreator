@@ -1,4 +1,5 @@
 #pragma once
+#include <QElapsedTimer>
 #include <QPoint>
 #include <QPointer>
 #include <QSet>
@@ -85,6 +86,12 @@ public slots:
     void onSiblingChanged(qint64 siblingId);
     void onServerPropsUpdated();
     void onModelsUpdated();
+    // Byte progress of a load-triggered server download of the selected model;
+    // shown next to the model combo while the model is loading.
+    void onModelDownloadProgress(const QString &modelId, qint64 done, qint64 total);
+    // Load stage progress (text/mmproj/spec model, 0..1) of the selected model.
+    void onModelLoadProgress(const QString &modelId, const QStringList &stages,
+                             const QString &current, double value);
     void onDeleteMessageRequested(const LlamaCpp::Message &msg);
 
     void onMessageExtraUpdated(const LlamaCpp::Message &msg, const QList<QVariantMap> &newExtra);
@@ -115,6 +122,12 @@ private:
     // called from the constructor (the props may arrive before the editor exists).
     void updateThinkingMenu();
     void updateModelCombo();
+    // Shows/hides the model progress label from the selected model's status
+    // and the last load-triggered download progress.
+    void updateModelProgressLabel();
+    // Drops the cached progress samples (they belong to another model or the
+    // model is no longer loading).
+    void resetModelProgressSamples();
     // Rebuilds the welcome screen's connection line (the model and directory
     // are links); also called on resizes, since the table follows the area width.
     void updateConnectionLabel();
@@ -169,6 +182,24 @@ private:
     QToolButton *m_followUpButton{nullptr};
     QToolButton *m_titleButton{nullptr};
     QComboBox *m_modelCombo{nullptr};
+    // "Downloading... NN%" / "Loading model..." feedback next to the model
+    // combo while the selected model loads (the router may fetch files first).
+    QLabel *m_modelProgressLabel{nullptr};
+    QString m_progressModelId; // the selected model the samples belong to
+    qint64 m_lastDownloadProgressMs{-1}; // monotonic ms of the last progress event, -1: none
+    qint64 m_lastDoneBytes{0};
+    qint64 m_lastTotalBytes{0};
+    int m_lastDonePercent{-1}; // -1 when the total is unknown
+    // Last load-stage progress sample (see ChatManager::modelLoadProgress).
+    QStringList m_lastLoadStages;
+    QString m_lastLoadStage;
+    double m_lastLoadValue{0.0};
+    qint64 m_lastLoadProgressMs{-1};
+    QElapsedTimer m_progressClock;
+    qint64 m_progressShownMs{-1}; // when the label became visible, -1: never
+    // Re-checks the freshness windows while the label is visible, so a stalled
+    // feed cannot leave a stale percentage on screen.
+    QTimer *m_progressRefreshTimer{nullptr};
 
     // Core::IFindSupport backing the standard in-chat "Find" bar.  It is
     // aggregated with the editor widget so the FindToolBar of the current

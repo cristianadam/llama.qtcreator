@@ -105,6 +105,8 @@ private slots:
     void quant_noQuant();
     void quant_familyNamesAreNoQuant();
 
+    void sameModelId_basic();
+
     void parseModels_full();
     void parseModels_skipsEmptyEntries();
     void parseModels_malformed();
@@ -416,6 +418,23 @@ void LlamaServerTest::quant_familyNamesAreNoQuant()
     QCOMPARE(quantFromFileName(QStringLiteral("QwQ-32B-Instruct.gguf")), QString());
     QCOMPARE(quantFromFileName(QStringLiteral("SmolLM2-360M-Instruct-Q4_0.gguf")),
              QStringLiteral("Q4_0"));
+}
+
+void LlamaServerTest::sameModelId_basic()
+{
+    QCOMPARE(sameModelId(QStringLiteral("repo"), QStringLiteral("repo")), true);
+    // A bare id matches the repo:quant form of the same repo ...
+    QCOMPARE(sameModelId(QStringLiteral("repo"), QStringLiteral("repo:Q4_K_M")), true);
+    QCOMPARE(sameModelId(QStringLiteral("repo:Q4_K_M"), QStringLiteral("repo")), true);
+    // ... but two different quants never match ...
+    QCOMPARE(sameModelId(QStringLiteral("repo:Q4_K_M"), QStringLiteral("repo:Q8_0")), false);
+    // ... and different repos never match.
+    QCOMPARE(sameModelId(QStringLiteral("repo-a"), QStringLiteral("repo-b")), false);
+    QCOMPARE(sameModelId(QStringLiteral("repo-a:Q4_K_M"), QStringLiteral("repo-b:Q4_K_M")),
+             false);
+    // Empty ids never match.
+    QCOMPARE(sameModelId(QString(), QStringLiteral("repo")), false);
+    QCOMPARE(sameModelId(QString(), QString()), true); // exact match wins
 }
 
 void LlamaServerTest::parseModels_full()

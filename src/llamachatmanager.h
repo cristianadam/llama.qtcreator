@@ -231,6 +231,15 @@ public:
 signals:
     void modelsUpdated();
 
+    //! Byte progress of a download the server runs for a model load (the
+    //! router's /models/sse download_progress events); \a total is 0 if unknown.
+    void modelDownloadProgress(const QString &modelId, qint64 done, qint64 total);
+
+    //! Load progress of a model load ({stages, current, value} from the
+    //! router's status_change events); \a value is the active stage's 0..1.
+    void modelLoadProgress(const QString &modelId, const QStringList &stages,
+                           const QString &current, double value);
+
     //! The number of queued (steering) user messages of \a convId changed.
     void steeringQueueChanged(const QString &convId, int count);
 
