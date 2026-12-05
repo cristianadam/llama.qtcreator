@@ -887,6 +887,7 @@ LlamaSettings::LlamaSettings()
     serverArguments.setDisplayStyle(StringAspect::LineEditDisplay);
     serverArguments.setDefaultValue("");
     serverArguments.setPlaceHolderText(Tr::tr("For example: --ctx-size 8192 --cache-type-k q8_0"));
+    serverArguments.setHistoryCompleter("LlamaCpp.ServerArguments.History");
     serverArguments.setToolTip(Tr::tr(
         "Extra command line arguments for the managed server, appended last, "
         "so they win on repeated flags (llama.cpp keeps the last occurrence). "
