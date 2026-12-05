@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QFutureInterface>
 #include <QNetworkAccessManager>
 #include <QObject>
 #include <QJsonObject>
@@ -8,6 +9,7 @@
 #include <QUrl>
 
 #include <functional>
+#include <memory>
 
 class QNetworkReply;
 class QTimer;
@@ -231,6 +233,9 @@ private:
     bool m_downloading = false;
     QString m_downloadingModel;
     QStringList m_downloadUrls; // the files of the running download (progress events), for the integrity check
+    // The download's task, registered with Core::ProgressManager (ShowInApplicationIcon:
+    // the OS taskbar/Dock shows the progress); null when no download is running.
+    std::unique_ptr<QFutureInterface<void>> m_downloadFuture;
     QString m_sseBuffer;
     bool m_sseAvailable = true; // the last /models/sse open succeeded
 };

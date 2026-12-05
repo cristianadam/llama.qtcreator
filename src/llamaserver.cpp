@@ -1,5 +1,6 @@
 #include "llamaserver.h"
 
+#include "llamaconstants.h"
 #include "llamasettings.h"
 #include "llamatr.h"
 #include "llamaruntime.h"
@@ -22,6 +23,8 @@
 
 #include <utils/environment.h>
 #include <utils/qtcprocess.h>
+
+#include <coreplugin/progressmanager/progressmanager.h>
 
 #include <QLoggingCategory>
 
@@ -774,6 +777,14 @@ void LlamaServer::downloadModel(const QString &modelId)
     m_downloadingModel = modelId;
     m_downloadUrls.clear();
     m_sseBuffer.clear();
+    // Taskbar/Dock progress (Qt Creator's task view gets the same task).
+    m_downloadFuture = std::make_unique<QFutureInterface<void>>();
+    m_downloadFuture->setProgressRange(0, 100);
+    Core::ProgressManager::addTask(m_downloadFuture->future(),
+                                   Tr::tr("Downloading %1").arg(modelId),
+                                   Constants::LLAMACPP_TASK_MODEL_DOWNLOAD,
+                                   Core::ProgressManager::ShowInApplicationIcon);
+    m_downloadFuture->reportStarted();
     emit downloadStarted(modelId);
 
     // The SSE stream first, so no early progress event is missed; without it the model-list watch is the fallback.
@@ -894,6 +905,8 @@ void LlamaServer::handleSseEvent(const ModelSseEvent &event)
         qint64 total = 0;
         downloadProgressTotals(event.data, &done, &total);
         emit downloadProgress(done, total);
+        if (m_downloadFuture && total > 0)
+            m_downloadFuture->setProgressValue(int(done * 100 / total));
         // Remember the files of this download: the integrity check verifies
         // exactly these after the transfer.
         const QJsonObject progress = event.data.value("progress").toObject();
@@ -931,6 +944,10 @@ void LlamaServer::finishDownload(bool success, const QString &message)
     m_downloadUrls.clear();
     m_downloadWatchTimer->stop();
     closeSseStream();
+    if (m_downloadFuture) {
+        m_downloadFuture->reportFinished();
+        m_downloadFuture.reset();
+    }
     emit downloadFinished(success, message);
     // The finished download resurfaces in the list (a failed one is resumable).
     refreshModels();

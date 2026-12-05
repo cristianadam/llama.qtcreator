@@ -51,4 +51,7 @@ namespace LlamaCpp::Constants {
     // editor next to the chat, so the chat doubles as a Markdown editor.
     const char HUMAN_EDITOR_MODEL_ID[] = "human-editor";
 
+    // Task type of a model download (the Core::ProgressManager task).
+    const char LLAMACPP_TASK_MODEL_DOWNLOAD[] = "LlamaCpp.Task.ModelDownload";
+
 } // namespace LlamaCpp::Constants
