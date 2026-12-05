@@ -1,0 +1,18 @@
+# Local SearXNG settings, mounted into the container by docker-compose.yml.
+# Based on the official defaults (use_default_settings), with the two
+# changes needed for the plugin's websearch tool:
+#   - the JSON search format is enabled (disabled by default)
+#   - the limiter is off (no bot detection / rate limiting; this instance
+#     is bound to 127.0.0.1 only)
+use_default_settings: true
+
+server:
+  # No secret_key on purpose: the image generates a random one at startup,
+  # which is fine for a loopback-only instance with the limiter off. Set
+  # SEARXNG_SECRET (e.g. via docker-compose.yml) if you ever expose it.
+  limiter: false
+
+search:
+  formats:
+    - html
+    - json

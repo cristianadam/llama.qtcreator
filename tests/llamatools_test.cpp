@@ -226,10 +226,11 @@ class MiniHttpServer : public QTcpServer
 {
 public:
     MiniHttpServer(const QByteArray &body, const QByteArray &contentType,
-                   QObject *parent = nullptr)
+                   int statusCode = 200, QObject *parent = nullptr)
         : QTcpServer(parent)
         , m_body(body)
         , m_contentType(contentType)
+        , m_statusCode(statusCode)
     {}
 
     bool start(quint16 &port)
@@ -277,11 +278,12 @@ protected:
                              const QByteArray body =
                                  isPost ? request.left(contentLength) : m_body;
                              const QByteArray response =
-                                 QStringLiteral("HTTP/1.1 200 OK\r\n"
-                                                "Content-Type: %1\r\n"
-                                                "Content-Length: %2\r\n"
+                                 QStringLiteral("HTTP/1.1 %1 Response\r\n"
+                                                "Content-Type: %2\r\n"
+                                                "Content-Length: %3\r\n"
                                                 "Connection: close\r\n"
                                                 "\r\n")
+                                     .arg(m_statusCode)
                                      .arg(isPost ? QStringLiteral("text/plain")
                                                 : QString::fromLatin1(m_contentType),
                                           QString::number(body.size()))
@@ -295,12 +297,14 @@ protected:
 private:
     QByteArray m_body;
     QByteArray m_contentType;
+    int m_statusCode = 200;
 };
 
 struct WebResult
 {
     QByteArray body;
     QString contentType;
+    int statusCode = 0;
     QString error;
     bool finished = false;
 };
@@ -310,9 +314,13 @@ struct WebResult
 WebResult runHttpCall(std::function<void(Tools::HttpResponseCallback)> launch, int waitMs = 10000)
 {
     WebResult result;
-    launch([&result](const QByteArray &body, const QString &contentType, const QString &error) {
+    launch([&result](const QByteArray &body,
+                     const QString &contentType,
+                     int statusCode,
+                     const QString &error) {
         result.body = body;
         result.contentType = contentType;
+        result.statusCode = statusCode;
         result.error = error;
         result.finished = true;
     });
@@ -459,12 +467,15 @@ private slots:
 
     // WebUtils (task-tree based HTTP)
     void webutils_httpGet();
+    void webutils_httpStatusCode();
     void webutils_httpPost();
     void webutils_httpGetTooLarge();
 
     // WebSearchTool
     void websearch_parseBraveResults();
     void websearch_parseTavilyResults();
+    void websearch_parseSearxngResults();
+    void websearch_searxngSearchUrl();
     void websearch_toolDefinition();
     void websearch_isConfigured();
     void websearch_summaries();
@@ -2562,6 +2573,55 @@ void LlamaToolsTest::websearch_parseTavilyResults()
     QVERIFY(Tools::parseTavilyResults(QJsonObject()).isEmpty());
 }
 
+void LlamaToolsTest::websearch_parseSearxngResults()
+{
+    // Fixture mirroring a SearXNG search?format=json response
+    const QString json = QStringLiteral(
+        "{\"query\":\"qt 6\",\"number_of_results\":2,\"results\":["
+        "{\"title\":\"Qt 6 Reference Docs\","
+        "\"url\":\"https://doc.qt.io/qt-6/index.html\","
+        "\"content\":\"Official documentation for Qt 6.\","
+        "\"engine\":\"google\"},"
+        "{\"title\":\"Second\",\"url\":\"https://example.org/second\"},"
+        "{\"title\":\"Dropped\"}],\"answers\":null}");
+
+    QJsonParseError err;
+    const QJsonDocument doc = QJsonDocument::fromJson(json.toUtf8(), &err);
+    QCOMPARE(err.error, QJsonParseError::NoError);
+
+    const auto results = Tools::parseSearxngResults(doc.object());
+    QCOMPARE(results.size(), 2);
+    QCOMPARE(results[0].title, QString("Qt 6 Reference Docs"));
+    QCOMPARE(results[0].url, QString("https://doc.qt.io/qt-6/index.html"));
+    QCOMPARE(results[0].snippet, QString("Official documentation for Qt 6."));
+
+    // A result without content gets an empty snippet
+    QCOMPARE(results[1].title, QString("Second"));
+    QCOMPARE(results[1].url, QString("https://example.org/second"));
+    QVERIFY(results[1].snippet.isEmpty());
+
+    QVERIFY(Tools::parseSearxngResults(QJsonObject()).isEmpty());
+}
+
+void LlamaToolsTest::websearch_searxngSearchUrl()
+{
+    // The "/search" path is appended to the instance's base URL, with or
+    // without a trailing slash.
+    QCOMPARE(Tools::searxngSearchUrl(QStringLiteral("http://localhost:8080")),
+             QString("http://localhost:8080/search"));
+    QCOMPARE(Tools::searxngSearchUrl(QStringLiteral("http://localhost:8080/")),
+             QString("http://localhost:8080/search"));
+    // A URL that already points at the search endpoint is left alone.
+    QCOMPARE(Tools::searxngSearchUrl(QStringLiteral("http://localhost:8080/search")),
+             QString("http://localhost:8080/search"));
+    // ...with or without a trailing slash (no doubled path).
+    QCOMPARE(Tools::searxngSearchUrl(QStringLiteral("http://localhost:8080/search/")),
+             QString("http://localhost:8080/search"));
+    // A path prefix (reverse-proxy setups) is preserved.
+    QCOMPARE(Tools::searxngSearchUrl(QStringLiteral("https://example.org/searxng/")),
+             QString("https://example.org/searxng/search"));
+}
+
 void LlamaToolsTest::websearch_isConfigured()
 {
     using Config = Tools::WebSearchConfig;
@@ -2609,6 +2669,13 @@ void LlamaToolsTest::websearch_isConfigured()
     c.provider = QStringLiteral("tavily");
     QVERIFY(!c.isConfigured());
     c.tavilyApiKey = QStringLiteral("secret");
+    QVERIFY(c.isConfigured());
+
+    // SearXNG: instance URL only, no key.
+    c = Config{};
+    c.provider = QStringLiteral("searxng");
+    QVERIFY(!c.isConfigured());
+    c.searxngUrl = QStringLiteral("http://localhost:8080");
     QVERIFY(c.isConfigured());
 }
 
@@ -6178,6 +6245,32 @@ void LlamaToolsTest::webutils_httpGet()
         QCOMPARE(result.error, QString());
         QCOMPARE(result.body, QByteArrayLiteral("hello world"));
         QCOMPARE(result.contentType, QString("text/plain; charset=utf-8"));
+        QCOMPARE(result.statusCode, 200);
+    }
+}
+
+void LlamaToolsTest::webutils_httpStatusCode()
+{
+    // A 429 answer is a transfer error for QNetworkReply, but the status code
+    // must still reach the callback (the websearch tool retries on it).
+    quint16 port = 0;
+    {
+        MiniHttpServer server(QByteArrayLiteral("{}"),
+                              QByteArrayLiteral("application/json"),
+                              429);
+        QVERIFY(server.start(port));
+
+        const WebResult result = runHttpCall([&](Tools::HttpResponseCallback callback) {
+            Tools::httpGet(QStringLiteral("http://127.0.0.1:%1/limited").arg(port),
+                           10,
+                           1024 * 1024,
+                           std::move(callback));
+        });
+        QVERIFY2(result.finished, "httpGet callback was not invoked");
+        QVERIFY(!result.error.isEmpty());
+        QCOMPARE(result.statusCode, 429);
+        // The response body still reaches the callback alongside the error.
+        QCOMPARE(result.body, QByteArrayLiteral("{}"));
     }
 }
 

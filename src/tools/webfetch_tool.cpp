@@ -288,6 +288,7 @@ void WebFetchTool::run(const QJsonObject &args,
             kMaxResponseBytes,
             [this, url, format, done](const QByteArray &body,
                                       const QString &contentType,
+                                      int,
                                       const QString &error) {
                 // The reply was deleted before this callback ran.
                 m_reply = nullptr;

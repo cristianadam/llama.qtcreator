@@ -1,16 +1,22 @@
 #pragma once
 #include "tool.h"
 
+#include <QByteArray>
 #include <QJsonObject>
+#include <QList>
+#include <QPair>
 #include <QVector>
 
 class QNetworkReply;
+class QTimer;
 
 namespace LlamaCpp::Tools {
 
 class WebSearchTool : public Tool
 {
 public:
+    ~WebSearchTool() override; // deletes a pending retry timer (see below)
+
     QString name() const override;
     QString streamingSummary(const QString &partialArguments) const override;
     QString toolDefinition() const override;
@@ -23,6 +29,27 @@ private:
     //! The in-flight reply (nullptr when idle), so abort() can cancel the
     //! request.  Deleted by web_utils before the done callback runs.
     mutable QNetworkReply *m_reply = nullptr;
+    //! A pending SearXNG 429 retry timer (nullptr when none), with the done
+    //! callback it still owes - abort() cancels the timer and reports through
+    //! it, so a retry can never outlive the tool or leave the caller hanging.
+    //! Parentless (the method that arms it is const); deleted here, so it can
+    //! never fire after the tool is gone.
+    mutable QTimer *m_retryTimer = nullptr;
+    mutable std::function<void(const QString &, bool)> m_retryDone;
+    //! Set by abort(), so a reply that was already in flight when the tool was
+    //! cancelled reports "canceled" instead of the transport error.
+    mutable bool m_aborted = false;
+
+    //! One SearXNG attempt; on HTTP 429 it re-runs after a delay (up to
+    //! kSearxngMaxRetries times).  The tool stays alive until \a done fires
+    //! (the caller holds the last shared_ptr until then), so the recursion
+    //! needs no shared state of its own.
+    void performSearxngAttempt(const QString &url,
+                               const QList<QPair<QByteArray, QByteArray>> &headers,
+                               int attempt,
+                               int maxResults,
+                               const QString &query,
+                               const std::function<void(const QString &, bool)> &done) const;
 };
 
 struct SearchResult
@@ -35,8 +62,8 @@ struct SearchResult
 //! Backend selection for the websearch tool.
 struct WebSearchConfig
 {
-    //! One of "duckduckgo" (default, no API key), "exa", "google", "brave"
-    //! or "tavily".
+    //! One of "duckduckgo" (default, no API key), "exa", "google", "brave",
+    //! "tavily" or "searxng".
     QString provider;
     QString exaUrl;
     QString exaApiKey;
@@ -47,6 +74,8 @@ struct WebSearchConfig
     QString braveApiKey;
     QString tavilyUrl;
     QString tavilyApiKey;
+    //! Base URL of the SearXNG instance (the "/search" path is appended).
+    QString searxngUrl;
 
     static WebSearchConfig fromSettings();
 
@@ -68,6 +97,14 @@ QVector<SearchResult> parseBraveResults(const QJsonObject &response);
 
 //! Parses the JSON of a Tavily (search) response.
 QVector<SearchResult> parseTavilyResults(const QJsonObject &response);
+
+//! Parses the JSON of a SearXNG (search?format=json) response.
+QVector<SearchResult> parseSearxngResults(const QJsonObject &response);
+
+//! Appends the SearXNG "/search" path to the instance's base URL (a URL
+//! that already points at the search endpoint, with or without a trailing
+//! slash, is returned unchanged).
+QString searxngSearchUrl(const QString &baseUrl);
 
 //! Parses the HTML of a DuckDuckGo (html.duckduckgo.com) results page.
 QVector<SearchResult> parseDuckDuckGoResults(const QString &html);

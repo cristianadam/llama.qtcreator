@@ -10,12 +10,18 @@ class QNetworkReply;
 
 namespace LlamaCpp::Tools {
 
-using HttpResponseCallback
-    = std::function<void(const QByteArray &body, const QString &contentType, const QString &error)>;
+//! The HTTP status code of the response (0 when the request failed before a
+//! response arrived, e.g. a timeout or a DNS error).
+using HttpResponseCallback = std::function<void(const QByteArray &body,
+                                                const QString &contentType,
+                                                int statusCode,
+                                                const QString &error)>;
 
 /*! Asynchronous HTTP GET with a transfer timeout and response-size cap; \a done
-    is called exactly once (on failure \a body is empty, \a error a message). \a replyOut,
-    if set, takes the in-flight QNetworkReply for aborting (deleted before \a done). */
+    is called exactly once (on failure \a error is a message; \a body carries
+    the response body when one arrived - e.g. an HTTP 429 answer - and is
+    empty otherwise). \a replyOut, if set, takes the in-flight QNetworkReply
+    for aborting (deleted before \a done). */
 void httpGet(const QString &url,
              int timeoutSeconds,
              qint64 maxResponseBytes,

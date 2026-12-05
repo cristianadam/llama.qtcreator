@@ -22,6 +22,7 @@ struct FetchState
 {
     QByteArray body;
     QString contentType;
+    int statusCode = 0;
     QString error;
     bool tooLarge = false;
     QString refused; // why a redirect target was refused (httpGetPublic)
@@ -198,10 +199,13 @@ void startRequest(const QNetworkRequest &request,
     // the last chance to read it.
     const auto onDone = [state](const QNetworkReplyWrapper &wrapper, DoneWith) {
         if (QNetworkReply *reply = wrapper.reply()) {
-            // Keep the body empty on failure, as the API contract says.
+            // Keep whatever arrived, even on an HTTP error (e.g. a 429 answer
+            // carries its body alongside the error); empty when nothing did.
             if (!state->tooLarge)
                 state->body = reply->readAll();
             state->contentType = reply->header(QNetworkRequest::ContentTypeHeader).toString();
+            state->statusCode
+                = reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
             if (reply->error() != QNetworkReply::NoError)
                 state->error = reply->errorString();
         } else {
@@ -220,7 +224,7 @@ void startRequest(const QNetworkRequest &request,
                                                           ? QStringLiteral("request was canceled")
                                                           : state->error);
                          auto doneFn = std::move(state->done);
-                         doneFn(state->body, state->contentType, error);
+                         doneFn(state->body, state->contentType, state->statusCode, error);
                          delete state;
                          tree->deleteLater();
                      });
@@ -287,7 +291,7 @@ void httpGetPublic(const QString &url,
                        const QString &error) {
                        guard->deleteLater();
                        if (!error.isEmpty())
-                           return done({}, {}, error);
+                           return done({}, {}, 0, error);
                        QNetworkRequest request = makeRequest(target);
                        request.setTransferTimeout(qMax(1, timeoutSeconds) * 1000);
                        request.setAttribute(QNetworkRequest::RedirectPolicyAttribute,

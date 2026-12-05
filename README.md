@@ -47,8 +47,9 @@ rendered with Markdown, Mermaid and KaTeX, no cloud required.
   in a separate conversation, shown nested under its parent in the
   conversation list)
 - Web access: `webfetch` retrieves and reads pages, `websearch` queries
-  Exa, Google, Brave or Tavily (API keys configured on the "Tools" settings
-  page)
+  DuckDuckGo (keyless), Exa, Google, Brave, Tavily or a self-hosted SearXNG
+  instance (API keys / URL configured on the "Web Search" settings page;
+  `searxng/` carries a docker-compose setup for a local instance)
 - [MCP](https://modelcontextprotocol.io/) support: configure multiple MCP
   servers on the "Tools" settings page and enable their tools individually
 - Sandboxing: optionally run the chat tools in a sandbox (per-project

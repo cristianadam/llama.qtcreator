@@ -179,6 +179,7 @@ public:
     Utils::StringAspect webSearchBraveApiKey{this};
     Utils::StringAspect webSearchTavilyUrl{this};
     Utils::StringAspect webSearchTavilyApiKey{this};
+    Utils::StringAspect webSearchSearxngUrl{this};
 };
 
 LlamaSettings &settings();

@@ -751,7 +751,8 @@ LlamaSettings::LlamaSettings()
         "Backend used by the websearch tool: \"duckduckgo\" (default, no API key "
         "required), \"exa\" (Exa search API), \"google\" (Custom Search JSON API, "
         "requires an API key and a search engine ID), \"brave\" (Brave Search API, "
-        "requires an API key) or \"tavily\" (requires an API key)."));
+        "requires an API key), \"tavily\" (requires an API key) or \"searxng\" "
+        "(self-hosted metasearch, requires the instance URL)."));
     webSearchProvider.setHistoryCompleter("LlamaCpp.WebSearchProvider.History");
 
     webSearchExaUrl.setDisplayName(Tr::tr("Exa Endpoint"));
@@ -838,6 +839,18 @@ LlamaSettings::LlamaSettings()
         "API key for Tavily, get one at tavily.com "
         "(required for the \"tavily\" provider)."));
     webSearchTavilyApiKey.setHistoryCompleter("LlamaCpp.WebSearchTavilyApiKey.History");
+
+    webSearchSearxngUrl.setDisplayName(Tr::tr("SearXNG Instance URL"));
+    webSearchSearxngUrl.setDisplayStyle(StringAspect::LineEditDisplay);
+    webSearchSearxngUrl.setSettingsKey("WebSearchSearxngUrl");
+    webSearchSearxngUrl.setLabelText(Tr::tr("SearXNG Instance URL:"));
+    webSearchSearxngUrl.setDefaultValue("");
+    webSearchSearxngUrl.setToolTip(Tr::tr(
+        "Base URL of your SearXNG instance, e.g. http://localhost:8080 "
+        "(required for the \"searxng\" provider; the \"/search\" path is "
+        "appended automatically). The instance must have the JSON format "
+        "enabled (formats: [html, json] in settings.yml)."));
+    webSearchSearxngUrl.setHistoryCompleter("LlamaCpp.WebSearchSearxngUrl.History");
 
     // Server (the "Server" settings page).
     llamaPath.setSettingsKey("LlamaPath");

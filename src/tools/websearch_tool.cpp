@@ -9,6 +9,7 @@
 #include <QJsonObject>
 #include <QNetworkReply>
 #include <QRegularExpression>
+#include <QTimer>
 #include <QUrl>
 #include <QUrlQuery>
 
@@ -20,6 +21,8 @@ constexpr int kDefaultMaxResults = 5;
 constexpr int kMaxResults = 10;
 constexpr int kTimeoutSec = 30;
 constexpr qint64 kMaxResponseBytes = 1 * 1024 * 1024;
+constexpr int kSearxngMaxRetries = 2;
+constexpr int kSearxngRetryDelayMs = 2000;
 
 const char kExaDefaultUrl[] = "https://mcp.exa.ai/mcp";
 const char kGoogleDefaultUrl[] = "https://www.googleapis.com/customsearch/v1";
@@ -128,6 +131,7 @@ WebSearchConfig WebSearchConfig::fromSettings()
     config.braveApiKey = settings().webSearchBraveApiKey().trimmed();
     config.tavilyUrl = settings().webSearchTavilyUrl().trimmed();
     config.tavilyApiKey = settings().webSearchTavilyApiKey().trimmed();
+    config.searxngUrl = settings().webSearchSearxngUrl().trimmed();
     return config;
 }
 
@@ -141,6 +145,8 @@ bool WebSearchConfig::isConfigured() const
         return !braveApiKey.isEmpty();
     if (provider == QLatin1String("tavily"))
         return !tavilyApiKey.isEmpty();
+    if (provider == QLatin1String("searxng"))
+        return !searxngUrl.isEmpty();
     // Exa: the hosted endpoint needs an API key; a custom endpoint (e.g. a local proxy) does not. The
     // settings aspect pre-fills the hosted URL as its default, so only a URL differing from it counts as
     // custom - otherwise the tool would be advertised to every keyless user.
@@ -289,6 +295,37 @@ QVector<SearchResult> parseDuckDuckGoResults(const QString &html)
     return results;
 }
 
+QString searxngSearchUrl(const QString &baseUrl)
+{
+    QUrl u(baseUrl);
+    QString path = u.path();
+    if (path.endsWith(QLatin1Char('/')))
+        path.chop(1);
+    if (!path.endsWith(QLatin1String("/search")))
+        path += QStringLiteral("/search");
+    u.setPath(path);
+    return u.toString();
+}
+
+QVector<SearchResult> parseSearxngResults(const QJsonObject &response)
+{
+    // SearXNG search?format=json response: { "query", "results": [
+    // { "title", "url", "content", ... }, ... ] }
+    QVector<SearchResult> results;
+    for (const QJsonValue &value : response.value(QStringLiteral("results")).toArray()) {
+        const QJsonObject item = value.toObject();
+        const QString url = item.value(QStringLiteral("url")).toString();
+        if (url.isEmpty())
+            continue;
+        SearchResult r;
+        r.title = item.value(QStringLiteral("title")).toString();
+        r.url = url;
+        r.snippet = item.value(QStringLiteral("content")).toString();
+        results.append(r);
+    }
+    return results;
+}
+
 QString exaEndpointUrl(const QString &baseUrl, const QString &apiKey)
 {
     if (baseUrl.isEmpty())
@@ -342,6 +379,7 @@ void WebSearchTool::run(const QJsonObject &args,
                        kMaxResponseBytes,
                        [this, query, maxResults, done](const QByteArray &body,
                                                        const QString &,
+                                                       int,
                                                        const QString &error) {
                            // The reply was deleted before this callback ran.
                            m_reply = nullptr;
@@ -386,6 +424,7 @@ void WebSearchTool::run(const QJsonObject &args,
                        kMaxResponseBytes,
                        [this, query, done](const QByteArray &body,
                                            const QString &,
+                                           int,
                                            const QString &error) {
                            // The reply was deleted before this callback ran.
                            m_reply = nullptr;
@@ -440,6 +479,7 @@ void WebSearchTool::run(const QJsonObject &args,
                        kMaxResponseBytes,
                        [this, query, done](const QByteArray &body,
                                            const QString &,
+                                           int,
                                            const QString &error) {
                            // The reply was deleted before this callback ran.
                            m_reply = nullptr;
@@ -485,6 +525,7 @@ void WebSearchTool::run(const QJsonObject &args,
                         kMaxResponseBytes,
                         [this, query, done](const QByteArray &body,
                                             const QString &,
+                                            int,
                                             const QString &error) {
                           // The reply was deleted before this callback ran.
                           m_reply = nullptr;
@@ -502,6 +543,34 @@ void WebSearchTool::run(const QJsonObject &args,
                           return done(formatResults(query, results), true);
                       },
                       &m_reply);
+    }
+
+    if (config.provider == QLatin1String("searxng")) {
+        if (config.searxngUrl.isEmpty())
+            return done(Tr::tr("Search failed: the SearXNG backend is not configured. "
+                               "Set the URL of your SearXNG instance in the Llama.cpp "
+                               "settings."),
+                        false);
+        // A schemeless input (e.g. "localhost:8888") would parse as scheme
+        // "localhost" - reject it with an actionable error instead.
+        const QString scheme = QUrl(config.searxngUrl).scheme();
+        if (scheme != QLatin1String("http") && scheme != QLatin1String("https"))
+            return done(Tr::tr("Search failed: the SearXNG URL must be an http:// or "
+                               "https:// URL (e.g. http://localhost:8080)."),
+                        false);
+        QUrl u(searxngSearchUrl(config.searxngUrl));
+        QUrlQuery q(u); // keep the base URL's own parameters (e.g. ?language=en)
+        // The tool's own parameters win over copies in the base URL.
+        q.removeQueryItem(QStringLiteral("q"));
+        q.removeQueryItem(QStringLiteral("format"));
+        q.addQueryItem(QStringLiteral("q"), query);
+        q.addQueryItem(QStringLiteral("format"), QStringLiteral("json"));
+        u.setQuery(q);
+
+        QList<QPair<QByteArray, QByteArray>> headers;
+        headers.append({QByteArrayLiteral("Accept"), QByteArrayLiteral("application/json")});
+        performSearxngAttempt(u.toString(), headers, 0, maxResults, query, done);
+        return; // do not fall through to the Exa default branch
     }
 
     // Default: Exa via its hosted MCP endpoint (JSON-RPC tools/call).
@@ -536,6 +605,7 @@ void WebSearchTool::run(const QJsonObject &args,
                     kMaxResponseBytes,
                     [this, query, done](const QByteArray &body,
                                         const QString &,
+                                        int,
                                         const QString &error) {
                         // The reply was deleted before this callback ran.
                         m_reply = nullptr;
@@ -551,8 +621,98 @@ void WebSearchTool::run(const QJsonObject &args,
                     &m_reply);
 }
 
+void WebSearchTool::performSearxngAttempt(const QString &url,
+                                          const QList<QPair<QByteArray, QByteArray>> &headers,
+                                          int attempt,
+                                          int maxResults,
+                                          const QString &query,
+                                          const std::function<void(const QString &, bool)> &done) const
+{
+    // Instances rate-limit the JSON API (HTTP 429); wait a bit and retry.
+    httpGet(url,
+            headers,
+            kTimeoutSec,
+            kMaxResponseBytes,
+            [this, url, headers, attempt, maxResults, query, done](const QByteArray &body,
+                                                                   const QString &,
+                                                                   int statusCode,
+                                                                   const QString &error) {
+                // The reply was deleted before this callback ran.
+                m_reply = nullptr;
+                if (m_aborted)
+                    return done(Tr::tr("Search was canceled."), false);
+                if (statusCode == 429 && attempt < kSearxngMaxRetries) {
+                    // Track the timer so abort() can cancel it (the retry
+                    // callback touches `this`); keep the owed done for abort().
+                    delete m_retryTimer;
+                    m_retryTimer = new QTimer;
+                    m_retryTimer->setSingleShot(true);
+                    m_retryDone = done;
+                    QObject::connect(m_retryTimer,
+                                     &QTimer::timeout,
+                                     m_retryTimer,
+                                     [this, url, headers, attempt, maxResults, query, done] {
+                                         delete m_retryTimer;
+                                         m_retryTimer = nullptr;
+                                         m_retryDone = {};
+                                         performSearxngAttempt(url,
+                                                               headers,
+                                                               attempt + 1,
+                                                               maxResults,
+                                                               query,
+                                                               done);
+                                     });
+                    m_retryTimer->start(kSearxngRetryDelayMs * (attempt + 1));
+                    return;
+                }
+                if (statusCode == 429)
+                    return done(Tr::tr("Search failed: the SearXNG instance is "
+                                       "rate-limiting requests (HTTP 429); wait a "
+                                       "minute and try again."),
+                                false);
+                if (!error.isEmpty())
+                    return done(Tr::tr("Search failed: %1").arg(error), false);
+                QJsonParseError parseError;
+                const QJsonDocument doc = QJsonDocument::fromJson(body, &parseError);
+                if (parseError.error != QJsonParseError::NoError || !doc.isObject())
+                    return done(Tr::tr("Search failed: invalid response from the "
+                                       "search provider."),
+                                false);
+                const QVector<SearchResult> results = parseSearxngResults(doc.object());
+                if (results.isEmpty())
+                    return done(Tr::tr("No results found for \"%1\".").arg(query), true);
+                QVector<SearchResult> capped = results;
+                if (capped.size() > maxResults)
+                    capped.resize(maxResults);
+                return done(formatResults(query, capped), true);
+            },
+            &m_reply);
+}
+
+WebSearchTool::~WebSearchTool()
+{
+    // The retry timer is parentless (the arming method is const); make sure it
+    // can never fire after the tool is gone.
+    if (m_retryTimer) {
+        m_retryTimer->stop();
+        delete m_retryTimer;
+        m_retryTimer = nullptr;
+    }
+}
+
 void WebSearchTool::abort()
 {
+    m_aborted = true;
+    if (m_retryTimer) {
+        m_retryTimer->stop();
+        delete m_retryTimer;
+        m_retryTimer = nullptr;
+        if (m_retryDone) {
+            auto done = std::move(m_retryDone);
+            m_retryDone = {};
+            done(Tr::tr("Search was canceled."), false);
+        }
+    }
     if (m_reply) {
         m_reply->abort();
         m_reply = nullptr;

@@ -301,7 +301,8 @@ Core::IOptionsPageWidget *createWebSearchSettingsWidget()
                              QStringLiteral("exa"),
                              QStringLiteral("google"),
                              QStringLiteral("brave"),
-                             QStringLiteral("tavily")});
+                             QStringLiteral("tavily"),
+                             QStringLiteral("searxng")});
     providerCombo->setCurrentIndex(qMax(0, providerCombo->findText(s.webSearchProvider())));
     QObject::connect(providerCombo,
                      &QComboBox::currentTextChanged,
@@ -317,7 +318,9 @@ Core::IOptionsPageWidget *createWebSearchSettingsWidget()
     Column {
         Row {new QLabel(s.webSearchProvider.labelText(), widget),
              providerCombo,
-             new QLabel(Tr::tr("\"duckduckgo\" needs no API key"), widget),
+             new QLabel(Tr::tr("\"duckduckgo\" needs no API key; \"searxng\" "
+                               "needs only your instance's URL"),
+                        widget),
              st}, br,
         hr, br,
         Row {s.webSearchExaUrl}, br,
@@ -332,6 +335,8 @@ Core::IOptionsPageWidget *createWebSearchSettingsWidget()
         hr, br,
         Row {s.webSearchTavilyUrl}, br,
         Row {s.webSearchTavilyApiKey}, br,
+        hr, br,
+        Row {s.webSearchSearxngUrl}, br,
         st
     }.attachTo(widget);
     // clang-format on
