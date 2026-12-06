@@ -91,6 +91,7 @@ add_qtc_plugin(LlamaCpp
     src/llamaplugin.cpp src/llamaplugin.h
     src/llamaprojectpanel.cpp src/llamaprojectpanel.h
     src/llamacatalog.cpp src/llamacatalog.h
+    src/hostmemory.cpp src/hostmemory.h
     src/llamaserver.cpp src/llamaserver.h
     src/llamaruntime.cpp src/llamaruntime.h
     src/modeldownloaddialog.cpp src/modeldownloaddialog.h

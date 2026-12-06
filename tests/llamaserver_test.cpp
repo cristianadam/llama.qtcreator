@@ -3,6 +3,7 @@
 #include <QtTest>
 
 #include "llamacatalog.h"
+#include "hostmemory.h"
 #include "llamaserver.h"
 #include "llamaruntime.h"
 #include "modelintegrity.h"
@@ -87,6 +88,9 @@ private slots:
     void environment_colorForcing();
     void environment_apiKey();
     void environment_hfToken();
+
+    void hostMemory_budget();
+    void hostMemory_fitTiers();
 
     void connectAddress_wildcards();
     void connectAddress_unchanged();
@@ -1054,6 +1058,48 @@ void LlamaServerTest::integrity_quantFromPath()
     // Per-quant subdirectories match too.
     QCOMPARE(quantFromPath(QStringLiteral("Q8_0/model.gguf")), QStringLiteral("Q8_0"));
     QCOMPARE(quantFromPath(QStringLiteral("model.gguf")), QString());
+}
+
+void LlamaServerTest::hostMemory_budget()
+{
+    // The macOS app's formula: min(0.75*RAM - 1 GiB slack, RAM - 4 GiB OS floor).
+    const qint64 gib = qint64(1) * 1024 * 1024 * 1024;
+    // 8 GB: min(6 - 1, 8 - 4) = 4 GB (the macOS app's worked example).
+    QCOMPARE(budgetFromTotalMemoryBytes(8 * gib), 4 * gib);
+    // 16 GB: min(12 - 1, 16 - 4) = 11 GB.
+    QCOMPARE(budgetFromTotalMemoryBytes(16 * gib), 11 * gib);
+    // 4 GB: the RAM limb collapses to 0.
+    QCOMPARE(budgetFromTotalMemoryBytes(4 * gib), qint64(0));
+    // Unknown total: no budget.
+    QCOMPARE(budgetFromTotalMemoryBytes(0), qint64(0));
+    QCOMPARE(budgetFromTotalMemoryBytes(-1), qint64(0));
+    // The weight estimate: file size x 1.05.
+    QCOMPARE(estimatedWeightBytes(1000), qint64(1050));
+    QCOMPARE(estimatedWeightBytes(0), qint64(0));
+    // The machine itself reports something sane (a machine with <= 4 GiB RAM
+    // legitimately has a 0 budget - the OS floor swallows it - so only judge
+    // when there is something to budget).
+    const qint64 total = totalPhysicalMemoryBytes();
+    if (total > 4 * gib) {
+        QVERIFY(hostMemoryBudgetBytes() > 0);
+        QVERIFY(hostMemoryBudgetBytes() <= total);
+    }
+}
+
+void LlamaServerTest::hostMemory_fitTiers()
+{
+    // The Windows app's verdict tiers: Fits <= 90%, MightFit <= 125%, NoWay past.
+    QCOMPARE(classifyFit(900, 1000), FitLevel::Fits);
+    QCOMPARE(classifyFit(1000, 1000), FitLevel::MightFit);
+    QCOMPARE(classifyFit(1250, 1000), FitLevel::MightFit);
+    QCOMPARE(classifyFit(1251, 1000), FitLevel::NoWay);
+    // Unknowns never judge.
+    QCOMPARE(classifyFit(0, 1000), FitLevel::Unknown);
+    QCOMPARE(classifyFit(1000, 0), FitLevel::Unknown);
+    // The file-size convenience applies the 1.05 weight overhead first.
+    QCOMPARE(fitLevelForFileBytes(858, 1000), FitLevel::Fits);   // 858*1.05 = 900.9 -> 900
+    QCOMPARE(fitLevelForFileBytes(859, 1000), FitLevel::MightFit); // 859*1.05 = 901.95 -> 901
+    QCOMPARE(modelFitLevel(0), FitLevel::Unknown);
 }
 
 QTEST_GUILESS_MAIN(LlamaServerTest)

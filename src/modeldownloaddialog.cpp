@@ -1,5 +1,6 @@
 #include "modeldownloaddialog.h"
 
+#include "hostmemory.h"
 #include "llamaicons.h"
 #include "llamasettings.h"
 #include "llamaserver.h"
@@ -21,6 +22,7 @@
 #include <QNetworkReply>
 #include <QNetworkRequest>
 #include <QPainter>
+#include <QPalette>
 #include <QProgressBar>
 #include <QPushButton>
 #include <QTreeWidget>
@@ -103,16 +105,22 @@ ModelDownloadDialog::ModelDownloadDialog(QWidget *parent)
     m_filter->setPlaceholderText(Tr::tr("Filter the catalog..."));
 
     m_tree = new QTreeWidget(this);
-    m_tree->setColumnCount(3);
-    m_tree->setHeaderLabels({Tr::tr("Model"), Tr::tr("Details"), Tr::tr("Status")});
+    m_tree->setColumnCount(4);
+    m_tree->setHeaderLabels({Tr::tr("Model"), Tr::tr("Details"), Tr::tr("Memory"), Tr::tr("Status")});
     m_tree->setRootIsDecorated(true);
     m_tree->setSelectionBehavior(QAbstractItemView::SelectRows);
     m_tree->setSelectionMode(QAbstractItemView::SingleSelection);
     m_tree->setAlternatingRowColors(true);
     m_tree->setUniformRowHeights(true);
-    m_tree->header()->setSectionResizeMode(0, QHeaderView::Stretch);
-    m_tree->header()->setSectionResizeMode(1, QHeaderView::ResizeToContents);
+    // The name column sizes to its content; the wide details column (Stretch)
+    // absorbs the extra space instead of squeezing the names.
+    m_tree->header()->setSectionResizeMode(0, QHeaderView::ResizeToContents);
+    m_tree->header()->setSectionResizeMode(1, QHeaderView::Stretch);
     m_tree->header()->setSectionResizeMode(2, QHeaderView::ResizeToContents);
+    m_tree->header()->setSectionResizeMode(3, QHeaderView::ResizeToContents);
+    // On by default: the last section (Status) would otherwise absorb the
+    // extra width of a resized dialog despite its ResizeToContents mode.
+    m_tree->header()->setStretchLastSection(false);
     m_tree->header()->setMinimumSectionSize(60);
 
     m_progress = new QProgressBar(this);
@@ -149,6 +157,7 @@ ModelDownloadDialog::ModelDownloadDialog(QWidget *parent)
         else
             m_installedIds.insert(model.id);
     }
+    m_budgetBytes = hostMemoryBudgetBytes();
 
     connect(m_filter, &QLineEdit::textChanged, this, &ModelDownloadDialog::onFilterTextChanged);
     connect(m_tree, &QTreeWidget::currentItemChanged, this, &ModelDownloadDialog::onSelectionChanged);
@@ -228,6 +237,15 @@ void ModelDownloadDialog::onCatalogReply()
     m_status->setText(Tr::tr(
                          "The models of the llama.app catalog. Downloads run through the "
                          "running server into its model cache."));
+    // The budget is context, not a headline: it lives in the tooltip, and the
+    // fit marks it explains are in the Memory column.
+    if (m_budgetBytes > 0) {
+        m_status->setToolTip(Tr::tr(
+                                 "The device memory budget on this machine is ~%1; "
+                                 "builds that will not fit are marked in the Memory "
+                                 "column.")
+                                 .arg(formatByteSize(m_budgetBytes)));
+    }
 }
 
 void ModelDownloadDialog::populateTree()
@@ -274,6 +292,31 @@ void ModelDownloadDialog::populateTree()
                 const QString id = build.serverModelId();
                 buildItem->setText(0, build.quant);
                 buildItem->setText(1, build.size);
+                // Only the two warning tiers are marked, in the theme's gray: a
+                // build that Fits gets no mark, so a multi-GB download is not
+                // spent on a model that cannot run.
+                const FitLevel fit = fitLevelForFileBytes(build.sizeBytes, m_budgetBytes);
+                if (fit == FitLevel::MightFit || fit == FitLevel::NoWay) {
+                    buildItem->setText(2, fit == FitLevel::NoWay ? Tr::tr("Won't fit")
+                                                                 : Tr::tr("May be tight"));
+                    // The whole row is gray, not just the mark cell.
+                    for (int column = 0; column < m_tree->columnCount(); ++column)
+                        buildItem->setForeground(column, QBrush(m_tree->palette().color(
+                                                                  QPalette::PlaceholderText)));
+                    QString tip = fit == FitLevel::NoWay
+                                          ? Tr::tr("Estimated ~%1 in memory - over this "
+                                                   "machine's ~%2 budget.")
+                                                   .arg(formatByteSize(estimatedWeightBytes(build.sizeBytes)))
+                                                   .arg(formatByteSize(m_budgetBytes))
+                                          : Tr::tr("Estimated ~%1 in memory; this "
+                                                   "machine's budget is ~%2.")
+                                                   .arg(formatByteSize(estimatedWeightBytes(build.sizeBytes)))
+                                                   .arg(formatByteSize(m_budgetBytes));
+                    if (fit == FitLevel::MightFit)
+                        tip += QLatin1Char(' ')
+                               + Tr::tr("It may load with partial GPU offload, or not at all.");
+                    buildItem->setToolTip(2, tip);
+                }
                 buildItem->setData(0, Qt::UserRole, id);
                 buildItem->setData(0, Qt::UserRole + 1, build.sizeBytes);
                 if (build.goodFirstModel)
@@ -299,7 +342,7 @@ void ModelDownloadDialog::populateTree()
 
 void ModelDownloadDialog::setTreeItemStatus(QTreeWidgetItem *item, const QString &text)
 {
-    item->setText(2, text);
+    item->setText(3, text);
 }
 
 QTreeWidgetItem *ModelDownloadDialog::findItem(const QString &id) const
@@ -382,6 +425,22 @@ void ModelDownloadDialog::downloadSelected()
     // The volume check before a multi-GB transfer: the server downloads into
     // the Hugging Face cache.
     const qint64 sizeBytes = item->data(0, Qt::UserRole + 1).toLongLong();
+    // The memory check before a multi-GB transfer: a NoWay build likely fails to load.
+    if (fitLevelForFileBytes(sizeBytes, m_budgetBytes) == FitLevel::NoWay) {
+        auto *confirm = new QMessageBox(
+                QMessageBox::Warning, Tr::tr("Model may not fit this machine"),
+                Tr::tr("This model needs an estimated ~%1 in memory, over this "
+                       "machine's ~%2 budget. It may fail to load or run very "
+                       "slowly.\n\nDownload anyway?")
+                        .arg(formatByteSize(estimatedWeightBytes(sizeBytes)))
+                        .arg(formatByteSize(m_budgetBytes)),
+                QMessageBox::Yes | QMessageBox::No, this);
+        // The safe answer is the default: Enter/Escape must not start a download.
+        confirm->setDefaultButton(QMessageBox::No);
+        confirm->exec();
+        if (confirm->result() != QMessageBox::Yes)
+            return;
+    }
     const QString diskError = diskSpaceError(sizeBytes, hfHubCacheDir());
     if (!diskError.isEmpty()) {
         QMessageBox::warning(this, Tr::tr("Not enough disk space"), diskError);

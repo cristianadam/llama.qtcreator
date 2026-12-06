@@ -1,6 +1,7 @@
 #include "serversettingswidget.h"
 
 #include "ansitext.h"
+#include "hostmemory.h"
 #include "llamaicons.h"
 #include "llamaoutputpane.h"
 #include "llamasettings.h"
@@ -46,8 +47,15 @@ static QString modelDetails(const ServerModel &model)
     const QString quant = quantFromFileName(model.id);
     if (!quant.isEmpty())
         parts << quant;
-    if (model.sizeBytes > 0)
+    if (model.sizeBytes > 0) {
         parts << formatByteSize(model.sizeBytes);
+        // A model far over the memory budget likely fails to load or thrashes.
+        const FitLevel fit = modelFitLevel(model.sizeBytes);
+        if (fit == FitLevel::NoWay)
+            parts << Tr::tr("too large for this machine");
+        else if (fit == FitLevel::MightFit)
+            parts << Tr::tr("may be tight");
+    }
     if (model.contextLength > 0)
         parts << (model.contextLength >= 1024
                       ? QStringLiteral("%1k ctx").arg(model.contextLength / 1024)

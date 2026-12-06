@@ -36,6 +36,7 @@ add_qtc_test(llamatools_test
     ../src/serversettingswidget.cpp
     ../src/llamaicons.cpp
     ../src/llamacatalog.cpp
+    ../src/hostmemory.cpp
     ../src/modeldownloaddialog.cpp
     ../src/modelintegrity.cpp
     ../src/llamaoutputpane.cpp
@@ -108,6 +109,7 @@ add_qtc_test(sandboxwidget_test
     ../src/serversettingswidget.cpp
     ../src/llamaicons.cpp
     ../src/llamacatalog.cpp
+    ../src/hostmemory.cpp
     ../src/modeldownloaddialog.cpp
     ../src/modelintegrity.cpp
     ../src/llamaoutputpane.cpp
@@ -149,6 +151,7 @@ add_qtc_test(llamaserver_test
     ../src/ansitext.cpp
     ../src/llamaicons.cpp
     ../src/llamacatalog.cpp
+    ../src/hostmemory.cpp
     ../src/modeldownloaddialog.cpp
     ../src/modelintegrity.cpp
     ../src/llamaoutputpane.cpp

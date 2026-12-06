@@ -54,6 +54,9 @@ private:
     QPushButton *m_stopButton = nullptr;
 
     QList<CatalogFamily> m_families;
+    // This machine's device-memory budget (hostmemory.h), used to mark builds
+    // that will not fit.
+    qint64 m_budgetBytes = 0;
     // The model ids the server already offers (marked installed).
     QSet<QString> m_installedIds;
     // The ids of interrupted downloads (status "incomplete"): resumable,
