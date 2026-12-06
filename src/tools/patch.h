@@ -69,5 +69,18 @@ QString applyUpdateChunks(const QString &oldContents,
                           const QString &filePath,
                           QString &newContentsOut);
 
+/** Normalizes text for feeding to  unifiedDiff(): CRLF -> LF and strips a
+ *  leading UTF-8 BOM, so both sides of a diff are in the same spelling. */
+QString normalizeForDiff(const QString &text);
+
+/** Generates a line-based unified diff (LCS, context hunks, "@@" headers);
+ *  "" when identical; capped at \a maxLines lines (0 = no cap). When capped,
+ *  the output may carry one line more than \a maxLines: the trailing
+ *  "... (diff truncated)" note is not counted against the cap. */
+QString unifiedDiff(const QString &oldText,
+                    const QString &newText,
+                    int contextLines = 3,
+                    int maxLines = 0);
+
 } // namespace Patch
 } // namespace LlamaCpp

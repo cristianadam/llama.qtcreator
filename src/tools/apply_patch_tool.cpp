@@ -339,12 +339,13 @@ void ApplyPatchTool::run(const QJsonObject &args,
         FilePath source; // file affected (update: modified, delete: removed)
         FilePath target; // where content is written (add, update, move)
         QString contents; // add and update only
+        QString baseContents; // update only: content before this section
         QString display;  // path shown in the output
     };
     QVector<Op> ops;
-    // Content accumulated per path for files with several sections in one
-    // patch, so each section is applied on top of the previous one.
-    QHash<QString, QString> pendingContents;
+    // Content accumulated per path (resolved FilePath, case-insensitive) for
+    // files with several sections in one patch, applied on top of each other.
+    QHash<FilePath, QString> pendingContents;
 
     // Verification phase: resolve everything and compute all new contents
     // before touching the file system, so a failed patch leaves no side effects.
@@ -362,23 +363,23 @@ void ApplyPatchTool::run(const QJsonObject &args,
             op.contents = hunk.contents;
             if (!op.contents.isEmpty() && !op.contents.endsWith(QLatin1Char('\n')))
                 op.contents += QLatin1Char('\n');
-            pendingContents.insert(hunk.path, op.contents);
+            pendingContents.insert(op.source, op.contents);
             break;
         }
         case Patch::HunkType::Delete: {
-            if (!pendingContents.contains(hunk.path) && !op.source.isFile())
+            if (!pendingContents.contains(op.source) && !op.source.isFile())
                 return done(QStringLiteral("apply_patch verification failed: %1")
                                 .arg(notFoundError(Tr::tr("file"),
                                                    FilePath::fromUserInput(hunk.path),
                                                    op.source)),
                             false);
-            pendingContents.remove(hunk.path);
+            pendingContents.remove(op.source);
             break;
         }
         case Patch::HunkType::Update: {
             QString baseContents;
-            if (pendingContents.contains(hunk.path)) {
-                baseContents = pendingContents.value(hunk.path);
+            if (pendingContents.contains(op.source)) {
+                baseContents = pendingContents.value(op.source);
             } else {
                 if (!op.source.isFile())
                     return done(QStringLiteral("apply_patch verification failed: %1")
@@ -391,7 +392,7 @@ void ApplyPatchTool::run(const QJsonObject &args,
                 if (!readRes)
                     return done(QStringLiteral("apply_patch verification failed: "
                                                "Failed to read file to update: %1 (%2)")
-                                    .arg(op.display, readRes.error()),
+                                .arg(op.display, readRes.error()),
                                 false);
 
                 baseContents = QString::fromUtf8(readRes.value());
@@ -407,9 +408,7 @@ void ApplyPatchTool::run(const QJsonObject &args,
                                            "the update leaves the file unchanged (the removed and "
                                            "added lines are identical).")
                                 .arg(op.display),
-                            false);
-
-            pendingContents.insert(hunk.path, op.contents);
+                                false);
 
             if (!hunk.movePath.isEmpty()) {
                 op.target = absoluteWorkingPath(FilePath::fromUserInput(hunk.movePath));
@@ -417,6 +416,10 @@ void ApplyPatchTool::run(const QJsonObject &args,
             } else {
                 op.target = op.source;
             }
+            // Keyed by the resolved target: after a move, later sections refer
+            // to the new path.
+            pendingContents.insert(op.target, op.contents);
+            op.baseContents = baseContents;
             break;
         }
         }
@@ -504,6 +507,44 @@ void ApplyPatchTool::run(const QJsonObject &args,
                           : op.type == Patch::HunkType::Delete ? QLatin1Char('D')
                                                                : QLatin1Char('M');
         output += QStringLiteral("\n%1 %2").arg(letter, op.display);
+    }
+
+    // Show the applied changes to the model (the hunks were located by a
+    // fuzzy match); added files need no diff, deleted files have none. A file
+    // with several Update sections in one patch gets a single diff of the
+    // whole change (original content -> final content), labeled by name.
+    struct DiffEntry
+    {
+        QString display;
+        QString base;
+        QString final;
+    };
+    QVector<DiffEntry> diffs;
+    // Keyed by the resolved target (case-insensitive), so case-variant
+    // spellings of the same file are one diff entry, not two.
+    QHash<FilePath, int> diffIndex;
+    for (const Op &op : std::as_const(ops)) {
+        if (op.type != Patch::HunkType::Update)
+            continue;
+        auto it = diffIndex.constFind(op.target);
+        if (it == diffIndex.cend()) {
+            diffIndex.insert(op.target, diffs.size());
+            diffs.append({op.display, op.baseContents, op.contents});
+        } else {
+            diffs[*it].final = op.contents;
+        }
+    }
+    constexpr int kMaxDiffLinesPerFile = 60;
+    for (const DiffEntry &entry : std::as_const(diffs)) {
+        const QString diff = Patch::unifiedDiff(Patch::normalizeForDiff(entry.base),
+                                                Patch::normalizeForDiff(entry.final),
+                                                3,
+                                                kMaxDiffLinesPerFile);
+        if (diff.isEmpty())
+            continue;
+        output += QStringLiteral("\n\n%1\n%2\n")
+                          .arg(Tr::tr("Diff for %1:").arg(entry.display),
+                               codeFence(diff, QStringLiteral("diff")));
     }
     return done(output, true);
 }

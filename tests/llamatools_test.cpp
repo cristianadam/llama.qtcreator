@@ -381,6 +381,14 @@ private slots:
     void match_closestMatchHint();
     void match_outOfOrderHint();
 
+    // Patch::unifiedDiff
+    void unifiedDiff_basic();
+    void unifiedDiff_identical();
+    void unifiedDiff_insertionAndDeletionHeaders();
+    void unifiedDiff_separateHunks();
+    void unifiedDiff_cap();
+    void normalizeForDiff_basic();
+
     // ApplyPatchTool::run
     void tool_fullPatch();
     void tool_updateUnifiedHeader();
@@ -664,6 +672,10 @@ private slots:
     void editfile_editsAsObject();
     void editfile_legacyTopLevel();
     void editfile_resultContainsDiff();
+    void editfile_crlfEditTexts();
+    void applypatch_updateResultContainsDiff();
+    void applypatch_multiSectionUpdateDiff();
+    void applypatch_caseVariantPathsMergeDiff();
 
     // repairJson (string-literal repair for small-model tool arguments)
     void repairJson_controlChars();
@@ -1054,6 +1066,101 @@ void LlamaToolsTest::match_outOfOrderHint()
     QVERIFY(result.startsWith("<error:"));
     QVERIFY(result.contains("in file order"));
     QVERIFY(result.contains("line 2"));
+}
+
+// ============================================================================
+// Patch::unifiedDiff
+// ============================================================================
+
+void LlamaToolsTest::unifiedDiff_basic()
+{
+    // A single changed line in the middle: one hunk with 3 context lines and
+    // correct @@ numbers.
+    const QString diff = Patch::unifiedDiff(QStringLiteral("a\nb\nc\nd\n"),
+                                            QStringLiteral("a\nB\nc\nd\n"));
+    QCOMPARE(diff, QStringLiteral("@@ -1,4 +1,4 @@\n"
+                                  " a\n"
+                                  "-b\n"
+                                  "+B\n"
+                                  " c\n"
+                                  " d"));
+
+    // A change at the very top anchors the hunk at line 1.
+    QCOMPARE(Patch::unifiedDiff(QStringLiteral("x\ny\n"), QStringLiteral("X\ny\n")),
+             QStringLiteral("@@ -1,2 +1,2 @@\n-x\n+X\n y"));
+}
+
+void LlamaToolsTest::unifiedDiff_identical()
+{
+    QCOMPARE(Patch::unifiedDiff(QStringLiteral("a\nb\n"), QStringLiteral("a\nb\n")), QString());
+    // Identical after line-ending normalization is still a change (the tool
+    // feeds both sides LF-normalized, but the function itself is exact).
+    QVERIFY(!Patch::unifiedDiff(QStringLiteral("a\r\n"), QStringLiteral("a\n")).isEmpty());
+}
+
+void LlamaToolsTest::unifiedDiff_insertionAndDeletionHeaders()
+{
+    // Pure insertion: the old side count is 0, anchored on the line before.
+    QCOMPARE(Patch::unifiedDiff(QStringLiteral("a\nc\n"), QStringLiteral("a\nb\nc\n")),
+             QStringLiteral("@@ -1,2 +1,3 @@\n a\n+b\n c"));
+    // Pure deletion at the end.
+    QCOMPARE(Patch::unifiedDiff(QStringLiteral("a\nb\n"), QStringLiteral("a\n")),
+             QStringLiteral("@@ -1,2 +1,1 @@\n a\n-b"));
+    // A brand-new file (empty old side): the old side anchors on line 0.
+    QCOMPARE(Patch::unifiedDiff(QString(), QStringLiteral("a\nb\n")),
+             QStringLiteral("@@ -0,0 +1,2 @@\n+a\n+b"));
+}
+
+void LlamaToolsTest::unifiedDiff_separateHunks()
+{
+    // Two changes far apart produce two hunks; changes whose contexts would
+    // overlap (a gap of at most 2*contextLines unchanged lines) merge into one.
+    const QString oldText = QStringLiteral("1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n11\n12\n13\n");
+    const QString newText = QStringLiteral("1\nX\n3\n4\n5\n6\n7\n8\n9\n10\n11\nY\n13\n");
+    const QStringList hunks = Patch::unifiedDiff(oldText, newText)
+                                      .split(QLatin1Char('\n'));
+    int headers = 0;
+    for (const QString &line : hunks) {
+        if (line.startsWith(QLatin1String("@@")))
+            ++headers;
+    }
+    QCOMPARE(headers, 2);
+
+    // Within the merge distance (a gap of 2*contextLines unchanged lines):
+    // one hunk.
+    const QString nearOld = QStringLiteral("1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n");
+    const QString nearNew = QStringLiteral("1\nX\n3\n4\n5\n6\n7\n8\nY\n10\n");
+    int nearHeaders = 0;
+    for (const QString &line : Patch::unifiedDiff(nearOld, nearNew).split(QLatin1Char('\n'))) {
+        if (line.startsWith(QLatin1String("@@")))
+            ++nearHeaders;
+    }
+    QCOMPARE(nearHeaders, 1);
+}
+
+void LlamaToolsTest::unifiedDiff_cap()
+{
+    // A large change is capped at maxLines, with a truncation note.
+    QString oldText;
+    QString newText;
+    for (int i = 0; i < 200; ++i) {
+        oldText += QStringLiteral("line%1\n").arg(i);
+        newText += QStringLiteral("line%1 changed\n").arg(i);
+    }
+    const QString diff = Patch::unifiedDiff(oldText, newText, 3, 20);
+    const QStringList lines = diff.split(QLatin1Char('\n'));
+    QVERIFY(lines.size() <= 21); // cap + the note line
+    QVERIFY(diff.contains(QStringLiteral("truncated")));
+}
+
+void LlamaToolsTest::normalizeForDiff_basic()
+{
+    QCOMPARE(Patch::normalizeForDiff(QStringLiteral("a\r\nb\r\n")),
+             QStringLiteral("a\nb\n"));
+    QCOMPARE(Patch::normalizeForDiff(QChar(0xFEFF) + QStringLiteral("a\n")),
+             QStringLiteral("a\n"));
+    // Lone CR and mid-text BOM are left alone.
+    QCOMPARE(Patch::normalizeForDiff(QStringLiteral("a\rb")), QStringLiteral("a\rb"));
 }
 
 // ============================================================================
@@ -1716,25 +1823,14 @@ void LlamaToolsTest::editfile_summaries()
               QString("edit `src/main.cpp`"));
     QCOMPARE(tool.streamingSummary(QStringLiteral("{}")), QString());
 
-    // On success the details markdown shows the replacement as a diff,
-    // without per-edit numbering.
+    // The details markdown is the result verbatim: on success it already
+    // carries the unified diff, on failure the raw error.
     args[QStringLiteral("path")] = QStringLiteral("f.txt");
-    const QString md = tool.detailsMarkdown(args, QStringLiteral("Successfully replaced 1 block(s) in f.txt."), true);
-    QVERIFY(md.contains("```diff"));
-    QVERIFY(md.contains("-a"));
-    QVERIFY(md.contains("+b"));
-    QVERIFY(!md.contains(QStringLiteral("**1**")));
-
-    // Multiple edits still produce a single combined diff block.
-    QJsonObject edit2;
-    edit2[QStringLiteral("oldText")] = QStringLiteral("c");
-    edit2[QStringLiteral("newText")] = QStringLiteral("d");
-    edits.append(edit2);
-    args[QStringLiteral("edits")] = edits; // QJsonObject copies - refresh
-    const QString md2 = tool.detailsMarkdown(args, QStringLiteral("Successfully replaced 2 block(s) in f.txt."), true);
-    QCOMPARE(md2.count(QStringLiteral("```diff")), 1);
-    QVERIFY(md2.contains(QStringLiteral("-c")));
-    QVERIFY(md2.contains(QStringLiteral("+d")));
+    const QString result = QStringLiteral("Successfully replaced 1 block(s) in f.txt.\n"
+                                          "```diff\n@@ -1,1 +1,1 @@\n-a\n+b\n```");
+    QCOMPARE(tool.detailsMarkdown(args, result, true), result);
+    QCOMPARE(tool.detailsMarkdown(args, QStringLiteral("Could not find oldText"), false),
+              QStringLiteral("Could not find oldText"));
 }
 
 // ============================================================================
@@ -2145,8 +2241,12 @@ void LlamaToolsTest::preview_editDiff()
     edits.append(edit);
     args[QStringLiteral("edits")] = edits;
 
+    // The preview is derived from the result, which carries the unified diff.
     const QString preview = tool.summaryPreview(
-        args, QStringLiteral("Successfully replaced 1 block(s) in f.txt."), true);
+        args,
+        QStringLiteral("Successfully replaced 1 block(s) in f.txt.\n"
+                       "```diff\n@@ -1,1 +1,1 @@\n-a\n+b\n```"),
+        true);
     // The diff lines make it into the summary preview.
     QVERIFY(preview.contains("-a"));
     QVERIFY(preview.contains("+b"));
@@ -7757,19 +7857,135 @@ void LlamaToolsTest::editfile_legacyTopLevel()
 
 void LlamaToolsTest::editfile_resultContainsDiff()
 {
-    writeTextFile(gTempDir->path() + "/diff.txt", QStringLiteral("alpha\n"));
+    writeTextFile(gTempDir->path() + "/diff.txt", QStringLiteral("alpha\nbeta\ngamma\n"));
     QJsonObject edit;
-    edit[QStringLiteral("oldText")] = QStringLiteral("alpha");
-    edit[QStringLiteral("newText")] = QStringLiteral("beta");
+    edit[QStringLiteral("oldText")] = QStringLiteral("beta");
+    edit[QStringLiteral("newText")] = QStringLiteral("BETA");
     QJsonObject args;
     args[QStringLiteral("path")] = QStringLiteral("diff.txt");
     args[QStringLiteral("edits")] = QJsonArray{edit};
     auto [output, ok] = runTool<Tools::EditFileTool>(args);
     QVERIFY2(ok, qPrintable(output));
-    // The model sees the change without re-reading the file.
+    // The model sees the change without re-reading the file: a real unified
+    // diff with context lines and an @@ header showing where it landed.
     QVERIFY(output.contains(QStringLiteral("```diff")));
-    QVERIFY(output.contains(QStringLiteral("-alpha")));
-    QVERIFY(output.contains(QStringLiteral("+beta")));
+    QVERIFY(output.contains(QStringLiteral("@@ -1,3 +1,3 @@")));
+    QVERIFY(output.contains(QStringLiteral(" alpha")));
+    QVERIFY(output.contains(QStringLiteral("-beta")));
+    QVERIFY(output.contains(QStringLiteral("+BETA")));
+    QVERIFY(output.contains(QStringLiteral(" gamma")));
+}
+
+void LlamaToolsTest::editfile_crlfEditTexts()
+{
+    // A model that copied CRLF text still matches exactly, and the
+    // replacement cannot come out as "\r\r\n".
+    writeTextFile(gTempDir->path() + "/crlf.txt", QStringLiteral("a\r\nb\r\nc\r\n"));
+    QJsonObject edit;
+    edit[QStringLiteral("oldText")] = QStringLiteral("b\r\nc");
+    edit[QStringLiteral("newText")] = QStringLiteral("B\r\nC");
+    QJsonObject args;
+    args[QStringLiteral("path")] = QStringLiteral("crlf.txt");
+    args[QStringLiteral("edits")] = QJsonArray{edit};
+    auto [output, ok] = runTool<Tools::EditFileTool>(args);
+    QVERIFY2(ok, qPrintable(output));
+    QCOMPARE(readTextFile(gTempDir->path() + "/crlf.txt"),
+             QString(QStringLiteral("a\r\nB\r\nC\r\n")));
+    QVERIFY(!readTextFile(gTempDir->path() + "/crlf.txt").contains(QStringLiteral("\r\r\n")));
+}
+
+void LlamaToolsTest::applypatch_updateResultContainsDiff()
+{
+    // The hunks were located by a fuzzy match, so the result carries the
+    // diff of each updated file (added/deleted files get none).
+    writeTextFile(gTempDir->filePath("patched.txt"), "line1\nline2\nline3\n");
+    writeTextFile(gTempDir->filePath("gone.txt"), "bye\n");
+    QJsonObject args;
+    args[QStringLiteral("patchText")] = QStringLiteral(
+        "*** Begin Patch\n"
+        "*** Update File: patched.txt\n"
+        "@@\n"
+        " line1\n"
+        "-line2\n"
+        "+LINE2\n"
+        " line3\n"
+        "*** Add File: fresh.txt\n"
+        "+new content\n"
+        "*** Delete File: gone.txt\n"
+        "*** End Patch");
+    auto [output, ok] = runTool<LlamaCpp::ApplyPatchTool>(args);
+    QVERIFY2(ok, qPrintable(output));
+    QVERIFY(output.contains(QStringLiteral("M patched.txt")));
+    QVERIFY(output.contains(QStringLiteral("A fresh.txt")));
+    QVERIFY(output.contains(QStringLiteral("D gone.txt")));
+    // Exactly one diff block: the updated file (the added file's content is
+    // already known to the model, the deletion has none), labeled by name.
+    QCOMPARE(output.count(QStringLiteral("```diff")), 1);
+    QVERIFY(output.contains(QStringLiteral("Diff for patched.txt:")));
+    QVERIFY(output.contains(QStringLiteral("-line2")));
+    QVERIFY(output.contains(QStringLiteral("+LINE2")));
+    QVERIFY(output.contains(QStringLiteral(" line1")));
+    QVERIFY(output.contains(QStringLiteral(" line3")));
+}
+
+void LlamaToolsTest::applypatch_multiSectionUpdateDiff()
+{
+    // Several Update sections for the same file in one patch produce a single
+    // diff of the whole change (original content -> final content).
+    writeTextFile(gTempDir->filePath("multi.txt"), "a\nb\nc\nd\ne\n");
+    QJsonObject args;
+    args[QStringLiteral("patchText")] = QStringLiteral(
+        "*** Begin Patch\n"
+        "*** Update File: multi.txt\n"
+        "@@\n"
+        " a\n"
+        "-b\n"
+        "+B\n"
+        " c\n"
+        "*** Update File: multi.txt\n"
+        "@@\n"
+        " c\n"
+        "-d\n"
+        "+D\n"
+        " e\n"
+        "*** End Patch");
+    auto [output, ok] = runTool<LlamaCpp::ApplyPatchTool>(args);
+    QVERIFY2(ok, qPrintable(output));
+    QCOMPARE(output.count(QStringLiteral("```diff")), 1);
+    QVERIFY(output.contains(QStringLiteral("Diff for multi.txt:")));
+    // Both sections' changes are in the one diff, against the original content.
+    QVERIFY(output.contains(QStringLiteral("-b")));
+    QVERIFY(output.contains(QStringLiteral("+B")));
+    QVERIFY(output.contains(QStringLiteral("-d")));
+    QVERIFY(output.contains(QStringLiteral("+D")));
+    QCOMPARE(readTextFile(gTempDir->filePath("multi.txt")), QString("a\nB\nc\nD\ne\n"));
+}
+
+void LlamaToolsTest::applypatch_caseVariantPathsMergeDiff()
+{
+    // Paths differing only in case name the same file, so the sections
+    // accumulate into one change and get a single diff.
+    writeTextFile(gTempDir->filePath("case.txt"), "a\nb\n");
+    QJsonObject args;
+    args[QStringLiteral("patchText")] = QStringLiteral(
+        "*** Begin Patch\n"
+        "*** Update File: case.txt\n"
+        "@@\n"
+        "-a\n"
+        "+A\n"
+        "*** Update File: CASE.TXT\n"
+        "@@\n"
+        "-b\n"
+        "+B\n"
+        "*** End Patch");
+    auto [output, ok] = runTool<LlamaCpp::ApplyPatchTool>(args);
+    QVERIFY2(ok, qPrintable(output));
+    QCOMPARE(output.count(QStringLiteral("```diff")), 1);
+    QVERIFY(output.contains(QStringLiteral("-a")));
+    QVERIFY(output.contains(QStringLiteral("+A")));
+    QVERIFY(output.contains(QStringLiteral("-b")));
+    QVERIFY(output.contains(QStringLiteral("+B")));
+    QCOMPARE(readTextFile(gTempDir->filePath("case.txt")), QString("A\nB\n"));
 }
 
 // ============================================================================

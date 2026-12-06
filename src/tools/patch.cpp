@@ -440,5 +440,192 @@ QString applyUpdateChunks(const QString &oldContents,
     return {};
 }
 
+QString normalizeForDiff(const QString &text)
+{
+    QString out = text;
+    out.replace(QStringLiteral("\r\n"), QStringLiteral("\n"));
+    if (out.startsWith(QChar(0xFEFF)))
+        out.remove(0, 1);
+    return out;
+}
+
+QString unifiedDiff(const QString &oldText,
+                    const QString &newText,
+                    int contextLines,
+                    int maxLines)
+{
+    if (oldText == newText)
+        return {};
+
+    auto splitLines = [](const QString &text) {
+        QStringList lines = text.split(QLatin1Char('\n'), Qt::KeepEmptyParts);
+        // A trailing newline does not start a new line ("a\n" is one line).
+        if (!lines.isEmpty() && lines.last().isEmpty())
+            lines.removeLast();
+        return lines;
+    };
+    const QStringList oldLines = splitLines(oldText);
+    const QStringList newLines = splitLines(newText);
+
+    // Trim the common prefix and suffix; only the middle can differ.
+    int prefix = 0;
+    while (prefix < oldLines.size() && prefix < newLines.size()
+           && oldLines.at(prefix) == newLines.at(prefix))
+        ++prefix;
+    int suffix = 0;
+    while (suffix < oldLines.size() - prefix
+           && suffix < newLines.size() - prefix
+           && oldLines.at(oldLines.size() - 1 - suffix)
+              == newLines.at(newLines.size() - 1 - suffix))
+        ++suffix;
+
+    const int oldMidStart = prefix;
+    const int oldMidEnd = oldLines.size() - suffix; // exclusive
+    const int newMidStart = prefix;
+    const int newMidEnd = newLines.size() - suffix; // exclusive
+    const int n = oldMidEnd - oldMidStart;
+    const int m = newMidEnd - newMidStart;
+
+    // Edit script over the middle region: LCS via DP, with a size cap - a
+    // middle too large for the table is treated as one wholesale replacement.
+    struct Op
+    {
+        int oldIdx; // -1 for insertions
+        int newIdx; // -1 for deletions
+        char kind;  // ' ', '-', '+'
+    };
+    QVector<Op> mid;
+    if (qint64(n + 1) * (m + 1) > 4000000) {
+        mid.reserve(n + m);
+        for (int i = oldMidStart; i < oldMidEnd; ++i)
+            mid.append({i, -1, '-'});
+        for (int j = newMidStart; j < newMidEnd; ++j)
+            mid.append({-1, j, '+'});
+    } else {
+        QVector<int> dp(size_t(n + 1) * (m + 1), 0);
+        const auto at = [&dp, m](int i, int j) -> int & { return dp[size_t(i) * (m + 1) + j]; };
+        for (int i = n - 1; i >= 0; --i) {
+            for (int j = m - 1; j >= 0; --j) {
+                at(i, j) = oldLines.at(oldMidStart + i) == newLines.at(newMidStart + j)
+                        ? at(i + 1, j + 1) + 1
+                        : qMax(at(i + 1, j), at(i, j + 1));
+            }
+        }
+        int i = 0;
+        int j = 0;
+        mid.reserve(n + m);
+        while (i < n && j < m) {
+            if (oldLines.at(oldMidStart + i) == newLines.at(newMidStart + j)) {
+                mid.append({oldMidStart + i, newMidStart + j, ' '});
+                ++i;
+                ++j;
+            } else if (at(i + 1, j) >= at(i, j + 1)) {
+                mid.append({oldMidStart + i, -1, '-'});
+                ++i;
+            } else {
+                mid.append({-1, newMidStart + j, '+'});
+                ++j;
+            }
+        }
+        while (i < n)
+            mid.append({oldMidStart + i++, -1, '-'});
+        while (j < m)
+            mid.append({-1, newMidStart + j++, '+'});
+    }
+
+    // Full script: kept prefix, the middle, kept suffix.
+    struct ScriptLine
+    {
+        char kind;
+        QString text;
+    };
+    QVector<ScriptLine> script;
+    script.reserve(prefix + mid.size() + suffix);
+    for (int i = 0; i < prefix; ++i)
+        script.append({' ', oldLines.at(i)});
+    for (const Op &op : std::as_const(mid)) {
+        const QString text = op.kind == QLatin1Char('+') ? newLines.at(op.newIdx)
+                                                         : oldLines.at(op.oldIdx);
+        script.append({op.kind, text});
+    }
+    for (int s = 0; s < suffix; ++s) {
+        const int oi = oldLines.size() - suffix + s;
+        script.append({' ', oldLines.at(oi)});
+    }
+
+    // Cumulative line counts per side, for the @@ header numbers.
+    QVector<int> oldCum(script.size() + 1, 0);
+    QVector<int> newCum(script.size() + 1, 0);
+    for (int k = 0; k < script.size(); ++k) {
+        oldCum[k + 1] = oldCum[k] + (script.at(k).kind != QLatin1Char('+') ? 1 : 0);
+        newCum[k + 1] = newCum[k] + (script.at(k).kind != QLatin1Char('-') ? 1 : 0);
+    }
+
+    // Change runs, merged when they sit within 2*contextLines of each other
+    // (their context would overlap anyway).
+    QVector<QPair<int, int>> runs; // script index ranges, inclusive
+    int idx = 0;
+    while (idx < script.size()) {
+        if (script.at(idx).kind == QLatin1Char(' ')) {
+            ++idx;
+            continue;
+        }
+        const int start = idx;
+        while (idx < script.size() && script.at(idx).kind != QLatin1Char(' '))
+            ++idx;
+        runs.append({start, idx - 1});
+    }
+    QVector<QPair<int, int>> hunks;
+    for (const auto &run : std::as_const(runs)) {
+        if (!hunks.isEmpty()
+            && run.first - hunks.last().second <= 2 * contextLines + 1)
+            hunks.last().second = run.second;
+        else
+            hunks.append(run);
+    }
+
+    QString diff;
+    int emitted = 0;
+    bool truncated = false;
+    for (const auto &hunk : std::as_const(hunks)) {
+        const int hunkStart = qMax(0, hunk.first - contextLines);
+        const int hunkEnd = qMin(script.size() - 1, hunk.second + contextLines);
+        const int oldCount = oldCum[hunkEnd + 1] - oldCum[hunkStart];
+        const int newCount = newCum[hunkEnd + 1] - newCum[hunkStart];
+        // A pure insertion/deletion hunk anchors on the line before it
+        // (0 at the very start), like git's "-a,0" / "+a,0".
+        const int oldStart = oldCount != 0 ? oldCum[hunkStart] + 1 : oldCum[hunkStart];
+        const int newStart = newCount != 0 ? newCum[hunkStart] + 1 : newCum[hunkStart];
+
+        const QString header = QStringLiteral("@@ -%1,%2 +%3,%4 @@")
+                .arg(oldStart)
+                .arg(oldCount)
+                .arg(newStart)
+                .arg(newCount);
+        if (maxLines > 0 && emitted >= maxLines) {
+            truncated = true;
+            break;
+        }
+        diff += header + QLatin1Char('\n');
+        ++emitted;
+        for (int k = hunkStart; k <= hunkEnd; ++k) {
+            if (maxLines > 0 && emitted >= maxLines) {
+                truncated = true;
+                break;
+            }
+            diff += QLatin1Char(script.at(k).kind) + script.at(k).text + QLatin1Char('\n');
+            ++emitted;
+        }
+        if (truncated)
+            break;
+    }
+    if (truncated)
+        diff += QStringLiteral("... (diff truncated)\n");
+
+    while (diff.endsWith(QLatin1Char('\n')))
+        diff.chop(1);
+    return diff;
+}
+
 } // namespace Patch
 } // namespace LlamaCpp

@@ -66,8 +66,12 @@ QString applyTextEdits(const QString &content,
     const int total = edits.size();
 
     for (int i = 0; i < total; ++i) {
-        const QString old = edits.at(i).first;
-        const QString replacement = edits.at(i).second;
+        QString old = edits.at(i).first;
+        QString replacement = edits.at(i).second;
+        // The file is matched in LF space; normalize the edit texts too, so
+        // copied CRLF text matches and replacements cannot yield "\r\r\n".
+        old.replace(QStringLiteral("\r\n"), QStringLiteral("\n"));
+        replacement.replace(QStringLiteral("\r\n"), QStringLiteral("\n"));
         if (old.trimmed().isEmpty())
             return QStringLiteral("%1 must not be empty").arg(editRef("oldText", i, total));
         if (old == replacement)
@@ -314,21 +318,11 @@ QString EditFileTool::streamingSummary(const QString &partialArgs) const
 
 QString EditFileTool::detailsMarkdown(const QJsonObject &args, const QString &result, bool ok) const
 {
-    if (!ok)
-        return result;
-
-    // One combined diff for the whole file.  No header: the summary already
-    // says "edit <path>".
-    QString diff;
-    for (const QJsonValue &value : args.value("edits").toArray()) {
-        const QJsonObject edit = value.toObject();
-        for (const QString &line : edit.value("oldText").toString().split(QLatin1Char('\n')))
-            diff += QLatin1Char('-') + line + QLatin1Char('\n');
-        for (const QString &line : edit.value("newText").toString().split(QLatin1Char('\n')))
-            diff += QLatin1Char('+') + line + QLatin1Char('\n');
-    }
-
-    return codeFence(diff, QStringLiteral("diff"));
+    // The success result already carries the unified diff as a fenced block;
+    // failures show the raw error. Either way the result is shown as-is.
+    Q_UNUSED(args);
+    Q_UNUSED(ok);
+    return result;
 }
 
 QString EditFileTool::summaryPreview(const QJsonObject &args, const QString &result, bool ok) const
@@ -401,10 +395,10 @@ void EditFileTool::run(const QJsonObject &args,
     if (!readRes)
         return done(Tr::tr("Cannot edit \"%1\": %2").arg(path, readRes.error()), false);
 
+    const QString oldContent = QString::fromUtf8(readRes.value());
     QString newContent;
     int replacements = 0;
-    const QString error =
-        applyTextEdits(QString::fromUtf8(readRes.value()), edits, replaceAll, newContent, &replacements);
+    const QString error = applyTextEdits(oldContent, edits, replaceAll, newContent, &replacements);
     if (!error.isEmpty())
         return done(Tr::tr("Cannot edit \"%1\": %2").arg(path, error), false);
 
@@ -414,22 +408,16 @@ void EditFileTool::run(const QJsonObject &args,
 
     QString result =
             Tr::tr("Successfully replaced %1 block(s) in %2.").arg(replacements).arg(path);
-    // Show the change to the model directly: without it the model tends to
-    // re-read the file just to verify the edit, costing a round trip.
-    QString diff;
-    for (const auto &edit : edits) {
-        for (const QString &line : edit.first.split(QLatin1Char('\n')))
-            diff += QLatin1Char('-') + line + QLatin1Char('\n');
-        for (const QString &line : edit.second.split(QLatin1Char('\n')))
-            diff += QLatin1Char('+') + line + QLatin1Char('\n');
-    }
+    // Show the change to the model directly (a real unified diff with context
+    // and @@ headers), so it doesn't re-read the file to verify the edit.
     // Cap the diff: a huge rewrite does not need its full diff in context.
     constexpr int kMaxDiffLines = 100;
-    const QStringList diffLines = diff.split(QLatin1Char('\n'), Qt::KeepEmptyParts);
-    if (diffLines.size() > kMaxDiffLines)
-        diff = diffLines.mid(0, kMaxDiffLines).join(QLatin1Char('\n'))
-               + QStringLiteral("\n...");
-    result += QLatin1Char('\n') + codeFence(diff, QStringLiteral("diff"));
+    const QString diff = Patch::unifiedDiff(Patch::normalizeForDiff(oldContent),
+                                            Patch::normalizeForDiff(newContent),
+                                            3,
+                                            kMaxDiffLines);
+    if (!diff.isEmpty())
+        result += QLatin1Char('\n') + codeFence(diff, QStringLiteral("diff"));
     return done(result, true);
 }
 
