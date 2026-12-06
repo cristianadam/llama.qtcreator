@@ -1301,6 +1301,7 @@ void ChatManager::sendMessage(const QString &convId,
 
     // A user message breaks any tool-call streak (runaway guard).
     m_consecutiveToolTurns.remove(convId);
+    m_toolCallLoopDetectors.remove(convId);
 
     // Mid-run steering: the message is queued and handed to the model at the next loop point,
     // and persisted there - the in-flight assistant message is not committed yet.
@@ -1974,6 +1975,7 @@ bool ChatManager::handoffConversation(const QString &convId, qint64 leafNodeId)
     // A user message breaks any tool-call streak (runaway guard), and the
     // queued steering messages were sent before this one.
     m_consecutiveToolTurns.remove(convId);
+    m_toolCallLoopDetectors.remove(convId);
     promptMsg.parent = flushSteeringQueue(convId, leafNodeId);
     m_storage->appendMsg(promptMsg, promptMsg.parent);
 
@@ -2094,6 +2096,7 @@ void ChatManager::replaceMessageAndGenerate(const QString &convId,
     // A user-initiated replace breaks any tool-call streak (runaway guard),
     // and the steering messages queued for the old branch are stale.
     m_consecutiveToolTurns.remove(convId);
+    m_toolCallLoopDetectors.remove(convId);
     m_steeringQueue.remove(convId);
     emit steeringQueueChanged(convId, 0);
 
@@ -3072,6 +3075,21 @@ void ChatManager::executeToolAndSendResult(const QString &convId,
         }
     }
 
+    // Repeated-call loop detection: an identical call within a short window means the model
+    // is stuck - flag it instead of running it (parallel duplicates in one batch too).
+    const QString signature = toolCallSignature(tool.name, tool.arguments);
+    ToolCallLoopDetector &detector = m_toolCallLoopDetectors[convId];
+    const int occurrence = detector.record(signature);
+    if (occurrence >= detector.repeatLimit()) {
+        sendFailedToolResult(Tr::tr("Loop detected: this exact tool call (%1) has now been issued "
+                                    "%2 times with identical arguments in this conversation. You "
+                                    "appear to be stuck - repeating it will not change the result. "
+                                    "Try a different approach, or provide your final answer.")
+                                    .arg(tool.name)
+                                    .arg(occurrence));
+        return;
+    }
+
     QJsonParseError err;
     QJsonDocument doc = QJsonDocument::fromJson(tool.arguments.toUtf8(), &err);
     if (err.error != QJsonParseError::NoError) {
@@ -3247,6 +3265,7 @@ void ChatManager::deleteConversation(const QString &convId)
     m_streamStatus.remove(convId);
     m_abortControllers.remove(convId);
     m_consecutiveToolTurns.remove(convId);
+    m_toolCallLoopDetectors.remove(convId);
     m_activeTools.remove(convId);
     // Tools that are still winding down after abort() must find the stop
     // flag when they report back, or they would start a new turn in the

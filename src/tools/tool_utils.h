@@ -156,3 +156,38 @@ QString codeLanguageFor(const QString &filePath);
     most often: escapes raw control characters in strings and doubles
     backslashes before invalid escapes. Structural problems are not repaired. */
 QString repairJson(const QString &json);
+
+//! Normalized tool-call signature (name + canonicalized arguments) for loop detection:
+//! whitespace and repairable JSON malformations do not hide a repeat.
+QString toolCallSignature(const QString &name, const QString &arguments);
+
+//! Repeated-tool-call loop detector (one per conversation, not thread-safe): keeps the recent
+//! call signatures and reports a recorded signature's occurrence count.
+class ToolCallLoopDetector
+{
+public:
+    static constexpr int kDefaultWindow = 12; //!< recent calls kept
+    static constexpr int kDefaultRepeatLimit = 3; //!< occurrence count that means "stuck"
+
+    ToolCallLoopDetector(int window = kDefaultWindow, int repeatLimit = kDefaultRepeatLimit)
+        : m_window(window), m_repeatLimit(repeatLimit)
+    {}
+
+    //! Records \a signature and returns its 1-based occurrence count within the window;
+    //! a count >= repeatLimit() means the model is stuck on this call.
+    int record(const QString &signature)
+    {
+        const int count = int(m_recent.count(signature)) + 1;
+        m_recent.append(signature);
+        while (m_recent.size() > m_window)
+            m_recent.removeFirst();
+        return count;
+    }
+
+    int repeatLimit() const { return m_repeatLimit; }
+
+private:
+    int m_window;
+    int m_repeatLimit;
+    QStringList m_recent;
+};

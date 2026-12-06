@@ -13,6 +13,7 @@
 
 #include <QDir>
 #include <QFileInfo>
+#include <QJsonDocument>
 #include <QAction>
 #include <QMenu>
 #include <QPoint>
@@ -788,4 +789,21 @@ QString repairJson(const QString &json)
         repaired.append(isJsonControlCharacter(ch) ? escapeJsonControlCharacter(ch) : ch);
     }
     return repaired;
+}
+
+QString toolCallSignature(const QString &name, const QString &arguments)
+{
+    // Normalize the arguments so whitespace differences do not hide a repeat.
+    QString args = arguments.trimmed();
+    QJsonDocument doc = QJsonDocument::fromJson(args.toUtf8());
+    if (!doc.isObject()) {
+        // Small models emit malformed JSON; run the same repair the tool
+        // execution path applies so variants of the same broken call converge.
+        const QString repaired = repairJson(args);
+        if (repaired != args)
+            doc = QJsonDocument::fromJson(repaired.toUtf8());
+    }
+    if (doc.isObject())
+        args = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
+    return name + QLatin1Char('\n') + args;
 }

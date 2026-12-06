@@ -670,6 +670,12 @@ private slots:
     void repairJson_validUnchanged();
     void repairJson_structureNotFixed();
 
+    // Repeated-call loop detection (toolCallSignature + ToolCallLoopDetector)
+    void toolCallSignature_normalization();
+    void toolCallSignature_malformedFallback();
+    void toolCallLoopDetector_occurrenceCounts();
+    void toolCallLoopDetector_windowEviction();
+
     // Memory search (FTS5 index over past conversations + tool)
     void memoryIndex_chunkContent();
     void memoryIndex_matchExpression();
@@ -7768,6 +7774,62 @@ void LlamaToolsTest::repairJson_structureNotFixed()
 
     const QString notJson = QStringLiteral("sure, here is the JSON: {\"a\": 1");
     QVERIFY(QJsonDocument::fromJson(repairJson(notJson).toUtf8(), &err).isNull());
+}
+
+// ============================================================================
+// Repeated-call loop detection (toolCallSignature + ToolCallLoopDetector)
+// ============================================================================
+
+void LlamaToolsTest::toolCallSignature_normalization()
+{
+    // Whitespace and key-order differences must not hide a repeat.
+    const QString a = toolCallSignature(QStringLiteral("bash"),
+                                        QStringLiteral("{\"command\": \"ls -la\", \"workdir\": \"/tmp\"}"));
+    const QString b = toolCallSignature(QStringLiteral("bash"),
+                                        QStringLiteral("  { \"workdir\":\"/tmp\", \"command\":\"ls -la\" }  "));
+    QCOMPARE(a, b);
+
+    // Different arguments (or a different tool) produce different signatures.
+    const QString c = toolCallSignature(QStringLiteral("bash"),
+                                        QStringLiteral("{\"command\": \"ls -la\", \"workdir\": \"/var\"}"));
+    QVERIFY(a != c);
+    QVERIFY(a != toolCallSignature(QStringLiteral("read_file"),
+                                   QStringLiteral("{\"command\": \"ls -la\", \"workdir\": \"/tmp\"}")));
+}
+
+void LlamaToolsTest::toolCallSignature_malformedFallback()
+{
+    // Structurally broken JSON is not repaired; the signature falls back to
+    // the trimmed raw arguments (leading/trailing whitespace still normalized).
+    const QString broken = QStringLiteral("{\"command\": \"ls\"");
+    QCOMPARE(toolCallSignature(QStringLiteral("bash"), broken),
+             toolCallSignature(QStringLiteral("bash"), QStringLiteral("  ") + broken + QStringLiteral("\n\t")));
+    QVERIFY(toolCallSignature(QStringLiteral("bash"), broken)
+            != toolCallSignature(QStringLiteral("bash"), QStringLiteral("{\"command\": \"ls\"}")));
+}
+
+void LlamaToolsTest::toolCallLoopDetector_occurrenceCounts()
+{
+    ToolCallLoopDetector detector; // window 12, limit 3
+    QCOMPARE(detector.record(QStringLiteral("a")), 1);
+    QCOMPARE(detector.record(QStringLiteral("b")), 1);
+    QCOMPARE(detector.record(QStringLiteral("a")), 2);
+    QCOMPARE(detector.record(QStringLiteral("a")), 3); // >= repeatLimit(): stuck
+    // The flagged call is still recorded, so further repeats keep reporting.
+    QCOMPARE(detector.record(QStringLiteral("a")), 4);
+    QCOMPARE(detector.repeatLimit(), ToolCallLoopDetector::kDefaultRepeatLimit);
+}
+
+void LlamaToolsTest::toolCallLoopDetector_windowEviction()
+{
+    // The window keeps only the most recent calls; an evicted signature
+    // starts counting from scratch.
+    ToolCallLoopDetector detector(3, 3);
+    QCOMPARE(detector.record(QStringLiteral("a")), 1);
+    detector.record(QStringLiteral("x"));
+    detector.record(QStringLiteral("y"));
+    detector.record(QStringLiteral("z")); // "a" evicted
+    QCOMPARE(detector.record(QStringLiteral("a")), 1);
 }
 
 // ============================================================================

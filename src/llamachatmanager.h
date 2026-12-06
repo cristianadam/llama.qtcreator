@@ -12,6 +12,7 @@
 #include <memory>
 
 #include "llamatypes.h"
+#include "tools/tool_utils.h"
 
 namespace Core {
 class IDocument;
@@ -395,6 +396,10 @@ private:
     //! finished handler in generateMessage()); reset by a user message,
     //! replaceMessageAndGenerate(), or a tool-free assistant turn.
     QHash<QString, int> m_consecutiveToolTurns;
+
+    //! Per-conversation repeated-call loop detectors; reset where m_consecutiveToolTurns is
+    //! reset, except on tool-free turns (a narration turn does not mean the model recovered).
+    QHash<QString, ToolCallLoopDetector> m_toolCallLoopDetectors;
 
     //! Number of tools currently executing (per conversation).  Tools run
     //! asynchronously, so a conversation stays "busy" until every in-flight
