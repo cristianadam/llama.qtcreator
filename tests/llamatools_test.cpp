@@ -16,6 +16,7 @@
 #include <QTimer>
 #include <QTcpServer>
 #include <QTcpSocket>
+#include <QProcess>
 #include <QProcessEnvironment>
 #include <QRegularExpression>
 #include <QSet>
@@ -2961,6 +2962,38 @@ void LlamaToolsTest::bash_timeout()
     QVERIFY(output.contains("timed out after 500 ms"));
 }
 
+// True when the test process itself runs inside a sandbox: the sandbox
+// backends refuse a nested profile, and the home-dir fixtures are not writable.
+bool runningInsideSandbox()
+{
+    // Only the working dir and temp locations are writable inside a sandbox;
+    // a home-dir write succeeds only when not sandboxed.
+    const QString probeFile = QDir::homePath()
+            + QStringLiteral("/.llama-sandbox-probe-")
+            + QString::number(QCoreApplication::applicationPid());
+    {
+        QFile probe(probeFile);
+        if (!probe.open(QIODevice::WriteOnly))
+            return true;
+    }
+    QFile::remove(probeFile);
+
+#if defined(Q_OS_MACOS)
+    // Seatbelt refuses to apply a profile on top of an existing one.
+    QProcess probeProcess;
+    probeProcess.start(QStringLiteral("sandbox-exec"),
+                       { QStringLiteral("-p"), QStringLiteral("(version 1)(allow default)"),
+                         QStringLiteral("/usr/bin/true") });
+    if (!probeProcess.waitForStarted(5000))
+        return false; // cannot probe (no sandbox-exec) - let the tests run
+    probeProcess.waitForFinished(10000);
+    return probeProcess.exitStatus() != QProcess::NormalExit
+            || probeProcess.exitCode() != 0;
+#else
+    return false;
+#endif
+}
+
 // Restores the global sandbox settings, HOME and LLAMA_WXC_EXEC when the
 // scope is left, even on an early assertion failure.
 class SandboxTestEnv
@@ -3007,6 +3040,8 @@ private:
 
 void LlamaToolsTest::bash_sandbox()
 {
+    if (runningInsideSandbox())
+        QSKIP("the test process itself runs inside a sandbox");
 #if defined(Q_OS_WIN)
     if (Tools::Mxc::resolvedPath().isEmpty())
         QSKIP("the Microsoft MXC runtime (wxc-exec) is not installed");
@@ -3055,6 +3090,8 @@ void LlamaToolsTest::bash_sandbox()
 // process stub via LLAMA_SHELL_STUB and verify the sandbox still applies.
 void LlamaToolsTest::bash_sandboxWithStub()
 {
+    if (runningInsideSandbox())
+        QSKIP("the test process itself runs inside a sandbox");
 #if defined(Q_OS_WIN)
     // On Windows the sandbox wrapper does not complete inside the container
     // via the stub (it exits silently), so this path is only testable where both work together.
@@ -3102,6 +3139,8 @@ void LlamaToolsTest::bash_sandboxWithStub()
 
 void LlamaToolsTest::bash_sandboxDenyRead()
 {
+    if (runningInsideSandbox())
+        QSKIP("the test process itself runs inside a sandbox");
 #if defined(Q_OS_WIN)
     if (Tools::Mxc::resolvedPath().isEmpty())
         QSKIP("the Microsoft MXC runtime (wxc-exec) is not installed");
@@ -3163,6 +3202,8 @@ void LlamaToolsTest::bash_sandboxDenyRead()
 // succeeds without the sandbox but fails inside it (the listener keeps the test deterministic).
 void LlamaToolsTest::bash_sandboxNetwork()
 {
+    if (runningInsideSandbox())
+        QSKIP("the test process itself runs inside a sandbox");
 #if defined(Q_OS_WIN)
     if (Tools::Mxc::resolvedPath().isEmpty())
         QSKIP("the Microsoft MXC runtime (wxc-exec) is not installed");
@@ -3630,6 +3671,8 @@ void LlamaToolsTest::bashLiveOutputHandlerLifetime()
 // working directory and the temporary locations.
 void LlamaToolsTest::sandboxFileTools()
 {
+    if (runningInsideSandbox())
+        QSKIP("the test process itself runs inside a sandbox");
     // File tools run in-process and are platform-independent, so this runs on Windows too.
     // On Windows the credential dir can't be redirected, so the test only touches its own file.
     const QString realHome = QDir::homePath();
@@ -3816,6 +3859,8 @@ void LlamaToolsTest::projectSandboxOverride()
 // an explicit override); writes outside it stay refused.
 void LlamaToolsTest::sandboxWorkingDirectoryOverride()
 {
+    if (runningInsideSandbox())
+        QSKIP("the test process itself runs inside a sandbox");
     ProjectExplorer::ProjectManager::resetStartupProject();
 
     QTemporaryDir workdir;
@@ -4677,6 +4722,8 @@ void LlamaToolsTest::sandboxSymlinkEscape()
 
 void LlamaToolsTest::sandboxApplyPatchMoveSource()
 {
+    if (runningInsideSandbox())
+        QSKIP("the test process itself runs inside a sandbox");
     // A move deletes its source, so the source needs write access: moving
     // a readable file from outside the writable locations into them must
     // not delete the original.
@@ -4805,6 +4852,8 @@ void LlamaToolsTest::sandboxSettingsHelpers()
 // readable nor writable. The fixtures live in the real home (a QTemporaryDir is writable by design and would not prove the grant).
 void LlamaToolsTest::sandboxWritableDirFileTools()
 {
+    if (runningInsideSandbox())
+        QSKIP("the test process itself runs inside a sandbox");
     const QStringList oldWritable = settings().sandboxWritableDirs();
     const QStringList oldDenyRead = settings().sandboxDenyReadDirs();
     const QString home = QDir::homePath();
