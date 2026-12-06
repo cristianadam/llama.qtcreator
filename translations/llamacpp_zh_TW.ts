@@ -116,7 +116,7 @@
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/serversettingswidget.cpp" line="+396"/>
+        <location filename="../src/serversettingswidget.cpp" line="+404"/>
         <source>Models</source>
         <translation>模型</translation>
     </message>
@@ -222,7 +222,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+351"/>
+        <location filename="../src/llamasettingspages.cpp" line="+356"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -245,7 +245,7 @@
         <translation>llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-337"/>
+        <location filename="../src/llamasettingspages.cpp" line="-342"/>
         <source>Tools</source>
         <translation>工具</translation>
     </message>
@@ -488,6 +488,11 @@
         <location filename="../src/serversettingswidget.cpp" line="-149"/>
         <source>Server</source>
         <translation>伺服器</translation>
+    </message>
+    <message>
+        <location line="+265"/>
+        <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
+        <translation>&quot;duckduckgo&quot; 不需要 API 金鑰；&quot;searxng&quot; 只需要您執行個體的 URL</translation>
     </message>
     <message>
         <location filename="../src/llamasettings.cpp" line="+8"/>
@@ -964,7 +969,27 @@
         <translation>具備思考能力的模型的思考（推理）層級。&quot;default&quot; 使用模型的預設值，&quot;off&quot; 停用思考。具體的層級為該模型的聊天範本所支援的層級（以 reasoning_effort 傳送），若其不支援任何層級，則為 token 預算 - low 512、medium 2048、high 8192、max 無限制 - 與 llama.cpp 的 Web UI 相同。</translation>
     </message>
     <message>
-        <location line="+465"/>
+        <location line="+311"/>
+        <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key), &quot;tavily&quot; (requires an API key) or &quot;searxng&quot; (self-hosted metasearch, requires the instance URL).</source>
+        <translation>網路搜尋工具使用的後端：&quot;duckduckgo&quot;（預設，不需要 API 金鑰）、&quot;exa&quot;（Exa 搜尋 API）、&quot;google&quot;（Custom Search JSON API，需要 API 金鑰和搜尋引擎 ID）、&quot;brave&quot;（Brave Search API，需要 API 金鑰）、&quot;tavily&quot;（需要 API 金鑰）或 &quot;searxng&quot;（自行託管的後設搜尋，需要執行個體 URL）。</translation>
+    </message>
+    <message>
+        <location line="+93"/>
+        <source>SearXNG Instance URL</source>
+        <translation>SearXNG 執行個體 URL</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>SearXNG Instance URL:</source>
+        <translation>SearXNG 執行個體 URL：</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Base URL of your SearXNG instance, e.g. http://localhost:8080 (required for the &quot;searxng&quot; provider; the &quot;/search&quot; path is appended automatically). The instance must have the JSON format enabled (formats: [html, json] in settings.yml).</source>
+        <translation>您 SearXNG 執行個體的基礎 URL，例如 http://localhost:8080（「searxng」供應商所需；「/search」路徑會自動附加）。執行個體必須已啟用 JSON 格式（settings.yml 中的 formats: [html, json]）。</translation>
+    </message>
+    <message>
+        <location line="+70"/>
         <source>Hugging Face Token</source>
         <translation>Hugging Face 權杖</translation>
     </message>
@@ -993,7 +1018,7 @@
         <translation type="vanished">最後選取的模型</translation>
     </message>
     <message>
-        <location line="-483"/>
+        <location line="-497"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>用於輔助請求（如對話標題和後續建議）的模型；使用小模型以讓主要聊天模型保持可用。清單項目為伺服器所提供的模型；也可以手動輸入名稱。預設使用目前活躍的聊天模型。</translation>
     </message>
@@ -1108,7 +1133,7 @@
         <translation>工具模型：</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+186"/>
+        <location filename="../src/llamasettingspages.cpp" line="-79"/>
         <source>Default: chat model</source>
         <translation>預設：聊天模型</translation>
     </message>
@@ -1203,12 +1228,11 @@
         <translation>摺疊的工具呼叫摘要中、一行描述下方顯示的工具結果行數。所有工具和執行中呼叫的即時輸出結尾都使用相同的行數。預覽每行另外限制為 120 個字元。</translation>
     </message>
     <message>
-        <location line="+16"/>
         <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key) or &quot;tavily&quot; (requires an API key).</source>
-        <translation>websearch 工具使用的後端：&quot;duckduckgo&quot;（預設，無需 API 金鑰）、&quot;exa&quot;（Exa 搜尋 API）、&quot;google&quot;（Custom Search JSON API，需要 API 金鑰和搜尋引擎 ID）、&quot;brave&quot;（Brave Search API，需要 API 金鑰）或 &quot;tavily&quot;（需要 API 金鑰）。</translation>
+        <translation type="vanished">websearch 工具使用的後端：&quot;duckduckgo&quot;（預設，無需 API 金鑰）、&quot;exa&quot;（Exa 搜尋 API）、&quot;google&quot;（Custom Search JSON API，需要 API 金鑰和搜尋引擎 ID）、&quot;brave&quot;（Brave Search API，需要 API 金鑰）或 &quot;tavily&quot;（需要 API 金鑰）。</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+37"/>
         <source>Optional Exa API key. Without a key the shared (rate-limited) endpoint is used.</source>
         <translation>可選的 Exa API 金鑰。沒有金鑰時使用共享（限流）端點。</translation>
     </message>
@@ -1217,7 +1241,7 @@
         <translation type="vanished">用於輔助請求（如對話標題和後續建議）的模型。使用小模型以釋放主要聊天模型。留空則使用目前活躍的聊天模型。</translation>
     </message>
     <message>
-        <location line="-288"/>
+        <location line="-289"/>
         <source>Conversation Title Prompt</source>
         <translation>對話標題提示</translation>
     </message>
@@ -1378,7 +1402,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+339"/>
+        <location line="+353"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>沙箱命令</translation>
@@ -1392,15 +1416,15 @@
         <translation type="vanished">選中後，聊天工具將被限制在沙箱中：bash 命令在平台沙箱中執行，阻止對系統位置的寫入（Linux 上使用 bubblewrap/bwrap，macOS 上使用 sandbox-exec，Windows 上使用 @anthropic-ai/sandbox-runtime 的 srt-win），檔案工具只能寫入專案目錄和臨時位置。憑證位置（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）對任何工具都不可讀，沙箱中的命令沒有網路存取（webfetch 和 websearch 工具不受影響）。在 Windows 上沙箱需要一次性的安裝：&apos;npx @anthropic-ai/sandbox-runtime windows-install&apos;（一次 UAC 提示）；srt-win 可執行檔必須在 PATH 上（LLAMA_SRT_WIN 可以指向它）。</translation>
     </message>
     <message>
-        <location line="-251"/>
+        <location line="-265"/>
         <location line="+1"/>
-        <location line="+263"/>
+        <location line="+277"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>載入專案指令</translation>
     </message>
     <message>
-        <location line="-263"/>
+        <location line="-277"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>選中後，目前專案的專案指令檔案會附加到聊天系統訊息中。該檔案是 AGENTS.md，若不存在則回退到 CLAUDE.md，從專案目錄開始向上查找直到 git 儲存庫根目錄，因此 monorepo 可以為所有專案保持單一指令檔案。超過 32 KB 的檔案會被截斷。</translation>
     </message>
@@ -1433,7 +1457,7 @@
         <translation type="vanished">websearch 工具使用的後端：&quot;exa&quot;（預設，不需要 API 金鑰）、&quot;google&quot;（Custom Search JSON API，需要 API 金鑰和搜尋引擎 ID）、&quot;brave&quot;（Brave Search API，需要 API 金鑰）或 &quot;tavily&quot;（需要 API 金鑰）。</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+10"/>
         <source>Exa Endpoint</source>
         <translation>Exa 端點</translation>
     </message>
@@ -1567,7 +1591,7 @@
         <translation>Tavily 的 API 金鑰，可至 tavily.com 取得（「tavily」供應商所需）。</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+19"/>
         <source>llama.cpp binary</source>
         <translation>llama.cpp 二進位檔</translation>
     </message>
@@ -1647,7 +1671,7 @@
         <translation>例如：--ctx-size 8192 --cache-type-k q8_0</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Extra command line arguments for the managed server, appended last, so they win on repeated flags (llama.cpp keeps the last occurrence). See the llama-server help for the full list.</source>
         <translation>受管理伺服器的額外命令列參數，附加在末尾，因此在重複的旗標中優先生效（llama.cpp 保留最後一次出現）。完整清單請參閱 llama-server 說明。</translation>
     </message>
@@ -1672,12 +1696,11 @@
         <translation>覆寫此專案的全域「載入專案指令」設定。請參閱 Llama 工具頁面上的全域設定以了解載入的內容。</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+78"/>
         <source>&quot;duckduckgo&quot; needs no API key</source>
-        <translation>&quot;duckduckgo&quot; 無需 API 金鑰</translation>
+        <translation type="vanished">&quot;duckduckgo&quot; 無需 API 金鑰</translation>
     </message>
     <message>
-        <location line="+61"/>
+        <location filename="../src/llamasettingspages.cpp" line="+144"/>
         <source>Web Search</source>
         <translation>網路搜尋</translation>
     </message>
@@ -1687,9 +1710,9 @@
         <translation>提示</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+250"/>
+        <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-213"/>
+        <location filename="../src/llamasettingspages.cpp" line="-218"/>
         <source>Default</source>
         <translation>預設</translation>
     </message>
@@ -1734,7 +1757,7 @@
         <translation type="vanished">工作目錄：%1</translation>
     </message>
     <message>
-        <location line="+560"/>
+        <location line="+578"/>
         <source>LLM model</source>
         <translation>LLM 模型</translation>
     </message>
@@ -1743,7 +1766,7 @@
         <translation type="vanished">佇列中的訊息 – 在目前的步驟之後發送</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+51"/>
         <source>Follow up</source>
         <translation>後續</translation>
     </message>
@@ -1775,7 +1798,7 @@
         <translation type="vanished">上一個搜尋結果</translation>
     </message>
     <message>
-        <location line="+202"/>
+        <location line="+210"/>
         <source>Send to Llama Chat</source>
         <translation>傳送至 Llama 聊天</translation>
     </message>
@@ -1808,12 +1831,12 @@
         <translation type="vanished">後續問題：</translation>
     </message>
     <message>
-        <location line="-478"/>
+        <location line="-486"/>
         <source>Queued messages - sent after the current step</source>
         <translation>佇列中的訊息 - 在目前的步驟之後發送</translation>
     </message>
     <message>
-        <location line="+383"/>
+        <location line="+391"/>
         <source>Download definitions</source>
         <translation>下載定義</translation>
     </message>
@@ -1844,13 +1867,28 @@
     </message>
     <message>
         <location line="-866"/>
-        <location line="+897"/>
+        <location line="+1008"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>人工編輯器</translation>
     </message>
     <message>
-        <location line="-961"/>
+        <location line="-2001"/>
+        <source>model</source>
+        <translation>模型</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>multimodal projector</source>
+        <translation>多模態投影器</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>draft model</source>
+        <translation>草稿模型</translation>
+    </message>
+    <message>
+        <location line="+925"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>你已連線到 %1，以 %2 作為目前目錄</translation>
     </message>
@@ -1950,7 +1988,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+130"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+133"/>
         <source>Close</source>
         <translation>關閉</translation>
     </message>
@@ -1976,7 +2014,37 @@
         <translation>任務仍在運行中。確定要停止嗎？</translation>
     </message>
     <message>
-        <location line="+235"/>
+        <location line="+286"/>
+        <source>Downloading... %1%</source>
+        <translation>正在下載... %1%</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Downloading... %1</source>
+        <translation>正在下載... %1</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The server is downloading the model&apos;s files: %1 of %2</source>
+        <translation>伺服器正在下載模型的檔案：%1 / %2</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Loading model... %1%</source>
+        <translation>正在載入模型... %1%</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loading the %1...</source>
+        <translation>正在載入 %1...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loading model...</source>
+        <translation>正在載入模型...</translation>
+    </message>
+    <message>
+        <location line="+42"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>沒有模型</translation>
@@ -2134,7 +2202,7 @@
         <translation>要移除全部 %1 個已儲存的輸入歷史記錄項目嗎？</translation>
     </message>
     <message>
-        <location filename="../src/llamathinkingsectionparser.cpp" line="+52"/>
+        <location filename="../src/llamathinkingsectionparser.cpp" line="+73"/>
         <source>Thought Process</source>
         <translation>思考過程</translation>
     </message>
@@ -2341,7 +2409,7 @@ Do you want to overwrite it?</source>
         <translation>llama.cpp 對話</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-924"/>
+        <location filename="../src/llamasettings.cpp" line="-938"/>
         <source>Create a summary of {selection}</source>
         <translation>建立 {selection} 的摘要</translation>
     </message>
@@ -2403,7 +2471,7 @@ You can type any other prompt - they are remembered for next time.</source>
     <message>
         <location line="+467"/>
         <location line="+34"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="-23"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="-24"/>
         <source>Details</source>
         <translation>詳細資訊</translation>
     </message>
@@ -3195,7 +3263,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">壓縮</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1572"/>
+        <location filename="../src/llamachateditor.cpp" line="-1691"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>標題</translation>
@@ -3254,7 +3322,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">名稱「%1」與 %2 衝突 – 保留第一個</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1510"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
         <source>Error:</source>
         <translation>錯誤：</translation>
     </message>
@@ -3299,7 +3367,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">對話已壓縮 – 較早的訊息已被摘要以適配上下文窗口。</translation>
     </message>
     <message>
-        <location line="+1234"/>
+        <location line="+1237"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>對話已無法容納於模型的上下文窗口中。</translation>
     </message>
@@ -3344,12 +3412,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">交接請求返回了空文件。</translation>
     </message>
     <message>
-        <location line="-838"/>
+        <location line="-840"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>正在建立新對話以繼續此對話...</translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+49"/>
         <source>Continuation of %1</source>
         <translation>%1 的延續</translation>
     </message>
@@ -3363,7 +3431,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 </translation>
     </message>
     <message>
-        <location line="+781"/>
+        <location line="+782"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>對話太長，無法交接：歷史加上交接文件已無法容納進模型的上下文窗口。</translation>
     </message>
@@ -3378,11 +3446,16 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>在 Llama 設定中啟用「自動在新對話中繼續」，以便在上下文窗口填滿前將工作交接給新對話。</translation>
     </message>
     <message>
+        <location line="+271"/>
+        <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
+        <translation>偵測到循環：在此對話中，完全相同的工具呼叫（%1）已使用相同參數發出 %2 次。您似乎卡住了——重複執行不會改變結果。請嘗試其他方法，或提供您的最終答案。</translation>
+    </message>
+    <message>
         <source>Continue in a new conversation to keep working.</source>
         <translation type="vanished">請在新對話中繼續工作。</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="-213"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**注意：**回覆已被截斷：模型達到了最大輸出代幣數量。</translation>
     </message>
@@ -3618,17 +3691,17 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>您已擁有最新的 llama.cpp（b%1）。</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+381"/>
+        <location filename="../src/llamaserver.cpp" line="+395"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>伺服器未在兩分鐘內回應。請查看其輸出以了解原因。</translation>
     </message>
     <message>
-        <location line="+607"/>
+        <location line="+621"/>
         <source>The server could not be started%1.</source>
         <translation>無法啟動伺服器%1。</translation>
     </message>
     <message>
-        <location line="-518"/>
+        <location line="-532"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>找不到 llama.cpp 二進位檔。請下載它，或在此設定頁面設定其路徑。</translation>
     </message>
@@ -3684,7 +3757,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>伺服器拒絕了請求：%1</translation>
     </message>
     <message>
-        <location line="+82"/>
+        <location line="+62"/>
+        <source>Downloading %1</source>
+        <translation>正在下載 %1</translation>
+    </message>
+    <message>
+        <location line="+28"/>
         <source>The connection to the server was lost.</source>
         <translation>與伺服器的連線已中斷。</translation>
     </message>
@@ -3695,23 +3773,23 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+29"/>
-        <location line="+75"/>
+        <location line="+77"/>
         <source>The download was stopped.</source>
         <translation>下載已停止。</translation>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+74"/>
+        <location line="+78"/>
         <source>The download is complete.</source>
         <translation>下載已完成。</translation>
     </message>
     <message>
-        <location line="-63"/>
+        <location line="-67"/>
         <source>The download failed%1.</source>
         <translation>下載失敗%1。</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+36"/>
         <source>A download is already running.</source>
         <translation>已有一個下載正在執行。</translation>
     </message>
@@ -3746,15 +3824,20 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>狀態</translation>
     </message>
     <message>
-        <location line="+14"/>
-        <location line="+171"/>
+        <location line="+0"/>
+        <source>Memory</source>
+        <translation>記憶體</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <location line="+204"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>下載</translation>
     </message>
     <message>
-        <location line="-244"/>
+        <location line="-277"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>正在執行的伺服器會從 Hugging Face 下載模型到其模型快取，並隨後將其列入清單。量化版本由所選的構建固定。</translation>
     </message>
@@ -3764,7 +3847,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>停止</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>正在下載 %1...</translation>
@@ -3800,12 +3883,55 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>llama.app 目錄中的模型。下載透過正在執行的伺服器進行並存入其模型快取。</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+6"/>
+        <source>The device memory budget on this machine is ~%1; builds that will not fit are marked in the Memory column.</source>
+        <translation>此機器的裝置記憶體預算約為 %1；無法容納的版本會在記憶體欄中標記。</translation>
+    </message>
+    <message>
+        <location line="+57"/>
+        <source>Won&apos;t fit</source>
+        <translation>無法容納</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>May be tight</source>
+        <translation>可能較緊</translation>
+    </message>
+    <message>
+        <source>The device memory budget on this machine is ~%1; builds that will not fit are marked.</source>
+        <translation type="vanished">此機器的裝置記憶體預算約為 %1；無法容納的版本已被標記。</translation>
+    </message>
+    <message>
+        <location line="-34"/>
         <source>non-commercial</source>
         <translation>非商業</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <source>won&apos;t fit</source>
+        <translation type="vanished">無法容納</translation>
+    </message>
+    <message>
+        <location filename="../src/serversettingswidget.cpp" line="-400"/>
+        <source>may be tight</source>
+        <translation>可能較緊</translation>
+    </message>
+    <message>
+        <location filename="../src/modeldownloaddialog.cpp" line="+38"/>
+        <source>Estimated ~%1 in memory - over this machine&apos;s ~%2 budget.</source>
+        <translation>記憶體預估約 %1——超過此機器的約 %2 預算。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Estimated ~%1 in memory; this machine&apos;s budget is ~%2.</source>
+        <translation>記憶體預估約 %1；此機器的預算約為 %2。</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>It may load with partial GPU offload, or not at all.</source>
+        <translation>它可能只能以部分 GPU 卸載的方式載入，或完全無法載入。</translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>A good first model: small, fast, and multimodal.</source>
         <translation>適合入門的模型：小、快速且多模態。</translation>
     </message>
@@ -3817,12 +3943,26 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="-76"/>
-        <location line="+137"/>
+        <location line="+153"/>
         <source>Installed</source>
         <translation>已安裝</translation>
     </message>
     <message>
-        <location line="-41"/>
+        <location line="-56"/>
+        <source>Model may not fit this machine</source>
+        <translation>模型可能無法容納於此機器</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This model needs an estimated ~%1 in memory, over this machine&apos;s ~%2 budget. It may fail to load or run very slowly.
+
+Download anyway?</source>
+        <translation>此模型預估需要約 %1 的記憶體，超過此機器的約 %2 預算。它可能載入失敗或運行非常緩慢。
+
+仍要下載嗎？</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>Not enough disk space</source>
         <translation>磁碟空間不足</translation>
     </message>
@@ -3852,7 +3992,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>失敗</translation>
     </message>
     <message>
-        <location filename="../src/serversettingswidget.cpp" line="-289"/>
+        <location filename="../src/serversettingswidget.cpp" line="-2"/>
+        <source>too large for this machine</source>
+        <translation>對這台機器來說太大</translation>
+    </message>
+    <message>
+        <location line="+113"/>
         <source>verifying integrity [%1/%2]... %3%</source>
         <translation>正在驗證完整性 [%1/%2]... %3%</translation>
     </message>
@@ -4980,16 +5125,21 @@ Working directory: %2</source>
         <translation>已刪除</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+86"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+393"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+387"/>
         <source>file</source>
         <translation>檔案</translation>
     </message>
     <message>
-        <location line="+116"/>
+        <location line="+118"/>
         <source>Success. Updated the following files:</source>
         <translation>成功。已更新以下檔案：</translation>
+    </message>
+    <message>
+        <location line="+42"/>
+        <source>Diff for %1:</source>
+        <translation>%1 的差異：</translation>
     </message>
     <message>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH.</source>
@@ -5128,7 +5278,7 @@ Working directory: %2</source>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-111"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-101"/>
         <source>Edit file</source>
         <translation>編輯檔案</translation>
     </message>
@@ -5144,7 +5294,7 @@ Working directory: %2</source>
         <translation>編輯 %1</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+25"/>
         <location filename="../src/tools/write_tool.cpp" line="+135"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>工具錯誤：&quot;path&quot; 必須是非空字串。</translation>
@@ -5377,7 +5527,7 @@ Working directory: %2</source>
         <translation>無效的 URL「%1」：必須以 http:// 或 https:// 開頭</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source>Fetch failed for %1: response too large (limit 5 MB).</source>
         <translation>擷取 %1 失敗：回應過大（限制 5 MB）。</translation>
     </message>
@@ -5396,13 +5546,13 @@ Working directory: %2</source>
 [... 內容在 %1 字元處截斷 ...]</translation>
     </message>
     <message>
-        <location filename="../src/tools/websearch_tool.cpp" line="+89"/>
+        <location filename="../src/tools/websearch_tool.cpp" line="+92"/>
         <location line="+26"/>
         <source>search %1</source>
         <translation>搜尋 %1</translation>
     </message>
     <message>
-        <location line="+192"/>
+        <location line="+226"/>
         <source>Search results for &quot;%1&quot;:</source>
         <translation>「%1」的搜尋結果：</translation>
     </message>
@@ -5416,17 +5566,18 @@ Working directory: %2</source>
         <translation>工具錯誤：&quot;query&quot; 必須是非空字串。</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+51"/>
         <source>Search failed: the Google backend is not configured. Set the API key and the search engine ID (cx) in the Llama.cpp settings.</source>
         <translation>搜尋失敗：Google 後端未設定。請在 Llama.cpp 設定中設定 API 金鑰和搜尋引擎 ID（cx）。</translation>
     </message>
     <message>
         <location line="-23"/>
-        <location line="+44"/>
-        <location line="+13"/>
-        <location line="+41"/>
         <location line="+45"/>
-        <location line="+51"/>
+        <location line="+13"/>
+        <location line="+42"/>
+        <location line="+46"/>
+        <location line="+80"/>
+        <location line="+61"/>
         <source>Search failed: %1</source>
         <translation>搜尋失敗：%1</translation>
     </message>
@@ -5435,14 +5586,15 @@ Working directory: %2</source>
         <translation type="vanished">搜尋失敗：DuckDuckGo 目前正對請求進行速率限制；請稍候一分鐘後再試。</translation>
     </message>
     <message>
-        <location line="-146"/>
-        <location line="+54"/>
-        <location line="+45"/>
+        <location line="-238"/>
+        <location line="+55"/>
+        <location line="+46"/>
+        <location line="+141"/>
         <source>Search failed: invalid response from the search provider.</source>
         <translation>搜尋失敗：搜尋供應商返回了無效的回應。</translation>
     </message>
     <message>
-        <location line="-88"/>
+        <location line="-231"/>
         <source>no results found for &quot;%1&quot;</source>
         <translation>找不到「%1」的結果</translation>
     </message>
@@ -5452,36 +5604,58 @@ Working directory: %2</source>
         <translation>搜尋失敗：Brave 後端未設定。請在 Llama.cpp 設定中設定 API 金鑰。</translation>
     </message>
     <message>
-        <location line="-59"/>
-        <location line="+95"/>
-        <location line="+44"/>
+        <location line="-60"/>
+        <location line="+97"/>
         <location line="+45"/>
+        <location line="+74"/>
+        <location line="+67"/>
         <source>No results found for &quot;%1&quot;.</source>
         <translation>找不到「%1」的結果。</translation>
     </message>
     <message>
-        <location line="-192"/>
+        <location line="-291"/>
         <source>Search failed: DuckDuckGo is rate-limiting requests right now; wait a minute and try again.</source>
         <translation>搜尋失敗：DuckDuckGo 目前正在對請求進行速率限制；請稍等一分鐘再試。</translation>
     </message>
     <message>
-        <location line="+113"/>
+        <location line="+115"/>
         <source>Search failed: the Tavily backend is not configured. Set the API key in the Llama.cpp settings.</source>
         <translation>搜尋失敗：Tavily 後端未設定。請在 Llama.cpp 設定中設定 API 金鑰。</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+43"/>
+        <source>Search failed: the SearXNG backend is not configured. Set the URL of your SearXNG instance in the Llama.cpp settings.</source>
+        <translation>搜尋失敗：SearXNG 後端未設定。請在 Llama.cpp 設定中設定您 SearXNG 執行個體的 URL。</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Search failed: the SearXNG URL must be an http:// or https:// URL (e.g. http://localhost:8080).</source>
+        <translation>搜尋失敗：SearXNG URL 必須是 http:// 或 https:// URL（例如 http://localhost:8080）。</translation>
+    </message>
+    <message>
+        <location line="+22"/>
         <source>Search failed: the Exa endpoint URL is not configured.</source>
         <translation>搜尋失敗：Exa 端點 URL 未設定。</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>Search results for &quot;%1&quot;:
 
 %2</source>
         <translation>「%1」的搜尋結果：
 
 %2</translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <location line="+70"/>
+        <source>Search was canceled.</source>
+        <translation>搜尋已取消。</translation>
+    </message>
+    <message>
+        <location line="-44"/>
+        <source>Search failed: the SearXNG instance is rate-limiting requests (HTTP 429); wait a minute and try again.</source>
+        <translation>搜尋失敗：SearXNG 執行個體正在對請求進行速率限制（HTTP 429）；請稍等一分鐘再試。</translation>
     </message>
     <message>
         <location filename="../src/tools/find_tool.cpp" line="-178"/>
@@ -5851,7 +6025,7 @@ Working directory: %2</source>
         <translation>任務列表已更新：%1 / %2 已完成。</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+552"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+553"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>不允許存取「%1」：裝置路徑和管理共用在沙箱中無法存取。</translation>
     </message>
@@ -6146,7 +6320,7 @@ Working directory: %2</source>
 工作目錄: %2</translation>
     </message>
     <message>
-        <location filename="../src/tools/memsearch_tool.cpp" line="+54"/>
+        <location filename="../src/tools/memsearch_tool.cpp" line="+57"/>
         <source>search memory: %1</source>
         <translation>搜尋記憶：%1</translation>
     </message>
@@ -6163,12 +6337,19 @@ Working directory: %2</source>
 </translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+15"/>
+        <source>
+An excerpt may not cover a whole message: to continue reading one, search again with words from the end of its excerpt.</source>
+        <translation>
+摘錄可能未涵蓋整則訊息：若要繼續閱讀某則訊息，請使用其摘錄末尾的詞彙重新搜尋。</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>The query argument is empty.</source>
         <translation>查詢參數為空。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Memory search is unavailable: this Qt build&apos;s SQLite has no FTS5 support.</source>
         <translation>記憶搜尋不可用：此 Qt 構建的 SQLite 不支援 FTS5。</translation>
     </message>

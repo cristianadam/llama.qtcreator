@@ -4,7 +4,7 @@
 <context>
     <name>LlamaCpp</name>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+250"/>
+        <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
         <location filename="../src/llamasettingspages.cpp" line="+183"/>
         <source>Default</source>
@@ -51,12 +51,12 @@
         <translation type="vanished">Directorul de lucru: %1</translation>
     </message>
     <message>
-        <location line="+560"/>
+        <location line="+578"/>
         <source>LLM model</source>
         <translation>Model LLM</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+41"/>
         <source>Queued messages - sent after the current step</source>
         <translation>Mesaje în coadă - trimise după pasul curent</translation>
     </message>
@@ -99,7 +99,7 @@
         <translation type="vanished">Rezultatul anterior</translation>
     </message>
     <message>
-        <location line="+202"/>
+        <location line="+210"/>
         <source>Send to Llama Chat</source>
         <translation>Trimite la Llama Chat</translation>
     </message>
@@ -139,13 +139,28 @@
     </message>
     <message>
         <location line="-866"/>
-        <location line="+897"/>
+        <location line="+1008"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>Human Editor</translation>
     </message>
     <message>
-        <location line="-961"/>
+        <location line="-2001"/>
+        <source>model</source>
+        <translation>model</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>multimodal projector</source>
+        <translation>proiector multimodal</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>draft model</source>
+        <translation>model draft</translation>
+    </message>
+    <message>
+        <location line="+925"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Sunteți conectat la %1, cu %2 ca director curent</translation>
     </message>
@@ -265,7 +280,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+130"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+133"/>
         <source>Close</source>
         <translation>Închide</translation>
     </message>
@@ -291,7 +306,37 @@
         <translation>Sarcina este încă în curs de rulare. Doriți cu adevărat să o opriți?</translation>
     </message>
     <message>
-        <location line="+235"/>
+        <location line="+286"/>
+        <source>Downloading... %1%</source>
+        <translation>Se descarcă... %1%</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Downloading... %1</source>
+        <translation>Se descarcă... %1</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The server is downloading the model&apos;s files: %1 of %2</source>
+        <translation>Serverul descarcă fișierele modelului: %1 din %2</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Loading model... %1%</source>
+        <translation>Se încarcă modelul... %1%</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loading the %1...</source>
+        <translation>Se încarcă %1...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loading model...</source>
+        <translation>Se încarcă modelul...</translation>
+    </message>
+    <message>
+        <location line="+42"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>Niciun model</translation>
@@ -450,7 +495,7 @@
         <translation>Doriți să ștergeți toate cele %1 intrări salvate din istoricul de intrare?</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1512"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
         <source>Error:</source>
         <translation>Eroare:</translation>
     </message>
@@ -491,7 +536,7 @@
         <translation type="vanished">Conversația a fost compactată - mesajele anterioare au fost rezumate pentru a se încadra în fereastra de context.</translation>
     </message>
     <message>
-        <location line="+1235"/>
+        <location line="+1237"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Conversația nu se mai încadrează în fereastra de context a modelului.</translation>
     </message>
@@ -536,12 +581,12 @@
         <translation type="vanished">Cererea de preluare a returnat un document gol.</translation>
     </message>
     <message>
-        <location line="-838"/>
+        <location line="-840"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Se creează o conversație nouă pentru a continua aceasta...</translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+49"/>
         <source>Continuation of %1</source>
         <translation>Continuarea lui %1</translation>
     </message>
@@ -555,7 +600,7 @@
 </translation>
     </message>
     <message>
-        <location line="+781"/>
+        <location line="+782"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Conversația este prea lungă pentru a fi preluată: istoricul plus documentul de preluare nu se mai încadrează în fereastra de context a modelului.</translation>
     </message>
@@ -570,11 +615,16 @@
         <translation>Activați „Automatically continue in a new conversation” (Continuare automată într-o conversație nouă) în setările Llama pentru a preda lucrul unei conversații noi înainte ca fereastra de context să se umple.</translation>
     </message>
     <message>
+        <location line="+271"/>
+        <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
+        <translation>Detectată buclă: acest apel de unealtă exact (%1) a fost acum emis de %2 ori cu aceiași parametri în această conversație. Se pare că sunteți blocat - repetarea lui nu va schimba rezultatul. Încercați o altă abordare sau furnizați răspunsul final.</translation>
+    </message>
+    <message>
         <source>Continue in a new conversation to keep working.</source>
         <translation type="vanished">Continuați într-o conversație nouă pentru a continua lucrul.</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="-213"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Notă:** Răspunsul a fost trunchiat: modelul a atins numărul maxim de tokeni de ieșire.</translation>
     </message>
@@ -645,7 +695,7 @@
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../src/serversettingswidget.cpp" line="+311"/>
+        <location filename="../src/serversettingswidget.cpp" line="+319"/>
         <source>Refresh</source>
         <translation>Reîmprospătează</translation>
     </message>
@@ -950,7 +1000,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+116"/>
+        <location filename="../src/llamasettingspages.cpp" line="+121"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -1035,7 +1085,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
 {diagnostics}</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-337"/>
+        <location filename="../src/llamasettingspages.cpp" line="-342"/>
         <source>Tools</source>
         <translation>Instrumente</translation>
     </message>
@@ -1050,6 +1100,11 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Sandbox</translation>
     </message>
     <message>
+        <location line="+274"/>
+        <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
+        <translation>&quot;duckduckgo&quot; nu necesită nicio cheie API; &quot;searxng&quot; necesită doar URL-ul instanței dvs.</translation>
+    </message>
+    <message>
         <source>Enable llama.cpp</source>
         <translation type="vanished">Activează llama.cpp</translation>
     </message>
@@ -1058,7 +1113,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Activează integrarea cu llama.cpp.</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="-265"/>
         <location filename="../src/serversettingswidget.cpp" line="-373"/>
         <source>Server</source>
         <translation>Server</translation>
@@ -1724,7 +1779,27 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Modelul folosit de chat. Intrările sunt modelele servite de server; se poate tasta și un nume. &quot;Niciun model&quot; lasă chatul fără un model activ. Selectarea unui model aici îl încarcă pe server, ca lista derulantă a modelelor din chat.</translation>
     </message>
     <message>
-        <location line="+438"/>
+        <location line="+284"/>
+        <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key), &quot;tavily&quot; (requires an API key) or &quot;searxng&quot; (self-hosted metasearch, requires the instance URL).</source>
+        <translation>Backendul folosit de unelta websearch: &quot;duckduckgo&quot; (implicit, nu necesită cheie API), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, necesită o cheie API și un ID de motor de căutare), &quot;brave&quot; (Brave Search API, necesită o cheie API), &quot;tavily&quot; (necesită o cheie API) sau &quot;searxng&quot; (metacăutare auto-găzduită, necesită URL-ul instanței).</translation>
+    </message>
+    <message>
+        <location line="+93"/>
+        <source>SearXNG Instance URL</source>
+        <translation>URL-ul instanței SearXNG</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>SearXNG Instance URL:</source>
+        <translation>URL-ul instanței SearXNG:</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Base URL of your SearXNG instance, e.g. http://localhost:8080 (required for the &quot;searxng&quot; provider; the &quot;/search&quot; path is appended automatically). The instance must have the JSON format enabled (formats: [html, json] in settings.yml).</source>
+        <translation>URL-ul de bază al instanței dvs. SearXNG, de ex. http://localhost:8080 (necesar pentru providerul &quot;searxng&quot;; calea &quot;/search&quot; este adăugată automat). Instanța trebuie să aibă formatul JSON activat (formats: [html, json] în settings.yml).</translation>
+    </message>
+    <message>
+        <location line="+70"/>
         <source>Hugging Face Token</source>
         <translation>Token Hugging Face</translation>
     </message>
@@ -1757,7 +1832,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Afișează tokenii pe secundă în interfața chatului.</translation>
     </message>
     <message>
-        <location line="-524"/>
+        <location line="-538"/>
         <source>Thinking Level</source>
         <translation>Nivel de gândire</translation>
     </message>
@@ -1807,16 +1882,15 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Executabilul bash cu care rulează unelta bash. Dacă este gol, este folosit bash-ul implicit (Git Bash). niubash - un Bash nativ, fără MSYS2 - poate rula suplimentar în sandboxul Windows, unde Git Bash nu poate; folosiți butonul Download... pentru a-l instala și Reset... pentru a comuta între cele două.</translation>
     </message>
     <message>
-        <location line="+52"/>
         <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key) or &quot;tavily&quot; (requires an API key).</source>
-        <translation>Backendul folosit de unelta websearch: &quot;duckduckgo&quot; (implicit, nu necesită cheie API), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, necesită o cheie API și un ID de motor de căutare), &quot;brave&quot; (Brave Search API, necesită o cheie API) sau &quot;tavily&quot; (necesită o cheie API).</translation>
+        <translation type="vanished">Backendul folosit de unelta websearch: &quot;duckduckgo&quot; (implicit, nu necesită cheie API), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, necesită o cheie API și un ID de motor de căutare), &quot;brave&quot; (Brave Search API, necesită o cheie API) sau &quot;tavily&quot; (necesită o cheie API).</translation>
     </message>
     <message>
         <source>Thinking (reasoning) level for thinking-capable models: &quot;default&quot;, &quot;off&quot;, &quot;low&quot;, &quot;medium&quot;, &quot;high&quot; or &quot;max&quot;.</source>
         <translation type="vanished">Nivel de gândire (raționament) pentru modele capabile de gândire: &quot;default&quot;, &quot;off&quot;, &quot;low&quot;, &quot;medium&quot;, &quot;high&quot; sau &quot;max&quot;.</translation>
     </message>
     <message>
-        <location line="-302"/>
+        <location line="-250"/>
         <source>Chat Font Zoom</source>
         <translation>Zoom font chat</translation>
     </message>
@@ -2018,7 +2092,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+339"/>
+        <location line="+353"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Comenzi în sandbox</translation>
@@ -2028,7 +2102,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Dacă este bifat, uneltele de chat sunt limitate la un sandbox: comenzile bash rulează într-un sandbox de platformă care blochează scrierea în locațiile de sistem (bubblewrap/bwrap pe Linux, sandbox-exec pe macOS, un container de proces Microsoft MXC pe Windows), iar uneltele de fișiere pot scrie doar în directorul proiectului și în locațiile temporare. Locațiile de credențiale (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nu pot fi citite de nicio unealtă, iar comenzile din sandbox nu au acces la rețea (uneltele webfetch și websearch nu sunt afectate). Pe Windows, sandbox-ul folosește timpul de execuție wxc-exec.exe cu versiune fixată, descărcabil din pagina de setări pentru unelte (LLAMA_WXC_EXEC poate indica acest fișier), și necesită Windows 11 24H2 sau mai nou. Directoarele suplimentare și politica de rețea se configurează în pagina de setări Sandbox.</translation>
     </message>
     <message>
-        <location line="-319"/>
+        <location line="-333"/>
         <source>Sandbox writable directories</source>
         <translation>Directoare scriabile în sandbox</translation>
     </message>
@@ -2094,13 +2168,13 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+17"/>
         <location line="+1"/>
-        <location line="+263"/>
+        <location line="+277"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Încarcă instrucțiunile proiectului</translation>
     </message>
     <message>
-        <location line="-263"/>
+        <location line="-277"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Dacă este bifat, fișierul cu instrucțiunile proiectului curent este adăugat la mesajul de sistem al chatului. Fișierul este AGENTS.md, cu revenire la CLAUDE.md, și este căutat în directorul proiectului, urcând până la rădăcina repositoriului git, astfel încât un monorepo poate păstra un singur fișier de instrucțiuni pentru toate proiectele sale. Fișierele mai mari de 32 KB sunt trunchiate.</translation>
     </message>
@@ -2149,7 +2223,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Backendul folosit de unelta websearch: &quot;exa&quot; (implicit, nu necesită cheie API), &quot;google&quot; (Custom Search JSON API, necesită o cheie API și un ID de motor de căutare), &quot;brave&quot; (Brave Search API, necesită o cheie API) sau &quot;tavily&quot; (necesită o cheie API).</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+10"/>
         <source>Exa Endpoint</source>
         <translation>Endpoint Exa</translation>
     </message>
@@ -2284,7 +2358,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Cheie API pentru Tavily, poți obține una la tavily.com (necesară pentru furnizorul &quot;tavily&quot;).</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+19"/>
         <source>llama.cpp binary</source>
         <translation>Binarul llama.cpp</translation>
     </message>
@@ -2364,7 +2438,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>De exemplu: --ctx-size 8192 --cache-type-k q8_0</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Extra command line arguments for the managed server, appended last, so they win on repeated flags (llama.cpp keeps the last occurrence). See the llama-server help for the full list.</source>
         <translation>Argumente suplimentare de linie de comandă pentru serverul gestionat, adăugate la final, astfel încât ele au prioritate la flaguri repetate (llama.cpp păstrează ultima apariție). Consultați ajutorul llama-server pentru lista completă.</translation>
     </message>
@@ -2389,12 +2463,11 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Suprascrie setarea globală „Load project instructions” (Încarcă instrucțiunile proiectului) pentru acest proiect. Vezi setarea globală de pe pagina Llama Tools pentru ce se încarcă.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+78"/>
         <source>&quot;duckduckgo&quot; needs no API key</source>
-        <translation>&quot;duckduckgo&quot; nu necesită cheie API</translation>
+        <translation type="vanished">&quot;duckduckgo&quot; nu necesită cheie API</translation>
     </message>
     <message>
-        <location line="+61"/>
+        <location filename="../src/llamasettingspages.cpp" line="+144"/>
         <source>Web Search</source>
         <translation>Căutare web</translation>
     </message>
@@ -2404,7 +2477,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Prompts</translation>
     </message>
     <message>
-        <location filename="../src/llamathinkingsectionparser.cpp" line="+52"/>
+        <location filename="../src/llamathinkingsectionparser.cpp" line="+73"/>
         <source>Thought Process</source>
         <translation>Proces de gândire</translation>
     </message>
@@ -2427,7 +2500,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+467"/>
         <location line="+34"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="-23"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="-24"/>
         <source>Details</source>
         <translation>Detalii</translation>
     </message>
@@ -2516,7 +2589,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Directoare doar pentru citire:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-327"/>
+        <location filename="../src/llamasettings.cpp" line="-341"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Directoare suplimentare citibile în interiorul sandbox-ului. Doar containerul de procese Windows restricționează citirile (celelalte platforme expun deja sistemul de fișiere doar pentru citire), de aceea aceasta are efect doar pe Windows.</translation>
@@ -3075,17 +3148,17 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Aveți cel mai nou build de llama.cpp (b%1).</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+381"/>
+        <location filename="../src/llamaserver.cpp" line="+395"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>Serverul nu a răspuns în două minute. Consultați ieșirea sa pentru motiv.</translation>
     </message>
     <message>
-        <location line="+607"/>
+        <location line="+621"/>
         <source>The server could not be started%1.</source>
         <translation>Serverul nu a putut fi pornit%1.</translation>
     </message>
     <message>
-        <location line="-518"/>
+        <location line="-532"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>Nu a fost găsit niciun binar llama.cpp. Descărcați-l sau setați calea sa pe această pagină de setări.</translation>
     </message>
@@ -3141,7 +3214,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Serverul a refuzat cererea: %1</translation>
     </message>
     <message>
-        <location line="+82"/>
+        <location line="+62"/>
+        <source>Downloading %1</source>
+        <translation>Se descarcă %1</translation>
+    </message>
+    <message>
+        <location line="+28"/>
         <source>The connection to the server was lost.</source>
         <translation>Conexiunea la server s-a pierdut.</translation>
     </message>
@@ -3152,23 +3230,23 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+29"/>
-        <location line="+75"/>
+        <location line="+77"/>
         <source>The download was stopped.</source>
         <translation>Descărcarea a fost oprită.</translation>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+74"/>
+        <location line="+78"/>
         <source>The download is complete.</source>
         <translation>Descărcarea este completă.</translation>
     </message>
     <message>
-        <location line="-63"/>
+        <location line="-67"/>
         <source>The download failed%1.</source>
         <translation>Descărcarea a eșuat%1.</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+36"/>
         <source>A download is already running.</source>
         <translation>O descărcare rulează deja.</translation>
     </message>
@@ -3203,15 +3281,20 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Stare</translation>
     </message>
     <message>
-        <location line="+14"/>
-        <location line="+171"/>
+        <location line="+0"/>
+        <source>Memory</source>
+        <translation>Memorie</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <location line="+204"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+63"/>
         <source>Download</source>
         <translation>Descarcă</translation>
     </message>
     <message>
-        <location line="-244"/>
+        <location line="-277"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Serverul în funcțiune descarcă modelul de pe Hugging Face în memoria tampon a modelelor și îl listează ulterior. Cuantizarea este fixată de build-ul selectat.</translation>
     </message>
@@ -3221,7 +3304,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Oprește</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>Se descarcă %1...</translation>
@@ -3257,12 +3340,55 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Modelele din catalogul llama.app. Descărcările trec prin serverul în funcțiune și ajung în memoria tampon a modelelor.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+6"/>
+        <source>The device memory budget on this machine is ~%1; builds that will not fit are marked in the Memory column.</source>
+        <translation>Bugetul de memorie al dispozitivului pe această mașină este de ~%1; build-urile care nu se vor încadra sunt marcate în coloana Memorie.</translation>
+    </message>
+    <message>
+        <location line="+57"/>
+        <source>Won&apos;t fit</source>
+        <translation>Nu se încadrează</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>May be tight</source>
+        <translation>S-ar putea să fie la limită</translation>
+    </message>
+    <message>
+        <source>The device memory budget on this machine is ~%1; builds that will not fit are marked.</source>
+        <translation type="vanished">Bugetul de memorie al dispozitivului pe această mașină este de ~%1; build-urile care nu se vor încadra sunt marcate.</translation>
+    </message>
+    <message>
+        <location line="-34"/>
         <source>non-commercial</source>
         <translation>necomercial</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <source>won&apos;t fit</source>
+        <translation type="vanished">nu se încadrează</translation>
+    </message>
+    <message>
+        <location filename="../src/serversettingswidget.cpp" line="-400"/>
+        <source>may be tight</source>
+        <translation>s-ar putea să fie la limită</translation>
+    </message>
+    <message>
+        <location filename="../src/modeldownloaddialog.cpp" line="+38"/>
+        <source>Estimated ~%1 in memory - over this machine&apos;s ~%2 budget.</source>
+        <translation>Estimat ~%1 în memorie - peste bugetul de ~%2 al acestei mașini.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Estimated ~%1 in memory; this machine&apos;s budget is ~%2.</source>
+        <translation>Estimat ~%1 în memorie; bugetul acestei mașini este ~%2.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>It may load with partial GPU offload, or not at all.</source>
+        <translation>Se poate încărca cu offload parțial GPU, sau deloc.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>A good first model: small, fast, and multimodal.</source>
         <translation>Un prim model bun: mic, rapid și multimodal.</translation>
     </message>
@@ -3274,12 +3400,26 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="-76"/>
-        <location line="+137"/>
+        <location line="+153"/>
         <source>Installed</source>
         <translation>Instalat</translation>
     </message>
     <message>
-        <location line="-41"/>
+        <location line="-56"/>
+        <source>Model may not fit this machine</source>
+        <translation>Modelul s-ar putea să nu se încadreze pe această mașină</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This model needs an estimated ~%1 in memory, over this machine&apos;s ~%2 budget. It may fail to load or run very slowly.
+
+Download anyway?</source>
+        <translation>Acest model necesită un estimat de ~%1 în memorie, peste bugetul de ~%2 al acestei mașini. S-ar putea să eșueze la încărcare sau să ruleze foarte lent.
+
+Descărcați oricum?</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>Not enough disk space</source>
         <translation>Spațiu insuficient pe disc</translation>
     </message>
@@ -3309,7 +3449,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Eșuat</translation>
     </message>
     <message>
-        <location filename="../src/serversettingswidget.cpp" line="-289"/>
+        <location filename="../src/serversettingswidget.cpp" line="-2"/>
+        <source>too large for this machine</source>
+        <translation>prea mare pentru această mașină</translation>
+    </message>
+    <message>
+        <location line="+113"/>
         <source>verifying integrity [%1/%2]... %3%</source>
         <translation>se verifică integritatea [%1/%2]... %3%</translation>
     </message>
@@ -4537,16 +4682,21 @@ Director de lucru: %2</translation>
         <translation>șters</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+86"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+393"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+387"/>
         <source>file</source>
         <translation>fișierul</translation>
     </message>
     <message>
-        <location line="+116"/>
+        <location line="+118"/>
         <source>Success. Updated the following files:</source>
         <translation>Succes. Au fost actualizate următoarele fișiere:</translation>
+    </message>
+    <message>
+        <location line="+42"/>
+        <source>Diff for %1:</source>
+        <translation>Diff pentru %1:</translation>
     </message>
     <message>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH.</source>
@@ -4685,7 +4835,7 @@ Director de lucru: %2</translation>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-111"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-101"/>
         <source>Edit file</source>
         <translation>Modificare fișier</translation>
     </message>
@@ -4701,7 +4851,7 @@ Director de lucru: %2</translation>
         <translation>modifică %1</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+25"/>
         <location filename="../src/tools/write_tool.cpp" line="+135"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>Eroare de unelță: &quot;path&quot; trebuie să fie un șir nevid.</translation>
@@ -5271,7 +5421,7 @@ Director de lucru: %2</translation>
         <translation>Lista de taskuri a fost actualizată: %1 din %2 completate.</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+485"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+486"/>
         <source>Reset to Project Directory</source>
         <translation>Resetează la directorul proiectului</translation>
     </message>
@@ -5374,7 +5524,7 @@ Director de lucru: %2</translation>
         <translation>URL invalid &quot;%1&quot;: trebuie să înceapă cu http:// sau https://</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source>Fetch failed for %1: response too large (limit 5 MB).</source>
         <translation>Preluarea lui %1 a eșuat: răspuns prea mare (limită 5 MB).</translation>
     </message>
@@ -5393,13 +5543,13 @@ Director de lucru: %2</translation>
 [... conținut trunchiat la %1 caractere ...]</translation>
     </message>
     <message>
-        <location filename="../src/tools/websearch_tool.cpp" line="+89"/>
+        <location filename="../src/tools/websearch_tool.cpp" line="+92"/>
         <location line="+26"/>
         <source>search %1</source>
         <translation>caută %1</translation>
     </message>
     <message>
-        <location line="+192"/>
+        <location line="+226"/>
         <source>Search results for &quot;%1&quot;:</source>
         <translation>Rezultate de căutare pentru &quot;%1&quot;:</translation>
     </message>
@@ -5413,34 +5563,36 @@ Director de lucru: %2</translation>
         <translation type="vanished">Căutarea a eșuat: DuckDuckGo aplică în prezent o limită de rată cererilor; așteptați un minut și încercați din nou.</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+51"/>
         <source>Search failed: the Google backend is not configured. Set the API key and the search engine ID (cx) in the Llama.cpp settings.</source>
         <translation>Căutarea a eșuat: backendul Google nu este configurat. Setează cheia API și ID-ul motorului de căutare (cx) în setările Llama.cpp.</translation>
     </message>
     <message>
         <location line="-23"/>
-        <location line="+44"/>
-        <location line="+13"/>
-        <location line="+41"/>
         <location line="+45"/>
-        <location line="+51"/>
+        <location line="+13"/>
+        <location line="+42"/>
+        <location line="+46"/>
+        <location line="+80"/>
+        <location line="+61"/>
         <source>Search failed: %1</source>
         <translation>Căutarea a eșuat: %1</translation>
     </message>
     <message>
-        <location line="-189"/>
+        <location line="-282"/>
         <source>Search failed: DuckDuckGo is rate-limiting requests right now; wait a minute and try again.</source>
         <translation>Căutarea a eșuat: DuckDuckGo limitează în prezent numărul de cereri; așteptați un minut și încercați din nou.</translation>
     </message>
     <message>
-        <location line="+43"/>
-        <location line="+54"/>
-        <location line="+45"/>
+        <location line="+44"/>
+        <location line="+55"/>
+        <location line="+46"/>
+        <location line="+141"/>
         <source>Search failed: invalid response from the search provider.</source>
         <translation>Căutarea a eșuat: răspuns invalid de la furnizorul de căutare.</translation>
     </message>
     <message>
-        <location line="-88"/>
+        <location line="-231"/>
         <source>no results found for &quot;%1&quot;</source>
         <translation>niciun rezultat găsit pentru &quot;%1&quot;</translation>
     </message>
@@ -5450,31 +5602,53 @@ Director de lucru: %2</translation>
         <translation>Căutarea a eșuat: backendul Brave nu este configurat. Setează cheia API în setările Llama.cpp.</translation>
     </message>
     <message>
-        <location line="-59"/>
-        <location line="+95"/>
-        <location line="+44"/>
+        <location line="-60"/>
+        <location line="+97"/>
         <location line="+45"/>
+        <location line="+74"/>
+        <location line="+67"/>
         <source>No results found for &quot;%1&quot;.</source>
         <translation>Niciun rezultat găsit pentru &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location line="-79"/>
+        <location line="-176"/>
         <source>Search failed: the Tavily backend is not configured. Set the API key in the Llama.cpp settings.</source>
         <translation>Căutarea a eșuat: backendul Tavily nu este configurat. Setează cheia API în setările Llama.cpp.</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+43"/>
+        <source>Search failed: the SearXNG backend is not configured. Set the URL of your SearXNG instance in the Llama.cpp settings.</source>
+        <translation>Căutarea a eșuat: backendul SearXNG nu este configurat. Setează URL-ul instanței tale SearXNG în setările Llama.cpp.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Search failed: the SearXNG URL must be an http:// or https:// URL (e.g. http://localhost:8080).</source>
+        <translation>Căutarea a eșuat: URL-ul SearXNG trebuie să fie un URL http:// sau https:// (de ex. http://localhost:8080).</translation>
+    </message>
+    <message>
+        <location line="+22"/>
         <source>Search failed: the Exa endpoint URL is not configured.</source>
         <translation>Căutarea a eșuat: URL-ul endpointului Exa nu este configurat.</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>Search results for &quot;%1&quot;:
 
 %2</source>
         <translation>Rezultate de căutare pentru &quot;%1&quot;:
 
 %2</translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <location line="+70"/>
+        <source>Search was canceled.</source>
+        <translation>Căutarea a fost anulată.</translation>
+    </message>
+    <message>
+        <location line="-44"/>
+        <source>Search failed: the SearXNG instance is rate-limiting requests (HTTP 429); wait a minute and try again.</source>
+        <translation>Căutarea a eșuat: instanța SearXNG limitează rata cererilor (HTTP 429); așteaptă un minut și încearcă din nou.</translation>
     </message>
     <message>
         <source>Download it from the Llama.cpp Chat tools settings page (a pinned, checksum-verified Microsoft MXC release); LLAMA_WXC_EXEC can point to a wxc-exec.exe. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
@@ -5660,12 +5834,19 @@ Director de lucru: %2</translation>
 </translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+15"/>
+        <source>
+An excerpt may not cover a whole message: to continue reading one, search again with words from the end of its excerpt.</source>
+        <translation>
+Un extras poate să nu acopere un întreg mesaj: pentru a continua citirea unuia, caută din nou cu cuvinte de la finalul extrasului acestuia.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>The query argument is empty.</source>
         <translation>Argumentul de interogare este gol.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Memory search is unavailable: this Qt build&apos;s SQLite has no FTS5 support.</source>
         <translation>Căutarea în memorie nu este disponibilă: SQLite-ul din build-ul Qt nu are suport pentru FTS5.</translation>
     </message>

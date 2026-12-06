@@ -120,7 +120,7 @@
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/serversettingswidget.cpp" line="+396"/>
+        <location filename="../src/serversettingswidget.cpp" line="+404"/>
         <source>Models</source>
         <translation>Modeller</translation>
     </message>
@@ -226,7 +226,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+351"/>
+        <location filename="../src/llamasettingspages.cpp" line="+356"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -254,9 +254,9 @@
         <translation>Skriv ett meddelande (Shift+Enter för ny rad)</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+250"/>
+        <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-183"/>
+        <location filename="../src/llamasettingspages.cpp" line="-188"/>
         <source>Default</source>
         <translation>Standard</translation>
     </message>
@@ -301,7 +301,7 @@
         <translation type="vanished">Arbetskatalog: %1</translation>
     </message>
     <message>
-        <location line="+560"/>
+        <location line="+578"/>
         <source>LLM model</source>
         <translation>LLM-modell</translation>
     </message>
@@ -310,7 +310,7 @@
         <translation type="vanished">Köade meddelanden – skickas efter det aktuella steget</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+51"/>
         <source>Follow up</source>
         <translation>Uppföljning</translation>
     </message>
@@ -342,7 +342,7 @@
         <translation type="vanished">Föregående sökträff</translation>
     </message>
     <message>
-        <location line="+202"/>
+        <location line="+210"/>
         <source>Send to Llama Chat</source>
         <translation>Skicka till Llama-chatt</translation>
     </message>
@@ -375,12 +375,12 @@
         <translation type="vanished">Uppföljningsfrågor:</translation>
     </message>
     <message>
-        <location line="-478"/>
+        <location line="-486"/>
         <source>Queued messages - sent after the current step</source>
         <translation>Köade meddelanden - skickas efter det aktuella steget</translation>
     </message>
     <message>
-        <location line="+383"/>
+        <location line="+391"/>
         <source>Download definitions</source>
         <translation>Hämta definitioner</translation>
     </message>
@@ -411,13 +411,28 @@
     </message>
     <message>
         <location line="-866"/>
-        <location line="+897"/>
+        <location line="+1008"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>Människoredigerare</translation>
     </message>
     <message>
-        <location line="-961"/>
+        <location line="-2001"/>
+        <source>model</source>
+        <translation>modell</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>multimodal projector</source>
+        <translation>multimodalprojektor</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>draft model</source>
+        <translation>draft-modell</translation>
+    </message>
+    <message>
+        <location line="+925"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Du är ansluten till %1 och använder %2 som aktuell katalog</translation>
     </message>
@@ -517,7 +532,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+130"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+133"/>
         <source>Close</source>
         <translation>Stäng</translation>
     </message>
@@ -543,7 +558,37 @@
         <translation>Uppgiften körs fortfarande. Vill du verkligen stoppa den?</translation>
     </message>
     <message>
-        <location line="+235"/>
+        <location line="+286"/>
+        <source>Downloading... %1%</source>
+        <translation>Hämtar... %1%</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Downloading... %1</source>
+        <translation>Hämtar... %1</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The server is downloading the model&apos;s files: %1 of %2</source>
+        <translation>Servern hämtar modellens filer: %1 av %2</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Loading model... %1%</source>
+        <translation>Laddar modell... %1%</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loading the %1...</source>
+        <translation>Laddar %1...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loading model...</source>
+        <translation>Laddar modell...</translation>
+    </message>
+    <message>
+        <location line="+42"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>Ingen modell</translation>
@@ -696,7 +741,7 @@
         <translation>Ta bort alla %1 sparade poster i indatahistoriken?</translation>
     </message>
     <message>
-        <location filename="../src/llamathinkingsectionparser.cpp" line="+52"/>
+        <location filename="../src/llamathinkingsectionparser.cpp" line="+73"/>
         <source>Thought Process</source>
         <translation>Tankemönster</translation>
     </message>
@@ -831,7 +876,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
     <message>
         <location line="+467"/>
         <location line="+34"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="-23"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="-24"/>
         <source>Details</source>
         <translation>Detaljer</translation>
     </message>
@@ -1652,6 +1697,11 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Server</translation>
     </message>
     <message>
+        <location line="+265"/>
+        <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
+        <translation>&quot;duckduckgo&quot; kräver ingen API-nyckel; &quot;searxng&quot; kräver endast URL:en till din instans</translation>
+    </message>
+    <message>
         <location filename="../src/llamasettings.cpp" line="+8"/>
         <source>Enables the FIM (fill-in-the-middle) completion in the text editor. The chat, tools and web search settings are independent of this.</source>
         <translation>Aktiverar FIM-kompletteringen (fill-in-the-middle) i texteditorn. Inställningarna för chatt, verktyg och webbsökning är oberoende av detta.</translation>
@@ -2126,7 +2176,27 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Tänk- (resonerings-)nivå för modeller som kan tänka. &quot;default&quot; använder modellens standardvärde och &quot;off&quot; inaktiverar tänkandet. De konkreta nivåerna är de som modellens chattmall respekterar (skickas som reasoning_effort) eller, om den inte respekterar någon, tokenbudgetar - låg 512, medel 2048, hög 8192, max obegränsad - som i llama.cpp:s webb-UI.</translation>
     </message>
     <message>
-        <location line="+465"/>
+        <location line="+311"/>
+        <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key), &quot;tavily&quot; (requires an API key) or &quot;searxng&quot; (self-hosted metasearch, requires the instance URL).</source>
+        <translation>Backend som websearch-verktyget använder: &quot;duckduckgo&quot; (standard, kräver ingen API-nyckel), &quot;exa&quot; (Exa sök-API), &quot;google&quot; (Custom Search JSON API, kräver en API-nyckel och ett sökmotor-ID), &quot;brave&quot; (Brave sök-API, kräver en API-nyckel), &quot;tavily&quot; (kräver en API-nyckel) eller &quot;searxng&quot; (självhostad metasoökning, kräver instansens URL).</translation>
+    </message>
+    <message>
+        <location line="+93"/>
+        <source>SearXNG Instance URL</source>
+        <translation>SearXNG-instansens URL</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>SearXNG Instance URL:</source>
+        <translation>SearXNG-instansens URL:</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Base URL of your SearXNG instance, e.g. http://localhost:8080 (required for the &quot;searxng&quot; provider; the &quot;/search&quot; path is appended automatically). The instance must have the JSON format enabled (formats: [html, json] in settings.yml).</source>
+        <translation>Bas-URL:en för din SearXNG-instans, t.ex. http://localhost:8080 (krävs för &quot;searxng&quot;-leverantören; sökvägen &quot;/search&quot; bifogas automatiskt). Instansen måste ha JSON-formatet aktiverat (formats: [html, json] i settings.yml).</translation>
+    </message>
+    <message>
+        <location line="+70"/>
         <source>Hugging Face Token</source>
         <translation>Hugging Face-token</translation>
     </message>
@@ -2155,7 +2225,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Senast valda modell</translation>
     </message>
     <message>
-        <location line="-483"/>
+        <location line="-497"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Modell som används för hjälpfrågor som konversationstitlar och uppföljningsförslag; använd en liten modell för att behålla den huvudsakliga chattmodellen ledig. Posterna är de modeller som serveras av servern; ett namn kan också skrivas in. Som standard används den aktiva chattmodellen.</translation>
     </message>
@@ -2270,7 +2340,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Hjälpmodell:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+186"/>
+        <location filename="../src/llamasettingspages.cpp" line="-79"/>
         <source>Default: chat model</source>
         <translation>Standard: chattmodell</translation>
     </message>
@@ -2365,12 +2435,11 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Antalet rader av ett verktygs resultat som visas i den hopvikta sammanfattningen av verktygsanropet, under den enradiga beskrivningen. Samma antal används av alla verktyg och av den direkta utdataänden för ett pågående anrop. Förhandsvisningen är dessutom begränsad till 120 tecken per rad.</translation>
     </message>
     <message>
-        <location line="+16"/>
         <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key) or &quot;tavily&quot; (requires an API key).</source>
-        <translation>Backend som websearch-verktyget använder: &quot;duckduckgo&quot; (standard, kräver ingen API-nyckel), &quot;exa&quot; (Exa sök-API), &quot;google&quot; (Custom Search JSON API, kräver en API-nyckel och ett sökmotor-ID), &quot;brave&quot; (Brave sök-API, kräver en API-nyckel) eller &quot;tavily&quot; (kräver en API-nyckel).</translation>
+        <translation type="vanished">Backend som websearch-verktyget använder: &quot;duckduckgo&quot; (standard, kräver ingen API-nyckel), &quot;exa&quot; (Exa sök-API), &quot;google&quot; (Custom Search JSON API, kräver en API-nyckel och ett sökmotor-ID), &quot;brave&quot; (Brave sök-API, kräver en API-nyckel) eller &quot;tavily&quot; (kräver en API-nyckel).</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+37"/>
         <source>Optional Exa API key. Without a key the shared (rate-limited) endpoint is used.</source>
         <translation>Valfri Exa API-nyckel. Utan nyckel används den delade (hastighetsbegränsade) slutpunkten.</translation>
     </message>
@@ -2379,7 +2448,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Modell som används för hjälpfrågor som konversationstitlar och uppföljningsförslag. Använd en liten modell för att behålla den huvudsakliga chattmodellen ledig. Lämna tomt för att använda den aktiva chattmodellen.</translation>
     </message>
     <message>
-        <location line="-288"/>
+        <location line="-289"/>
         <source>Conversation Title Prompt</source>
         <translation>Prompt för konversationstitel</translation>
     </message>
@@ -2540,7 +2609,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+339"/>
+        <location line="+353"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Sandboxkommandon</translation>
@@ -2554,15 +2623,15 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Om markerat är chattverktygen innesluta i en sandbox: bash-kommandon körs i en plattformssandbox som blockerar skrivingar till systemplatser (bubblewrap/bwrap på Linux, sandbox-exec på macOS, srt-win från @anthropic-ai/sandbox-runtime på Windows), och filverktygen kan endast skriva inom projektkatalogen och tillfälliga platser. Autentiseringsuppgifters platser (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) kan inte läsas av något verktyg, och sandboxade kommandon har ingen nätverksåtkomst (verktygen webfetch och websearch påverkas inte). På Windows kräver sandboxen en engångsinstallation: &apos;npx @anthropic-ai/sandbox-runtime windows-install&apos; (en UAC-fråga); srt-win-exekverbara filen måste finnas på PATH (LLAMA_SRT_WIN kan peka på den).</translation>
     </message>
     <message>
-        <location line="-251"/>
+        <location line="-265"/>
         <location line="+1"/>
-        <location line="+263"/>
+        <location line="+277"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Ladda projektinstruktioner</translation>
     </message>
     <message>
-        <location line="-263"/>
+        <location line="-277"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Om markerat läggs det aktuella projektets projektinstruktionsfil till i chattens systemmeddelande. Filen är AGENTS.md, med CLAUDE.md som reserv, och söks i projektkatalogen och uppåt till git-repoets rot, så att en monorepo kan behålla en enda instruktionsfil för alla sina projekt. Filer större än 32 KB avklipps.</translation>
     </message>
@@ -2595,7 +2664,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Backend som används av websearch-verktyget: &quot;exa&quot; (standard, ingen API-nyckel krävs), &quot;google&quot; (Custom Search JSON API, kräver en API-nyckel och ett sökmotor-ID), &quot;brave&quot; (Brave Search API, kräver en API-nyckel) eller &quot;tavily&quot; (kräver en API-nyckel).</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+10"/>
         <source>Exa Endpoint</source>
         <translation>Exa-slutpunkt</translation>
     </message>
@@ -2729,7 +2798,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>API-nyckel för Tavily, få en på tavily.com (krävs för &quot;tavily&quot;-leverantören).</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+19"/>
         <source>llama.cpp binary</source>
         <translation>llama.cpp-binärfil</translation>
     </message>
@@ -2809,7 +2878,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Till exempel: --ctx-size 8192 --cache-type-k q8_0</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Extra command line arguments for the managed server, appended last, so they win on repeated flags (llama.cpp keeps the last occurrence). See the llama-server help for the full list.</source>
         <translation>Extra kommandoradsargument för den hanterade servern, tillfogade sist, så de gäller vid upprepade flaggor (llama.cpp behåller den sista förekomsten). Se llama-server-hjälpen för den fullständiga listan.</translation>
     </message>
@@ -2834,12 +2903,11 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Överskrider den globala inställningen &apos;Ladda projektinstruktioner&apos; för det här projektet. Se den globala inställningen på sidan Llama-verktyg för vad som laddas.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+78"/>
         <source>&quot;duckduckgo&quot; needs no API key</source>
-        <translation>&quot;duckduckgo&quot; kräver ingen API-nyckel</translation>
+        <translation type="vanished">&quot;duckduckgo&quot; kräver ingen API-nyckel</translation>
     </message>
     <message>
-        <location line="+61"/>
+        <location filename="../src/llamasettingspages.cpp" line="+144"/>
         <source>Web Search</source>
         <translation>Webbsök</translation>
     </message>
@@ -2934,7 +3002,7 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation type="vanished">Komprimering</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1572"/>
+        <location filename="../src/llamachateditor.cpp" line="-1691"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Titel</translation>
@@ -3265,7 +3333,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">namnet &quot;%1&quot; krockar med %2 – behåller den första</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1512"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
         <source>Error:</source>
         <translation>Fel:</translation>
     </message>
@@ -3310,7 +3378,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Konversationen komprimerad – tidigare meddelanden sammanfattades för att passa i kontextfönstret.</translation>
     </message>
     <message>
-        <location line="+1235"/>
+        <location line="+1237"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Konversationen passar inte längre i modellens kontextfönster.</translation>
     </message>
@@ -3355,12 +3423,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Överlämningsbegäran returnerade ett tomt dokument.</translation>
     </message>
     <message>
-        <location line="-838"/>
+        <location line="-840"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Skapar en ny konversation för att fortsätta den här...</translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+49"/>
         <source>Continuation of %1</source>
         <translation>Fortsättning på %1</translation>
     </message>
@@ -3374,7 +3442,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 </translation>
     </message>
     <message>
-        <location line="+781"/>
+        <location line="+782"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Konversationen är för lång för överlämnning: historiken plus överlämningsdokumentet får inte plats i modellens kontextfönster längre.</translation>
     </message>
@@ -3389,11 +3457,16 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Aktivera &quot;Fortsätt automatiskt i en ny konversation&quot; i Llama-inställningarna för att överlämna arbetet till en ny konversation innan kontextfönstret fylls.</translation>
     </message>
     <message>
+        <location line="+271"/>
+        <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
+        <translation>Loop upptäckt: detta exakta verktygsanrop (%1) har nu utförts %2 gånger med identiska argument i denna konversation. Du verkar ha fastnat - att upprepa det kommer inte att ändra resultatet. Prova ett annat tillvägagångssätt, eller ge ditt slutliga svar.</translation>
+    </message>
+    <message>
         <source>Continue in a new conversation to keep working.</source>
         <translation type="vanished">Fortsätt i en ny konversation för att kunna fortsätta arbeta.</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="-213"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Obs:** Svaret avklipptes: modellen nådde maximalt antal producerade token.</translation>
     </message>
@@ -3465,7 +3538,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Skrivskyddade kataloger:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-327"/>
+        <location filename="../src/llamasettings.cpp" line="-341"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Ytterligare kataloger som går att läsa inom sandboxen. Endast Windows processbehållare begränsar läsning (andra plattformar exponerar redan filsystemet skrivskyddat), så detta har effekt på Windows.</translation>
@@ -3629,17 +3702,17 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Du har den senaste llama.cpp (b%1).</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+381"/>
+        <location filename="../src/llamaserver.cpp" line="+395"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>Servern svarade inte inom två minuter. Se dess utdata för orsaken.</translation>
     </message>
     <message>
-        <location line="+607"/>
+        <location line="+621"/>
         <source>The server could not be started%1.</source>
         <translation>Servern kunde inte startas%1.</translation>
     </message>
     <message>
-        <location line="-518"/>
+        <location line="-532"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>Ingen llama.cpp-binärfil hittades. Hämta den eller ange dess sökväg på den här inställningssidan.</translation>
     </message>
@@ -3695,7 +3768,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Servern avvisade begäran: %1</translation>
     </message>
     <message>
-        <location line="+82"/>
+        <location line="+62"/>
+        <source>Downloading %1</source>
+        <translation>Hämtar %1</translation>
+    </message>
+    <message>
+        <location line="+28"/>
         <source>The connection to the server was lost.</source>
         <translation>Anslutningen till servern förlorades.</translation>
     </message>
@@ -3706,23 +3784,23 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+29"/>
-        <location line="+75"/>
+        <location line="+77"/>
         <source>The download was stopped.</source>
         <translation>Hämtningen stoppades.</translation>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+74"/>
+        <location line="+78"/>
         <source>The download is complete.</source>
         <translation>Hämtningen är klar.</translation>
     </message>
     <message>
-        <location line="-63"/>
+        <location line="-67"/>
         <source>The download failed%1.</source>
         <translation>Hämtningen misslyckades%1.</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+36"/>
         <source>A download is already running.</source>
         <translation>En hämtning pågår redan.</translation>
     </message>
@@ -3757,15 +3835,20 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Status</translation>
     </message>
     <message>
-        <location line="+14"/>
-        <location line="+171"/>
+        <location line="+0"/>
+        <source>Memory</source>
+        <translation>Minne</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <location line="+204"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+63"/>
         <source>Download</source>
         <translation>Hämta</translation>
     </message>
     <message>
-        <location line="-244"/>
+        <location line="-277"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Den körande servern hämtar modellen från Hugging Face till dess modellcache och listar den därefter. Kvantiseringen är fastställd av den valda builden.</translation>
     </message>
@@ -3775,7 +3858,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Stoppa</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>Hämtar %1...</translation>
@@ -3811,12 +3894,55 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Modellerna i llama.app-katalogen. Hämtningar sker via den körande servern till dess modellcache.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+6"/>
+        <source>The device memory budget on this machine is ~%1; builds that will not fit are marked in the Memory column.</source>
+        <translation>Enhetsminnesbudgeten på denna maskin är ~%1; builds som inte får plats markeras i kolumnen Minne.</translation>
+    </message>
+    <message>
+        <location line="+57"/>
+        <source>Won&apos;t fit</source>
+        <translation>Passar inte</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>May be tight</source>
+        <translation>Kan vara trångt</translation>
+    </message>
+    <message>
+        <source>The device memory budget on this machine is ~%1; builds that will not fit are marked.</source>
+        <translation type="vanished">Enhetsminnesbudgeten på denna maskin är ~%1; builds som inte får plats markeras.</translation>
+    </message>
+    <message>
+        <location line="-34"/>
         <source>non-commercial</source>
         <translation>icke-kommersiell</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <source>won&apos;t fit</source>
+        <translation type="vanished">passar inte</translation>
+    </message>
+    <message>
+        <location filename="../src/serversettingswidget.cpp" line="-400"/>
+        <source>may be tight</source>
+        <translation>kan vara trångt</translation>
+    </message>
+    <message>
+        <location filename="../src/modeldownloaddialog.cpp" line="+38"/>
+        <source>Estimated ~%1 in memory - over this machine&apos;s ~%2 budget.</source>
+        <translation>Uppskattat ~%1 i minne - över denna machines ~%2-budget.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Estimated ~%1 in memory; this machine&apos;s budget is ~%2.</source>
+        <translation>Uppskattat ~%1 i minne; denna machines budget är ~%2.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>It may load with partial GPU offload, or not at all.</source>
+        <translation>Den kan laddas med delvis GPU-avlastning, eller inte alls.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>A good first model: small, fast, and multimodal.</source>
         <translation>En bra första modell: liten, snabb och multimodal.</translation>
     </message>
@@ -3828,12 +3954,26 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="-76"/>
-        <location line="+137"/>
+        <location line="+153"/>
         <source>Installed</source>
         <translation>Installerad</translation>
     </message>
     <message>
-        <location line="-41"/>
+        <location line="-56"/>
+        <source>Model may not fit this machine</source>
+        <translation>Modellen passar kanske inte på denna maskin</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This model needs an estimated ~%1 in memory, over this machine&apos;s ~%2 budget. It may fail to load or run very slowly.
+
+Download anyway?</source>
+        <translation>Den här modellen behöver uppskattningsvis ~%1 i minne, över denna machines ~%2-budget. Den kan misslyckas med att laddas eller köra mycket långsamt.
+
+Hämta ändå?</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>Not enough disk space</source>
         <translation>Inte tillräckligt med diskutrymme</translation>
     </message>
@@ -3863,7 +4003,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Misslyckades</translation>
     </message>
     <message>
-        <location filename="../src/serversettingswidget.cpp" line="-289"/>
+        <location filename="../src/serversettingswidget.cpp" line="-2"/>
+        <source>too large for this machine</source>
+        <translation>för stor för denna maskin</translation>
+    </message>
+    <message>
+        <location line="+113"/>
         <source>verifying integrity [%1/%2]... %3%</source>
         <translation>verifierar integritet [%1/%2]... %3%</translation>
     </message>
@@ -4991,16 +5136,21 @@ Arbetskatalog: %2</translation>
         <translation>raderad</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+86"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+393"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+387"/>
         <source>file</source>
         <translation>fil</translation>
     </message>
     <message>
-        <location line="+116"/>
+        <location line="+118"/>
         <source>Success. Updated the following files:</source>
         <translation>Lyckades. Uppdaterade följande filer:</translation>
+    </message>
+    <message>
+        <location line="+42"/>
+        <source>Diff for %1:</source>
+        <translation>Diff för %1:</translation>
     </message>
     <message>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH.</source>
@@ -5139,7 +5289,7 @@ Arbetskatalog: %2</translation>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-111"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-101"/>
         <source>Edit file</source>
         <translation>Redigera fil</translation>
     </message>
@@ -5155,7 +5305,7 @@ Arbetskatalog: %2</translation>
         <translation>redigera %1</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+25"/>
         <location filename="../src/tools/write_tool.cpp" line="+135"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>Verktygsfel: &quot;path&quot; måste vara en icke-tom sträng.</translation>
@@ -5388,7 +5538,7 @@ Arbetskatalog: %2</translation>
         <translation>Ogiltig URL &quot;%1&quot;: den måste börja med http:// eller https://</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source>Fetch failed for %1: response too large (limit 5 MB).</source>
         <translation>Hämtningen misslyckades för %1: svaret för stort (gräns 5 MB).</translation>
     </message>
@@ -5407,13 +5557,13 @@ Arbetskatalog: %2</translation>
 [... innehåll avklippt vid %1 tecken ...]</translation>
     </message>
     <message>
-        <location filename="../src/tools/websearch_tool.cpp" line="+89"/>
+        <location filename="../src/tools/websearch_tool.cpp" line="+92"/>
         <location line="+26"/>
         <source>search %1</source>
         <translation>sök %1</translation>
     </message>
     <message>
-        <location line="+192"/>
+        <location line="+226"/>
         <source>Search results for &quot;%1&quot;:</source>
         <translation>Sökresultat för &quot;%1&quot;:</translation>
     </message>
@@ -5427,17 +5577,18 @@ Arbetskatalog: %2</translation>
         <translation>Verktygsfel: &quot;query&quot; måste vara en icke-tom sträng.</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+51"/>
         <source>Search failed: the Google backend is not configured. Set the API key and the search engine ID (cx) in the Llama.cpp settings.</source>
         <translation>Sökningen misslyckades: Google-backenden är inte konfigurerad. Ange API-nyckeln och sökmotor-ID:et (cx) i Llama.cpp-inställningarna.</translation>
     </message>
     <message>
         <location line="-23"/>
-        <location line="+44"/>
-        <location line="+13"/>
-        <location line="+41"/>
         <location line="+45"/>
-        <location line="+51"/>
+        <location line="+13"/>
+        <location line="+42"/>
+        <location line="+46"/>
+        <location line="+80"/>
+        <location line="+61"/>
         <source>Search failed: %1</source>
         <translation>Sökningen misslyckades: %1</translation>
     </message>
@@ -5446,14 +5597,15 @@ Arbetskatalog: %2</translation>
         <translation type="vanished">Sökningen misslyckades: DuckDuckGo hastighetsbegränsar begäranden just nu; vänta en minut och försök igen.</translation>
     </message>
     <message>
-        <location line="-146"/>
-        <location line="+54"/>
-        <location line="+45"/>
+        <location line="-238"/>
+        <location line="+55"/>
+        <location line="+46"/>
+        <location line="+141"/>
         <source>Search failed: invalid response from the search provider.</source>
         <translation>Sökningen misslyckades: ogiltigt svar från sökleverantören.</translation>
     </message>
     <message>
-        <location line="-88"/>
+        <location line="-231"/>
         <source>no results found for &quot;%1&quot;</source>
         <translation>inga resultat hittades för &quot;%1&quot;</translation>
     </message>
@@ -5463,36 +5615,58 @@ Arbetskatalog: %2</translation>
         <translation>Sökningen misslyckades: Brave-backenden är inte konfigurerad. Ange API-nyckeln i Llama.cpp-inställningarna.</translation>
     </message>
     <message>
-        <location line="-59"/>
-        <location line="+95"/>
-        <location line="+44"/>
+        <location line="-60"/>
+        <location line="+97"/>
         <location line="+45"/>
+        <location line="+74"/>
+        <location line="+67"/>
         <source>No results found for &quot;%1&quot;.</source>
         <translation>Inga resultat hittades för &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location line="-192"/>
+        <location line="-291"/>
         <source>Search failed: DuckDuckGo is rate-limiting requests right now; wait a minute and try again.</source>
         <translation>Sökningen misslyckades: DuckDuckGo hastighetsbegränsar begäranden just nu; vänta en minut och försök igen.</translation>
     </message>
     <message>
-        <location line="+113"/>
+        <location line="+115"/>
         <source>Search failed: the Tavily backend is not configured. Set the API key in the Llama.cpp settings.</source>
         <translation>Sökningen misslyckades: Tavily-backenden är inte konfigurerad. Ange API-nyckeln i Llama.cpp-inställningarna.</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+43"/>
+        <source>Search failed: the SearXNG backend is not configured. Set the URL of your SearXNG instance in the Llama.cpp settings.</source>
+        <translation>Sökningen misslyckades: SearXNG-backenden är inte konfigurerad. Ange URL:en till din SearXNG-instans i Llama.cpp-inställningarna.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Search failed: the SearXNG URL must be an http:// or https:// URL (e.g. http://localhost:8080).</source>
+        <translation>Sökningen misslyckades: SearXNG-URL:en måste vara en http://- eller https://-URL (t.ex. http://localhost:8080).</translation>
+    </message>
+    <message>
+        <location line="+22"/>
         <source>Search failed: the Exa endpoint URL is not configured.</source>
         <translation>Sökningen misslyckades: Exa-slutpunkts-URL:en är inte konfigurerad.</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>Search results for &quot;%1&quot;:
 
 %2</source>
         <translation>Sökresultat för &quot;%1&quot;:
 
 %2</translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <location line="+70"/>
+        <source>Search was canceled.</source>
+        <translation>Sökningen avbröts.</translation>
+    </message>
+    <message>
+        <location line="-44"/>
+        <source>Search failed: the SearXNG instance is rate-limiting requests (HTTP 429); wait a minute and try again.</source>
+        <translation>Sökningen misslyckades: SearXNG-instansen hastighetsbegränsar begäranden (HTTP 429); vänta en minut och försök igen.</translation>
     </message>
     <message>
         <location filename="../src/tools/find_tool.cpp" line="-178"/>
@@ -5862,7 +6036,7 @@ Arbetskatalog: %2</translation>
         <translation>Uppgiftslistan uppdaterad: %1 av %2 slutförda.</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+552"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+553"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>Åtkomst av &quot;%1&quot; är inte tillåten: enhetssökvägar och administrativa delar är inte åtkomliga inom sandboxen.</translation>
     </message>
@@ -6174,12 +6348,19 @@ Arbetskatalog: %2</translation>
 </translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+15"/>
+        <source>
+An excerpt may not cover a whole message: to continue reading one, search again with words from the end of its excerpt.</source>
+        <translation>
+Ett utdrag täcker kanske inte ett hela meddelande: för att fortsätta läsa ett, sök igen med ord från slutet av dess utdrag.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>The query argument is empty.</source>
         <translation>Argumentet för frågan är tomt.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Memory search is unavailable: this Qt build&apos;s SQLite has no FTS5 support.</source>
         <translation>Minnessökning är inte tillgänglig: SQLite i denna Qt-build har inget FTS5-stöd.</translation>
     </message>

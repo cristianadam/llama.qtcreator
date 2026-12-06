@@ -120,7 +120,7 @@
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/serversettingswidget.cpp" line="+396"/>
+        <location filename="../src/serversettingswidget.cpp" line="+404"/>
         <source>Models</source>
         <translation>Моделі</translation>
     </message>
@@ -226,7 +226,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+351"/>
+        <location filename="../src/llamasettingspages.cpp" line="+356"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -321,7 +321,7 @@
         <translation type="vanished">Кількість рядків коду після позиції курсора для включення до локального суфіксу.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-337"/>
+        <location filename="../src/llamasettingspages.cpp" line="-342"/>
         <source>Tools</source>
         <translation>Інструменти</translation>
     </message>
@@ -492,6 +492,11 @@
         <location filename="../src/serversettingswidget.cpp" line="-149"/>
         <source>Server</source>
         <translation>Сервер</translation>
+    </message>
+    <message>
+        <location line="+265"/>
+        <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
+        <translation>&quot;duckduckgo&quot; не потребує ключа API; &quot;searxng&quot; потрібен лише URL вашого екземпляра</translation>
     </message>
     <message>
         <location filename="../src/llamasettings.cpp" line="+8"/>
@@ -968,7 +973,27 @@
         <translation>Рівень мислення (роздумів) для моделей із підтримкою мислення. &quot;default&quot; використовує значення моделі за замовчуванням, а &quot;off&quot; вимикає мислення. Конкретні рівні — це ті, які шаблон чату моделі підтримує (надсилається як reasoning_effort) або, якщо він не підтримує жодного, бюджети токенів - low 512, medium 2048, high 8192, max без обмежень - як у веб-інтерфейсі llama.cpp.</translation>
     </message>
     <message>
-        <location line="+465"/>
+        <location line="+311"/>
+        <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key), &quot;tavily&quot; (requires an API key) or &quot;searxng&quot; (self-hosted metasearch, requires the instance URL).</source>
+        <translation>Бекенд, який використовує інструмент websearch: &quot;duckduckgo&quot; (за замовчуванням, ключ API не потрібен), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, потрібні ключ API та ідентифікатор пошукової системи), &quot;brave&quot; (Brave Search API, потрібен ключ API), &quot;tavily&quot; (потрібен ключ API) або &quot;searxng&quot; (метопошук на власному сервері, потрібен URL екземпляра).</translation>
+    </message>
+    <message>
+        <location line="+93"/>
+        <source>SearXNG Instance URL</source>
+        <translation>URL екземпляра SearXNG</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>SearXNG Instance URL:</source>
+        <translation>URL екземпляра SearXNG:</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Base URL of your SearXNG instance, e.g. http://localhost:8080 (required for the &quot;searxng&quot; provider; the &quot;/search&quot; path is appended automatically). The instance must have the JSON format enabled (formats: [html, json] in settings.yml).</source>
+        <translation>Базовий URL вашого екземпляра SearXNG, наприклад http://localhost:8080 (обов&apos;язково для постачальника &quot;searxng&quot;; шлях &quot;/search&quot; додається автоматично). У екземпляра має бути увімкнено формат JSON (formats: [html, json] у settings.yml).</translation>
+    </message>
+    <message>
+        <location line="+70"/>
         <source>Hugging Face Token</source>
         <translation>Токен Hugging Face</translation>
     </message>
@@ -997,7 +1022,7 @@
         <translation type="vanished">Остання вибрана модель</translation>
     </message>
     <message>
-        <location line="-483"/>
+        <location line="-497"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Модель, яку використовується для допоміжних запитів, таких як назви розмов і пропозиції запитань для продовження; використовуйте невелику модель, щоб не навантажувати основну модель чату. Пункти — це моделі, які надає сервер; ім&apos;я також можна ввести вручну. За замовчуванням використовується активна модель чату.</translation>
     </message>
@@ -1112,7 +1137,7 @@
         <translation>Допоміжна модель:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+186"/>
+        <location filename="../src/llamasettingspages.cpp" line="-79"/>
         <source>Default: chat model</source>
         <translation>За замовчуванням: модель чату</translation>
     </message>
@@ -1207,12 +1232,11 @@
         <translation>Кількість рядків результату інструмента, що показуються в згорнутому підсумку виклику інструмента, нижче однорядкового опису. Така сама кількість використовується всіма інструментами та для живого хвоста виводу запущеного виклику. Попередній перегляд додатково обмежено 120 символами на рядок.</translation>
     </message>
     <message>
-        <location line="+16"/>
         <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key) or &quot;tavily&quot; (requires an API key).</source>
-        <translation>Бекенд, який використовує інструмент websearch: &quot;duckduckgo&quot; (за замовчуванням, ключ API не потрібен), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, потрібні ключ API та ідентифікатор пошукової системи), &quot;brave&quot; (Brave Search API, потрібен ключ API) або &quot;tavily&quot; (потрібен ключ API).</translation>
+        <translation type="vanished">Бекенд, який використовує інструмент websearch: &quot;duckduckgo&quot; (за замовчуванням, ключ API не потрібен), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, потрібні ключ API та ідентифікатор пошукової системи), &quot;brave&quot; (Brave Search API, потрібен ключ API) або &quot;tavily&quot; (потрібен ключ API).</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+37"/>
         <source>Optional Exa API key. Without a key the shared (rate-limited) endpoint is used.</source>
         <translation>Необов&apos;язковий ключ API Exa. Без ключа використовується спільна (з обмеженням частоти) кінцева точка.</translation>
     </message>
@@ -1221,7 +1245,7 @@
         <translation type="vanished">Модель, яку використовується для допоміжних запитів, таких як назви розмов і пропозиції запитань для продовження. Використовуйте невелику модель, щоб не навантажувати основну модель чату. Залиште порожнім, щоб використовувати активну модель чату.</translation>
     </message>
     <message>
-        <location line="-288"/>
+        <location line="-289"/>
         <source>Conversation Title Prompt</source>
         <translation>Запит для назви розмови</translation>
     </message>
@@ -1382,7 +1406,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+339"/>
+        <location line="+353"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Команди в пісочниці</translation>
@@ -1396,15 +1420,15 @@
         <translation type="vanished">Якщо позначено, інструменти чату працюють в пісочниці: команди bash виконуються в системній пісочниці, яка блокує запис у системні розташування (bubblewrap/bwrap на Linux, sandbox-exec на macOS, srt-win з @anthropic-ai/sandbox-runtime на Windows), а файлові інструменти можуть записувати лише в каталог проєкту та тимчасові розташування. Розташування облікових даних (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) недоступні для читання жодним інструментом, а команди в пісочниці не мають доступу до мережі (інструменти webfetch та websearch не зачіпаються). На Windows пісочницю потрібно встановити один раз: &apos;npx @anthropic-ai/sandbox-runtime windows-install&apos; (один запит UAC); виконуваний файл srt-win має бути в PATH (LLAMA_SRT_WIN може вказувати на нього).</translation>
     </message>
     <message>
-        <location line="-251"/>
+        <location line="-265"/>
         <location line="+1"/>
-        <location line="+263"/>
+        <location line="+277"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Завантажити інструкції проєкту</translation>
     </message>
     <message>
-        <location line="-263"/>
+        <location line="-277"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Якщо позначено, файл інструкцій поточного проєкту додається до системного повідомлення чату. Файл — AGENTS.md, з резервним варіантом CLAUDE.md; його шукають у каталозі проєкту, а потім вгору до кореня репозиторію git, щоб у monorepo можна було тримати один файл інструкцій для всіх проєктів. Файли більші за 32 КБ обрізаються.</translation>
     </message>
@@ -1437,7 +1461,7 @@
         <translation type="vanished">Бекенд, який використовує інструмент websearch: &quot;exa&quot; (за замовчуванням, ключ API не потрібен), &quot;google&quot; (Custom Search JSON API, потрібні ключ API та ідентифікатор пошукової системи), &quot;brave&quot; (Brave Search API, потрібен ключ API) або &quot;tavily&quot; (потрібен ключ API).</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+10"/>
         <source>Exa Endpoint</source>
         <translation>Кінцева точка Exa</translation>
     </message>
@@ -1571,7 +1595,7 @@
         <translation>Ключ API для Tavily, отримати його можна на tavily.com (потрібен для постачальника &quot;tavily&quot;).</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+19"/>
         <source>llama.cpp binary</source>
         <translation>виконуваний файл llama.cpp</translation>
     </message>
@@ -1651,7 +1675,7 @@
         <translation>Наприклад: --ctx-size 8192 --cache-type-k q8_0</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Extra command line arguments for the managed server, appended last, so they win on repeated flags (llama.cpp keeps the last occurrence). See the llama-server help for the full list.</source>
         <translation>Додаткові аргументи командного рядка для керованого сервера, додаються в кінці, тож перемагають при повторенні прапорців (llama.cpp зберігає останнє входження). Повний список — у довідці llama-server.</translation>
     </message>
@@ -1676,12 +1700,11 @@
         <translation>Перевизначає глобальний параметр «Завантажити інструкції проєкту» для цього проєкту. Див. глобальний параметр на сторінці інструментів Llama, щоб дізнатися, що завантажується.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+78"/>
         <source>&quot;duckduckgo&quot; needs no API key</source>
-        <translation>&quot;duckduckgo&quot; не потребує ключа API</translation>
+        <translation type="vanished">&quot;duckduckgo&quot; не потребує ключа API</translation>
     </message>
     <message>
-        <location line="+61"/>
+        <location filename="../src/llamasettingspages.cpp" line="+144"/>
         <source>Web Search</source>
         <translation>Веб-пошук</translation>
     </message>
@@ -1691,9 +1714,9 @@
         <translation>Запити</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+250"/>
+        <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-213"/>
+        <location filename="../src/llamasettingspages.cpp" line="-218"/>
         <source>Default</source>
         <translation>За замовчуванням</translation>
     </message>
@@ -1738,7 +1761,7 @@
         <translation type="vanished">Робочий каталог: %1</translation>
     </message>
     <message>
-        <location line="+560"/>
+        <location line="+578"/>
         <source>LLM model</source>
         <translation>Модель LLM</translation>
     </message>
@@ -1747,7 +1770,7 @@
         <translation type="vanished">Повідомлення в черзі – надсилаються після поточного кроку</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+51"/>
         <source>Follow up</source>
         <translation>Продовження</translation>
     </message>
@@ -1779,7 +1802,7 @@
         <translation type="vanished">Попередній результат пошуку</translation>
     </message>
     <message>
-        <location line="+202"/>
+        <location line="+210"/>
         <source>Send to Llama Chat</source>
         <translation>Надіслати в Llama Chat</translation>
     </message>
@@ -1808,7 +1831,7 @@
         <translation>ні</translation>
     </message>
     <message>
-        <location line="+1069"/>
+        <location line="+1180"/>
         <source>Time: %1</source>
         <translation>Час: %1</translation>
     </message>
@@ -1822,19 +1845,34 @@
         <translation type="vanished">Запитання продовження:</translation>
     </message>
     <message>
-        <location line="-362"/>
+        <location line="-473"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>Рівень мислення: %1 (стосується нових повідомлень)</translation>
     </message>
     <message>
         <location line="-866"/>
-        <location line="+897"/>
+        <location line="+1008"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>Людина-редактор</translation>
     </message>
     <message>
-        <location line="-961"/>
+        <location line="-2001"/>
+        <source>model</source>
+        <translation>модель</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>multimodal projector</source>
+        <translation>мультимодальний проєктор</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>draft model</source>
+        <translation>чорнова модель</translation>
+    </message>
+    <message>
+        <location line="+925"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Ви підключені до %1 з поточним каталогом %2</translation>
     </message>
@@ -1954,7 +1992,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+130"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+133"/>
         <source>Close</source>
         <translation>Закрити</translation>
     </message>
@@ -1980,7 +2018,37 @@
         <translation>Завдання все ще виконується. Ви дійсно хочете зупинити його?</translation>
     </message>
     <message>
-        <location line="+235"/>
+        <location line="+286"/>
+        <source>Downloading... %1%</source>
+        <translation>Завантаження... %1%</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Downloading... %1</source>
+        <translation>Завантаження... %1</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The server is downloading the model&apos;s files: %1 of %2</source>
+        <translation>Сервер завантажує файли моделі: %1 з %2</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Loading model... %1%</source>
+        <translation>Завантаження моделі... %1%</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loading the %1...</source>
+        <translation>Завантаження %1...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loading model...</source>
+        <translation>Завантаження моделі...</translation>
+    </message>
+    <message>
+        <location line="+42"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>Немає моделі</translation>
@@ -2024,12 +2092,12 @@
         <translation type="vanished">Створення нової розмови, щоб продовжити цю – узагальнення розмови...</translation>
     </message>
     <message>
-        <location line="-898"/>
+        <location line="-1009"/>
         <source>Follow-up questions:</source>
         <translation>Додаткові запитання:</translation>
     </message>
     <message>
-        <location line="-558"/>
+        <location line="-566"/>
         <source>Queued messages - sent after the current step</source>
         <translation>Повідомлення в черзі - надсилаються після поточного кроку</translation>
     </message>
@@ -2038,7 +2106,7 @@
         <translation type="vanished">Швидкість: %1 токенів/секунду</translation>
     </message>
     <message>
-        <location line="+1475"/>
+        <location line="+1594"/>
         <source>&lt;b&gt;Prompt:&lt;/b&gt;&lt;br&gt;Tokens: %1&lt;br&gt;Time: %2 ms&lt;br&gt;Speed: %3 t/s&lt;br&gt;&lt;br&gt;&lt;b&gt;Generation:&lt;/b&gt;&lt;br&gt;Tokens: %4&lt;br&gt;Time: %5 ms&lt;br&gt;Speed: %6 t/s</source>
         <translation>&lt;b&gt;Запит:&lt;/b&gt;&lt;br&gt;Токени: %1&lt;br&gt;Час: %2 мс&lt;br&gt;Швидкість: %3 токенів/секунду&lt;br&gt;&lt;br&gt;&lt;b&gt;Генерація:&lt;/b&gt;&lt;br&gt;Токени: %4&lt;br&gt;Час: %5 мс&lt;br&gt;Швидкість: %6 токенів/секунду</translation>
     </message>
@@ -2138,7 +2206,7 @@
         <translation>Видалити всі %1 збережені записи історії вводу?</translation>
     </message>
     <message>
-        <location filename="../src/llamathinkingsectionparser.cpp" line="+52"/>
+        <location filename="../src/llamathinkingsectionparser.cpp" line="+73"/>
         <source>Thought Process</source>
         <translation>Процес мислення</translation>
     </message>
@@ -2346,7 +2414,7 @@ Do you want to overwrite it?</source>
         <translation>Розмови з llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-924"/>
+        <location filename="../src/llamasettings.cpp" line="-938"/>
         <source>Create a summary of {selection}</source>
         <translation>Створити підсумок для вибраного {selection}</translation>
     </message>
@@ -2394,7 +2462,7 @@ You can type any other prompt – they are remembered for next time.</source>
     <message>
         <location line="+467"/>
         <location line="+34"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="-23"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="-24"/>
         <source>Details</source>
         <translation>Деталі</translation>
     </message>
@@ -3144,7 +3212,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Стиснення</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1572"/>
+        <location filename="../src/llamachateditor.cpp" line="-1691"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Назва</translation>
@@ -3203,7 +3271,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">назва &quot;%1&quot; конфліктує з %2 – збережено першу</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1512"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
         <source>Error:</source>
         <translation>Помилка:</translation>
     </message>
@@ -3248,7 +3316,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Розмову стиснено – попередні повідомлення узагальнено, щоб вміститися в контекстне вікно.</translation>
     </message>
     <message>
-        <location line="+1235"/>
+        <location line="+1237"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Розмова більше не вміщується в контекстне вікно моделі.</translation>
     </message>
@@ -3293,12 +3361,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Запит на передання повернув порожній документ.</translation>
     </message>
     <message>
-        <location line="-838"/>
+        <location line="-840"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Створення нової розмови для продовження цієї...</translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+49"/>
         <source>Continuation of %1</source>
         <translation>Продовження %1</translation>
     </message>
@@ -3312,7 +3380,7 @@ You can type any other prompt - they are remembered for next time.</source>
 </translation>
     </message>
     <message>
-        <location line="+781"/>
+        <location line="+782"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Розмова занадто довга для передання: історія разом із документом передання більше не вміщується в контекстне вікно моделі.</translation>
     </message>
@@ -3327,11 +3395,16 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Увімкніть &quot;Автоматично продовжувати в новій розмові&quot; в налаштуваннях Llama, щоб передати роботу новій розмові до того, як контекстне вікно заповниться.</translation>
     </message>
     <message>
+        <location line="+271"/>
+        <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
+        <translation>Виявлено цикл: цей саме виклик інструменту (%1) уже %2 разів виконано з однаковими аргументами в цій розмові. Схоже, ви застрягли - повторення не змінить результату. Спробуйте інший підхід або надайте кінцеву відповідь.</translation>
+    </message>
+    <message>
         <source>Continue in a new conversation to keep working.</source>
         <translation type="vanished">Продовжіть у новій розмові, щоб продовжувати роботу.</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="-213"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Примітка:** Відповідь обрізано: модель досягла максимальної кількості токенів виводу.</translation>
     </message>
@@ -3567,17 +3640,17 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>У вас остання версія llama.cpp (b%1).</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+381"/>
+        <location filename="../src/llamaserver.cpp" line="+395"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>Сервер не відповів протягом двох хвилин. Причина — в його виводі.</translation>
     </message>
     <message>
-        <location line="+607"/>
+        <location line="+621"/>
         <source>The server could not be started%1.</source>
         <translation>Не вдалося запустити сервер%1.</translation>
     </message>
     <message>
-        <location line="-518"/>
+        <location line="-532"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>Виконуваний файл llama.cpp не знайдено. Завантажте його або вкажіть його шлях на цій сторінці налаштувань.</translation>
     </message>
@@ -3633,7 +3706,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Сервер відхилив запит: %1</translation>
     </message>
     <message>
-        <location line="+82"/>
+        <location line="+62"/>
+        <source>Downloading %1</source>
+        <translation>Завантаження %1</translation>
+    </message>
+    <message>
+        <location line="+28"/>
         <source>The connection to the server was lost.</source>
         <translation>З&apos;єднання з сервером втрачено.</translation>
     </message>
@@ -3644,23 +3722,23 @@ You can type any other prompt - they are remembered for next time.</source>
     </message>
     <message>
         <location line="+29"/>
-        <location line="+75"/>
+        <location line="+77"/>
         <source>The download was stopped.</source>
         <translation>Завантаження зупинено.</translation>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+74"/>
+        <location line="+78"/>
         <source>The download is complete.</source>
         <translation>Завантаження завершено.</translation>
     </message>
     <message>
-        <location line="-63"/>
+        <location line="-67"/>
         <source>The download failed%1.</source>
         <translation>Завантаження зазнало невдачі%1.</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+36"/>
         <source>A download is already running.</source>
         <translation>Завантаження вже виконується.</translation>
     </message>
@@ -3695,15 +3773,20 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Стан</translation>
     </message>
     <message>
-        <location line="+14"/>
-        <location line="+171"/>
+        <location line="+0"/>
+        <source>Memory</source>
+        <translation>Пам&apos;ять</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <location line="+204"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>Завантажити</translation>
     </message>
     <message>
-        <location line="-244"/>
+        <location line="-277"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Запущений сервер завантажує модель з Hugging Face до свого кешу моделей і додає її до списку. Квантування закріплене вибраною збіркою.</translation>
     </message>
@@ -3713,7 +3796,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Зупинити</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>Завантаження %1...</translation>
@@ -3749,12 +3832,55 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Моделі каталогу llama.app. Завантаження відбуваються через запущений сервер до його кешу моделей.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+6"/>
+        <source>The device memory budget on this machine is ~%1; builds that will not fit are marked in the Memory column.</source>
+        <translation>Бюджет пам&apos;яті пристрою на цій машині становить ~%1; збірки, які не вмістяться, позначено у стовпці Пам&apos;ять.</translation>
+    </message>
+    <message>
+        <location line="+57"/>
+        <source>Won&apos;t fit</source>
+        <translation>Не вміститься</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>May be tight</source>
+        <translation>На межі</translation>
+    </message>
+    <message>
+        <source>The device memory budget on this machine is ~%1; builds that will not fit are marked.</source>
+        <translation type="vanished">Бюджет пам&apos;яті пристрою на цій машині становить ~%1; збірки, які не вмістяться, позначено.</translation>
+    </message>
+    <message>
+        <location line="-34"/>
         <source>non-commercial</source>
         <translation>не комерційне</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <source>won&apos;t fit</source>
+        <translation type="vanished">не вміститься</translation>
+    </message>
+    <message>
+        <location filename="../src/serversettingswidget.cpp" line="-400"/>
+        <source>may be tight</source>
+        <translation>на межі</translation>
+    </message>
+    <message>
+        <location filename="../src/modeldownloaddialog.cpp" line="+38"/>
+        <source>Estimated ~%1 in memory - over this machine&apos;s ~%2 budget.</source>
+        <translation>Орієнтовно ~%1 у пам&apos;яті - понад бюджет ~%2 цієї машини.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Estimated ~%1 in memory; this machine&apos;s budget is ~%2.</source>
+        <translation>Орієнтовно ~%1 у пам&apos;яті; бюджет цієї машини становить ~%2.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>It may load with partial GPU offload, or not at all.</source>
+        <translation>Вона може завантажитися з частковим офлоадом на GPU або не завантажитися зовсім.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>A good first model: small, fast, and multimodal.</source>
         <translation>Гарна перша модель: мала, швидка і мультимодальна.</translation>
     </message>
@@ -3766,12 +3892,26 @@ You can type any other prompt - they are remembered for next time.</source>
     </message>
     <message>
         <location line="-76"/>
-        <location line="+137"/>
+        <location line="+153"/>
         <source>Installed</source>
         <translation>Встановлено</translation>
     </message>
     <message>
-        <location line="-41"/>
+        <location line="-56"/>
+        <source>Model may not fit this machine</source>
+        <translation>Модель може не вміститься на цій машині</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This model needs an estimated ~%1 in memory, over this machine&apos;s ~%2 budget. It may fail to load or run very slowly.
+
+Download anyway?</source>
+        <translation>Цій моделі потрібно орієнтовно ~%1 у пам&apos;яті, що більше бюджету ~%2 цієї машини. Вона може не завантажитися або працювати дуже повільно.
+
+Завантажити все одно?</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>Not enough disk space</source>
         <translation>Недостатньо місця на диску</translation>
     </message>
@@ -3801,7 +3941,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Не вдалося</translation>
     </message>
     <message>
-        <location filename="../src/serversettingswidget.cpp" line="-289"/>
+        <location filename="../src/serversettingswidget.cpp" line="-2"/>
+        <source>too large for this machine</source>
+        <translation>занадто велика для цієї машини</translation>
+    </message>
+    <message>
+        <location line="+113"/>
         <source>verifying integrity [%1/%2]... %3%</source>
         <translation>перевірка цілісності [%1/%2]... %3%</translation>
     </message>
@@ -4957,16 +5102,21 @@ Working directory: %2</source>
         <translation>видалено</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+86"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+393"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+387"/>
         <source>file</source>
         <translation>файл</translation>
     </message>
     <message>
-        <location line="+116"/>
+        <location line="+118"/>
         <source>Success. Updated the following files:</source>
         <translation>Успішно. Оновлено такі файли:</translation>
+    </message>
+    <message>
+        <location line="+42"/>
+        <source>Diff for %1:</source>
+        <translation>Різниця для %1:</translation>
     </message>
     <message>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH.</source>
@@ -5105,7 +5255,7 @@ Working directory: %2</source>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-111"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-101"/>
         <source>Edit file</source>
         <translation>Редагування файлу</translation>
     </message>
@@ -5121,7 +5271,7 @@ Working directory: %2</source>
         <translation>редагування %1</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+25"/>
         <location filename="../src/tools/write_tool.cpp" line="+135"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>Помилка інструмента: &quot;path&quot; має бути непорожнім рядком.</translation>
@@ -5354,7 +5504,7 @@ Working directory: %2</source>
         <translation>Некоректний URL &quot;%1&quot;: він має починатися з http:// або https://</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source>Fetch failed for %1: response too large (limit 5 MB).</source>
         <translation>Не вдалося отримати %1: відповідь надто велика (ліміт 5 МБ).</translation>
     </message>
@@ -5373,13 +5523,13 @@ Working directory: %2</source>
 [... вміст обрізано на %1 символах ...]</translation>
     </message>
     <message>
-        <location filename="../src/tools/websearch_tool.cpp" line="+89"/>
+        <location filename="../src/tools/websearch_tool.cpp" line="+92"/>
         <location line="+26"/>
         <source>search %1</source>
         <translation>пошук %1</translation>
     </message>
     <message>
-        <location line="+192"/>
+        <location line="+226"/>
         <source>Search results for &quot;%1&quot;:</source>
         <translation>Результати пошуку для &quot;%1&quot;:</translation>
     </message>
@@ -5393,17 +5543,18 @@ Working directory: %2</source>
         <translation>Помилка інструмента: &quot;query&quot; має бути непорожнім рядком.</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+51"/>
         <source>Search failed: the Google backend is not configured. Set the API key and the search engine ID (cx) in the Llama.cpp settings.</source>
         <translation>Пошук не вдалося: бекенд Google не налаштовано. Встановіть ключ API та ідентифікатор пошукової системи (cx) в налаштуваннях Llama.cpp.</translation>
     </message>
     <message>
         <location line="-23"/>
-        <location line="+44"/>
-        <location line="+13"/>
-        <location line="+41"/>
         <location line="+45"/>
-        <location line="+51"/>
+        <location line="+13"/>
+        <location line="+42"/>
+        <location line="+46"/>
+        <location line="+80"/>
+        <location line="+61"/>
         <source>Search failed: %1</source>
         <translation>Пошук не вдалося: %1</translation>
     </message>
@@ -5412,14 +5563,15 @@ Working directory: %2</source>
         <translation type="vanished">Пошук не вдалося: DuckDuckGo зараз обмежує частоту запитів; зачекайте хвилину і повторіть спробу.</translation>
     </message>
     <message>
-        <location line="-146"/>
-        <location line="+54"/>
-        <location line="+45"/>
+        <location line="-238"/>
+        <location line="+55"/>
+        <location line="+46"/>
+        <location line="+141"/>
         <source>Search failed: invalid response from the search provider.</source>
         <translation>Пошук не вдалося: некоректна відповідь від постачальника пошуку.</translation>
     </message>
     <message>
-        <location line="-88"/>
+        <location line="-231"/>
         <source>no results found for &quot;%1&quot;</source>
         <translation>не знайдено результатів для &quot;%1&quot;</translation>
     </message>
@@ -5429,36 +5581,58 @@ Working directory: %2</source>
         <translation>Пошук не вдалося: бекенд Brave не налаштовано. Встановіть ключ API в налаштуваннях Llama.cpp.</translation>
     </message>
     <message>
-        <location line="-59"/>
-        <location line="+95"/>
-        <location line="+44"/>
+        <location line="-60"/>
+        <location line="+97"/>
         <location line="+45"/>
+        <location line="+74"/>
+        <location line="+67"/>
         <source>No results found for &quot;%1&quot;.</source>
         <translation>Не знайдено результатів для &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location line="-192"/>
+        <location line="-291"/>
         <source>Search failed: DuckDuckGo is rate-limiting requests right now; wait a minute and try again.</source>
         <translation>Пошук не вдалося: DuckDuckGo зараз обмежує частоту запитів; зачекайте хвилину і повторіть спробу.</translation>
     </message>
     <message>
-        <location line="+113"/>
+        <location line="+115"/>
         <source>Search failed: the Tavily backend is not configured. Set the API key in the Llama.cpp settings.</source>
         <translation>Пошук не вдалося: бекенд Tavily не налаштовано. Встановіть ключ API в налаштуваннях Llama.cpp.</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+43"/>
+        <source>Search failed: the SearXNG backend is not configured. Set the URL of your SearXNG instance in the Llama.cpp settings.</source>
+        <translation>Пошук не вдалося: бекенд SearXNG не налаштовано. Встановіть URL вашого екземпляра SearXNG у налаштуваннях Llama.cpp.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Search failed: the SearXNG URL must be an http:// or https:// URL (e.g. http://localhost:8080).</source>
+        <translation>Пошук не вдалося: URL SearXNG має бути URL із http:// або https:// (наприклад http://localhost:8080).</translation>
+    </message>
+    <message>
+        <location line="+22"/>
         <source>Search failed: the Exa endpoint URL is not configured.</source>
         <translation>Пошук не вдалося: URL кінцевої точки Exa не налаштовано.</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>Search results for &quot;%1&quot;:
 
 %2</source>
         <translation>Результати пошуку для &quot;%1&quot;:
 
 %2</translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <location line="+70"/>
+        <source>Search was canceled.</source>
+        <translation>Пошук скасовано.</translation>
+    </message>
+    <message>
+        <location line="-44"/>
+        <source>Search failed: the SearXNG instance is rate-limiting requests (HTTP 429); wait a minute and try again.</source>
+        <translation>Пошук не вдалося: екземпляр SearXNG обмежує частоту запитів (HTTP 429); зачекайте хвилину та спробуйте знову.</translation>
     </message>
     <message>
         <location filename="../src/tools/find_tool.cpp" line="-178"/>
@@ -5828,7 +6002,7 @@ Working directory: %2</source>
         <translation>Список завдань оновлено: завершено %1 з %2.</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+552"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+553"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>Доступ до &quot;%1&quot; не дозволено: шляхи до пристроїв та адміністративні розподіли недоступні в пісочниці.</translation>
     </message>
@@ -6140,12 +6314,19 @@ Working directory: %2</source>
 </translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+15"/>
+        <source>
+An excerpt may not cover a whole message: to continue reading one, search again with words from the end of its excerpt.</source>
+        <translation>
+Витяг може не покривати все повідомлення: щоб дочитати його, виконайте пошук повторно зі слів із кінця його витягу.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>The query argument is empty.</source>
         <translation>Аргумент запиту порожній.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Memory search is unavailable: this Qt build&apos;s SQLite has no FTS5 support.</source>
         <translation>Пошук у пам&apos;яті недоступний: у цій збірці Qt SQLite не має підтримки FTS5.</translation>
     </message>

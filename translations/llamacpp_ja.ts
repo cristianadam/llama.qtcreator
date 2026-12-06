@@ -65,7 +65,7 @@
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
         <location filename="../src/llamaplugin.cpp" line="-28"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
-        <location filename="../src/serversettingswidget.cpp" line="+466"/>
+        <location filename="../src/serversettingswidget.cpp" line="+474"/>
         <location line="+7"/>
         <location line="+28"/>
         <location line="+34"/>
@@ -237,7 +237,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+351"/>
+        <location filename="../src/llamasettingspages.cpp" line="+356"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -305,7 +305,7 @@
         <translation type="vanished">カーソル位置の後に含めるコード行数を指定します。</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-337"/>
+        <location filename="../src/llamasettingspages.cpp" line="-342"/>
         <source>Tools</source>
         <translation>ツール</translation>
     </message>
@@ -725,6 +725,11 @@
         <translation>サーバー</translation>
     </message>
     <message>
+        <location line="+265"/>
+        <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
+        <translation>&quot;duckduckgo&quot; は API キーが不要です; &quot;searxng&quot; はインスタンスの URL だけが必要です</translation>
+    </message>
+    <message>
         <location filename="../src/llamasettings.cpp" line="+8"/>
         <source>Enables the FIM (fill-in-the-middle) completion in the text editor. The chat, tools and web search settings are independent of this.</source>
         <translation>テキストエディタで FIM（Fill-in-the-Middle）完成を有効にします。チャット、ツール、Web 検索の設定はこれとは独立しています。</translation>
@@ -1069,7 +1074,27 @@
         <translation>チャットで使用されるモデルです。エントリはサーバーが提供するモデルです。名前は直接入力することもできます。&quot;モデルなし&quot; を選択すると、チャットにアクティブなモデルがなくなります。ここでモデルを選択すると、チャットのモデルコンボボックスと同様にサーバーに読み込まれます。</translation>
     </message>
     <message>
-        <location line="+438"/>
+        <location line="+284"/>
+        <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key), &quot;tavily&quot; (requires an API key) or &quot;searxng&quot; (self-hosted metasearch, requires the instance URL).</source>
+        <translation>websearch ツールが使用するバックエンド: &quot;duckduckgo&quot;（デフォルト、API キー不要）、&quot;exa&quot;（Exa 検索 API）、&quot;google&quot;（Custom Search JSON API、API キーと検索エンジン ID が必要）、&quot;brave&quot;（Brave 検索 API、API キーが必要）、&quot;tavily&quot;（API キーが必要）、または &quot;searxng&quot;（セルフホストのメタ検索、インスタンス URL が必要）。</translation>
+    </message>
+    <message>
+        <location line="+93"/>
+        <source>SearXNG Instance URL</source>
+        <translation>SearXNG インスタンス URL</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>SearXNG Instance URL:</source>
+        <translation>SearXNG インスタンス URL:</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Base URL of your SearXNG instance, e.g. http://localhost:8080 (required for the &quot;searxng&quot; provider; the &quot;/search&quot; path is appended automatically). The instance must have the JSON format enabled (formats: [html, json] in settings.yml).</source>
+        <translation>SearXNG インスタンスのベース URL（例: http://localhost:8080）（&quot;searxng&quot; プロバイダーに必要; &quot;/search&quot; パスは自動的に追加されます）。インスタンスでは JSON フォーマットが有効になっている必要があります（settings.yml の formats: [html, json]）。</translation>
+    </message>
+    <message>
+        <location line="+70"/>
         <source>Hugging Face Token</source>
         <translation>Hugging Face トークン</translation>
     </message>
@@ -1098,7 +1123,7 @@
         <translation type="vanished">最後に選択したモデル</translation>
     </message>
     <message>
-        <location line="-483"/>
+        <location line="-497"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>会話タイトルやフォローアップ提案などの補助リクエストに使用するモデルです。メインのチャットモデルを空けておくには、小さいモデルを使用してください。エントリはサーバーが提供するモデルです。名前は直接入力することもできます。既定ではアクティブなチャットモデルが使用されます。</translation>
     </message>
@@ -1246,12 +1271,11 @@
         <translation>ツール呼び出しの折りたたまれたサマリーで、1 行の説明の下に表示される、ツールの結果の行数です。この同じ数値はすべてのツール、および実行中呼び出しのライブ出力の末尾にも使用されます。プレビューはさらに、1 行あたり 120 文字までが上限です。</translation>
     </message>
     <message>
-        <location line="+16"/>
         <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key) or &quot;tavily&quot; (requires an API key).</source>
-        <translation>websearch ツールが使用するバックエンド: &quot;duckduckgo&quot;（デフォルト、API キー不要）、&quot;exa&quot;（Exa 検索 API）、&quot;google&quot;（Custom Search JSON API、API キーと検索エンジン ID が必要）、&quot;brave&quot;（Brave 検索 API、API キーが必要）、または &quot;tavily&quot;（API キーが必要）。</translation>
+        <translation type="vanished">websearch ツールが使用するバックエンド: &quot;duckduckgo&quot;（デフォルト、API キー不要）、&quot;exa&quot;（Exa 検索 API）、&quot;google&quot;（Custom Search JSON API、API キーと検索エンジン ID が必要）、&quot;brave&quot;（Brave 検索 API、API キーが必要）、または &quot;tavily&quot;（API キーが必要）。</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+37"/>
         <source>Optional Exa API key. Without a key the shared (rate-limited) endpoint is used.</source>
         <translation>任意の Exa API キー。キーがない場合は、共有（レート制限付き）のエンドポイントが使用されます。</translation>
     </message>
@@ -1260,7 +1284,7 @@
         <translation type="vanished">会話がモデルのコンテキストウィンドウの約 80% を使用すると、その履歴はコンパクトなマーカーメッセージとして要約され、以降は要約とその後のメッセージのみがモデルに送信されます。完全な履歴はチャットに表示され続けます。また、コンテキストオーバーフローエラーからの回復にも使用されます: 履歴が圧縮され、リクエストが1回だけ再試行されます。</translation>
     </message>
     <message>
-        <location line="-223"/>
+        <location line="-224"/>
         <source>Built-in prompts of the &quot;ll&quot; locator. Only the first line of a prompt is shown in the menu; the full text is sent to the model. &quot;{selection}&quot; is replaced with the selected text, &quot;{file}&quot; and &quot;{line}&quot; with the current file and cursor line, &quot;{diagnostics}&quot; with the errors and warnings of the current file, and &quot;{git_diff}&quot; with the uncommitted changes of its git repository.</source>
         <translation>&quot;ll&quot; ロケーター組み込みプロンプトです。メニューにはプロンプトの1行目のみが表示されますが、モデルには全文が送信されます。&quot;{selection}&quot; は選択されたテキストに置き換えられ、&quot;{file}&quot; と &quot;{line}&quot; は現在のファイルとカーソル行、&quot;{diagnostics}&quot; は現在のファイルのエラーと警告、&quot;{git_diff}&quot; はその git リポジトリの未コミットの変更になります。</translation>
     </message>
@@ -1304,7 +1328,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+339"/>
+        <location line="+353"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>コマンドをサンドボックス化する</translation>
@@ -1314,7 +1338,7 @@
         <translation type="vanished">チェックされている場合、チャットツールはサンドボックス内に限定されます: bash コマンドはシステムへの書き込みをブロックするプラットフォームのサンドボックス（Linux では bubblewrap/bwrap、macOS では sandbox-exec、Windows では Microsoft MXC プロセスコンテナ）で実行され、ファイルツールはプロジェクトディレクトリ内と一時場所への書き込みのみが許可されます。認証情報のある場所（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）はどのツールからも読み取れず、サンドボックス化されたコマンドにはネットワークアクセスがありません（webfetch と websearch ツールには影響しません）。Windows では、サンドボックスは固定された wxc-exec.exe 実行ファイルを使用します。ツール設定ページからダウンロードでき（LLAMA_WXC_EXEC でその場所を指定できます）、Windows 11 24H2 以降が必要です。追加ディレクトリとネットワークポリシーは、サンドボックス設定ページで設定します。</translation>
     </message>
     <message>
-        <location line="-319"/>
+        <location line="-333"/>
         <source>Sandbox writable directories</source>
         <translation>サンドボックス書き込み可能ディレクトリ</translation>
     </message>
@@ -1360,13 +1384,13 @@
     <message>
         <location line="+45"/>
         <location line="+1"/>
-        <location line="+263"/>
+        <location line="+277"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>プロジェクト指示を読み込む</translation>
     </message>
     <message>
-        <location line="-263"/>
+        <location line="-277"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>チェックされている場合、現在のプロジェクトのプロジェクト指示ファイルがチャットのシステムメッセージに追加されます。ファイルは AGENTS.md（見つからない場合は CLAUDE.md）で、プロジェクトディレクトリから git リポジトリのルートまで上層を探索するため、モノレポではすべてのプロジェクトで単一の指示ファイルを保持できます。32 KB を超えるファイルは切り詰められます。</translation>
     </message>
@@ -1399,7 +1423,7 @@
         <translation type="vanished">websearch ツールで使用するバックエンド: &quot;exa&quot;（デフォルト、API キー不要）、&quot;google&quot;（Custom Search JSON API、API キーと検索エンジン ID が必要）、&quot;brave&quot;（Brave Search API、API キーが必要）、または &quot;tavily&quot;（API キーが必要）。</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+10"/>
         <source>Exa Endpoint</source>
         <translation>Exa エンドポイント</translation>
     </message>
@@ -1533,7 +1557,7 @@
         <translation>Tavily の API キー。tavily.com で取得できます（&quot;tavily&quot; プロバイダーに必要）。</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+19"/>
         <source>llama.cpp binary</source>
         <translation>llama.cpp バイナリ</translation>
     </message>
@@ -1613,7 +1637,7 @@
         <translation>例: --ctx-size 8192 --cache-type-k q8_0</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Extra command line arguments for the managed server, appended last, so they win on repeated flags (llama.cpp keeps the last occurrence). See the llama-server help for the full list.</source>
         <translation>管理サーバー用のコマンドラインの追加引数です。最後に追加されるため、フラグが重複する場合はこちらが優先されます（llama.cpp は最後の出現を保持します）。すべての引数については llama-server のヘルプを参照してください。</translation>
     </message>
@@ -1638,12 +1662,11 @@
         <translation>このプロジェクトに対して、グローバルの &apos;プロジェクト指示を読み込む&apos; 設定を上書きします。何が読み込まれるのかは、Llama Tools ページのグローバル設定を参照してください。</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+264"/>
         <source>&quot;duckduckgo&quot; needs no API key</source>
-        <translation>&quot;duckduckgo&quot; は API キーを必要としません</translation>
+        <translation type="vanished">&quot;duckduckgo&quot; は API キーを必要としません</translation>
     </message>
     <message>
-        <location line="+61"/>
+        <location filename="../src/llamasettingspages.cpp" line="+65"/>
         <source>Web Search</source>
         <translation>Web 検索</translation>
     </message>
@@ -1661,7 +1684,7 @@
         <translation type="vanished">チャット UI に秒あたりのトークン数を表示します。</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-478"/>
+        <location filename="../src/llamasettings.cpp" line="-492"/>
         <source>Handoff Prompt</source>
         <translation>引き継ぎプロンプト</translation>
     </message>
@@ -1766,7 +1789,7 @@
         <translation>保存されている入力履歴 %1 件をすべて削除しますか?</translation>
     </message>
     <message>
-        <location filename="../src/llamathinkingsectionparser.cpp" line="+52"/>
+        <location filename="../src/llamathinkingsectionparser.cpp" line="+73"/>
         <source>Thought Process</source>
         <translation>思考プロセス</translation>
     </message>
@@ -2021,7 +2044,7 @@ You can type any other prompt – they are remembered for next time.</source>
     <message>
         <location line="+467"/>
         <location line="+34"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+107"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+109"/>
         <source>Details</source>
         <translation>詳細</translation>
     </message>
@@ -2074,9 +2097,9 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">次の結果</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+250"/>
+        <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-213"/>
+        <location filename="../src/llamasettingspages.cpp" line="-218"/>
         <source>Default</source>
         <translation>デフォルト</translation>
     </message>
@@ -2121,7 +2144,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">作業ディレクトリ: %1</translation>
     </message>
     <message>
-        <location line="+560"/>
+        <location line="+578"/>
         <source>LLM model</source>
         <translation>LLM モデル</translation>
     </message>
@@ -2130,7 +2153,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">キューに入ったメッセージ – 現在のステップの後に送信されます</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+51"/>
         <source>Follow up</source>
         <translation>フォローアップ</translation>
     </message>
@@ -2162,7 +2185,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">前の検索結果</translation>
     </message>
     <message>
-        <location line="+202"/>
+        <location line="+210"/>
         <source>Send to Llama Chat</source>
         <translation>Llama チャットに送信</translation>
     </message>
@@ -2191,7 +2214,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>なし</translation>
     </message>
     <message>
-        <location line="+1069"/>
+        <location line="+1180"/>
         <source>Time: %1</source>
         <translation>時間: %1</translation>
     </message>
@@ -2205,19 +2228,34 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">フォローアップ質問:</translation>
     </message>
     <message>
-        <location line="-362"/>
+        <location line="-473"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>思考レベル: %1（新しいメッセージに適用）</translation>
     </message>
     <message>
         <location line="-866"/>
-        <location line="+897"/>
+        <location line="+1008"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>人間エディター</translation>
     </message>
     <message>
-        <location line="-961"/>
+        <location line="-2001"/>
+        <source>model</source>
+        <translation>モデル</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>multimodal projector</source>
+        <translation>マルチモーダルプロジェクター</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>draft model</source>
+        <translation>ドラフトモデル</translation>
+    </message>
+    <message>
+        <location line="+925"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>%1 に接続しています。現在のディレクトリは %2 です。</translation>
     </message>
@@ -2337,7 +2375,7 @@ You can type any other prompt – they are remembered for next time.</source>
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+23"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+24"/>
         <source>Close</source>
         <translation>閉じる</translation>
     </message>
@@ -2363,7 +2401,37 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>タスクはまだ実行中です。本当に停止しますか？</translation>
     </message>
     <message>
-        <location line="+235"/>
+        <location line="+286"/>
+        <source>Downloading... %1%</source>
+        <translation>ダウンロード中... %1%%</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Downloading... %1</source>
+        <translation>ダウンロード中... %1</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The server is downloading the model&apos;s files: %1 of %2</source>
+        <translation>サーバーがモデルのファイルをダウンロードしています: %2 のうち %1</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Loading model... %1%</source>
+        <translation>モデルを読み込み中... %1%%</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loading the %1...</source>
+        <translation>%1 を読み込み中...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loading model...</source>
+        <translation>モデルを読み込み中...</translation>
+    </message>
+    <message>
+        <location line="+42"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>モデルなし</translation>
@@ -2407,12 +2475,12 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">この会話を継続するために新しい会話を作成しています – 会話を要約しています...</translation>
     </message>
     <message>
-        <location line="-898"/>
+        <location line="-1009"/>
         <source>Follow-up questions:</source>
         <translation>続きの質問:</translation>
     </message>
     <message>
-        <location line="-558"/>
+        <location line="-566"/>
         <source>Queued messages - sent after the current step</source>
         <translation>キューに入ったメッセージ - 現在のステップの後に送信されます</translation>
     </message>
@@ -2421,7 +2489,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">速度: %1 トークン/秒</translation>
     </message>
     <message>
-        <location line="+1475"/>
+        <location line="+1594"/>
         <source>&lt;b&gt;Prompt:&lt;/b&gt;&lt;br&gt;Tokens: %1&lt;br&gt;Time: %2 ms&lt;br&gt;Speed: %3 t/s&lt;br&gt;&lt;br&gt;&lt;b&gt;Generation:&lt;/b&gt;&lt;br&gt;Tokens: %4&lt;br&gt;Time: %5 ms&lt;br&gt;Speed: %6 t/s</source>
         <translation>&lt;b&gt;プロンプト:&lt;/b&gt;&lt;br&gt;トークン数: %1&lt;br&gt;処理時間: %2 ミリ秒&lt;br&gt;速度: %3 トークン/秒&lt;br&gt;&lt;br&gt;&lt;b&gt;生成:&lt;/b&gt;&lt;br&gt;トークン数: %4&lt;br&gt;処理時間: %5 ミリ秒&lt;br&gt;速度: %6 トークン/秒</translation>
     </message>
@@ -2543,7 +2611,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">圧縮</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1572"/>
+        <location filename="../src/llamachateditor.cpp" line="-1691"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>タイトル</translation>
@@ -2874,7 +2942,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">名前 &quot;%1&quot; が %2 と競合します – 最初に指定された方を保持します</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1512"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
         <source>Error:</source>
         <translation>エラー:</translation>
     </message>
@@ -2919,7 +2987,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">会話が圧縮されました – 以前のメッセージはコンテキストウィンドウに収まるよう要約されました。</translation>
     </message>
     <message>
-        <location line="+1235"/>
+        <location line="+1237"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>会話はもはやモデルのコンテキストウィンドウに収まりません。</translation>
     </message>
@@ -2964,12 +3032,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">引き継ぎリクエストは空のドキュメントを返しました。</translation>
     </message>
     <message>
-        <location line="-838"/>
+        <location line="-840"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>この会話を継続するために新しい会話を作成しています...</translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+49"/>
         <source>Continuation of %1</source>
         <translation>%1 の続き</translation>
     </message>
@@ -2983,7 +3051,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 </translation>
     </message>
     <message>
-        <location line="+781"/>
+        <location line="+782"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>会話が引き継ぎに長すぎます: 履歴と引き継ぎドキュメントでモデルのコンテキストウィンドウに収まらなくなりました。</translation>
     </message>
@@ -2998,11 +3066,16 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>コンテキストウィンドウがいっぱいになる前に作業を新しい会話に引き継ぐには、Llama 設定で &quot;自動的に新しい会話で継続する&quot; を有効にしてください。</translation>
     </message>
     <message>
+        <location line="+271"/>
+        <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
+        <translation>ループを検出しました: このツール呼び出し（%1）がこの会話で同じ引数により %2 回実行されています。立ち往生しているようです - 繰り返しても結果は変わりません。別の方法を試すか、最終的な回答を提示してください。</translation>
+    </message>
+    <message>
         <source>Continue in a new conversation to keep working.</source>
         <translation type="vanished">作業を続けるために、新しい会話で継続してください。</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="-213"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**注意:** 返信は切り詰められました: モデルが出力トークンの最大数に達しました。</translation>
     </message>
@@ -3238,17 +3311,17 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>llama.cpp は最新バージョンです（b%1）。</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+381"/>
+        <location filename="../src/llamaserver.cpp" line="+395"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>サーバーが 2 分以内に返答しませんでした。理由はその出力を確認してください。</translation>
     </message>
     <message>
-        <location line="+607"/>
+        <location line="+621"/>
         <source>The server could not be started%1.</source>
         <translation>サーバーを開始できませんでした%1。</translation>
     </message>
     <message>
-        <location line="-518"/>
+        <location line="-532"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>llama.cpp バイナリが見つかりません。ダウンロードするか、この設定ページでそのパスを設定してください。</translation>
     </message>
@@ -3304,7 +3377,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>サーバーがリクエストを拒否しました: %1</translation>
     </message>
     <message>
-        <location line="+82"/>
+        <location line="+62"/>
+        <source>Downloading %1</source>
+        <translation>%1 をダウンロード中</translation>
+    </message>
+    <message>
+        <location line="+28"/>
         <source>The connection to the server was lost.</source>
         <translation>サーバーへの接続が切断されました。</translation>
     </message>
@@ -3315,23 +3393,23 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+29"/>
-        <location line="+75"/>
+        <location line="+77"/>
         <source>The download was stopped.</source>
         <translation>ダウンロードは停止しました。</translation>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+74"/>
+        <location line="+78"/>
         <source>The download is complete.</source>
         <translation>ダウンロードが完了しました。</translation>
     </message>
     <message>
-        <location line="-63"/>
+        <location line="-67"/>
         <source>The download failed%1.</source>
         <translation>ダウンロードに失敗しました%1。</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+36"/>
         <source>A download is already running.</source>
         <translation>ダウンロードが既に実行されています。</translation>
     </message>
@@ -3346,7 +3424,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>サーバーが予期せず終了しました（コード %1）%2。</translation>
     </message>
     <message>
-        <location filename="../src/modeldownloaddialog.cpp" line="-35"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="-36"/>
         <source>Download models</source>
         <translation>モデルをダウンロード</translation>
     </message>
@@ -3366,15 +3444,20 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>状態</translation>
     </message>
     <message>
-        <location line="+14"/>
-        <location line="+171"/>
+        <location line="+0"/>
+        <source>Memory</source>
+        <translation>メモリ</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <location line="+204"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>ダウンロード</translation>
     </message>
     <message>
-        <location line="-244"/>
+        <location line="-277"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>実行中のサーバーが Hugging Face からモデルをそのモデルキャッシュにダウンロードし、その後一覧に表示します。量子化は選択したビルドによって固定されます。</translation>
     </message>
@@ -3384,7 +3467,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>停止</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>%1 をダウンロード中...</translation>
@@ -3420,12 +3503,55 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>llama.app カタログのモデルです。ダウンロードは実行中のサーバーを介してそのモデルキャッシュに行われます。</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+6"/>
+        <source>The device memory budget on this machine is ~%1; builds that will not fit are marked in the Memory column.</source>
+        <translation>このマシンのデバイスメモリ予算は約 %1 です。収まらないビルドは「メモリ」列にマークされています。</translation>
+    </message>
+    <message>
+        <location line="+57"/>
+        <source>Won&apos;t fit</source>
+        <translation>収まらない</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>May be tight</source>
+        <translation>厳しい可能性あり</translation>
+    </message>
+    <message>
+        <source>The device memory budget on this machine is ~%1; builds that will not fit are marked.</source>
+        <translation type="vanished">このマシンのデバイスメモリ予算は約 %1 です。収まらないビルドはマークされています。</translation>
+    </message>
+    <message>
+        <location line="-34"/>
         <source>non-commercial</source>
         <translation>非商用</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <source>won&apos;t fit</source>
+        <translation type="vanished">収まらない</translation>
+    </message>
+    <message>
+        <location filename="../src/serversettingswidget.cpp" line="-400"/>
+        <source>may be tight</source>
+        <translation>厳しい可能性あり</translation>
+    </message>
+    <message>
+        <location filename="../src/modeldownloaddialog.cpp" line="+38"/>
+        <source>Estimated ~%1 in memory - over this machine&apos;s ~%2 budget.</source>
+        <translation>メモリ使用量は約 %1 と推定 - このマシンの約 %2 の予算を超過しています。</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Estimated ~%1 in memory; this machine&apos;s budget is ~%2.</source>
+        <translation>メモリ使用量は約 %1 と推定; このマシンの予算は約 %2 です。</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>It may load with partial GPU offload, or not at all.</source>
+        <translation>部分的な GPU オフロードで読み込まれるか、または読み込まれない可能性があります。</translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>A good first model: small, fast, and multimodal.</source>
         <translation>最初のモデルとしておすすめです: 小さく、速く、マルチモーダル対応。</translation>
     </message>
@@ -3437,12 +3563,26 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="-76"/>
-        <location line="+137"/>
+        <location line="+153"/>
         <source>Installed</source>
         <translation>インストール済み</translation>
     </message>
     <message>
-        <location line="-41"/>
+        <location line="-56"/>
+        <source>Model may not fit this machine</source>
+        <translation>モデルがこのマシンに収まらない可能性あり</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This model needs an estimated ~%1 in memory, over this machine&apos;s ~%2 budget. It may fail to load or run very slowly.
+
+Download anyway?</source>
+        <translation>このモデルはメモリを約 %1 必要と推定されており、このマシンの約 %2 の予算を超過しています。読み込みに失敗するか、非常に遅く実行される可能性があります。
+
+それでもダウンロードしますか？</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>Not enough disk space</source>
         <translation>ディスクの空き容量不足</translation>
     </message>
@@ -3472,7 +3612,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>失敗</translation>
     </message>
     <message>
-        <location filename="../src/serversettingswidget.cpp" line="-289"/>
+        <location filename="../src/serversettingswidget.cpp" line="-2"/>
+        <source>too large for this machine</source>
+        <translation>このマシンには大きすぎる</translation>
+    </message>
+    <message>
+        <location line="+113"/>
         <source>verifying integrity [%1/%2]... %3%</source>
         <translation>整合性検証中 [%1/%2]... %3%</translation>
     </message>
@@ -4700,16 +4845,21 @@ Working directory: %2</source>
         <translation>削除済み</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+86"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+393"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+387"/>
         <source>file</source>
         <translation>ファイル</translation>
     </message>
     <message>
-        <location line="+116"/>
+        <location line="+118"/>
         <source>Success. Updated the following files:</source>
         <translation>成功しました。以下のファイルを更新しました:</translation>
+    </message>
+    <message>
+        <location line="+42"/>
+        <source>Diff for %1:</source>
+        <translation>%1 の差分:</translation>
     </message>
     <message>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH.</source>
@@ -4848,7 +4998,7 @@ Working directory: %2</source>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-111"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-101"/>
         <source>Edit file</source>
         <translation>ファイルを編集</translation>
     </message>
@@ -4864,7 +5014,7 @@ Working directory: %2</source>
         <translation>%1 を編集</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+25"/>
         <location filename="../src/tools/write_tool.cpp" line="+135"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>ツールエラー: &quot;path&quot; は空でない文字列でなければなりません。</translation>
@@ -5097,7 +5247,7 @@ Working directory: %2</source>
         <translation>無効な URL &quot;%1&quot;: http:// または https:// で始まる必要があります</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source>Fetch failed for %1: response too large (limit 5 MB).</source>
         <translation>%1 のフェッチに失敗しました: 応答が大きすぎます（上限 5 MB）。</translation>
     </message>
@@ -5116,13 +5266,13 @@ Working directory: %2</source>
 [... 内容は %1 文字で切り詰められました ...]</translation>
     </message>
     <message>
-        <location filename="../src/tools/websearch_tool.cpp" line="+89"/>
+        <location filename="../src/tools/websearch_tool.cpp" line="+92"/>
         <location line="+26"/>
         <source>search %1</source>
         <translation>%1 を検索</translation>
     </message>
     <message>
-        <location line="+192"/>
+        <location line="+226"/>
         <source>Search results for &quot;%1&quot;:</source>
         <translation>&quot;%1&quot; の検索結果:</translation>
     </message>
@@ -5136,17 +5286,18 @@ Working directory: %2</source>
         <translation>ツールエラー: &quot;query&quot; は空でない文字列でなければなりません。</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+51"/>
         <source>Search failed: the Google backend is not configured. Set the API key and the search engine ID (cx) in the Llama.cpp settings.</source>
         <translation>検索に失敗しました: Google バックエンドが設定されていません。Llama.cpp 設定で API キーと検索エンジン ID（cx）を設定してください。</translation>
     </message>
     <message>
         <location line="-23"/>
-        <location line="+44"/>
-        <location line="+13"/>
-        <location line="+41"/>
         <location line="+45"/>
-        <location line="+51"/>
+        <location line="+13"/>
+        <location line="+42"/>
+        <location line="+46"/>
+        <location line="+80"/>
+        <location line="+61"/>
         <source>Search failed: %1</source>
         <translation>検索に失敗しました: %1</translation>
     </message>
@@ -5155,14 +5306,15 @@ Working directory: %2</source>
         <translation type="vanished">検索に失敗しました: DuckDuckGo によるレート制限が現在適用されています。1 分待ってから再試行してください。</translation>
     </message>
     <message>
-        <location line="-146"/>
-        <location line="+54"/>
-        <location line="+45"/>
+        <location line="-238"/>
+        <location line="+55"/>
+        <location line="+46"/>
+        <location line="+141"/>
         <source>Search failed: invalid response from the search provider.</source>
         <translation>検索に失敗しました: 検索プロバイダーからの応答が無効です。</translation>
     </message>
     <message>
-        <location line="-88"/>
+        <location line="-231"/>
         <source>no results found for &quot;%1&quot;</source>
         <translation>&quot;%1&quot; について結果が見つかりませんでした</translation>
     </message>
@@ -5172,36 +5324,58 @@ Working directory: %2</source>
         <translation>検索に失敗しました: Brave バックエンドが設定されていません。Llama.cpp 設定で API キーを設定してください。</translation>
     </message>
     <message>
-        <location line="-59"/>
-        <location line="+95"/>
-        <location line="+44"/>
+        <location line="-60"/>
+        <location line="+97"/>
         <location line="+45"/>
+        <location line="+74"/>
+        <location line="+67"/>
         <source>No results found for &quot;%1&quot;.</source>
         <translation>&quot;%1&quot; について結果が見つかりませんでした。</translation>
     </message>
     <message>
-        <location line="-192"/>
+        <location line="-291"/>
         <source>Search failed: DuckDuckGo is rate-limiting requests right now; wait a minute and try again.</source>
         <translation>検索に失敗しました: DuckDuckGo が現在リクエストにレート制限を適用しています。1 分待ってから再試行してください。</translation>
     </message>
     <message>
-        <location line="+113"/>
+        <location line="+115"/>
         <source>Search failed: the Tavily backend is not configured. Set the API key in the Llama.cpp settings.</source>
         <translation>検索に失敗しました: Tavily バックエンドが設定されていません。Llama.cpp 設定で API キーを設定してください。</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+43"/>
+        <source>Search failed: the SearXNG backend is not configured. Set the URL of your SearXNG instance in the Llama.cpp settings.</source>
+        <translation>検索に失敗しました: SearXNG バックエンドが設定されていません。Llama.cpp 設定で SearXNG インスタンスの URL を設定してください。</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Search failed: the SearXNG URL must be an http:// or https:// URL (e.g. http://localhost:8080).</source>
+        <translation>検索に失敗しました: SearXNG URL は http:// または https:// URL である必要があります（例: http://localhost:8080）。</translation>
+    </message>
+    <message>
+        <location line="+22"/>
         <source>Search failed: the Exa endpoint URL is not configured.</source>
         <translation>検索に失敗しました: Exa エンドポイント URL が設定されていません。</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>Search results for &quot;%1&quot;:
 
 %2</source>
         <translation>&quot;%1&quot; の検索結果:
 
 %2</translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <location line="+70"/>
+        <source>Search was canceled.</source>
+        <translation>検索はキャンセルされました。</translation>
+    </message>
+    <message>
+        <location line="-44"/>
+        <source>Search failed: the SearXNG instance is rate-limiting requests (HTTP 429); wait a minute and try again.</source>
+        <translation>検索に失敗しました: SearXNG インスタンスがリクエストをレート制限しています（HTTP 429）; 1 分待ってから再試行してください。</translation>
     </message>
     <message>
         <location filename="../src/tools/find_tool.cpp" line="-178"/>
@@ -5571,7 +5745,7 @@ Working directory: %2</source>
         <translation>タスクリストを更新しました: %2 件中 %1 件完了。</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+552"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+553"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>&quot;%1&quot; へのアクセスは許可されていません: デバイスパスと管理用共有はサンドボックス内でアクセスできません。</translation>
     </message>
@@ -5883,12 +6057,19 @@ Working directory: %2</source>
 </translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+15"/>
+        <source>
+An excerpt may not cover a whole message: to continue reading one, search again with words from the end of its excerpt.</source>
+        <translation>
+抜粋はメッセージ全体をカバーしない場合があります: 続きを読むには、その抜粋の末尾の語を使って再検索してください。</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>The query argument is empty.</source>
         <translation>クエリ引数が空です。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Memory search is unavailable: this Qt build&apos;s SQLite has no FTS5 support.</source>
         <translation>メモリ検索を利用できません: この Qt ビルドの SQLite には FTS5 サポートがありません。</translation>
     </message>

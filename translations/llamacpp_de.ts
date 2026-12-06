@@ -116,7 +116,7 @@
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/serversettingswidget.cpp" line="+396"/>
+        <location filename="../src/serversettingswidget.cpp" line="+404"/>
         <source>Models</source>
         <translation>Modelle</translation>
     </message>
@@ -222,7 +222,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+351"/>
+        <location filename="../src/llamasettingspages.cpp" line="+356"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -245,7 +245,7 @@
         <translation>llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-337"/>
+        <location filename="../src/llamasettingspages.cpp" line="-342"/>
         <source>Tools</source>
         <translation>Werkzeuge</translation>
     </message>
@@ -489,6 +489,11 @@
         <location filename="../src/serversettingswidget.cpp" line="-149"/>
         <source>Server</source>
         <translation>Server</translation>
+    </message>
+    <message>
+        <location line="+265"/>
+        <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
+        <translation>&quot;duckduckgo&quot; benötigt keinen API-Schlüssel; für &quot;searxng&quot; genügt die URL Ihrer Instanz</translation>
     </message>
     <message>
         <location filename="../src/llamasettings.cpp" line="+8"/>
@@ -960,7 +965,27 @@
         <translation>Denkstufe (Reasoning-Stufe) für Modelle mit Denkfähigkeit. &quot;default&quot; verwendet die Voreinstellung des Modells und &quot;off&quot; deaktiviert das Nachdenken. Die konkreten Stufen sind die, die das Chat-Template des Modells respektiert (gesendet als reasoning_effort) oder, wenn es keine respektiert, Token-Budgets - low 512, medium 2048, high 8192, max unbegrenzt - wie im Web-UI von llama.cpp.</translation>
     </message>
     <message>
-        <location line="+465"/>
+        <location line="+311"/>
+        <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key), &quot;tavily&quot; (requires an API key) or &quot;searxng&quot; (self-hosted metasearch, requires the instance URL).</source>
+        <translation>Backend, das vom websearch-Tool verwendet wird: &quot;duckduckgo&quot; (Standard, kein API-Schlüssel erforderlich), &quot;exa&quot; (Exa-Suche-API), &quot;google&quot; (Custom Search JSON API, erfordert einen API-Schlüssel und eine Suchmaschinen-ID), &quot;brave&quot; (Brave Search API, erfordert einen API-Schlüssel), &quot;tavily&quot; (erfordert einen API-Schlüssel) oder &quot;searxng&quot; (selbst gehostete Metasuche, erfordert die Instanz-URL).</translation>
+    </message>
+    <message>
+        <location line="+93"/>
+        <source>SearXNG Instance URL</source>
+        <translation>SearXNG-Instanz-URL</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>SearXNG Instance URL:</source>
+        <translation>SearXNG-Instanz-URL:</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Base URL of your SearXNG instance, e.g. http://localhost:8080 (required for the &quot;searxng&quot; provider; the &quot;/search&quot; path is appended automatically). The instance must have the JSON format enabled (formats: [html, json] in settings.yml).</source>
+        <translation>Basis-URL Ihrer SearXNG-Instanz, z. B. http://localhost:8080 (erforderlich für den &quot;searxng&quot;-Anbieter; der Pfad &quot;/search&quot; wird automatisch angehängt). Die Instanz muss das JSON-Format aktiviert haben (formats: [html, json] in settings.yml).</translation>
+    </message>
+    <message>
+        <location line="+70"/>
         <source>Hugging Face Token</source>
         <translation>Hugging Face-Token</translation>
     </message>
@@ -989,7 +1014,7 @@
         <translation type="vanished">Zuletzt ausgewähltes Modell</translation>
     </message>
     <message>
-        <location line="-483"/>
+        <location line="-497"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Modell, das für Hilfsanfragen wie Konversationstitel und Anschlussvorschläge verwendet wird; verwenden Sie ein kleines Modell, um das Haupt-Chat-Modell frei zu halten. Die Einträge sind die Modelle, die vom Server bereitgestellt werden; ein Name kann auch eingegeben werden. Standardmäßig wird das aktive Chat-Modell verwendet.</translation>
     </message>
@@ -1104,7 +1129,7 @@
         <translation>Hilfsmodell:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+186"/>
+        <location filename="../src/llamasettingspages.cpp" line="-79"/>
         <source>Default: chat model</source>
         <translation>Standard: Chat-Modell</translation>
     </message>
@@ -1199,12 +1224,11 @@
         <translation>Die Anzahl der Zeilen eines Werkzeugergebnisses, die in der zusammengeklappten Werkzeugaufruf-Zusammenfassung unter der einzeiligen Beschreibung angezeigt werden. Dieselbe Anzahl wird von allen Werkzeugen und vom Ende der Live-Ausgabe eines laufenden Aufrufs verwendet. Die Vorschau ist zusätzlich auf 120 Zeichen pro Zeile begrenzt.</translation>
     </message>
     <message>
-        <location line="+16"/>
         <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key) or &quot;tavily&quot; (requires an API key).</source>
-        <translation>Backend, das vom websearch-Tool verwendet wird: &quot;duckduckgo&quot; (Standard, kein API-Schlüssel erforderlich), &quot;exa&quot; (Exa-Suche-API), &quot;google&quot; (Custom Search JSON API, erfordert einen API-Schlüssel und eine Suchmaschinen-ID), &quot;brave&quot; (Brave Search API, erfordert einen API-Schlüssel) oder &quot;tavily&quot; (erfordert einen API-Schlüssel).</translation>
+        <translation type="vanished">Backend, das vom websearch-Tool verwendet wird: &quot;duckduckgo&quot; (Standard, kein API-Schlüssel erforderlich), &quot;exa&quot; (Exa-Suche-API), &quot;google&quot; (Custom Search JSON API, erfordert einen API-Schlüssel und eine Suchmaschinen-ID), &quot;brave&quot; (Brave Search API, erfordert einen API-Schlüssel) oder &quot;tavily&quot; (erfordert einen API-Schlüssel).</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+37"/>
         <source>Optional Exa API key. Without a key the shared (rate-limited) endpoint is used.</source>
         <translation>Optionaler Exa-API-Schlüssel. Ohne Schlüssel wird der gemeinsame (ratengrenzte) Endpoint verwendet.</translation>
     </message>
@@ -1213,7 +1237,7 @@
         <translation type="vanished">Modell, das für Hilfsanfragen wie Konversationstitel und Anschlussvorschläge verwendet wird. Verwenden Sie ein kleines Modell, um das Haupt-Chat-Modell frei zu halten. Leer lassen, um das aktive Chat-Modell zu verwenden.</translation>
     </message>
     <message>
-        <location line="-288"/>
+        <location line="-289"/>
         <source>Conversation Title Prompt</source>
         <translation>Konversationstitel-Prompt</translation>
     </message>
@@ -1374,7 +1398,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+339"/>
+        <location line="+353"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Befehle in Sandbox ausführen</translation>
@@ -1388,15 +1412,15 @@
         <translation type="vanished">Wenn aktiviert, sind die Chat-Tools auf eine Sandbox beschränkt: Bash-Befehle werden in einer Plattformsandbox ausgeführt, die Schreibvorgänge an Systempositionen blockiert (bubblewrap/bwrap auf Linux, sandbox-exec auf macOS, srt-win von @anthropic-ai/sandbox-runtime auf Windows), und die Dateitools dürfen nur innerhalb des Projektverzeichnisses und in temporären Positionen schreiben. Credential-Positionen (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) sind für kein Tool lesbar, und gesandboxte Befehle haben keinen Netzwerkzugriff (die webfetch- und websearch-Tools sind nicht betroffen). Auf Windows benötigt die Sandbox eine einmalige Installation: &apos;npx @anthropic-ai/sandbox-runtime windows-install&apos; (ein UAC-Dialog); die srt-win-Executabler muss im PATH sein (LLAMA_SRT_WIN kann auf sie verweisen).</translation>
     </message>
     <message>
-        <location line="-251"/>
+        <location line="-265"/>
         <location line="+1"/>
-        <location line="+263"/>
+        <location line="+277"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Projektanweisungen laden</translation>
     </message>
     <message>
-        <location line="-263"/>
+        <location line="-277"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Wenn aktiviert, wird die Projektanweisungsdatei des aktuellen Projekts an die Chat-Systemnachricht angehängt. Die Datei ist AGENTS.md, mit CLAUDE.md als Fallback, und wird im Projektverzeichnis gesucht und bis zur Wurzel des Git-Repositories hochsuchend verfolgt, sodass ein Monorepo eine einzige Anweisungsdatei für alle seine Projekte verwenden kann. Dateien größer als 32 KB werden abgeschnitten.</translation>
     </message>
@@ -1429,7 +1453,7 @@
         <translation type="vanished">Vom websearch-Tool verwendetes Backend: &quot;exa&quot; (Standard, kein API-Schlüssel erforderlich), &quot;google&quot; (Custom Search JSON API, erfordert einen API-Schlüssel und eine Suchmaschinen-ID), &quot;brave&quot; (Brave Search API, erfordert einen API-Schlüssel) oder &quot;tavily&quot; (erfordert einen API-Schlüssel).</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+10"/>
         <source>Exa Endpoint</source>
         <translation>Exa-Endpoint</translation>
     </message>
@@ -1563,7 +1587,7 @@
         <translation>API-Schlüssel für Tavily, erhältlich unter tavily.com (erforderlich für den &quot;tavily&quot;-Anbieter).</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+19"/>
         <source>llama.cpp binary</source>
         <translation>llama.cpp-Binärdatei</translation>
     </message>
@@ -1643,7 +1667,7 @@
         <translation>Zum Beispiel: --ctx-size 8192 --cache-type-k q8_0</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Extra command line arguments for the managed server, appended last, so they win on repeated flags (llama.cpp keeps the last occurrence). See the llama-server help for the full list.</source>
         <translation>Zusätzliche Befehlszeilenargumente für den verwalteten Server, zuletzt angehängt, sodass sie bei wiederholten Flags gewinnen (llama.cpp behält das letzte Vorkommen). Die vollständige Liste finden Sie in der llama-server-Hilfe.</translation>
     </message>
@@ -1668,12 +1692,11 @@
         <translation>Überschreibt die globale Einstellung &apos;Projektanweisungen laden&apos; für dieses Projekt. Was geladen wird, zeigt die globale Einstellung auf der Llama-Tools-Seite.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+78"/>
         <source>&quot;duckduckgo&quot; needs no API key</source>
-        <translation>&quot;duckduckgo&quot; benötigt keinen API-Schlüssel</translation>
+        <translation type="vanished">&quot;duckduckgo&quot; benötigt keinen API-Schlüssel</translation>
     </message>
     <message>
-        <location line="+61"/>
+        <location filename="../src/llamasettingspages.cpp" line="+144"/>
         <source>Web Search</source>
         <translation>Websuche</translation>
     </message>
@@ -1683,9 +1706,9 @@
         <translation>Prompts</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+250"/>
+        <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-213"/>
+        <location filename="../src/llamasettingspages.cpp" line="-218"/>
         <source>Default</source>
         <translation>Standard</translation>
     </message>
@@ -1730,7 +1753,7 @@
         <translation type="vanished">Arbeitsverzeichnis: %1</translation>
     </message>
     <message>
-        <location line="+560"/>
+        <location line="+578"/>
         <source>LLM model</source>
         <translation>LLM-Modell</translation>
     </message>
@@ -1739,7 +1762,7 @@
         <translation type="vanished">In der Warteschlange stehende Nachrichten – gesendet nach dem aktuellen Schritt</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+51"/>
         <source>Follow up</source>
         <translation>Anschlussfragen</translation>
     </message>
@@ -1771,7 +1794,7 @@
         <translation type="vanished">Vorheriges Suchergebnis</translation>
     </message>
     <message>
-        <location line="+202"/>
+        <location line="+210"/>
         <source>Send to Llama Chat</source>
         <translation>An Llama-Chat senden</translation>
     </message>
@@ -1804,12 +1827,12 @@
         <translation type="vanished">Nachfragefragen:</translation>
     </message>
     <message>
-        <location line="-478"/>
+        <location line="-486"/>
         <source>Queued messages - sent after the current step</source>
         <translation>In der Warteschlange stehende Nachrichten - gesendet nach dem aktuellen Schritt</translation>
     </message>
     <message>
-        <location line="+383"/>
+        <location line="+391"/>
         <source>Download definitions</source>
         <translation>Definitionen herunterladen</translation>
     </message>
@@ -1840,13 +1863,28 @@
     </message>
     <message>
         <location line="-866"/>
-        <location line="+897"/>
+        <location line="+1008"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>Human Editor</translation>
     </message>
     <message>
-        <location line="-961"/>
+        <location line="-2001"/>
+        <source>model</source>
+        <translation>Modell</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>multimodal projector</source>
+        <translation>multimodaler Projektor</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>draft model</source>
+        <translation>Entwurfsmodell</translation>
+    </message>
+    <message>
+        <location line="+925"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Verbunden mit %1, aktuelles Verzeichnis: %2</translation>
     </message>
@@ -1946,7 +1984,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+130"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+133"/>
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
@@ -1972,7 +2010,37 @@
         <translation>Die Aufgabe läuft noch. Möchten Sie sie wirklich stoppen?</translation>
     </message>
     <message>
-        <location line="+235"/>
+        <location line="+286"/>
+        <source>Downloading... %1%</source>
+        <translation>Wird heruntergeladen... %1%</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Downloading... %1</source>
+        <translation>Wird heruntergeladen... %1</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The server is downloading the model&apos;s files: %1 of %2</source>
+        <translation>Der Server lädt die Dateien des Modells herunter: %1 von %2</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Loading model... %1%</source>
+        <translation>Modell wird geladen... %1%</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loading the %1...</source>
+        <translation>Lade %1...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loading model...</source>
+        <translation>Modell wird geladen...</translation>
+    </message>
+    <message>
+        <location line="+42"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>Kein Modell</translation>
@@ -2130,7 +2198,7 @@
         <translation>Alle %1 gespeicherten Eingabe-Verlaufseinträge entfernen?</translation>
     </message>
     <message>
-        <location filename="../src/llamathinkingsectionparser.cpp" line="+52"/>
+        <location filename="../src/llamathinkingsectionparser.cpp" line="+73"/>
         <source>Thought Process</source>
         <translation>Denkprozess</translation>
     </message>
@@ -2344,7 +2412,7 @@ Möchten Sie sie überschreiben?</translation>
         <translation>llama.cpp-Konversationen</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-924"/>
+        <location filename="../src/llamasettings.cpp" line="-938"/>
         <source>Create a summary of {selection}</source>
         <translation>Zusammenfassung von **„{selection}“** erstellen</translation>
     </message>
@@ -2406,7 +2474,7 @@ Sie können beliebige andere Prompts eingeben - diese werden für spätere Verwe
     <message>
         <location line="+467"/>
         <location line="+34"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="-23"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="-24"/>
         <source>Details</source>
         <translation>Details</translation>
     </message>
@@ -3190,7 +3258,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Kompaktierung</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1572"/>
+        <location filename="../src/llamachateditor.cpp" line="-1691"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Titel</translation>
@@ -3249,7 +3317,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Name &quot;%1&quot; kollidiert mit %2 – der erste bleibt erhalten</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1512"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
         <source>Error:</source>
         <translation>Fehler:</translation>
     </message>
@@ -3294,7 +3362,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Konversation kompaktiert – frühere Nachrichten wurden zusammengefasst, um in das Kontextfenster zu passen.</translation>
     </message>
     <message>
-        <location line="+1235"/>
+        <location line="+1237"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Die Konversation passt nicht mehr in das Kontextfenster des Modells.</translation>
     </message>
@@ -3339,12 +3407,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Die Übergabe-Anfrage hat ein leeres Dokument zurückgegeben.</translation>
     </message>
     <message>
-        <location line="-838"/>
+        <location line="-840"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Erstelle eine neue Konversation, um diese fortzusetzen...</translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+49"/>
         <source>Continuation of %1</source>
         <translation>Fortsetzung von %1</translation>
     </message>
@@ -3358,7 +3426,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 </translation>
     </message>
     <message>
-        <location line="+781"/>
+        <location line="+782"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Die Konversation ist zu lang für eine Übergabe: Verlauf plus Übergabedokument passen nicht mehr in das Kontextfenster des Modells.</translation>
     </message>
@@ -3373,11 +3441,16 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Aktivieren Sie &quot;Automatisch in einer neuen Konversation fortsetzen&quot; in den Llama-Einstellungen, um die Arbeit zu übergeben, bevor das Kontextfenster voll ist.</translation>
     </message>
     <message>
+        <location line="+271"/>
+        <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
+        <translation>Schleife erkannt: Dieser genaue Tool-Aufruf (%1) wurde in dieser Konversation jetzt %2 Mal mit identischen Argumenten ausgeführt. Sie scheinen festgefahren zu sein - es zu wiederholen ändert nichts am Ergebnis. Versuchen Sie einen anderen Ansatz oder geben Sie Ihre endgültige Antwort.</translation>
+    </message>
+    <message>
         <source>Continue in a new conversation to keep working.</source>
         <translation type="vanished">In einer neuen Konversation fortsetzen, um weiterzuarbeiten.</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="-213"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Hinweis:** Die Antwort wurde gekürzt: Das Modell hat die maximale Anzahl an Ausgabetokens erreicht.</translation>
     </message>
@@ -3613,17 +3686,17 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Sie haben das neueste llama.cpp (b%1).</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+381"/>
+        <location filename="../src/llamaserver.cpp" line="+395"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>Der Server hat innerhalb von zwei Minuten nicht geantwortet. Den Grund finden Sie in seiner Ausgabe.</translation>
     </message>
     <message>
-        <location line="+607"/>
+        <location line="+621"/>
         <source>The server could not be started%1.</source>
         <translation>Der Server konnte nicht gestartet werden%1.</translation>
     </message>
     <message>
-        <location line="-518"/>
+        <location line="-532"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>Keine llama.cpp-Binärdatei gefunden. Laden Sie sie herunter oder setzen Sie ihren Pfad auf dieser Einstellungsseite.</translation>
     </message>
@@ -3679,7 +3752,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Der Server hat die Anfrage abgelehnt: %1</translation>
     </message>
     <message>
-        <location line="+82"/>
+        <location line="+62"/>
+        <source>Downloading %1</source>
+        <translation>Lade %1 herunter</translation>
+    </message>
+    <message>
+        <location line="+28"/>
         <source>The connection to the server was lost.</source>
         <translation>Die Verbindung zum Server wurde getrennt.</translation>
     </message>
@@ -3690,23 +3768,23 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+29"/>
-        <location line="+75"/>
+        <location line="+77"/>
         <source>The download was stopped.</source>
         <translation>Der Download wurde gestoppt.</translation>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+74"/>
+        <location line="+78"/>
         <source>The download is complete.</source>
         <translation>Der Download ist abgeschlossen.</translation>
     </message>
     <message>
-        <location line="-63"/>
+        <location line="-67"/>
         <source>The download failed%1.</source>
         <translation>Der Download ist fehlgeschlagen%1.</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+36"/>
         <source>A download is already running.</source>
         <translation>Ein Download läuft bereits.</translation>
     </message>
@@ -3741,15 +3819,20 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Status</translation>
     </message>
     <message>
-        <location line="+14"/>
-        <location line="+171"/>
+        <location line="+0"/>
+        <source>Memory</source>
+        <translation>Speicher</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <location line="+204"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>Herunterladen</translation>
     </message>
     <message>
-        <location line="-244"/>
+        <location line="-277"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Der laufende Server lädt das Modell von Hugging Face in seinen Modell-Cache herunter und listet es anschließend auf. Die Quantisierung ist durch den gewählten Build festgelegt.</translation>
     </message>
@@ -3759,7 +3842,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Stoppen</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>Lade %1 herunter...</translation>
@@ -3795,12 +3878,55 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Die Modelle des llama.app-Katalogs. Downloads laufen über den laufenden Server in seinen Modell-Cache.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+6"/>
+        <source>The device memory budget on this machine is ~%1; builds that will not fit are marked in the Memory column.</source>
+        <translation>Das Gerätespeicher-Budget auf diesem Rechner beträgt ~%1; Builds, die nicht passen werden, sind in der Spalte Speicher markiert.</translation>
+    </message>
+    <message>
+        <location line="+57"/>
+        <source>Won&apos;t fit</source>
+        <translation>Passt nicht</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>May be tight</source>
+        <translation>Kann knapp werden</translation>
+    </message>
+    <message>
+        <source>The device memory budget on this machine is ~%1; builds that will not fit are marked.</source>
+        <translation type="vanished">Das Gerätespeicher-Budget auf diesem Rechner beträgt ~%1; Builds, die nicht passen werden, sind markiert.</translation>
+    </message>
+    <message>
+        <location line="-34"/>
         <source>non-commercial</source>
         <translation>nicht kommerziell</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <source>won&apos;t fit</source>
+        <translation type="vanished">passt nicht</translation>
+    </message>
+    <message>
+        <location filename="../src/serversettingswidget.cpp" line="-400"/>
+        <source>may be tight</source>
+        <translation>kann knapp werden</translation>
+    </message>
+    <message>
+        <location filename="../src/modeldownloaddialog.cpp" line="+38"/>
+        <source>Estimated ~%1 in memory - over this machine&apos;s ~%2 budget.</source>
+        <translation>Geschätzte ~%1 Speicher - über dem ~%2-Budget dieses Rechners.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Estimated ~%1 in memory; this machine&apos;s budget is ~%2.</source>
+        <translation>Geschätzte ~%1 Speicher; das Budget dieses Rechners beträgt ~%2.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>It may load with partial GPU offload, or not at all.</source>
+        <translation>Möglicherweise wird es nur mit teilweiser GPU-Auslagerung geladen oder gar nicht.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>A good first model: small, fast, and multimodal.</source>
         <translation>Ein gutes erstes Modell: klein, schnell und multimodal.</translation>
     </message>
@@ -3812,12 +3938,26 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="-76"/>
-        <location line="+137"/>
+        <location line="+153"/>
         <source>Installed</source>
         <translation>Installiert</translation>
     </message>
     <message>
-        <location line="-41"/>
+        <location line="-56"/>
+        <source>Model may not fit this machine</source>
+        <translation>Modell passt möglicherweise nicht auf diesen Rechner</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This model needs an estimated ~%1 in memory, over this machine&apos;s ~%2 budget. It may fail to load or run very slowly.
+
+Download anyway?</source>
+        <translation>Dieses Modell benötigt geschätzt ~%1 Speicher, über dem ~%2-Budget dieses Rechners. Es kann am Laden scheitern oder sehr langsam laufen.
+
+Trotzdem herunterladen?</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>Not enough disk space</source>
         <translation>Nicht genug Speicherplatz</translation>
     </message>
@@ -3847,7 +3987,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Fehlgeschlagen</translation>
     </message>
     <message>
-        <location filename="../src/serversettingswidget.cpp" line="-289"/>
+        <location filename="../src/serversettingswidget.cpp" line="-2"/>
+        <source>too large for this machine</source>
+        <translation>zu groß für diesen Rechner</translation>
+    </message>
+    <message>
+        <location line="+113"/>
         <source>verifying integrity [%1/%2]... %3%</source>
         <translation>Integrität wird geprüft [%1/%2]... %3%</translation>
     </message>
@@ -4975,16 +5120,21 @@ Arbeitsverzeichnis: %2</translation>
         <translation>gelöscht</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+86"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+393"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+387"/>
         <source>file</source>
         <translation>Datei</translation>
     </message>
     <message>
-        <location line="+116"/>
+        <location line="+118"/>
         <source>Success. Updated the following files:</source>
         <translation>Erfolg. Die folgenden Dateien wurden aktualisiert:</translation>
+    </message>
+    <message>
+        <location line="+42"/>
+        <source>Diff for %1:</source>
+        <translation>Diff für %1:</translation>
     </message>
     <message>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH.</source>
@@ -5123,7 +5273,7 @@ Arbeitsverzeichnis: %2</translation>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-111"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-101"/>
         <source>Edit file</source>
         <translation>Datei bearbeiten</translation>
     </message>
@@ -5139,7 +5289,7 @@ Arbeitsverzeichnis: %2</translation>
         <translation>%1 bearbeiten</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+25"/>
         <location filename="../src/tools/write_tool.cpp" line="+135"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>Tool-Fehler: &quot;path&quot; muss eine nicht leere Zeichenfolge sein.</translation>
@@ -5372,7 +5522,7 @@ Arbeitsverzeichnis: %2</translation>
         <translation>Ungültige URL &quot;%1&quot;: Sie muss mit http:// oder https:// beginnen.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source>Fetch failed for %1: response too large (limit 5 MB).</source>
         <translation>Abruf von %1 fehlgeschlagen: Antwort zu groß (Limit 5 MB).</translation>
     </message>
@@ -5391,13 +5541,13 @@ Arbeitsverzeichnis: %2</translation>
 [... Inhalt bei %1 Zeichen gekürzt ...]</translation>
     </message>
     <message>
-        <location filename="../src/tools/websearch_tool.cpp" line="+89"/>
+        <location filename="../src/tools/websearch_tool.cpp" line="+92"/>
         <location line="+26"/>
         <source>search %1</source>
         <translation>%1 durchsuchen</translation>
     </message>
     <message>
-        <location line="+192"/>
+        <location line="+226"/>
         <source>Search results for &quot;%1&quot;:</source>
         <translation>Suchergebnisse für &quot;%1&quot;:</translation>
     </message>
@@ -5411,17 +5561,18 @@ Arbeitsverzeichnis: %2</translation>
         <translation>Tool-Fehler: &quot;query&quot; muss eine nicht leere Zeichenfolge sein.</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+51"/>
         <source>Search failed: the Google backend is not configured. Set the API key and the search engine ID (cx) in the Llama.cpp settings.</source>
         <translation>Suche fehlgeschlagen: Das Google-Backend ist nicht konfiguriert. Setzen Sie den API-Schlüssel und die Suchmaschinen-ID (cx) in den Llama.cpp-Einstellungen.</translation>
     </message>
     <message>
         <location line="-23"/>
-        <location line="+44"/>
-        <location line="+13"/>
-        <location line="+41"/>
         <location line="+45"/>
-        <location line="+51"/>
+        <location line="+13"/>
+        <location line="+42"/>
+        <location line="+46"/>
+        <location line="+80"/>
+        <location line="+61"/>
         <source>Search failed: %1</source>
         <translation>Suche fehlgeschlagen: %1</translation>
     </message>
@@ -5430,14 +5581,15 @@ Arbeitsverzeichnis: %2</translation>
         <translation type="vanished">Suche fehlgeschlagen: DuckDuckGo begrenzt Anfragen derzeit; warten Sie eine Minute und versuchen Sie es erneut.</translation>
     </message>
     <message>
-        <location line="-146"/>
-        <location line="+54"/>
-        <location line="+45"/>
+        <location line="-238"/>
+        <location line="+55"/>
+        <location line="+46"/>
+        <location line="+141"/>
         <source>Search failed: invalid response from the search provider.</source>
         <translation>Suche fehlgeschlagen: Ungültige Antwort vom Suchanbieter.</translation>
     </message>
     <message>
-        <location line="-88"/>
+        <location line="-231"/>
         <source>no results found for &quot;%1&quot;</source>
         <translation>keine Ergebnisse für &quot;%1&quot; gefunden</translation>
     </message>
@@ -5447,36 +5599,58 @@ Arbeitsverzeichnis: %2</translation>
         <translation>Suche fehlgeschlagen: Das Brave-Backend ist nicht konfiguriert. Setzen Sie den API-Schlüssel in den Llama.cpp-Einstellungen.</translation>
     </message>
     <message>
-        <location line="-59"/>
-        <location line="+95"/>
-        <location line="+44"/>
+        <location line="-60"/>
+        <location line="+97"/>
         <location line="+45"/>
+        <location line="+74"/>
+        <location line="+67"/>
         <source>No results found for &quot;%1&quot;.</source>
         <translation>Keine Ergebnisse für &quot;%1&quot; gefunden.</translation>
     </message>
     <message>
-        <location line="-192"/>
+        <location line="-291"/>
         <source>Search failed: DuckDuckGo is rate-limiting requests right now; wait a minute and try again.</source>
         <translation>Suche fehlgeschlagen: DuckDuckGo begrenzt gerade die Anzahl der Anfragen; warten Sie eine Minute und versuchen Sie es erneut.</translation>
     </message>
     <message>
-        <location line="+113"/>
+        <location line="+115"/>
         <source>Search failed: the Tavily backend is not configured. Set the API key in the Llama.cpp settings.</source>
         <translation>Suche fehlgeschlagen: Das Tavily-Backend ist nicht konfiguriert. Setzen Sie den API-Schlüssel in den Llama.cpp-Einstellungen.</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+43"/>
+        <source>Search failed: the SearXNG backend is not configured. Set the URL of your SearXNG instance in the Llama.cpp settings.</source>
+        <translation>Suche fehlgeschlagen: Das SearXNG-Backend ist nicht konfiguriert. Legen Sie die URL Ihrer SearXNG-Instanz in den Llama.cpp-Einstellungen fest.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Search failed: the SearXNG URL must be an http:// or https:// URL (e.g. http://localhost:8080).</source>
+        <translation>Suche fehlgeschlagen: Die SearXNG-URL muss eine http://- oder https://-URL sein (z. B. http://localhost:8080).</translation>
+    </message>
+    <message>
+        <location line="+22"/>
         <source>Search failed: the Exa endpoint URL is not configured.</source>
         <translation>Suche fehlgeschlagen: Die Exa-Endpoint-URL ist nicht konfiguriert.</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>Search results for &quot;%1&quot;:
 
 %2</source>
         <translation>Suchergebnisse für &quot;%1&quot;:
 
 %2</translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <location line="+70"/>
+        <source>Search was canceled.</source>
+        <translation>Die Suche wurde abgebrochen.</translation>
+    </message>
+    <message>
+        <location line="-44"/>
+        <source>Search failed: the SearXNG instance is rate-limiting requests (HTTP 429); wait a minute and try again.</source>
+        <translation>Suche fehlgeschlagen: Die SearXNG-Instanz begrenzt die Anfragen (HTTP 429); warten Sie eine Minute und versuchen Sie es erneut.</translation>
     </message>
     <message>
         <location filename="../src/tools/find_tool.cpp" line="-178"/>
@@ -5846,7 +6020,7 @@ Arbeitsverzeichnis: %2</translation>
         <translation>Aufgabenliste aktualisiert: %1 von %2 abgeschlossen.</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+552"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+553"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>Zugriff auf &quot;%1&quot; ist nicht erlaubt: Gerätepfade und administrative Freigaben sind innerhalb der Sandbox nicht zugänglich.</translation>
     </message>
@@ -6158,12 +6332,19 @@ Arbeitsverzeichnis: %2</translation>
 </translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+15"/>
+        <source>
+An excerpt may not cover a whole message: to continue reading one, search again with words from the end of its excerpt.</source>
+        <translation>
+Ein Auszug deckt möglicherweise nicht die gesamte Nachricht ab: Um weiterzulesen, suchen Sie erneut mit Wörtern aus dem Ende des Auszugs.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>The query argument is empty.</source>
         <translation>Das Argument query ist leer.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Memory search is unavailable: this Qt build&apos;s SQLite has no FTS5 support.</source>
         <translation>Die Gedächtnissuche ist nicht verfügbar: Das SQLite dieses Qt-Builds unterstützt kein FTS5.</translation>
     </message>

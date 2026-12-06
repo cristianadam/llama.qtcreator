@@ -116,7 +116,7 @@
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/serversettingswidget.cpp" line="+396"/>
+        <location filename="../src/serversettingswidget.cpp" line="+404"/>
         <source>Models</source>
         <translation>Modeli</translation>
     </message>
@@ -222,7 +222,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+351"/>
+        <location filename="../src/llamasettingspages.cpp" line="+356"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -245,7 +245,7 @@
         <translation>llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-337"/>
+        <location filename="../src/llamasettingspages.cpp" line="-342"/>
         <source>Tools</source>
         <translation>Alati</translation>
     </message>
@@ -488,6 +488,11 @@
         <location filename="../src/serversettingswidget.cpp" line="-149"/>
         <source>Server</source>
         <translation>Server</translation>
+    </message>
+    <message>
+        <location line="+265"/>
+        <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
+        <translation>&quot;duckduckgo&quot; ne zahtijeva API ključ; &quot;searxng&quot; zahtijeva samo URL vaše instance</translation>
     </message>
     <message>
         <location filename="../src/llamasettings.cpp" line="+8"/>
@@ -964,7 +969,27 @@
         <translation>Razina razmišljanja za modele koji podržavaju razmišljanje. &quot;default&quot; koristi zadanu razinu modela i &quot;off&quot; onemogućuje razmišljanje. Konkrétne razine su one koje predložak razgovora modela poštuje (slano kao reasoning_effort) ili, ako nijednu ne poštuje, proračuni tokena - low 512, medium 2048, high 8192, max neograničeno - kao u web sučelju llama.cpp.</translation>
     </message>
     <message>
-        <location line="+465"/>
+        <location line="+311"/>
+        <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key), &quot;tavily&quot; (requires an API key) or &quot;searxng&quot; (self-hosted metasearch, requires the instance URL).</source>
+        <translation>Backend koji koristi alat websearch: &quot;duckduckgo&quot; (zadano, ne zahtijeva API ključ), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, zahtijeva API ključ i ID pretraživačkog stroja), &quot;brave&quot; (Brave Search API, zahtijeva API ključ), &quot;tavily&quot; (zahtijeva API ključ) ili &quot;searxng&quot; (self-hosted metapretraga, zahtijeva URL instance).</translation>
+    </message>
+    <message>
+        <location line="+93"/>
+        <source>SearXNG Instance URL</source>
+        <translation>URL SearXNG instance</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>SearXNG Instance URL:</source>
+        <translation>URL SearXNG instance:</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Base URL of your SearXNG instance, e.g. http://localhost:8080 (required for the &quot;searxng&quot; provider; the &quot;/search&quot; path is appended automatically). The instance must have the JSON format enabled (formats: [html, json] in settings.yml).</source>
+        <translation>Osnovni URL vaše SearXNG instance, npr. http://localhost:8080 (obavezno za &quot;searxng&quot; pružatelja; putanja &quot;/search&quot; dodaje se automatski). Instance mora imati omogućen JSON format (formats: [html, json] u settings.yml).</translation>
+    </message>
+    <message>
+        <location line="+70"/>
         <source>Hugging Face Token</source>
         <translation>Token Hugging Facea</translation>
     </message>
@@ -993,7 +1018,7 @@
         <translation type="vanished">Zadnji odabrani model</translation>
     </message>
     <message>
-        <location line="-483"/>
+        <location line="-497"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Model koji se koristi za pomoćne zahtjeve kao što su naslovi razgovora i prijedlozi dodatnih pitanja; koristite mali model kako biste glavni model za razgovor ostavili slobodnim. Unosi su modeli koje služi server; ime se može i upisati. Zadano koristi aktivni model za razgovor.</translation>
     </message>
@@ -1108,7 +1133,7 @@
         <translation>Pomoćni model:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+186"/>
+        <location filename="../src/llamasettingspages.cpp" line="-79"/>
         <source>Default: chat model</source>
         <translation>Zadano: model za razgovor</translation>
     </message>
@@ -1203,12 +1228,11 @@
         <translation>Broj redaka rezultata alata koji se prikazuju u sklopljenom sažetku poziva alata, ispod jedno-redne opisa. Isti broj koriste svi alati i živ rep izlaza poziva u tijeku. Pregled je dodatno ograničen na 120 znakova po retku.</translation>
     </message>
     <message>
-        <location line="+16"/>
         <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key) or &quot;tavily&quot; (requires an API key).</source>
-        <translation>Backend koji koristi alat websearch: &quot;duckduckgo&quot; (zadano, ne zahtijeva API ključ), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, zahtijeva API ključ i ID pretraživačkog stroja), &quot;brave&quot; (Brave Search API, zahtijeva API ključ) ili &quot;tavily&quot; (zahtijeva API ključ).</translation>
+        <translation type="vanished">Backend koji koristi alat websearch: &quot;duckduckgo&quot; (zadano, ne zahtijeva API ključ), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, zahtijeva API ključ i ID pretraživačkog stroja), &quot;brave&quot; (Brave Search API, zahtijeva API ključ) ili &quot;tavily&quot; (zahtijeva API ključ).</translation>
     </message>
     <message>
-        <location line="+20"/>
+        <location line="+37"/>
         <source>Optional Exa API key. Without a key the shared (rate-limited) endpoint is used.</source>
         <translation>Opcionalni Exa API ključ. Bez ključa koristi se zajednička (s ograničenjem brzine) krajnja točka.</translation>
     </message>
@@ -1217,7 +1241,7 @@
         <translation type="vanished">Model koji se koristi za pomoćne zahtjeve kao što su naslovi razgovora i prijedlozi dodatnih pitanja. Koristite mali model kako biste glavni model za razgovor ostavili slobodnim. Ostavite prazno za korištenje aktivnog modela za razgovor.</translation>
     </message>
     <message>
-        <location line="-288"/>
+        <location line="-289"/>
         <source>Conversation Title Prompt</source>
         <translation>Prompt za naslov razgovora</translation>
     </message>
@@ -1378,7 +1402,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+339"/>
+        <location line="+353"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Sandbox komande</translation>
@@ -1392,15 +1416,15 @@
         <translation type="vanished">Ako je označeno, alati razgovora ograničeni su u sandboxu: bash komande izvršavaju se u sandboxu platforme koji blokira upise u sustavske lokacije (bubblewrap/bwrap na Linuxu, sandbox-exec na macOS-u, srt-win iz @anthropic-ai/sandbox-runtime na Windowsu), a alati za datoteke mogu pisati samo unutar direktorija projekta i privremenih lokacija. Lokacije vjerodajnica (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nisu čitljive niti jednom alatu, a sandbox komande nemaju pristup mreži (alati webfetch i websearch nisu pogođeni). Na Windowsu sandbox zahtijeva jednokratnu instalaciju: &apos;npx @anthropic-ai/sandbox-runtime windows-install&apos; (jedan UAC upit); srt-win izvedbena datoteka mora biti na PATH-u (LLAMA_SRT_WIN može ukazivati na nju).</translation>
     </message>
     <message>
-        <location line="-251"/>
+        <location line="-265"/>
         <location line="+1"/>
-        <location line="+263"/>
+        <location line="+277"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Učitaj upute projekta</translation>
     </message>
     <message>
-        <location line="-263"/>
+        <location line="-277"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Ako je označeno, datoteka s uputama projekta trenutnog projekta dodaje se na sustavnu poruku razgovora. Datoteka je AGENTS.md, s povlačenjem na CLAUDE.md, i traži se u direktoriju projekta uz penjanje prema korijenu git repozitorija, tako da monorepo može zadržati jednu datoteku s uputama za sve svoje projekte. Datoteke veće od 32 KB se skraćuju.</translation>
     </message>
@@ -1433,7 +1457,7 @@
         <translation type="vanished">Backend koji koristi alat websearch: &quot;exa&quot; (zadano, ne zahtijeva API ključ), &quot;google&quot; (Custom Search JSON API, zahtijeva API ključ i ID pretraživačkog stroja), &quot;brave&quot; (Brave Search API, zahtijeva API ključ) ili &quot;tavily&quot; (zahtijeva API ključ).</translation>
     </message>
     <message>
-        <location line="+9"/>
+        <location line="+10"/>
         <source>Exa Endpoint</source>
         <translation>Exa krajnja točka</translation>
     </message>
@@ -1567,7 +1591,7 @@
         <translation>API ključ za Tavily, dobije se na tavily.com (obavezan za pružatelja &quot;tavily&quot;).</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+19"/>
         <source>llama.cpp binary</source>
         <translation>Izvedbena datoteka llama.cpp</translation>
     </message>
@@ -1647,7 +1671,7 @@
         <translation>Primjer: --ctx-size 8192 --cache-type-k q8_0</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
         <source>Extra command line arguments for the managed server, appended last, so they win on repeated flags (llama.cpp keeps the last occurrence). See the llama-server help for the full list.</source>
         <translation>Dodatni argumenti komandne linije za upravljani server, dodani na kraju, pa imaju prednost kod ponovljenih zastavica (llama.cpp zadržava zadnje pojavljivanje). Puni popis vidite u pomoći llama-servera.</translation>
     </message>
@@ -1672,12 +1696,11 @@
         <translation>Prepisuje globalnu postavku &apos;Učitaj upute projekta&apos; za ovaj projekt. Pogledajte globalnu postavku na stranici Llama Alati za ono što se učitava.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+78"/>
         <source>&quot;duckduckgo&quot; needs no API key</source>
-        <translation>&quot;duckduckgo&quot; ne zahtijeva API ključ</translation>
+        <translation type="vanished">&quot;duckduckgo&quot; ne zahtijeva API ključ</translation>
     </message>
     <message>
-        <location line="+61"/>
+        <location filename="../src/llamasettingspages.cpp" line="+144"/>
         <source>Web Search</source>
         <translation>Web pretraga</translation>
     </message>
@@ -1687,9 +1710,9 @@
         <translation>Promptovi</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="+250"/>
+        <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-213"/>
+        <location filename="../src/llamasettingspages.cpp" line="-218"/>
         <source>Default</source>
         <translation>Zadano</translation>
     </message>
@@ -1734,7 +1757,7 @@
         <translation type="vanished">Radni direktorij: %1</translation>
     </message>
     <message>
-        <location line="+560"/>
+        <location line="+578"/>
         <source>LLM model</source>
         <translation>LLM model</translation>
     </message>
@@ -1743,7 +1766,7 @@
         <translation type="vanished">Poruke u redu čekanja – šalju se nakon trenutnog koraka</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+51"/>
         <source>Follow up</source>
         <translation>Dodatno pitanje</translation>
     </message>
@@ -1775,7 +1798,7 @@
         <translation type="vanished">Prethodni rezultat pretrage</translation>
     </message>
     <message>
-        <location line="+202"/>
+        <location line="+210"/>
         <source>Send to Llama Chat</source>
         <translation>Pošalji u Llama razgovor</translation>
     </message>
@@ -1808,12 +1831,12 @@
         <translation type="vanished">Nadaljnja pitanja:</translation>
     </message>
     <message>
-        <location line="-478"/>
+        <location line="-486"/>
         <source>Queued messages - sent after the current step</source>
         <translation>Poruke u redu čekanja - šalju se nakon trenutačnoga koraka</translation>
     </message>
     <message>
-        <location line="+383"/>
+        <location line="+391"/>
         <source>Download definitions</source>
         <translation>Preuzmi definicije</translation>
     </message>
@@ -1844,13 +1867,28 @@
     </message>
     <message>
         <location line="-866"/>
-        <location line="+897"/>
+        <location line="+1008"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>Ljudski urednik</translation>
     </message>
     <message>
-        <location line="-961"/>
+        <location line="-2001"/>
+        <source>model</source>
+        <translation>model</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>multimodal projector</source>
+        <translation>multimodalni projektor</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>draft model</source>
+        <translation>draft model</translation>
+    </message>
+    <message>
+        <location line="+925"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Povezani ste s %1, s %2 kao trenutnim direktorijem</translation>
     </message>
@@ -1950,7 +1988,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+130"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+133"/>
         <source>Close</source>
         <translation>Zatvori</translation>
     </message>
@@ -1976,7 +2014,37 @@
         <translation>Zadatak se još izvršava. Želite li ga zaista zaustaviti?</translation>
     </message>
     <message>
-        <location line="+235"/>
+        <location line="+286"/>
+        <source>Downloading... %1%</source>
+        <translation>Preuzimanje... %1%</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Downloading... %1</source>
+        <translation>Preuzimanje... %1</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>The server is downloading the model&apos;s files: %1 of %2</source>
+        <translation>Server preuzima datoteke modela: %1 od %2</translation>
+    </message>
+    <message>
+        <location line="+10"/>
+        <source>Loading model... %1%</source>
+        <translation>Učitavanje modela... %1%</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loading the %1...</source>
+        <translation>Učitavanje %1...</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loading model...</source>
+        <translation>Učitavanje modela...</translation>
+    </message>
+    <message>
+        <location line="+42"/>
         <location filename="../src/llamasettingspages.cpp" line="+52"/>
         <source>No model</source>
         <translation>Nema modela</translation>
@@ -2134,7 +2202,7 @@
         <translation>Ukloniti svih %1 spremljenih zapisa povijesti unosa?</translation>
     </message>
     <message>
-        <location filename="../src/llamathinkingsectionparser.cpp" line="+52"/>
+        <location filename="../src/llamathinkingsectionparser.cpp" line="+73"/>
         <source>Thought Process</source>
         <translation>Proces razmišljanja</translation>
     </message>
@@ -2338,7 +2406,7 @@ Do you want to overwrite it?</source>
         <translation>Razgovori s alatom llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-924"/>
+        <location filename="../src/llamasettings.cpp" line="-938"/>
         <source>Create a summary of {selection}</source>
         <translation>Stvori sažetak za izabrani dio {selection}</translation>
     </message>
@@ -2400,7 +2468,7 @@ Možete unijeti bilo koji drugi prompt - oni će biti zapamćeni za sljedeći pu
     <message>
         <location line="+467"/>
         <location line="+34"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="-23"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="-24"/>
         <source>Details</source>
         <translation>Detalji</translation>
     </message>
@@ -3159,7 +3227,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation type="vanished">Sažimanje</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1572"/>
+        <location filename="../src/llamachateditor.cpp" line="-1691"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Naslov</translation>
@@ -3218,7 +3286,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation type="vanished">ime &quot;%1&quot; sukobljava se s %2 – zadržava se prvo</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1512"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
         <source>Error:</source>
         <translation>Greška:</translation>
     </message>
@@ -3263,7 +3331,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation type="vanished">Razgovor je sažet – ranije poruke su sažete kako bi se uklopile u prozor konteksta.</translation>
     </message>
     <message>
-        <location line="+1235"/>
+        <location line="+1237"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Razgovor se više ne uklapa u prozor konteksta modela.</translation>
     </message>
@@ -3308,12 +3376,12 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation type="vanished">Zahtjev za prijenos vratio je prazan dokument.</translation>
     </message>
     <message>
-        <location line="-838"/>
+        <location line="-840"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Stvaranje novog razgovora za nastavak ovog...</translation>
     </message>
     <message>
-        <location line="+48"/>
+        <location line="+49"/>
         <source>Continuation of %1</source>
         <translation>Nastavak %1</translation>
     </message>
@@ -3327,7 +3395,7 @@ Authorization: Bearer &lt;token&gt;</source>
 </translation>
     </message>
     <message>
-        <location line="+781"/>
+        <location line="+782"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Razgovor je predugačak za prijenos: povijest i prijenosni dokument više ne stanu u prozor konteksta modela.</translation>
     </message>
@@ -3342,11 +3410,16 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Omogućite &quot;Automatski nastavi u novom razgovoru&quot; u postavkama Llama da se rad preda novom razgovoru prije nego što se prozor konteksta ispuni.</translation>
     </message>
     <message>
+        <location line="+271"/>
+        <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
+        <translation>Otkrivena petlja: ovaj isti poziv alata (%1) sada je %2 puta izveden s identičnim argumentima u ovom razgovoru. Čini se da ste zaglavili - ponavljanje neće promijeniti rezultat. Pokušajte drugi pristup ili dajte svoj konačni odgovor.</translation>
+    </message>
+    <message>
         <source>Continue in a new conversation to keep working.</source>
         <translation type="vanished">Nastavite u novom razgovoru kako biste mogli nastaviti s radom.</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="-213"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Napomena:** Odgovor je skraćen: model je postigao najveći broj izlaznih tokena.</translation>
     </message>
@@ -3582,17 +3655,17 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Imate najnoviji llama.cpp (b%1).</translation>
     </message>
     <message>
-        <location filename="../src/llamaserver.cpp" line="+381"/>
+        <location filename="../src/llamaserver.cpp" line="+395"/>
         <source>The server did not answer within two minutes. See its output for the reason.</source>
         <translation>Server nije odgovorio u roku od dvije minute. Razlog pogledajte u njegovu izlazu.</translation>
     </message>
     <message>
-        <location line="+607"/>
+        <location line="+621"/>
         <source>The server could not be started%1.</source>
         <translation>Server se ne može pokrenuti%1.</translation>
     </message>
     <message>
-        <location line="-518"/>
+        <location line="-532"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>Izvedbena datoteka llama.cpp nije pronađena. Preuzmite je ili postavite njezinu putanju na ovoj stranici postavaka.</translation>
     </message>
@@ -3648,7 +3721,12 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Server je odbio zahtjev: %1</translation>
     </message>
     <message>
-        <location line="+82"/>
+        <location line="+62"/>
+        <source>Downloading %1</source>
+        <translation>Preuzimanje %1</translation>
+    </message>
+    <message>
+        <location line="+28"/>
         <source>The connection to the server was lost.</source>
         <translation>Poveznica s serverom je prekinuta.</translation>
     </message>
@@ -3659,23 +3737,23 @@ Authorization: Bearer &lt;token&gt;</source>
     </message>
     <message>
         <location line="+29"/>
-        <location line="+75"/>
+        <location line="+77"/>
         <source>The download was stopped.</source>
         <translation>Preuzimanje je zaustavljeno.</translation>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+74"/>
+        <location line="+78"/>
         <source>The download is complete.</source>
         <translation>Preuzimanje je dovršeno.</translation>
     </message>
     <message>
-        <location line="-63"/>
+        <location line="-67"/>
         <source>The download failed%1.</source>
         <translation>Preuzimanje nije uspjelo%1.</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+36"/>
         <source>A download is already running.</source>
         <translation>Preuzimanje je već u tijeku.</translation>
     </message>
@@ -3710,15 +3788,20 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Status</translation>
     </message>
     <message>
-        <location line="+14"/>
-        <location line="+171"/>
+        <location line="+0"/>
+        <source>Memory</source>
+        <translation>Memorija</translation>
+    </message>
+    <message>
+        <location line="+15"/>
+        <location line="+204"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>Preuzmi</translation>
     </message>
     <message>
-        <location line="-244"/>
+        <location line="-277"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Pokrenuti server preuzima model s Hugging Facea u svoj keš modela i zatim ga navodi. Kvantizacija je fiksirana odabranom izgradnjom.</translation>
     </message>
@@ -3728,7 +3811,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Zaustavi</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>Preuzimanje %1...</translation>
@@ -3764,12 +3847,55 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Modeli kataloga llama.app. Preuzimanja se izvršavaju preko pokrenutog servera u njegov keš modela.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+6"/>
+        <source>The device memory budget on this machine is ~%1; builds that will not fit are marked in the Memory column.</source>
+        <translation>Proračun memorije uređaja na ovom stroju je ~%1; buildovi koji neće stati su označeni u stupcu Memorija.</translation>
+    </message>
+    <message>
+        <location line="+57"/>
+        <source>Won&apos;t fit</source>
+        <translation>Neće stati</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>May be tight</source>
+        <translation>Možda će biti tesno</translation>
+    </message>
+    <message>
+        <source>The device memory budget on this machine is ~%1; builds that will not fit are marked.</source>
+        <translation type="vanished">Proračun memorije uređaja na ovom stroju je ~%1; buildovi koji neće stati su označeni.</translation>
+    </message>
+    <message>
+        <location line="-34"/>
         <source>non-commercial</source>
         <translation>nekomercijalno</translation>
     </message>
     <message>
-        <location line="+31"/>
+        <source>won&apos;t fit</source>
+        <translation type="vanished">neće stati</translation>
+    </message>
+    <message>
+        <location filename="../src/serversettingswidget.cpp" line="-400"/>
+        <source>may be tight</source>
+        <translation>možda će biti tesno</translation>
+    </message>
+    <message>
+        <location filename="../src/modeldownloaddialog.cpp" line="+38"/>
+        <source>Estimated ~%1 in memory - over this machine&apos;s ~%2 budget.</source>
+        <translation>Procjena ~%1 u memoriji - iznad proračuna od ~%2 ovog stroja.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Estimated ~%1 in memory; this machine&apos;s budget is ~%2.</source>
+        <translation>Procjena ~%1 u memoriji; proračun ovog stroja je ~%2.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>It may load with partial GPU offload, or not at all.</source>
+        <translation>Možda će se učitati s parcijalnim GPU offloadom, ili se uopće neće.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
         <source>A good first model: small, fast, and multimodal.</source>
         <translation>Dobar prvi model: mali, brz i multimodalni.</translation>
     </message>
@@ -3781,12 +3907,26 @@ Authorization: Bearer &lt;token&gt;</source>
     </message>
     <message>
         <location line="-76"/>
-        <location line="+137"/>
+        <location line="+153"/>
         <source>Installed</source>
         <translation>Instalirano</translation>
     </message>
     <message>
-        <location line="-41"/>
+        <location line="-56"/>
+        <source>Model may not fit this machine</source>
+        <translation>Model možda neće stati na ovaj stroj</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>This model needs an estimated ~%1 in memory, over this machine&apos;s ~%2 budget. It may fail to load or run very slowly.
+
+Download anyway?</source>
+        <translation>Ovaj model treba procijenjenih ~%1 u memoriji, iznad proračuna od ~%2 ovog stroja. Možda se neće uspjeti učitati ili će se izvršavati vrlo sporo.
+
+Preuzeti ipak?</translation>
+    </message>
+    <message>
+        <location line="+14"/>
         <source>Not enough disk space</source>
         <translation>Nedostaje prostora na disku</translation>
     </message>
@@ -3816,7 +3956,12 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Neuspješno</translation>
     </message>
     <message>
-        <location filename="../src/serversettingswidget.cpp" line="-289"/>
+        <location filename="../src/serversettingswidget.cpp" line="-2"/>
+        <source>too large for this machine</source>
+        <translation>prevelik za ovaj stroj</translation>
+    </message>
+    <message>
+        <location line="+113"/>
         <source>verifying integrity [%1/%2]... %3%</source>
         <translation>provjera cjelovitosti [%1/%2]... %3%</translation>
     </message>
@@ -4940,16 +5085,21 @@ Radni direktorij: %2</translation>
         <translation>izbrisano</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+86"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+393"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+387"/>
         <source>file</source>
         <translation>datoteka</translation>
     </message>
     <message>
-        <location line="+116"/>
+        <location line="+118"/>
         <source>Success. Updated the following files:</source>
         <translation>Uspješno. Ažurirane su sljedeće datoteke:</translation>
+    </message>
+    <message>
+        <location line="+42"/>
+        <source>Diff for %1:</source>
+        <translation>Diff za %1:</translation>
     </message>
     <message>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH.</source>
@@ -5086,7 +5236,7 @@ Radni direktorij: %2</translation>
         <translation>Radni direktorij: %1\n\n</translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-111"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-101"/>
         <source>Edit file</source>
         <translation>Uredi datoteku</translation>
     </message>
@@ -5102,7 +5252,7 @@ Radni direktorij: %2</translation>
         <translation>uredi %1</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+25"/>
         <location filename="../src/tools/write_tool.cpp" line="+135"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>Greška alata: &quot;path&quot; mora biti neprazan string.</translation>
@@ -5333,7 +5483,7 @@ Radni direktorij: %2</translation>
         <translation>Neispravan URL &quot;%1&quot;: mora početi s http:// ili https://</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+22"/>
         <source>Fetch failed for %1: response too large (limit 5 MB).</source>
         <translation>Dohvaćanje %1 neuspješno: odgovor je prevelik (ograničenje 5 MB).</translation>
     </message>
@@ -5350,13 +5500,13 @@ Radni direktorij: %2</translation>
         <translation>\n\n[... sadržaj skraćen na %1 znakova ...]</translation>
     </message>
     <message>
-        <location filename="../src/tools/websearch_tool.cpp" line="+89"/>
+        <location filename="../src/tools/websearch_tool.cpp" line="+92"/>
         <location line="+26"/>
         <source>search %1</source>
         <translation>pretraži %1</translation>
     </message>
     <message>
-        <location line="+192"/>
+        <location line="+226"/>
         <source>Search results for &quot;%1&quot;:</source>
         <translation>Rezultati pretrage za &quot;%1&quot;:</translation>
     </message>
@@ -5370,17 +5520,18 @@ Radni direktorij: %2</translation>
         <translation>Greška alata: &quot;query&quot; mora biti neprazan string.</translation>
     </message>
     <message>
-        <location line="+50"/>
+        <location line="+51"/>
         <source>Search failed: the Google backend is not configured. Set the API key and the search engine ID (cx) in the Llama.cpp settings.</source>
         <translation>Pretraga neuspješna: Google backend nije konfiguriran. Postavite API ključ i ID pretraživačkog stroja (cx) u postavkama Llama.cpp.</translation>
     </message>
     <message>
         <location line="-23"/>
-        <location line="+44"/>
-        <location line="+13"/>
-        <location line="+41"/>
         <location line="+45"/>
-        <location line="+51"/>
+        <location line="+13"/>
+        <location line="+42"/>
+        <location line="+46"/>
+        <location line="+80"/>
+        <location line="+61"/>
         <source>Search failed: %1</source>
         <translation>Pretraga neuspješna: %1</translation>
     </message>
@@ -5389,14 +5540,15 @@ Radni direktorij: %2</translation>
         <translation type="vanished">Pretraga neuspješna: DuckDuckGo trenutačno ograničava brzinu zahtjeva; pričekajte minutu i pokušajte ponovno.</translation>
     </message>
     <message>
-        <location line="-146"/>
-        <location line="+54"/>
-        <location line="+45"/>
+        <location line="-238"/>
+        <location line="+55"/>
+        <location line="+46"/>
+        <location line="+141"/>
         <source>Search failed: invalid response from the search provider.</source>
         <translation>Pretraga neuspješna: neispravan odgovor od pružatelja pretrage.</translation>
     </message>
     <message>
-        <location line="-88"/>
+        <location line="-231"/>
         <source>no results found for &quot;%1&quot;</source>
         <translation>nema rezultata za &quot;%1&quot;</translation>
     </message>
@@ -5406,34 +5558,56 @@ Radni direktorij: %2</translation>
         <translation>Pretraga neuspješna: Brave backend nije konfiguriran. Postavite API ključ u postavkama Llama.cpp.</translation>
     </message>
     <message>
-        <location line="-59"/>
-        <location line="+95"/>
-        <location line="+44"/>
+        <location line="-60"/>
+        <location line="+97"/>
         <location line="+45"/>
+        <location line="+74"/>
+        <location line="+67"/>
         <source>No results found for &quot;%1&quot;.</source>
         <translation>Nema rezultata za &quot;%1&quot;.</translation>
     </message>
     <message>
-        <location line="-192"/>
+        <location line="-291"/>
         <source>Search failed: DuckDuckGo is rate-limiting requests right now; wait a minute and try again.</source>
         <translation>Pretraga nije uspjela: DuckDuckGo trenutačno ograničava broj zahtjeva; pričekajte minutu i pokušajte ponovno.</translation>
     </message>
     <message>
-        <location line="+113"/>
+        <location line="+115"/>
         <source>Search failed: the Tavily backend is not configured. Set the API key in the Llama.cpp settings.</source>
         <translation>Pretraga neuspješna: Tavily backend nije konfiguriran. Postavite API ključ u postavkama Llama.cpp.</translation>
     </message>
     <message>
-        <location line="+44"/>
+        <location line="+43"/>
+        <source>Search failed: the SearXNG backend is not configured. Set the URL of your SearXNG instance in the Llama.cpp settings.</source>
+        <translation>Pretraga neuspješna: SearXNG backend nije konfiguriran. Postavite URL svoje SearXNG instance u postavkama Llama.cpp.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>Search failed: the SearXNG URL must be an http:// or https:// URL (e.g. http://localhost:8080).</source>
+        <translation>Pretraga neuspješna: SearXNG URL mora biti http:// ili https:// URL (npr. http://localhost:8080).</translation>
+    </message>
+    <message>
+        <location line="+22"/>
         <source>Search failed: the Exa endpoint URL is not configured.</source>
         <translation>Pretraga neuspješna: URL Exa krajnje točke nije konfiguriran.</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="+38"/>
         <source>Search results for &quot;%1&quot;:
 
 %2</source>
         <translation>Rezultati pretrage za &quot;%1&quot;:\n\n%2</translation>
+    </message>
+    <message>
+        <location line="+25"/>
+        <location line="+70"/>
+        <source>Search was canceled.</source>
+        <translation>Pretraga je otkazana.</translation>
+    </message>
+    <message>
+        <location line="-44"/>
+        <source>Search failed: the SearXNG instance is rate-limiting requests (HTTP 429); wait a minute and try again.</source>
+        <translation>Pretraga neuspješna: SearXNG instance ograničava broj zahtjeva (HTTP 429); pričekajte minutu i pokušajte ponovno.</translation>
     </message>
     <message>
         <location filename="../src/tools/find_tool.cpp" line="-178"/>
@@ -5801,7 +5975,7 @@ Radni direktorij: %2</translation>
         <translation>Popis zadataka ažuriran: %1 od %2 dovršeno.</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+552"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+553"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>Pristup &quot;%1&quot; nije dopušten: staze uređaja i administrativne mrežne podjele nisu dostupne unutar sandboka.</translation>
     </message>
@@ -6113,12 +6287,19 @@ Radni direktorij: %2</translation>
 </translation>
     </message>
     <message>
-        <location line="+23"/>
+        <location line="+15"/>
+        <source>
+An excerpt may not cover a whole message: to continue reading one, search again with words from the end of its excerpt.</source>
+        <translation>
+Isječak možda ne pokriva cijelu poruku: za nastavak čitanja ponovno pretražite riječima iz kraja njezina isječka.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>The query argument is empty.</source>
         <translation>Argument upita je prazan.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+9"/>
         <source>Memory search is unavailable: this Qt build&apos;s SQLite has no FTS5 support.</source>
         <translation>Pretraga memorije nije dostupna: SQLite ove Qt izgradnje nema podršku za FTS5.</translation>
     </message>
