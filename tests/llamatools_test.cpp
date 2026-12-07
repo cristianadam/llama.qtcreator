@@ -4261,6 +4261,10 @@ void LlamaToolsTest::linuxSandboxSpecProbeOk()
 void LlamaToolsTest::windowsSandboxSpec()
 {
 #if defined(Q_OS_WIN)
+    // The home-dir canary is not writable inside a sandbox (the sandbox
+    // refuses a nested container anyway).
+    if (runningInsideSandbox())
+        QSKIP("the test process itself runs inside a sandbox");
     // The real wxc-exec (LLAMA_WXC_EXEC, then the configured or downloaded runtime) and a
     // container-capable bash (niubash). The configuration is not capturable like with the fake, so the command verifies the grants from inside the container.
     {
@@ -5032,6 +5036,10 @@ void LlamaToolsTest::sandboxWritableDirFileTools()
 void LlamaToolsTest::windowsSandboxSpecExtraDirs()
 {
 #if defined(Q_OS_WIN)
+    // Same as windowsSandboxSpec(): the home-dir fixtures are not writable
+    // inside a sandbox.
+    if (runningInsideSandbox())
+        QSKIP("the test process itself runs inside a sandbox");
     // The real wxc-exec (like windowsSandboxSpec above): the extra grants
     // are verified from inside the container. The network grant is verified
     // by the fake, which can inspect the configuration.

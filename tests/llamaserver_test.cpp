@@ -840,10 +840,17 @@ void LlamaServerTest::hfCacheDir_envResolution()
     QVERIFY(tmp.isValid());
     {
         CacheEnvGuard guard;
-        // The default: ~/.cache/huggingface/hub (QDir::homePath follows $HOME).
+        // The default: ~/.cache/huggingface/hub. On Unix QDir::homePath()
+        // follows $HOME; on Windows it comes from the profile (the shell
+        // API) and ignores the environment, so compare against it there.
         qputenv("HOME", tmp.path().toUtf8());
+#ifdef Q_OS_WIN
+        QCOMPARE(hfHubCacheDir(),
+                 QDir(QDir::homePath()).filePath(QStringLiteral(".cache/huggingface/hub")));
+#else
         QCOMPARE(hfHubCacheDir(),
                  tmp.path() + QStringLiteral("/.cache/huggingface/hub"));
+#endif
     }
     {
         CacheEnvGuard guard;
