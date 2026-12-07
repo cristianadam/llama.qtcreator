@@ -1,5 +1,9 @@
 #pragma once
 
+#include <QByteArray>
+#include <QDebug>
+#include <QList>
+#include <QString>
 #include <QtGlobal>  // qint64
 
 namespace LlamaCpp {
@@ -16,14 +20,47 @@ enum class FitLevel
 // The total physical memory (bytes); 0 when it cannot be determined.
 qint64 totalPhysicalMemoryBytes();
 
-// The device-memory budget for model weights (bytes): min(0.75*RAM - 1 GiB
-// slack, RAM - 4 GiB OS floor), the macOS app's formula; no VRAM probing.
-qint64 hostMemoryBudgetBytes();
+// A compute device reported by the llama binary's `--list-devices` probe.
+struct ComputeDevice
+{
+    qint64 totalBytes = 0;
+    qint64 freeBytes = 0;
+};
 
-// Pure helpers (unit-tested):
+inline bool operator==(const ComputeDevice &a, const ComputeDevice &b)
+{
+    return a.totalBytes == b.totalBytes && a.freeBytes == b.freeBytes;
+}
 
-// The budget for a given total memory (the formula above; 0 for an unknown total).
+inline QDebug operator<<(QDebug dbg, const ComputeDevice &device)
+{
+    QDebugStateSaver saver(dbg);
+    dbg.nospace() << "ComputeDevice(total=" << device.totalBytes
+                  << ", free=" << device.freeBytes << ')';
+    return dbg;
+}
+
+// The compute devices of the llama binary (synchronous probe, cached per
+// binary path; empty on failure or no accelerators; macOS is not probed).
+QList<ComputeDevice> computeDevicesForLlamaBinary(const QString &llamaBinaryPath);
+
+// Pure: parse the `--list-devices` output; false when it has no device
+// section, true with an empty list for "(none)" (CPU-only).
+bool parseListDevicesOutput(const QByteArray &output, QList<ComputeDevice> &devices);
+
+// The device-memory budget for model weights (bytes): the RAM formula
+// (min(0.75*RAM - 1 GiB, RAM - 4 GiB)) plus free device memory on
+// Linux/Windows (see budgetFromDeviceAndMemory()).
+qint64 hostMemoryBudgetBytes(const QString &llamaBinaryPath = QString());
+
+// Pure: the budget for a given total memory (the formula above; 0 for an
+// unknown total).
 qint64 budgetFromTotalMemoryBytes(qint64 totalBytes);
+
+// Pure: the larger of the RAM budget and the summed free device memory
+// (0 = no device info) - never the sum, which would double-count unified
+// memory (Strix Halo); a dGPU's VRAM stays below the RAM budget.
+qint64 budgetFromDeviceAndMemory(qint64 totalRamBytes, qint64 freeDeviceMemoryBytes);
 
 // The estimated in-memory weight of a model file (file size x 1.05, the
 // macOS app's weightOverheadMultiplier).

@@ -91,6 +91,9 @@ private slots:
 
     void hostMemory_budget();
     void hostMemory_fitTiers();
+    void hostMemory_listDevicesParsing();
+    void hostMemory_deviceBudget();
+    void hostMemory_probeFakeBinary();
 
     void connectAddress_wildcards();
     void connectAddress_unchanged();
@@ -1100,6 +1103,85 @@ void LlamaServerTest::hostMemory_fitTiers()
     QCOMPARE(fitLevelForFileBytes(858, 1000), FitLevel::Fits);   // 858*1.05 = 900.9 -> 900
     QCOMPARE(fitLevelForFileBytes(859, 1000), FitLevel::MightFit); // 859*1.05 = 901.95 -> 901
     QCOMPARE(modelFitLevel(0), FitLevel::Unknown);
+}
+
+void LlamaServerTest::hostMemory_listDevicesParsing()
+{
+    QList<ComputeDevice> devices;
+    // No device section: a failed probe (or a binary without the flag).
+    QVERIFY(!parseListDevicesOutput("llama-server: unknown command\n", devices));
+    QVERIFY(devices.isEmpty());
+    // A CPU-only machine: a successful probe with an empty device list.
+    QVERIFY(parseListDevicesOutput("Available devices:\n  (none)\n", devices));
+    QVERIFY(devices.isEmpty());
+    // Device lines ("Name: Description (total MiB, free MiB free)"), with a
+    // banner before the section. The device name may contain its own
+    // parentheses ("AMD Radeon(TM) 8060S Graphics" - the real Strix Halo
+    // output): the memory pair is the LAST one on the line.
+    const QByteArray output =
+            "ggml_vulkan: Some banner line\n"
+            "Available devices:\n"
+            "  NVIDIA GeForce RTX 4060 Ti: NVIDIA GeForce RTX 4060 Ti (15944 MiB, 14143 MiB free)\n"
+            "  Vulkan0: AMD Radeon(TM) 8060S Graphics (131072 MiB, 118000 MiB free)\n";
+    QVERIFY(parseListDevicesOutput(output, devices));
+    QCOMPARE(devices.size(), 2);
+    QCOMPARE(devices[0].totalBytes, qint64(15944) * 1024 * 1024);
+    QCOMPARE(devices[0].freeBytes, qint64(14143) * 1024 * 1024);
+    QCOMPARE(devices[1].totalBytes, qint64(131072) * 1024 * 1024);
+    QCOMPARE(devices[1].freeBytes, qint64(118000) * 1024 * 1024);
+}
+
+void LlamaServerTest::hostMemory_deviceBudget()
+{
+    const qint64 gib = qint64(1) * 1024 * 1024 * 1024;
+    // No device info: the RAM formula stands.
+    QCOMPARE(budgetFromDeviceAndMemory(16 * gib, 0), budgetFromTotalMemoryBytes(16 * gib));
+    // Unified memory (Strix Halo): the device reports the shared pool above
+    // the RAM budget - the larger wins, no double-counting.
+    QCOMPARE(budgetFromDeviceAndMemory(128 * gib, 100 * gib), 100 * gib);
+    // dGPU: the free VRAM is below the RAM budget, which covers partial offload.
+    QCOMPARE(budgetFromDeviceAndMemory(32 * gib, 8 * gib), budgetFromTotalMemoryBytes(32 * gib));
+    // Unknown RAM with devices: the device memory stands on its own.
+    QCOMPARE(budgetFromDeviceAndMemory(0, 24 * gib), 24 * gib);
+}
+
+void LlamaServerTest::hostMemory_probeFakeBinary()
+{
+#if defined(Q_OS_WIN) || defined(Q_OS_MACOS)
+    // The device probe is a Linux/Windows-only path, and the fake binary is a
+    // POSIX shell script.
+    QSKIP("The fake-binary probe test runs on Linux only");
+#else
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const QString script = dir.filePath(QStringLiteral("fake-llama"));
+    QFile file(script);
+    QVERIFY(file.open(QIODevice::WriteOnly | QIODevice::Text));
+    // The app-managed launcher form: only `cli --list-devices` prints the
+    // device section, so the probe must fall back to the second form.
+    file.write("#!/bin/sh\n"
+               "if [ \"$1\" = \"cli\" ]; then\n"
+               "  echo 'Available devices:'\n"
+               "  echo '  Fake: Fake Accelerator (2048 MiB, 1536 MiB free)'\n"
+               "  exit 0\n"
+               "fi\n"
+               "echo 'unknown command'\n");
+    file.close();
+    QVERIFY(QFile::setPermissions(script, QFileDevice::ReadOwner | QFileDevice::WriteOwner
+                                          | QFileDevice::ExeOwner | QFileDevice::ReadGroup
+                                          | QFileDevice::ExeGroup | QFileDevice::ReadOther
+                                          | QFileDevice::ExeOther));
+    const QList<ComputeDevice> devices = computeDevicesForLlamaBinary(script);
+    QCOMPARE(devices.size(), 1);
+    QCOMPARE(devices[0].totalBytes, qint64(2048) * 1024 * 1024);
+    QCOMPARE(devices[0].freeBytes, qint64(1536) * 1024 * 1024);
+    // Cached per path: the second call does not re-probe.
+    QCOMPARE(computeDevicesForLlamaBinary(script), devices);
+    // An empty path is never probed.
+    QVERIFY(computeDevicesForLlamaBinary(QString()).isEmpty());
+    // A missing binary fails open (and the failure is cached for that path).
+    QVERIFY(computeDevicesForLlamaBinary(dir.filePath(QStringLiteral("nope"))).isEmpty());
+#endif
 }
 
 QTEST_GUILESS_MAIN(LlamaServerTest)

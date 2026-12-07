@@ -49,8 +49,10 @@ static QString modelDetails(const ServerModel &model)
         parts << quant;
     if (model.sizeBytes > 0) {
         parts << formatByteSize(model.sizeBytes);
-        // A model far over the memory budget likely fails to load or thrashes.
-        const FitLevel fit = modelFitLevel(model.sizeBytes);
+        // A model far over the memory budget likely fails to load or thrashes
+        // (the budget accounts for the accelerators too; the probe is cached).
+        const FitLevel fit = fitLevelForFileBytes(model.sizeBytes,
+                                                  hostMemoryBudgetBytes(runtime().resolvedPath()));
         if (fit == FitLevel::NoWay)
             parts << Tr::tr("too large for this machine");
         else if (fit == FitLevel::MightFit)

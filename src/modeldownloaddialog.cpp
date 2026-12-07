@@ -4,6 +4,7 @@
 #include "llamaicons.h"
 #include "llamasettings.h"
 #include "llamaserver.h"
+#include "llamaruntime.h"
 #include "llamatr.h"
 #include "modelintegrity.h"
 #include "modellogos.h"
@@ -157,7 +158,8 @@ ModelDownloadDialog::ModelDownloadDialog(QWidget *parent)
         else
             m_installedIds.insert(model.id);
     }
-    m_budgetBytes = hostMemoryBudgetBytes();
+    // The budget accounts for the accelerators too (the probe is cached).
+    m_budgetBytes = hostMemoryBudgetBytes(runtime().resolvedPath());
 
     connect(m_filter, &QLineEdit::textChanged, this, &ModelDownloadDialog::onFilterTextChanged);
     connect(m_tree, &QTreeWidget::currentItemChanged, this, &ModelDownloadDialog::onSelectionChanged);
