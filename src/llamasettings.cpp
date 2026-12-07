@@ -703,7 +703,7 @@ LlamaSettings::LlamaSettings()
         "to switch between the two."));
 
     loadProjectInstructions.setSettingsKey("LoadProjectInstructions");
-    loadProjectInstructions.setDefaultValue(false);
+    loadProjectInstructions.setDefaultValue(true);
     loadProjectInstructions.setDisplayName(Tr::tr("Load project instructions"));
     loadProjectInstructions.setLabelText(Tr::tr("Load project instructions"));
     loadProjectInstructions.setToolTip(Tr::tr(
@@ -715,7 +715,7 @@ LlamaSettings::LlamaSettings()
         "Files larger than 32 KB are truncated."));
 
     maxToolTurns.setSettingsKey("MaxToolTurns");
-    maxToolTurns.setDefaultValue(100);
+    maxToolTurns.setDefaultValue(0);
     maxToolTurns.setRange(0, 100000);
     maxToolTurns.setDisplayName(Tr::tr("Max consecutive tool turns"));
     maxToolTurns.setLabelText(Tr::tr("Max consecutive tool turns:"));
@@ -981,7 +981,7 @@ LlamaProjectSettings::LlamaProjectSettings(ProjectExplorer::Project *project)
     enableFim.addOnChanged(this, [this, project] { save(project); });
     useGlobalSettings.addOnChanged(this, [this, project] { save(project); });
     loadProjectInstructions.setSettingsKey(Constants::LLAMACPP_PROJECT_LOAD_PROJECT_INSTRUCTIONS);
-    loadProjectInstructions.setDefaultValue(false);
+    loadProjectInstructions.setDefaultValue(true);
     loadProjectInstructions.setDisplayName(Tr::tr("Load project instructions"));
     loadProjectInstructions.setLabelText(Tr::tr("Load project instructions"));
     loadProjectInstructions.setToolTip(
