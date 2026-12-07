@@ -50,11 +50,11 @@ qint64 totalPhysicalMemoryBytesUncached()
         return 0;
     const QByteArray line = memInfo.readLine();
     // "MemTotal:       16314560 kB"
-    const int colon = line.indexOf(QLatin1Char(':'));
+    const int colon = line.indexOf(':');
     if (colon < 0)
         return 0;
     bool ok = false;
-    const qint64 kilobytes = line.mid(colon + 1).trimmed().split(QLatin1Char(' ')).first().toLongLong(&ok);
+    const qint64 kilobytes = line.mid(colon + 1).trimmed().split(' ').first().toLongLong(&ok);
     return ok ? kilobytes * 1024 : 0;
 #endif
 }
