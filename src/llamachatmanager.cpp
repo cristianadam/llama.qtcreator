@@ -2911,37 +2911,28 @@ void ChatManager::sendChatRequest(const QString &convId,
                 const int turns = m_consecutiveToolTurns.value(convId) + 1;
                 if (!isTaskConversation && maxToolTurns > 0 && turns > maxToolTurns) {
                     m_consecutiveToolTurns.insert(convId, 0);
-                    Message lastTool;
+                    qint64 lastTool = 0;
                     for (const ToolCall &tool : tools) {
-                        Message toolMsg = createToolMessage(pm, tool.id);
-                        QJsonObject toolJsonMsg;
-                        toolJsonMsg["role"] = "tool";
-                        toolJsonMsg["tool_call_id"] = tool.id;
-                        toolJsonMsg["name"] = tool.name;
-                        toolJsonMsg["content"] = QStringLiteral(
-                                                        "Tool loop limit reached (%1 "
-                                                        "consecutive tool turns). Stop calling "
-                                                        "tools and provide your final answer "
-                                                        "now.")
-                                .arg(maxToolTurns);
-                        QVariantMap toolResultExtra;
-                        toolResultExtra["tool_result"] = toolJsonMsg;
-                        toolResultExtra["tool_status"] = QStringLiteral("failed");
-                        toolMsg.extra << toolResultExtra;
-                        m_storage->appendMsg(toolMsg, pm.id);
-                        lastTool = toolMsg;
+                        lastTool = appendFailedToolResult(
+                            pm, tool,
+                            QStringLiteral("Tool loop limit reached (%1 "
+                                           "consecutive tool turns). Stop calling "
+                                           "tools and provide your final answer "
+                                           "now.")
+                                .arg(maxToolTurns));
                     }
                     // Mid-run steering: queued user messages join the next
                     // request.
-                    generateMessage(convId, flushSteeringQueue(convId, lastTool.id), [](qint64) {});
+                    generateMessage(convId, flushSteeringQueue(convId, lastTool), [](qint64) {});
                 } else {
                     m_consecutiveToolTurns.insert(convId, turns);
                     // Parallel tool calls: the next turn is requested only once all results are
                     // in - each finished tool would otherwise trigger its own request, dropped by
                     // the isGenerating() guard.
-                    auto batchRemaining = std::make_shared<int>(tools.size());
+                    auto batch = std::make_shared<ToolBatch>();
+                    batch->remaining = tools.size();
                     for (const ToolCall &tool : tools) {
-                        executeToolAndSendResult(convId, pm, tool, [](qint64) {}, batchRemaining);
+                        executeToolAndSendResult(convId, pm, tool, [](qint64) {}, batch);
                     }
                     toolsWereRun = true;
                 }
@@ -3019,36 +3010,77 @@ void ChatManager::sendChatRequest(const QString &convId,
     });
 }
 
+qint64 ChatManager::appendFailedToolResult(const Message &assistantMsg, const ToolCall &tool,
+                                           const QString &content)
+{
+    Message toolMsg = createToolMessage(assistantMsg, tool.id);
+    QJsonObject toolJsonMsg;
+    toolJsonMsg["role"] = "tool";
+    toolJsonMsg["tool_call_id"] = tool.id;
+    toolJsonMsg["name"] = tool.name;
+    toolJsonMsg["content"] = content;
+    QVariantMap toolResultExtra;
+    toolResultExtra["tool_result"] = toolJsonMsg;
+    toolResultExtra["tool_status"] = QStringLiteral("failed");
+    toolMsg.extra << toolResultExtra;
+    m_storage->appendMsg(toolMsg, assistantMsg.id);
+    return toolMsg.id;
+}
+
+qint64 ChatManager::appendUserMessage(const QString &convId, qint64 parentNodeId,
+                                      const QString &content)
+{
+    Message userMsg;
+    userMsg.convId = convId;
+    userMsg.type = "text";
+    userMsg.timestamp = QDateTime::currentMSecsSinceEpoch();
+    userMsg.role = "user";
+    userMsg.content = content;
+    userMsg.parent = parentNodeId;
+    userMsg.children.clear();
+    m_storage->appendMsg(userMsg, parentNodeId);
+    return userMsg.id;
+}
+
+void ChatManager::continueFromLeaf(const QString &convId, qint64 leafId,
+                                   const std::function<void(qint64)> &onChunk)
+{
+    // The context threshold was exceeded on this turn: hand the conversation over instead of
+    // the model getting another turn (fall back when the handoff did not start).
+    if (m_handoffPending.remove(convId) && handoffConversation(convId, leafId))
+        return;
+    // Mid-run steering: user messages queued while the tools ran join the next request.
+    generateMessage(convId, flushSteeringQueue(convId, leafId), onChunk);
+}
+
+qint64 ChatManager::appendPendingLoopHint(const QString &convId, qint64 leafId,
+                                          const std::shared_ptr<ToolBatch> &batch,
+                                          const std::function<void(qint64)> &onChunk)
+{
+    // Append a hint stashed by a loop-detected sibling of the batch, if any.
+    if (batch && !batch->loopHint.isEmpty()) {
+        leafId = appendUserMessage(convId, leafId, batch->loopHint);
+        onChunk(leafId);
+    }
+    return leafId;
+}
+
 void ChatManager::executeToolAndSendResult(const QString &convId,
                                            const Message &assistantMsg,
                                            const ToolCall &tool,
                                            std::function<void(qint64)> onChunk,
-                                           std::shared_ptr<int> batchRemaining)
+                                           std::shared_ptr<ToolBatch> batch)
 {
     // Append a synthetic "failed" tool-result and continue the conversation,
     // so the model gets another turn to react (and retry) instead of the
     // conversation dying on a tool error.
     auto sendFailedToolResult = [this, convId, &assistantMsg, &tool, onChunk,
-                                 batchRemaining](const QString &content) {
-        Message toolMsg = createToolMessage(assistantMsg, tool.id);
-        QJsonObject toolJsonMsg;
-        toolJsonMsg["role"] = "tool";
-        toolJsonMsg["tool_call_id"] = tool.id;
-        toolJsonMsg["name"] = tool.name;
-        toolJsonMsg["content"] = content;
-        QVariantMap toolResultExtra;
-        toolResultExtra["tool_result"] = toolJsonMsg;
-        toolResultExtra["tool_status"] = QStringLiteral("failed");
-        toolMsg.extra << toolResultExtra;
-        m_storage->appendMsg(toolMsg, assistantMsg.id);
-        onChunk(toolMsg.id);
-        if (batchRemaining && --*batchRemaining > 0)
+                                 batch](const QString &content) {
+        const qint64 toolMsgId = appendFailedToolResult(assistantMsg, tool, content);
+        onChunk(toolMsgId);
+        if (batch && --batch->remaining > 0)
             return; // sibling tool calls of the same message are still running
-        // The context threshold was exceeded on this turn: hand the conversation over instead of
-        // the model getting another turn (fall back when the handoff did not start).
-        if (m_handoffPending.remove(convId) && handoffConversation(convId, toolMsg.id))
-            return;
-        generateMessage(convId, toolMsg.id, onChunk);
+        continueFromLeaf(convId, appendPendingLoopHint(convId, toolMsgId, batch, onChunk), onChunk);
     };
 
     // Check whether the requested tool is enabled.
@@ -3081,12 +3113,29 @@ void ChatManager::executeToolAndSendResult(const QString &convId,
     ToolCallLoopDetector &detector = m_toolCallLoopDetectors[convId];
     const int occurrence = detector.record(signature);
     if (occurrence >= detector.repeatLimit()) {
-        sendFailedToolResult(Tr::tr("Loop detected: this exact tool call (%1) has now been issued "
-                                    "%2 times with identical arguments in this conversation. You "
-                                    "appear to be stuck - repeating it will not change the result. "
-                                    "Try a different approach, or provide your final answer.")
-                                    .arg(tool.name)
-                                    .arg(occurrence));
+        // The hint goes into a *user* message - small models talk past a tool result - while the
+        // call still needs one; detector/counter stay set, so a repeat trips the hint again.
+        const qint64 toolMsgId = appendFailedToolResult(assistantMsg, tool,
+                                                        QStringLiteral("Tool call skipped: loop detected."));
+        onChunk(toolMsgId);
+        const QString loopHint = Tr::tr("Loop detected: this exact tool call (%1) has now been issued "
+                                        "%2 times with identical arguments in this conversation. You "
+                                        "appear to be stuck - repeating it will not change the result. "
+                                        "Try a different approach, or provide your final answer.")
+                                     .arg(tool.name)
+                                     .arg(occurrence);
+        if (batch) {
+            // This path is synchronous, so a still-running sibling would finish last and the
+            // hint would never be appended; the last finisher continues from it instead.
+            // (Two loop-detected calls in one batch keep the first hint.)
+            if (batch->loopHint.isEmpty())
+                batch->loopHint = loopHint;
+            if (--batch->remaining > 0)
+                return;
+        }
+        const qint64 userMsgId = appendUserMessage(convId, toolMsgId, batch ? batch->loopHint : loopHint);
+        onChunk(userMsgId);
+        continueFromLeaf(convId, userMsgId, onChunk);
         return;
     }
 
@@ -3158,8 +3207,7 @@ void ChatManager::executeToolAndSendResult(const QString &convId,
     };
 
     auto toolFinished = [this, convId, sharedMsg, realTool, tool, onChunk,
-                          batchRemaining](const QString &toolOutput,
-                                          bool ok) mutable {
+                          batch](const QString &toolOutput, bool ok) mutable {
         QJsonObject toolJsonMsg;
         toolJsonMsg["role"] = "tool";
         toolJsonMsg["tool_call_id"] = tool.id;
@@ -3200,7 +3248,7 @@ void ChatManager::executeToolAndSendResult(const QString &convId,
 
         // Generate the assistant reply only once every tool call of the
         // message has reported back; the request then carries all results.
-        if (batchRemaining && --*batchRemaining > 0)
+        if (batch && --batch->remaining > 0)
             return;
 
         // The user pressed Escape while the tool ran: end the turn here instead of handing the
@@ -3217,13 +3265,8 @@ void ChatManager::executeToolAndSendResult(const QString &convId,
                 emit taskConversationFinished(convId, {}, false);
             return;
         }
-        // The context threshold was exceeded on this turn: hand the conversation over instead of
-        // the model getting another turn (fall back when the handoff did not start).
-        if (m_handoffPending.remove(convId) && handoffConversation(convId, toolMsg.id))
-            return;
-        // Mid-run steering: user messages queued while the tools ran join
-        // the next request.
-        generateMessage(toolMsg.convId, flushSteeringQueue(toolMsg.convId, toolMsg.id), onChunk);
+        // Append a hint stashed by a loop-detected sibling, then continue from there.
+        continueFromLeaf(convId, appendPendingLoopHint(convId, toolMsg.id, batch, onChunk), onChunk);
     };
 
     if (realTool->supportsLiveOutput())

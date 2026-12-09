@@ -34,6 +34,15 @@ struct ToolCall
     QString id;        // tool-call identifier
 };
 
+//! State shared by the tool calls of one assistant message's batch.
+struct ToolBatch
+{
+    int remaining = 0;
+    //! Loop-detector hint waiting for the whole batch: appended as a user
+    //! message once the last tool call of the batch reports back.
+    QString loopHint;
+};
+
 //! Tool calls aggregated during a stream; slots are never removed mid-stream (index shift).
 struct StreamingToolCalls
 {
@@ -232,7 +241,28 @@ public:
                                   const LlamaCpp::Message &msg,
                                   const ToolCall &tool,
                                   std::function<void(qint64)> onChunk,
-                                  std::shared_ptr<int> batchRemaining = nullptr);
+                                  std::shared_ptr<ToolBatch> batch = nullptr);
+
+    //! Appends a synthetic "failed" tool result for \a tool under \a assistantMsg
+    //! and returns the stored message's id.
+    qint64 appendFailedToolResult(const LlamaCpp::Message &assistantMsg,
+                                  const ToolCall &tool,
+                                  const QString &content);
+    //! Appends a user message (e.g. the loop-detector hint) under \a parentNodeId
+    //! and returns the stored message's id.
+    qint64 appendUserMessage(const QString &convId, qint64 parentNodeId, const QString &content);
+    //! Continues the conversation from \a leafId: hands it over when the context
+    //! threshold was exceeded on this turn, otherwise folds in any queued
+    //! steering messages and requests the next assistant reply.
+    void continueFromLeaf(const QString &convId, qint64 leafId,
+                          const std::function<void(qint64)> &onChunk);
+    //! When the last tool call of a batch reports back, a loop-detected sibling
+    //! may have stashed its hint in \a batch: append it as a user message under
+    //! \a leafId and return the new leaf (\a leafId unchanged when there is no
+    //! pending hint or no batch).
+    qint64 appendPendingLoopHint(const QString &convId, qint64 leafId,
+                                 const std::shared_ptr<ToolBatch> &batch,
+                                 const std::function<void(qint64)> &onChunk);
 
 signals:
     void modelsUpdated();
