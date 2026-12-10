@@ -8,6 +8,7 @@
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QNetworkRequest>
+#include <QPointer>
 #include <QPoint>
 #include <QSettings>
 #include <QTimer>
@@ -27,6 +28,7 @@ class IDocument;
 namespace TextEditor {
 class TextMark;
 class TextEditorWidget;
+class TextDocument;
 } // namespace TextEditor
 
 namespace LlamaCpp {
@@ -49,7 +51,10 @@ private slots:
     void handleCurrentEditorChanged(Core::IEditor *editor);
     void handleEditorAboutToClose(Core::IEditor *editor);
     void handleCursorPositionChanged();
-    void handleCursorPositionChangedDelayed();
+    void handleDocumentContentsChanged(TextEditor::TextDocument *document,
+                                       int position,
+                                       int charsAdded);
+    void handleTypingDelayed();
     void handleDocumentSaved(Core::IDocument *document);
 
 private:
@@ -125,7 +130,7 @@ private:
     // State tracking
     QPoint m_lastPos;
     QTimer *m_ringUpdateTimer;
-    QTimer *m_positionChangedTimer;
+    QTimer *m_typingTimer;
     QNetworkAccessManager *m_networkManager;
     std::unique_ptr<QNetworkReply> m_fimReply;
     QElapsedTimer m_lastUserActivity;
@@ -145,6 +150,13 @@ private:
 
     // Editor tracking
     std::unique_ptr<TextEditor::TextMark> m_textMark;
+    // The document owning the contentsChangedWithPosition connection (QPointer: it may
+    // be destroyed without aboutToClose), so a *background* editor's close cannot drop it.
+    QMetaObject::Connection m_contentsChangedConnection;
+    QPointer<TextEditor::TextDocument> m_contentsChangedDocument;
+    // The widget the cursorPositionChanged connection belongs to, so switching
+    // editors cannot create duplicate connections (Qt does not dedupe them).
+    QPointer<TextEditor::TextEditorWidget> m_cursorPositionWidget;
     QStringList m_suggestionContent;
     static QRegularExpression s_whitespace_regex;
     static QRegularExpression s_indent_regex;

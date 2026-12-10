@@ -178,7 +178,8 @@ LlamaSettings::LlamaSettings()
     autoFim.setLabelText(Tr::tr("Auto FIM"));
     autoFim.setDefaultValue(true);
     autoFim.setToolTip(
-        Tr::tr("Trigger FIM (Fill-in-the-Middle) completion automatically on cursor movement."));
+        Tr::tr("Trigger FIM (Fill-in-the-Middle) completion automatically once the user "
+               "stops typing (navigating the code with the cursor does not trigger it)."));
 
     maxLineSuffix.setDisplayName(Tr::tr("Max Line Suffix"));
     maxLineSuffix.setSettingsKey("MaxlineSuffix");

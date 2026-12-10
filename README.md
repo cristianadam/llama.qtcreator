@@ -12,7 +12,7 @@ rendered with Markdown, Mermaid and KaTeX, no cloud required.
 
 ### Text completion
 
-- Auto-suggest on cursor movement. Toggle enable / disable with `Ctrl+Shift+G`
+- Auto-suggest once you stop typing (navigating with the cursor does not trigger it). Toggle enable / disable with `Ctrl+Shift+G`
 - Trigger the suggestion manually by pressing `Ctrl+G`
 - Accept a suggestion with `Tab`
 - Accept the first line of a suggestion with `Shift+Tab`

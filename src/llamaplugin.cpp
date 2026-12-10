@@ -78,17 +78,18 @@ QRegularExpression LlamaPlugin::s_indent_regex("^[ \\t]*");
 // the ring-buffer chunks are only processed once the user has been idle for this long
 constexpr int kRingIdleDelayMs = 3000;
 
+// suggestions are generated this long after the user stopped typing
+// (same debounce the Copilot plugin uses)
+constexpr int kTypingDelayMs = 500;
+
 LlamaPlugin::LlamaPlugin()
     : m_ringUpdateTimer(new QTimer(this))
-    , m_positionChangedTimer(new QTimer(this))
+    , m_typingTimer(new QTimer(this))
     , m_networkManager(new QNetworkAccessManager(this))
 {
     connect(m_ringUpdateTimer, &QTimer::timeout, this, &LlamaPlugin::ring_update);
-    m_positionChangedTimer->setSingleShot(true);
-    connect(m_positionChangedTimer,
-            &QTimer::timeout,
-            this,
-            &LlamaPlugin::handleCursorPositionChangedDelayed);
+    m_typingTimer->setSingleShot(true);
+    connect(m_typingTimer, &QTimer::timeout, this, &LlamaPlugin::handleTypingDelayed);
 
     QFontDatabase::addApplicationFont(":/images/lucideicons_outline.ttf");
 }
@@ -96,10 +97,7 @@ LlamaPlugin::LlamaPlugin()
 LlamaPlugin::~LlamaPlugin()
 {
     disconnect(m_ringUpdateTimer, &QTimer::timeout, this, &LlamaPlugin::ring_update);
-    disconnect(m_positionChangedTimer,
-               &QTimer::timeout,
-               this,
-               &LlamaPlugin::handleCursorPositionChangedDelayed);
+    disconnect(m_typingTimer, &QTimer::timeout, this, &LlamaPlugin::handleTypingDelayed);
 }
 
 FilePath LlamaPlugin::getTranslationFilePath(const QString &translationFile)
@@ -583,6 +581,10 @@ ExtensionSystem::IPlugin::ShutdownFlag LlamaPlugin::aboutToShutdown()
 
 void LlamaPlugin::handleCurrentEditorChanged(Core::IEditor *editor)
 {
+    // A pending typing debounce from the previous editor must not fire against
+    // this editor's cursor.
+    m_typingTimer->stop();
+
     if (!editor || !settings().enableFim())
         return;
 
@@ -597,15 +599,51 @@ void LlamaPlugin::handleCurrentEditorChanged(Core::IEditor *editor)
 
     pick_chunk_at_cursor(editorWidget);
 
-    // Connect to cursor position changes
-    connect(editorWidget,
-            &TextEditorWidget::cursorPositionChanged,
+    // Connect to cursor position changes; track the widget so reconnecting the
+    // same editor cannot create duplicate connections (Qt does not dedupe).
+    if (m_cursorPositionWidget != editorWidget) {
+        if (m_cursorPositionWidget)
+            disconnect(m_cursorPositionWidget,
+                       &TextEditorWidget::cursorPositionChanged,
+                       this,
+                       &LlamaPlugin::handleCursorPositionChanged);
+        m_cursorPositionWidget = editorWidget;
+        connect(editorWidget,
+                &TextEditorWidget::cursorPositionChanged,
+                this,
+                &LlamaPlugin::handleCursorPositionChanged);
+    }
+
+    // Suggestions are generated while typing (debounced in
+    // handleDocumentContentsChanged), not on mere cursor movement (issue #16).
+    TextEditor::TextDocument *document = editorWidget->textDocument();
+    if (document) {
+        if (m_contentsChangedDocument == document)
+            return; // already connected
+        // Drop the previous document's connection to avoid leaking it until
+        // plugin shutdown; only the current editor's document should trigger.
+        disconnect(m_contentsChangedConnection);
+        m_contentsChangedConnection = connect(
+            document,
+            &TextEditor::TextDocument::contentsChangedWithPosition,
             this,
-            &LlamaPlugin::handleCursorPositionChanged);
+            [this, document](int position, int, int charsAdded) {
+                handleDocumentContentsChanged(document, position, charsAdded);
+            });
+        m_contentsChangedDocument = document;
+    } else {
+        // No document to watch: drop the previous document's connection so its
+        // edits cannot trigger anything against this editor.
+        disconnect(m_contentsChangedConnection);
+        m_contentsChangedConnection = QMetaObject::Connection();
+        m_contentsChangedDocument = nullptr;
+    }
 }
 
 void LlamaPlugin::handleEditorAboutToClose(Core::IEditor *editor)
 {
+    m_typingTimer->stop();
+
     if (!editor || !settings().enableFim())
         return;
 
@@ -619,6 +657,16 @@ void LlamaPlugin::handleEditorAboutToClose(Core::IEditor *editor)
                &TextEditorWidget::cursorPositionChanged,
                this,
                &LlamaPlugin::handleCursorPositionChanged);
+    if (m_cursorPositionWidget == editorWidget)
+        m_cursorPositionWidget = nullptr;
+
+    // Only disconnect when the closing editor owns the tracked connection: a
+    // background editor's close must not drop the current editor's connection.
+    if (editorWidget->textDocument() == m_contentsChangedDocument) {
+        disconnect(m_contentsChangedConnection);
+        m_contentsChangedConnection = QMetaObject::Connection();
+        m_contentsChangedDocument = nullptr;
+    }
 
     hideCompletionHint();
 }
@@ -631,11 +679,33 @@ void LlamaPlugin::handleCursorPositionChanged()
         return;
 
     hideCompletionHint();
-    m_positionChangedTimer->start(100);
 }
 
-void LlamaPlugin::handleCursorPositionChangedDelayed()
+void LlamaPlugin::handleDocumentContentsChanged(TextEditor::TextDocument *document,
+                                                int position,
+                                                int charsAdded)
 {
+    if (!settings().enableFim())
+        return;
+
+    TextEditorWidget *editor = TextEditorWidget::currentTextEditorWidget();
+    if (!isValid(editor) || editor->textDocument() != document)
+        return;
+
+    // Only edits at the cursor count; edits elsewhere in the document (external
+    // tools, ...) must not trigger. An accept-insert at the cursor does (chaining).
+    const int cursorPosition = editor->textCursor().position();
+    if (cursorPosition < position || cursorPosition > position + charsAdded)
+        return;
+
+    m_typingTimer->start(kTypingDelayMs);
+}
+
+void LlamaPlugin::handleTypingDelayed()
+{
+    if (!settings().enableFim())
+        return;
+
     TextEditorWidget *editor = TextEditorWidget::currentTextEditorWidget();
     if (!isValid(editor))
         return;
