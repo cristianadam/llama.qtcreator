@@ -1053,12 +1053,24 @@ ChatEditor::ChatEditor()
                 if (editor != this)
                     return;
 
+                const QString previousConvId = m_viewingConvId;
+                const int previousScrollValue = m_scrollArea->verticalScrollBar()->value();
+
                 m_viewingConvId = QString::fromUtf8(m_document->contents());
                 ViewingChat chat = ChatManager::instance().getViewingChat(m_viewingConvId);
 
                 // A new conversation has one root message
                 if (chat.messages.size() > 1) {
-                    refreshMessages(chat.messages, chat.conv.currNode);
+                    if (m_viewingConvId == previousConvId) {
+                        // Back to the same conversation (e.g. after
+                        // "Go to source" opened the edited file): keep the
+                        // reading position instead of pinning to the bottom.
+                        refreshMessages(chat.messages, chat.conv.currNode,
+                                        /* pinToBottom */ false);
+                        m_scrollArea->verticalScrollBar()->setValue(previousScrollValue);
+                    } else {
+                        refreshMessages(chat.messages, chat.conv.currNode);
+                    }
                 } else {
                     ChatManager::instance().refreshServerProps();
                 }

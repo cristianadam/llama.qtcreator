@@ -82,5 +82,10 @@ QString unifiedDiff(const QString &oldText,
                     int contextLines = 3,
                     int maxLines = 0);
 
+/** The 1-based new-file line of the first added line of each hunk in a unified
+ *  diff (or text embedding one); the hunk start, clamped to 1, when there is no
+ *  added line. Scans "@@ -a,b +c,d @@" headers, so surrounding text is fine. */
+QVector<int> firstChangedLines(const QString &diffText);
+
 } // namespace Patch
 } // namespace LlamaCpp

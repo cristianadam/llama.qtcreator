@@ -445,6 +445,7 @@ private slots:
     void write_parentIsFile();
     void write_toolDefinition();
     void write_summaries();
+    void write_sourceLocations();
 
     // codeFence / summaryPreview / truncatedPreview
     void codeFence_escaping();
@@ -673,9 +674,12 @@ private slots:
     void editfile_legacyTopLevel();
     void editfile_resultContainsDiff();
     void editfile_crlfEditTexts();
+    void editfile_sourceLocations();
     void applypatch_updateResultContainsDiff();
     void applypatch_multiSectionUpdateDiff();
     void applypatch_caseVariantPathsMergeDiff();
+    void applypatch_sourceLocations();
+    void patch_firstChangedLines();
 
     // repairJson (string-literal repair for small-model tool arguments)
     void repairJson_controlChars();
@@ -1967,6 +1971,26 @@ void LlamaToolsTest::write_summaries()
     // the summary marks the failure).
     QVERIFY(tool.detailsMarkdown(args, QStringLiteral("Cannot write \"src/main.cpp\": boom"), false)
                 .startsWith(QStringLiteral("Cannot write")));
+}
+
+void LlamaToolsTest::write_sourceLocations()
+{
+    // A successful write points at the first line of the written file; a
+    // failed one (or a missing path) points nowhere.
+    QJsonObject args;
+    args[QStringLiteral("path")] = QStringLiteral("written.txt");
+    args[QStringLiteral("content")] = QStringLiteral("hello\n");
+    auto [output, ok] = runTool<Tools::WriteTool>(args);
+    QVERIFY2(ok, qPrintable(output));
+
+    Tools::WriteTool tool;
+    const QVector<SourceLocation> locs = tool.sourceLocations(args, output, ok);
+    QCOMPARE(locs.size(), 1);
+    QCOMPARE(locs.first().line, 1);
+    QCOMPARE(locs.first().file, Utils::FilePath::fromString(gTempDir->path() + "/written.txt"));
+
+    QVERIFY(tool.sourceLocations(args, QStringLiteral("error"), false).isEmpty());
+    QVERIFY(tool.sourceLocations(QJsonObject{}, output, true).isEmpty());
 }
 
 // ============================================================================
@@ -7902,6 +7926,31 @@ void LlamaToolsTest::editfile_crlfEditTexts()
     QVERIFY(!readTextFile(gTempDir->path() + "/crlf.txt").contains(QStringLiteral("\r\r\n")));
 }
 
+void LlamaToolsTest::editfile_sourceLocations()
+{
+    // A successful edit points at the changed line of the edited file; a failed
+    // one (or a missing path) points nowhere.
+    writeTextFile(gTempDir->path() + "/src.txt", QStringLiteral("alpha\nbeta\ngamma\n"));
+    QJsonObject edit;
+    edit[QStringLiteral("oldText")] = QStringLiteral("beta");
+    edit[QStringLiteral("newText")] = QStringLiteral("BETA");
+    QJsonObject args;
+    args[QStringLiteral("path")] = QStringLiteral("src.txt");
+    args[QStringLiteral("edits")] = QJsonArray{edit};
+    auto [output, ok] = runTool<Tools::EditFileTool>(args);
+    QVERIFY2(ok, qPrintable(output));
+
+    Tools::EditFileTool tool;
+    const QVector<SourceLocation> locs = tool.sourceLocations(args, output, ok);
+    QCOMPARE(locs.size(), 1);
+    QCOMPARE(locs.first().line, 2);
+    QCOMPARE(locs.first().file, Utils::FilePath::fromString(gTempDir->path() + "/src.txt"));
+
+    // Failure and missing path give no locations.
+    QVERIFY(tool.sourceLocations(args, QStringLiteral("error"), false).isEmpty());
+    QVERIFY(tool.sourceLocations(QJsonObject{}, output, true).isEmpty());
+}
+
 void LlamaToolsTest::applypatch_updateResultContainsDiff()
 {
     // The hunks were located by a fuzzy match, so the result carries the
@@ -7994,6 +8043,90 @@ void LlamaToolsTest::applypatch_caseVariantPathsMergeDiff()
     QVERIFY(output.contains(QStringLiteral("-b")));
     QVERIFY(output.contains(QStringLiteral("+B")));
     QCOMPARE(readTextFile(gTempDir->filePath("case.txt")), QString("A\nB\n"));
+}
+
+void LlamaToolsTest::applypatch_sourceLocations()
+{
+    // An update points at the changed line, an add at the first line of the
+    // created file, a move at the changed line of the new path; a delete points
+    // nowhere. A failed patch points nowhere.
+    writeTextFile(gTempDir->filePath("upd.txt"), "line1\nline2\nline3\n");
+    writeTextFile(gTempDir->filePath("gone.txt"), "bye\n");
+    writeTextFile(gTempDir->filePath("mov.txt"), "one\ntwo\nthree\n");
+    QJsonObject args;
+    args[QStringLiteral("patchText")] = QStringLiteral(
+        "*** Begin Patch\n"
+        "*** Update File: upd.txt\n"
+        "@@\n"
+        " line1\n"
+        "-line2\n"
+        "+LINE2\n"
+        " line3\n"
+        "*** Add File: fresh.txt\n"
+        "+new content\n"
+        "*** Delete File: gone.txt\n"
+        "*** Update File: mov.txt\n"
+        "*** Move to: moved.txt\n"
+        "@@\n"
+        " one\n"
+        "-two\n"
+        "+TWO\n"
+        " three\n"
+        "*** End Patch");
+    auto [output, ok] = runTool<LlamaCpp::ApplyPatchTool>(args);
+    QVERIFY2(ok, qPrintable(output));
+
+    LlamaCpp::ApplyPatchTool tool;
+    const QVector<SourceLocation> locs = tool.sourceLocations(args, output, ok);
+    QCOMPARE(locs.size(), 3);
+    // The update: line 2 of upd.txt (the added LINE2).
+    QCOMPARE(locs.first().line, 2);
+    QCOMPARE(locs.first().file, Utils::FilePath::fromString(gTempDir->filePath("upd.txt")));
+    // The add: line 1 of fresh.txt.
+    QCOMPARE(locs.at(1).line, 1);
+    QCOMPARE(locs.at(1).file, Utils::FilePath::fromString(gTempDir->filePath("fresh.txt")));
+    // The move: the changed line is located in the file at its *new* path.
+    QCOMPARE(locs.last().line, 2);
+    QCOMPARE(locs.last().file, Utils::FilePath::fromString(gTempDir->filePath("moved.txt")));
+
+    // A failed patch gives no locations.
+    QVERIFY(tool.sourceLocations(args, QStringLiteral("error"), false).isEmpty());
+}
+
+void LlamaToolsTest::patch_firstChangedLines()
+{
+    // One entry per hunk, at the first added line; a pure deletion falls back to
+    // the hunk start; surrounding text (a tool result) is ignored.
+    const QString diff = QStringLiteral(
+        "Successfully replaced 1 block(s) in a.txt.\n"
+        "```diff\n"
+        "@@ -1,3 +1,3 @@\n"
+        " alpha\n"
+        "-beta\n"
+        "+BETA\n"
+        " gamma\n"
+        "@@ -10,1 +10,1 @@\n"
+        "-x\n"
+        "+X\n"
+        "```\n");
+    QCOMPARE(Patch::firstChangedLines(diff), QVector<int>({2, 10}));
+
+    // A pure deletion hunk has no added line: the hunk start (clamped to 1).
+    QCOMPARE(Patch::firstChangedLines(QStringLiteral("@@ -3,1 +2,0 @@\n-gone\n")),
+             QVector<int>({2}));
+
+    // Headers without counts (git omits them for 1) and odd spacing are
+    // accepted, like by the patch parser.
+    QCOMPARE(Patch::firstChangedLines(QStringLiteral("@@ -5 +5 @@\n-a\n+B\n")),
+             QVector<int>({5}));
+
+    // A blank context line (the space prefix omitted) still counts as a
+    // context line, so a later addition is located correctly.
+    QCOMPARE(Patch::firstChangedLines(QStringLiteral("@@ -1,4 +1,4 @@\n alpha\n\n-beta\n+BETA\n")),
+             QVector<int>({3}));
+
+    // No hunk at all.
+    QVERIFY(Patch::firstChangedLines(QStringLiteral("just some text")).isEmpty());
 }
 
 // ============================================================================

@@ -1,12 +1,14 @@
 #include <QAbstractTextDocumentLayout>
 #include <QApplication>
 #include <QClipboard>
+#include <QContextMenuEvent>
 #include <QDesktopServices>
 #include <QFileInfo>
 #include <QLayout>
 #include <QFile>
 #include <QImage>
 #include <QList>
+#include <QMenu>
 #include <QMovie>
 #include <QPainter>
 #include <QRectF>
@@ -470,6 +472,21 @@ void MarkdownLabel::updateColorPalette()
 void MarkdownLabel::setHeightAdjustment(int newHeightAdjustment)
 {
     m_heightAdjustment = newHeightAdjustment;
+}
+
+void MarkdownLabel::setContextMenuContributor(std::function<void(QMenu *)> contributor)
+{
+    m_contextMenuContributor = std::move(contributor);
+}
+
+void MarkdownLabel::contextMenuEvent(QContextMenuEvent *event)
+{
+    QMenu *menu = createStandardContextMenu();
+    if (m_contextMenuContributor)
+        m_contextMenuContributor(menu);
+    event->accept();
+    menu->exec(event->globalPos());
+    menu->deleteLater();
 }
 
 } // namespace LlamaCpp

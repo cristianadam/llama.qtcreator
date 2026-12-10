@@ -127,6 +127,19 @@ QString WriteTool::summaryPreview(const QJsonObject &args, const QString &result
     return Tool::summaryPreview(args, result, ok);
 }
 
+QVector<SourceLocation> WriteTool::sourceLocations(const QJsonObject &args, const QString &result,
+                                                   bool ok) const
+{
+    Q_UNUSED(result);
+    if (!ok)
+        return {};
+    const QString path = args.value("path").toString().trimmed();
+    if (path.isEmpty())
+        return {};
+    // A written file starts at its first line.
+    return {{absoluteWorkingPath(FilePath::fromUserInput(path)), 1}};
+}
+
 void WriteTool::run(const QJsonObject &args,
                     std::function<void(const QString &, bool)> done) const
 {

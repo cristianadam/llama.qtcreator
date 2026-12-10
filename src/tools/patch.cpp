@@ -8,6 +8,16 @@
 namespace LlamaCpp {
 namespace Patch {
 
+namespace {
+
+// Unified diff hunk header: "@@ -oldStart[,oldCount] +newStart[,newCount] @@ [context]".
+// Group 1 is the new-file start, group 2 the trailing context text. Shared by
+// the patch parser and firstChangedLines() so their accepted spellings match.
+const QRegularExpression unifiedHeaderRe(
+    QStringLiteral(R"(^@@\s*-\d+,?\d*\s*\+(\d+),?\d*\s*@@\s*(.*)$)"));
+
+} // namespace
+
 QString stripHeredoc(const QString &input)
 {
     // Tolerate patches wrapped in a heredoc: cat <<'EOF'\n...\nEOF or <<EOF\n...\nEOF
@@ -262,10 +272,9 @@ QString parse(const QString &patchText, QVector<Hunk> &hunksOut)
 
                 UpdateChunk chunk;
                 const QString header = lines.at(i);
-                static const QRegularExpression unifiedHeaderRe(QStringLiteral(R"(^@@\s*-\d+,?\d*\s*\+\d+,?\d*\s*@@\s*(.*)$)"));
                 const auto match = unifiedHeaderRe.match(header);
                 if (match.hasMatch()) {
-                    chunk.changeContext = match.captured(1).trimmed();
+                    chunk.changeContext = match.captured(2).trimmed();
                 } else {
                     chunk.changeContext = header.mid(2).trimmed();
                 }
@@ -625,6 +634,50 @@ QString unifiedDiff(const QString &oldText,
     while (diff.endsWith(QLatin1Char('\n')))
         diff.chop(1);
     return diff;
+}
+
+QVector<int> firstChangedLines(const QString &diffText)
+{
+    // "@@ -oldStart,oldCount +newStart,newCount @@"; counts are optional (git
+    // omits them for 1). Only newStart is captured. The same (lenient) header
+    // regex as the patch parser accepts.
+    QVector<int> out;
+    const QStringList lines = diffText.split(QLatin1Char('\n'));
+    bool inHunk = false;
+    int newLine = 0;       // 1-based new-file line of the next body line
+    int hunkStart = 0;     // the current hunk's new-file start
+    int firstAdded = -1;   // new-file line of the first '+' line, or -1
+    const auto flush = [&]() {
+        if (inHunk)
+            out.append(firstAdded != -1 ? firstAdded : qMax(1, hunkStart));
+    };
+
+    for (const QString &line : std::as_const(lines)) {
+        const QRegularExpressionMatch m = unifiedHeaderRe.match(line);
+        if (m.hasMatch()) {
+            flush();
+            inHunk = true;
+            hunkStart = m.captured(1).toInt();
+            newLine = hunkStart;
+            firstAdded = -1;
+            continue;
+        }
+        if (!inHunk)
+            continue;
+        if (line.isEmpty()) {
+            // A blank context line whose space prefix was trimmed; blank lines
+            // after the hunk body land here too (harmless, flush() ignores newLine).
+            ++newLine;
+        } else if (line.at(0) == QLatin1Char('+')) {
+            if (firstAdded == -1)
+                firstAdded = newLine;
+            ++newLine;
+        } else if (line.at(0) != QLatin1Char('-') && line.at(0) != QLatin1Char('\\')) {
+            ++newLine; // a context line; removed lines and the no-newline marker do not
+        }
+    }
+    flush();
+    return out;
 }
 
 } // namespace Patch

@@ -333,6 +333,27 @@ QString EditFileTool::summaryPreview(const QJsonObject &args, const QString &res
               : QString();
 }
 
+QVector<SourceLocation> EditFileTool::sourceLocations(const QJsonObject &args,
+                                                      const QString &result,
+                                                      bool ok) const
+{
+    if (!ok)
+        return {};
+    const QString path = args.value("path").toString().trimmed();
+    if (path.isEmpty())
+        return {};
+    // The success result carries the (100-line-capped) unified diff; one entry
+    // per hunk, so locations match the diff the user saw.
+    const FilePath file = absoluteWorkingPath(FilePath::fromUserInput(path));
+    QVector<SourceLocation> out;
+    QVector<int> lines = Patch::firstChangedLines(result);
+    if (lines.isEmpty())
+        lines = {1}; // no parseable hunk header: the file itself is the fallback
+    for (const int line : std::as_const(lines))
+        out.append({file, line});
+    return out;
+}
+
 void EditFileTool::run(const QJsonObject &args,
                        std::function<void(const QString &, bool)> done) const
 {

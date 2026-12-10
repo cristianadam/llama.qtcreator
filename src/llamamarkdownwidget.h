@@ -6,8 +6,14 @@
 #include <QString>
 #include <QTextBrowser>
 
+#include <functional>
+
 #include "llamasyntaxhighlighter.h"
 #include "markdownrenderer.h"
+
+class QMenu;
+
+class QContextMenuEvent;
 
 namespace LlamaCpp {
 class MarkdownLabel : public MarkdownRenderer
@@ -34,11 +40,18 @@ public:
     void setHeightAdjustment(int newHeightAdjustment);
     int heightAdjustment() const { return m_heightAdjustment; }
 
+    //! Appends owner-specific items to the standard context menu each time it is built.
+    void setContextMenuContributor(std::function<void(QMenu *)> contributor);
+
     void notifyGeometryChanged() override;
 
 protected:
     // Called by the layout whenever an image resource is required.
     QVariant loadResource(int type, const QUrl &name) override;
+
+    // Standard menu + contributor items, then popup (createStandardContextMenu()
+    // is not virtual, so the whole event is reimplemented).
+    void contextMenuEvent(QContextMenuEvent *event) override;
 
 private slots:
     void onSpinnerFrameChanged(int);
@@ -67,5 +80,6 @@ private:
     // loadResource() is not called again for URLs the document has fetched.
     QSet<QUrl> m_displayImageUrls;
     int m_heightAdjustment{0};
+    std::function<void(QMenu *)> m_contextMenuContributor;
 };
 } // namespace LlamaCpp

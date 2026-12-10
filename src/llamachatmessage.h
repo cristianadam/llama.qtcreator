@@ -8,6 +8,7 @@
 #include "llamachatmanager.h"
 #include "llamatypes.h"
 #include "markdownrenderer.h"
+#include "tools/tool.h"
 
 class QToolButton;
 class QPushButton;
@@ -83,6 +84,14 @@ private:
     // True for assistant messages that consist of nothing but tool calls -
     // their tool bubble renders the call, so the empty bubble is hidden.
     bool shouldCollapse() const;
+
+    //! The file positions this tool message points into; empty for non-tool
+    //! messages and calls that have not succeeded.
+    QVector<SourceLocation> sourceLocations() const;
+    //! Opens \a loc (1-based line) in the editor; \a newSplit uses the other split.
+    void openSourceLocation(const SourceLocation &loc, bool newSplit) const;
+    //! A context-menu label for \a loc ("file.cpp:42").
+    static QString sourceLocationLabel(const SourceLocation &loc);
 
     Message m_msg;
     QVector<qint64> m_siblingLeafIds;

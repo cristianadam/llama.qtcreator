@@ -37,11 +37,13 @@ QString readPatchedLines(const QString &path)
 }
 
 /** Renders update hunks as a unified diff. Header line numbers come from
- *  locating each hunk's new lines in the patched file; no numbers on failure. */
+ *  locating each hunk's new lines in the patched file; no numbers on failure.
+ *  A moved file is read at its new path (the old one is gone). */
 QString unifiedDiffFor(const Patch::Hunk &hunk)
 {
     QStringList newLines;
-    const QString patched = readPatchedLines(hunk.path);
+    const QString patched
+        = readPatchedLines(hunk.movePath.isEmpty() ? hunk.path : hunk.movePath);
     if (!patched.isEmpty()) {
         newLines = patched.split(QLatin1Char('\n'), Qt::KeepEmptyParts);
         if (!newLines.isEmpty() && newLines.last().isEmpty())
@@ -319,6 +321,45 @@ QString ApplyPatchTool::summaryPreview(const QJsonObject &args, const QString &r
     if (hasAdd && allAddsAreDiagrams)
         return {};
     return Tool::summaryPreview(args, result, ok);
+}
+
+QVector<SourceLocation> ApplyPatchTool::sourceLocations(const QJsonObject &args,
+                                                        const QString &result,
+                                                        bool ok) const
+{
+    Q_UNUSED(result);
+    if (!ok)
+        return {};
+    QVector<Patch::Hunk> hunks;
+    if (!Patch::parse(args.value("patchText").toString(), hunks).isEmpty())
+        return {};
+
+    QVector<SourceLocation> out;
+    for (const Patch::Hunk &hunk : std::as_const(hunks)) {
+        switch (hunk.type) {
+        case Patch::HunkType::Add: {
+            // A created file starts at its first line.
+            out.append({absoluteWorkingPath(FilePath::fromUserInput(hunk.path)), 1});
+            break;
+        }
+        case Patch::HunkType::Update: {
+            // A move leaves the file at its new path; the diff locates change
+            // lines in the patched file (no numbers when unreadable).
+            const QString target = hunk.movePath.isEmpty() ? hunk.path : hunk.movePath;
+            const FilePath file = absoluteWorkingPath(FilePath::fromUserInput(target));
+            QVector<int> lines = Patch::firstChangedLines(unifiedDiffFor(hunk));
+            if (lines.isEmpty())
+                lines = {1};
+            for (const int line : std::as_const(lines))
+                out.append({file, line});
+            break;
+        }
+        case Patch::HunkType::Delete:
+            // The file is gone; there is no source location to go to.
+            break;
+        }
+    }
+    return out;
 }
 
 void ApplyPatchTool::run(const QJsonObject &args,

@@ -6,7 +6,10 @@
 #include <QVariantMap>
 
 #include <QList>
+#include <QVector>
 #include <functional>
+
+#include <utils/filepath.h>
 
 namespace LlamaCpp {
 
@@ -17,6 +20,14 @@ struct ToolCallInfo
     QString id;
     QString name;
     QString argumentsJson;
+};
+
+//! A file position a tool call points into: the changed line of a file it
+//! created or edited. The chat's context menu offers "Go to source location".
+struct SourceLocation
+{
+    Utils::FilePath file;
+    int line = 1; // 1-based
 };
 
 class Tool
@@ -56,6 +67,19 @@ public:
     virtual QString summaryPreview(const QJsonObject &arguments,
                                    const QString &result,
                                    bool ok) const;
+
+    /*! The file positions this call points into (changed lines of files it
+        created or edited); the chat's context menu offers "Go to source
+        location". Empty when the call has not succeeded or touches no file. */
+    virtual QVector<SourceLocation> sourceLocations(const QJsonObject &arguments,
+                                                    const QString &result,
+                                                    bool ok) const
+    {
+        Q_UNUSED(arguments);
+        Q_UNUSED(result);
+        Q_UNUSED(ok);
+        return {};
+    }
 
     /*! Executes the tool. done is called exactly once when the tool
         finishes, with the textual output and a success flag. */

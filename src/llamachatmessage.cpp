@@ -268,6 +268,44 @@ void ChatMessage::buildUI()
     m_mainLayout->addWidget(m_markdownLabel, 0, labelAlign);
     m_mainLayout->addLayout(m_actionLayout);
 
+    // Tool messages that edited or created a file offer "Go to source"
+    // in their context menu (recomputed when the menu opens).
+    if (m_isTool) {
+        m_markdownLabel->setContextMenuContributor([this](QMenu *menu) {
+            const QVector<SourceLocation> locations = sourceLocations();
+            if (locations.isEmpty())
+                return;
+            menu->addSeparator();
+            const auto addAction = [this, menu](const QString &text, const SourceLocation &loc,
+                                                bool newSplit) {
+                connect(menu->addAction(text),
+                        &QAction::triggered,
+                        this,
+                        [this, loc, newSplit]() { openSourceLocation(loc, newSplit); });
+            };
+            if (locations.size() == 1) {
+                const SourceLocation &loc = locations.first();
+                addAction(Tr::tr("Go to source"), loc, false);
+                addAction(Tr::tr("Go to source in new split"), loc, true);
+            } else {
+                // Several changed lines: list them under each variant.
+                QMenu *plain = menu->addMenu(Tr::tr("Go to source"));
+                QMenu *split = menu->addMenu(Tr::tr("Go to source in new split"));
+                for (const SourceLocation &loc : std::as_const(locations)) {
+                    const QString label = sourceLocationLabel(loc);
+                    connect(plain->addAction(label),
+                            &QAction::triggered,
+                            this,
+                            [this, loc]() { openSourceLocation(loc, false); });
+                    connect(split->addAction(label),
+                            &QAction::triggered,
+                            this,
+                            [this, loc]() { openSourceLocation(loc, true); });
+                }
+            }
+        });
+    }
+
     applyStyleSheet();
 
     setVisible(!shouldCollapse());
@@ -417,48 +455,62 @@ void ChatMessage::applyStyleSheet()
     )"));
 }
 
+namespace {
+
+// The tool-result related parts of a message's extra array, shared by the
+// tool bubble rendering and the context menu's "Go to source" extraction.
+struct ParsedToolExtras
+{
+    QString functionResult;
+    QString toolStatus; // "success" / "failed", empty while the tool runs
+    QString liveOutput; // tail of the output while the tool is still running
+    QStringList imageUrls; // image attachments of the result (read_file)
+};
+
+ParsedToolExtras parseToolExtras(const QList<QVariantMap> &extra)
+{
+    ParsedToolExtras out;
+    for (const QVariantMap &e : extra) {
+        if (e.contains("tool_result")) {
+            const QJsonObject result = e.value("tool_result").toJsonObject();
+            if (!result.isEmpty()) {
+                out.functionResult = toolResultText(result.value("content"));
+                // Image content parts (read_file on an image) are shown
+                // in the expanded tool call.
+                const QJsonValue content = result.value("content");
+                if (content.isArray()) {
+                    for (const QJsonValue &part : content.toArray()) {
+                        const QJsonObject obj = part.toObject();
+                        if (obj.value("type").toString() == QLatin1String("image_url")) {
+                            const QString url
+                                = obj.value("image_url").toObject().value("url").toString();
+                            if (url.startsWith(QLatin1String("data:image/")))
+                                out.imageUrls << url;
+                        }
+                    }
+                }
+            }
+        }
+        if (e.contains("tool_status"))
+            out.toolStatus = e.value("tool_status").toString();
+        if (e.contains("tool_live_output"))
+            out.liveOutput = e.value("tool_live_output").toString();
+    }
+    return out;
+}
+
+} // namespace
+
 QString ChatMessage::getToolUsageAndResult() const
 {
     const ToolCallInfo call = toolCallInfoForMessage(m_msg.extra);
     const QString functionName = call.name;
     const QString argumentsJson = call.argumentsJson;
-    QString functionResult;
-    QString toolStatus;
-    QString liveOutput; // tail of the output while the tool is still running
-    QStringList imageUrls; // image attachments of the result (read_file)
-
-    if (!m_msg.extra.isEmpty()) {
-        for (const QVariantMap &e : m_msg.extra) {
-            if (e.contains("tool_result")) {
-                QJsonObject result = e.value("tool_result").toJsonObject();
-                if (!result.isEmpty()) {
-                    functionResult = toolResultText(result.value("content"));
-                    // Image content parts (read_file on an image) are shown
-                    // in the expanded tool call.
-                    const QJsonValue content = result.value("content");
-                    if (content.isArray()) {
-                        for (const QJsonValue &part : content.toArray()) {
-                            const QJsonObject obj = part.toObject();
-                            if (obj.value("type").toString() == QLatin1String("image_url")) {
-                                const QString url
-                                    = obj.value("image_url").toObject().value("url").toString();
-                                if (url.startsWith(QLatin1String("data:image/")))
-                                    imageUrls << url;
-                            }
-                        }
-                    }
-                }
-            }
-
-            if (e.contains("tool_status")) {
-                toolStatus = e.value("tool_status").toString(); // "success" / "failed"
-            }
-
-            if (e.contains("tool_live_output")) {
-                liveOutput = e.value("tool_live_output").toString();
-            }
-        }
-    }
+    const ParsedToolExtras extras = parseToolExtras(m_msg.extra);
+    QString functionResult = extras.functionResult;
+    const QString &toolStatus = extras.toolStatus;
+    const QString &liveOutput = extras.liveOutput; // tail of the output while the tool is still running
+    const QStringList &imageUrls = extras.imageUrls; // image attachments of the result (read_file)
 
     // If there is no tool call at all we simply return an empty string.
     if (functionName.isEmpty())
@@ -548,6 +600,51 @@ bool ChatMessage::haveToolCalls() const
 bool ChatMessage::isTool() const
 {
     return m_isTool;
+}
+
+QVector<SourceLocation> ChatMessage::sourceLocations() const
+{
+    if (!m_isTool)
+        return {};
+
+    const ToolCallInfo call = toolCallInfoForMessage(m_msg.extra);
+    if (call.name.isEmpty())
+        return {};
+
+    const ParsedToolExtras extras = parseToolExtras(m_msg.extra);
+
+    const QJsonDocument argDoc = QJsonDocument::fromJson(call.argumentsJson.toUtf8());
+    const QJsonObject args = argDoc.object();
+
+    std::unique_ptr<Tool> tool = ToolFactory::instance().create(call.name);
+    if (!tool)
+        return {};
+    return tool->sourceLocations(args, extras.functionResult,
+                                 extras.toolStatus == QLatin1String("success"));
+}
+
+void ChatMessage::openSourceLocation(const SourceLocation &loc, bool newSplit) const
+{
+    if (loc.file.isEmpty())
+        return;
+    // The file may be gone by the time the menu is used (e.g. deleted by a
+    // later tool call); opening it would create an empty editor.
+    if (!loc.file.exists())
+        return;
+    const Utils::Link link(loc.file, loc.line, 1);
+    const Core::EditorManager::OpenEditorFlags flags = newSplit
+            ? Core::EditorManager::OpenInOtherSplit
+            : Core::EditorManager::NoFlags;
+    Core::EditorManager::openEditorAt(link, Utils::Id(), flags);
+}
+
+QString ChatMessage::sourceLocationLabel(const SourceLocation &loc)
+{
+    // fileName alone is ambiguous for same-named files in different
+    // directories, so one parent directory is included when there is one.
+    QString label = loc.file.fileNameWithPathComponents(2);
+    label += QLatin1Char(':') + QString::number(loc.line);
+    return label;
 }
 
 void ChatMessage::setSiblingIdx(int newSiblingIdx)
