@@ -952,6 +952,9 @@ void LlamaServer::finishDownload(bool success, const QString &message)
     // The finished download resurfaces in the list (a failed one is resumable).
     refreshModels();
     if (success) {
+        // A fresh download supersedes an old note and broken-file list (they
+        // describe the previous transfer); the check below records new ones.
+        integrity().clearNote(modelId);
         // The server's downloader never checks the content (its etag only),
         // so verify the files here; a passing check clears the old note.
         integrity().verifyDownload(modelId, urls);
@@ -964,8 +967,35 @@ void LlamaServer::reDownloadModel(const QString &modelId)
         emit modelActionFailed(modelId, Tr::tr("A download is already running."));
         return;
     }
-    // Remove the files first: a plain download of the same id would find the
-    // existing files and skip the transfer (the etag still matches).
+    // Remove only the broken files (blob + snapshot symlink + etag sidecar):
+    // the downloader re-fetches just those, the intact ones stay.
+    const QStringList broken = integrity().brokenFilesFor(modelId);
+    if (!broken.isEmpty()) {
+        // A removal that leaves a file in place must not be followed by a
+        // download that skips it (its etag still matches): fall back to the
+        // full remove below.
+        auto removeFile = [](const QString &path) {
+            return QFile::remove(path) || !QFile::exists(path);
+        };
+        bool allRemoved = true;
+        for (const QString &path : broken) {
+            const QFileInfo info(path);
+            QString blob = path;
+            if (info.isSymLink()) {
+                // Resolve the relative ../../blobs/<oid> target.
+                blob = QDir(info.dir()).absoluteFilePath(info.symLinkTarget());
+            }
+            allRemoved = removeFile(blob)
+                    && removeFile(blob + QLatin1String(".etag"))
+                    && (blob == path || removeFile(path));
+        }
+        if (allRemoved) {
+            downloadModel(modelId);
+            return;
+        }
+    }
+    // No broken-file list (e.g. an old note) or a removal failed: remove the
+    // files first, or the download would skip the transfer (the etag matches).
     const QUrl url(QStringLiteral("http://%1:%2/models?model=%3")
                        .arg(serverConnectAddress(m_activeConfig.host))
                        .arg(m_activeConfig.port)

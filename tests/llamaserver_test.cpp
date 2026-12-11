@@ -1158,6 +1158,69 @@ void LlamaServerTest::integrity_parallelVerify()
         QVERIFY2(message.contains(QStringLiteral("model-b.gguf"))
                      && message.contains(QStringLiteral("sha256 does not match")),
                  qPrintable(message));
+        // The re-download removes only the broken file, not the intact one.
+        QCOMPARE(integrity.brokenFilesFor(QStringLiteral("org/repo")),
+                 QStringList{repoDir + QStringLiteral("/snapshots/abc123/model-b.gguf")});
+        QCOMPARE(integrity.brokenFilesFor(QStringLiteral("org/other")), QStringList());
+    }
+
+    // An unreadable file fails the check but is not claimed corrupt (the read
+    // failure may be transient): the broken-file list stays empty.
+    {
+        const QString blobPath =
+            repoDir + QStringLiteral("/blobs/") + shaOf(QByteArrayLiteral("bbb"));
+        // Both read encodings must go: QFile::permissions() returns ReadOwner
+        // and ReadUser, and either one maps to S_IRUSR.
+        const QFile::Permissions noRead = ~(QFile::ReadOwner | QFile::ReadUser);
+        QVERIFY(QFile::setPermissions(blobPath, QFile::permissions(blobPath) & noRead));
+        {
+            QFile probe(blobPath);
+            if (probe.open(QIODevice::ReadOnly)) { // e.g. running as root: chmod is no barrier
+                probe.close();
+                QVERIFY(QFile::setPermissions(blobPath,
+                                              QFile::permissions(blobPath)
+                                                  | (QFile::ReadOwner | QFile::ReadUser)));
+                QSKIP("The file is still readable; cannot test the read failure.");
+            }
+        }
+
+        ModelIntegrity integrity;
+        int finishedCount = 0;
+        ModelIntegrity::Result result{};
+        QString message;
+        QObject::connect(&integrity, &ModelIntegrity::finished,
+                         [&](const QString &, ModelIntegrity::Result r, const QString &msg, bool) {
+                             ++finishedCount;
+                             result = r;
+                             message = msg;
+                         });
+        QVERIFY(integrity.verifyModel(QStringLiteral("org/repo")));
+        QTRY_COMPARE_WITH_TIMEOUT(finishedCount, 1, 10000);
+        QCOMPARE(result, ModelIntegrity::Result::Failed);
+        QVERIFY2(message.contains(QStringLiteral("could not be read")),
+                 qPrintable(message));
+        QCOMPARE(integrity.brokenFilesFor(QStringLiteral("org/repo")), QStringList());
+        QVERIFY(QFile::setPermissions(blobPath,
+                                      QFile::permissions(blobPath)
+                                          | (QFile::ReadOwner | QFile::ReadUser)));
+    }
+
+    // Repairing the blob and re-checking clears the broken-file list.
+    {
+        const Utils::FilePath blob =
+            Utils::FilePath::fromString(repoDir + QStringLiteral("/blobs/"))
+            / shaOf(QByteArrayLiteral("bbb"));
+        QVERIFY(blob.writeFileContents(QByteArrayLiteral("bbb")).has_value());
+
+        ModelIntegrity integrity;
+        int finishedCount = 0;
+        QObject::connect(&integrity, &ModelIntegrity::finished,
+                         [&](const QString &, ModelIntegrity::Result, const QString &, bool) {
+                             ++finishedCount;
+                         });
+        QVERIFY(integrity.verifyModel(QStringLiteral("org/repo")));
+        QTRY_COMPARE_WITH_TIMEOUT(finishedCount, 1, 10000);
+        QCOMPARE(integrity.brokenFilesFor(QStringLiteral("org/repo")), QStringList());
     }
 }
 

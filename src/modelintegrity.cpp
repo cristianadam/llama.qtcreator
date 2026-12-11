@@ -182,6 +182,12 @@ QString ModelIntegrity::noteFor(const QString &modelId) const
 void ModelIntegrity::clearNote(const QString &modelId)
 {
     m_notes.remove(modelId);
+    m_brokenFiles.remove(modelId);
+}
+
+QStringList ModelIntegrity::brokenFilesFor(const QString &modelId) const
+{
+    return m_brokenFiles.value(modelId);
 }
 
 bool ModelIntegrity::isChecking(const QString &modelId) const
@@ -390,11 +396,13 @@ void ModelIntegrity::startHashing()
             const QString name = QUrl(check.url).fileName();
             if (sha.isEmpty())
                 check.problem = Tr::tr("%1: the file could not be read").arg(name);
-            else if (sha != check.expectedSha256)
+            else if (sha != check.expectedSha256) {
                 check.problem =
                     Tr::tr("%1: the sha256 does not match the published one - "
                            "the download is corrupt")
                         .arg(name);
+                check.shaMismatch = true;
+            }
             ++m_completed;
         };
         items << QtTaskTree::QThreadFunctionTask<QString>(onSetup, onDone);
@@ -418,10 +426,20 @@ void ModelIntegrity::finish(Result result, const QString &message)
 {
     m_busy = false;
     m_progress = Progress{};
-    if (result == Result::Passed)
+    if (result == Result::Passed) {
         m_notes.remove(m_modelId); // a passed manual check clears the old note
-    else if (result == Result::Failed)
+        m_brokenFiles.remove(m_modelId);
+    } else if (result == Result::Failed) {
         m_notes.insert(m_modelId, message);
+        // The re-download removes only the provably corrupt files (sha256
+        // mismatch); a read failure may be transient, so it is not claimed.
+        QStringList broken;
+        for (const FileCheck &check : m_checks) {
+            if (check.shaMismatch && !check.localPath.isEmpty())
+                broken << check.localPath;
+        }
+        m_brokenFiles.insert(m_modelId, broken);
+    }
     // Unverifiable: nothing is claimed broken; an old note stays.
     emit finished(m_modelId, result, message, m_manual);
 }

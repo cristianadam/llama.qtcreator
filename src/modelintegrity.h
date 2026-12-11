@@ -74,6 +74,9 @@ public:
     // The verification problem of \a modelId ("" when verified or unknown).
     QString noteFor(const QString &modelId) const;
     void clearNote(const QString &modelId);
+    // The cache paths of the files the last failed check found corrupt (sha256
+    // mismatch); empty when the last check passed.
+    QStringList brokenFilesFor(const QString &modelId) const;
     bool isChecking(const QString &modelId) const;
     // Whether a check runs at all.
     bool isChecking() const;
@@ -94,6 +97,7 @@ private:
         QString localPath; // "" when it could not be resolved
         QString expectedSha256; // from the blobs/<oid> symlink name; "" when not verifiable
         QString problem; // set when the file is broken
+        bool shaMismatch = false; // the sha256 did not match (vs. a read failure)
         bool skipped = false; // no expected sha256 to verify against
     };
 
@@ -109,6 +113,7 @@ private:
     void finish(Result result, const QString &message);
 
     QHash<QString, QString> m_notes;
+    QHash<QString, QStringList> m_brokenFiles;
     QString m_modelId;
     QList<FileCheck> m_checks;
     QVector<int> m_hashable; // indices into m_checks that need hashing

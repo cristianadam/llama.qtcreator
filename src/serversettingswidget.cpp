@@ -647,17 +647,26 @@ ServerSettingsWidget::ServerSettingsWidget()
             });
         }
         if (!model.note.isEmpty() && model.canRemove) {
+            // The re-download removes only the recorded broken files when there
+            // are any; otherwise it falls back to removing the whole model.
+            const bool partial = !integrity().brokenFilesFor(model.id).isEmpty();
             auto *reDownloadAction = menu.addAction(Tr::tr("Re-download"));
-            reDownloadAction->setToolTip(Tr::tr(
-                "The integrity check failed for this model: removes its "
-                "files and downloads it again."));
-            connect(reDownloadAction, &QAction::triggered, this, [this, model] {
+            reDownloadAction->setToolTip(partial
+                ? Tr::tr("The integrity check failed for this model: removes the "
+                         "broken files and downloads them again; the intact files stay.")
+                : Tr::tr("The integrity check failed for this model: removes its "
+                         "files and downloads it again."));
+            connect(reDownloadAction, &QAction::triggered, this, [this, model, partial] {
                 const int answer = QMessageBox::question(
                     Core::ICore::dialogParent(),
                     Tr::tr("Re-download model"),
                     Tr::tr("The model \"%1\" did not pass the integrity "
-                           "check. Remove its files and download it again?")
-                        .arg(model.id),
+                           "check. %2")
+                        .arg(model.id,
+                             partial
+                                 ? Tr::tr("Remove the broken files and download them "
+                                          "again?")
+                                 : Tr::tr("Remove its files and download it again?")),
                     QMessageBox::Yes | QMessageBox::No);
                 if (answer == QMessageBox::Yes)
                     server().reDownloadModel(model.id);
