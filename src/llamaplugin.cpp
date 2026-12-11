@@ -38,6 +38,7 @@
 #include <QTranslator>
 #include <QUrl>
 
+#include "fimsuggestion.h"
 #include "llamachateditor.h"
 #include "llamachatmanager.h"
 #include "llamaconstants.h"
@@ -678,6 +679,11 @@ void LlamaPlugin::handleCursorPositionChanged()
     if (!settings().enableFim())
         return;
 
+    // Ctrl+Right (ApplyWord) inserts a word and moves the cursor; keep the
+    // suggestion alive while the text still matches (issue #15).
+    if (suggestionPrefixMatches(m_cursorPositionWidget))
+        return;
+
     hideCompletionHint();
 }
 
@@ -693,9 +699,14 @@ void LlamaPlugin::handleDocumentContentsChanged(TextEditor::TextDocument *docume
         return;
 
     // Only edits at the cursor count; edits elsewhere in the document (external
-    // tools, ...) must not trigger. An accept-insert at the cursor does (chaining).
+    // tools, ...) must not trigger.
     const int cursorPosition = editor->textCursor().position();
     if (cursorPosition < position || cursorPosition > position + charsAdded)
+        return;
+
+    // A matching partial accept (Ctrl+Right) needs no new generation; a fully consumed
+    // suggestion is already cleared, so the timer starts and regenerates below.
+    if (suggestionPrefixMatches(editor))
         return;
 
     m_typingTimer->start(kTypingDelayMs);
@@ -1229,14 +1240,12 @@ void LlamaPlugin::fim_render(TextEditorWidget *editor,
         data.range.end = currentPos;
         data.position = currentPos;
 
-        static const QString qtCreatorVersion1800 = "18.0.0";
-
-        if (QCoreApplication::applicationVersion() != qtCreatorVersion1800) {
-            combined_content = line_cur_prefix + combined_content;
-            if (!combined_content.endsWith(line_cur_suffix))
-                combined_content.append(line_cur_suffix);
-            data.range.begin.column = 0;
-        }
+        // The suggestion replaces the whole line (range starts at column 0;
+        // text is prefix + content + suffix), so partial accepts consume it in order.
+        combined_content = line_cur_prefix + combined_content;
+        if (!combined_content.endsWith(line_cur_suffix))
+            combined_content.append(line_cur_suffix);
+        data.range.begin.column = 0;
 
         int separator = combined_content.indexOf("\n");
         data.range.end.column = separator != -1 ? combined_content.size() - separator - 1
@@ -1245,10 +1254,6 @@ void LlamaPlugin::fim_render(TextEditorWidget *editor,
 
         if (m_suggestionContent != content) {
             auto suggestion = std::make_unique<TextEditor::TextSuggestion>(data, editor->document());
-            if (QCoreApplication::applicationVersion() == qtCreatorVersion1800) {
-                suggestion->replacementDocument()->setPlainText(line_cur_prefix + combined_content
-                                                                + line_cur_suffix);
-            }
             editor->insertSuggestion(std::move(suggestion));
 
             qCInfo(llamaLog) << "fim_render:" << pos_x << pos_y
@@ -1257,6 +1262,8 @@ void LlamaPlugin::fim_render(TextEditorWidget *editor,
                 qCInfo(llamaLog) << "The replaced suggestion:" << m_suggestionContent.join("\n");
 
             m_suggestionContent = content;
+            m_renderedSuggestionText = combined_content;
+            m_renderedSuggestionPos = QPoint(pos_x, pos_y); // (column, line)
         }
     }
 
@@ -1316,8 +1323,21 @@ void LlamaPlugin::hideCompletionHint()
 
     if (auto editor = TextEditor::TextEditorWidget::currentTextEditorWidget()) {
         editor->clearSuggestion();
+        // Cleared together with the suggestion, so the two never disagree.
+        m_renderedSuggestionText.clear();
+        m_renderedSuggestionPos = QPoint();
         m_suggestionContent.clear();
     }
+}
+
+bool LlamaPlugin::suggestionPrefixMatches(TextEditor::TextEditorWidget *editor) const
+{
+    if (!editor || !editor->suggestionVisible())
+        return false;
+    return Fim::renderedTextMatchesCursor(m_renderedSuggestionText,
+                                          editor->document(),
+                                          m_renderedSuggestionPos.y(),
+                                          editor->textCursor().position());
 }
 
 bool LlamaPlugin::isValid(TextEditor::TextEditorWidget *editor)

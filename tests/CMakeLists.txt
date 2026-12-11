@@ -200,6 +200,17 @@ add_qtc_test(fimcache_test
     ../src/fimcache.cpp
 )
 
+add_qtc_test(fimsuggestion_test
+  INCLUDES
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/..
+    ${CMAKE_CURRENT_SOURCE_DIR}/../src
+  DEPENDS
+    Qt::Test Qt::Gui
+  SOURCES
+    fimsuggestion_test.cpp
+)
+
 add_qtc_test(autoscrollarea_test
   INCLUDES
     ${CMAKE_CURRENT_SOURCE_DIR}

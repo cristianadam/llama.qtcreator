@@ -78,6 +78,9 @@ private:
                     int selected);
     void fim_cycle(int direction);
     void hideCompletionHint();
+    // True when the visible suggestion's text still starts with the document
+    // text from its start up to the cursor (partial accept; issue #15).
+    bool suggestionPrefixMatches(TextEditor::TextEditorWidget *editor) const;
     bool isValid(TextEditor::TextEditorWidget *editor);
 
     // Server status
@@ -138,7 +141,7 @@ private:
     // the currently displayed suggestion (for cycling through completions)
     QList<QByteArray> m_suggestionResponses;
     int m_selectedCompletion = 0;
-    QPoint m_suggestionPos;
+    QPoint m_suggestionPos; // (column, line); updated even for unrendered candidates (cycling)
 
     // indentation of the last accepted line, reused for speculative completions (n_indent)
     int m_indentLast = 0;
@@ -158,6 +161,10 @@ private:
     // editors cannot create duplicate connections (Qt does not dedupe them).
     QPointer<TextEditor::TextEditorWidget> m_cursorPositionWidget;
     QStringList m_suggestionContent;
+    // Rendered suggestion text (prefix + content + suffix) and its position (column, line) -
+    // recognizes partial accepts (issue #15); always describes the *visible* suggestion.
+    QString m_renderedSuggestionText;
+    QPoint m_renderedSuggestionPos;
     static QRegularExpression s_whitespace_regex;
     static QRegularExpression s_indent_regex;
 
