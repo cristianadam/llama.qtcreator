@@ -9,6 +9,8 @@
 #include "tools/ripgrep.h"
 #include "tools/tool_utils.h"
 
+#include <coreplugin/icore.h>
+
 #include <QtTaskTree/QTaskTree>
 #include <QtTaskTree/qtasktreerunner.h>
 
@@ -245,10 +247,14 @@ ToolsSettingsWidget::ToolsSettingsWidget()
                                          [this, showBash, niubashDownloader](
                                              QtTaskTree::DoneWith result) {
                                              m_niubashDownloadButton->setEnabled(true);
-                                             // Pin a fresh download while the field is empty (a bash of
-                                             // one's own is left untouched).
+                                             // Pin the fresh download (empty field, or an older downloaded
+                                             // release); a bash of one's own is left untouched.
+                                             const Utils::FilePath bash = settings().bashPath();
+                                             const bool isDownloadedNiubash = !bash.isEmpty()
+                                                 && bash.isChildOf(
+                                                    Core::ICore::userResourcePath("niubash"));
                                              if (result == QtTaskTree::DoneWith::Success
-                                                 && settings().bashPath().isEmpty())
+                                                 && (bash.isEmpty() || isDownloadedNiubash))
                                                  settings().bashPath.setValue(
                                                      Tools::Niubash::downloadedPath());
                                              showBash();
