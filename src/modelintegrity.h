@@ -3,10 +3,17 @@
 #include <QHash>
 #include <QList>
 #include <QObject>
+#include <QVector>
 #include <QString>
 #include <QStringList>
 
+#include <atomic>
 #include <functional>
+#include <memory>
+
+namespace QtTaskTree {
+class QTaskTree;
+} // namespace QtTaskTree
 
 namespace LlamaCpp {
 
@@ -36,6 +43,7 @@ class ModelIntegrity : public QObject
     Q_OBJECT
 public:
     explicit ModelIntegrity(QObject *parent = nullptr);
+    ~ModelIntegrity() override;
 
     // The result of a verification run.
     enum class Result
@@ -54,7 +62,8 @@ public:
     bool verifyModel(const QString &modelId);
 
     // The progress of a check: the percent over all the files (0..99, -1
-    // when not running) and the file being checked (1-based).
+    // when not running) and the number of finished files plus one (files
+    // are hashed in parallel, so this is an approximation of "current").
     struct Progress
     {
         int percent = -1;
@@ -93,14 +102,25 @@ private:
     static QList<FileCheck> filesForModel(const QString &modelId);
 
     bool startChecks(const QString &modelId, const QList<FileCheck> &files, bool manual);
-    void checkNext();
-    void hashFile(int index);
+    // Hashes the pending files through a QTaskTree, a ParallelLimit task per
+    // file (sha256 is CPU-bound; the cap keeps the IDE responsive).
+    void startHashing();
+    void aggregateAndFinish();
     void finish(Result result, const QString &message);
 
     QHash<QString, QString> m_notes;
     QString m_modelId;
     QList<FileCheck> m_checks;
-    int m_index = 0;
+    QVector<int> m_hashable; // indices into m_checks that need hashing
+    // Bytes read so far, per file (null = not hashable); copied into the
+    // workers before the tree starts, so they never read this member.
+    QVector<std::shared_ptr<std::atomic<qint64>>> m_readBytes;
+    qint64 m_totalBytes = 0;
+    std::atomic<int> m_completed{0}; // finished files (task handlers write, workers read for progress)
+    std::atomic<int> m_lastPercent{-1}; // progress emit throttle (racy by design: a duplicate emit is harmless)
+    // The running hashing tree; heap-owned, deleteLater'd from its own done
+    // handler (QTCREATORBUG-30204). The destructor blocks until it is done.
+    QtTaskTree::QTaskTree *m_tree = nullptr;
     int m_generation = 0; // a new run invalidates the queued callbacks of the old one
     bool m_busy = false;
     bool m_manual = false; // the run came from the "Verify integrity" action

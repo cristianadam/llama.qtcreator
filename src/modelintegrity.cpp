@@ -9,11 +9,14 @@
 #include <QCryptographicHash>
 #include <QDir>
 #include <QDirIterator>
+#include <QEventLoop>
 #include <QFile>
 #include <QFileInfo>
+#include <QThread>
 #include <QUrl>
 
-#include <QtConcurrent>
+#include <QtTaskTree/QTaskTree>
+#include <QtTaskTree/qthreadfunctiontask.h>
 
 #include <memory>
 
@@ -138,6 +141,17 @@ ModelIntegrity::ModelIntegrity(QObject *parent)
 {
 }
 
+ModelIntegrity::~ModelIntegrity()
+{
+    // A running check cannot be cancelled; block until its tree is done, so no
+    // worker or queued callback can outlive this object.
+    if (m_busy && m_tree) {
+        QEventLoop loop;
+        QObject::connect(m_tree, &QtTaskTree::QTaskTree::done, &loop, &QEventLoop::quit);
+        loop.exec();
+    }
+}
+
 bool ModelIntegrity::verifyDownload(const QString &modelId, const QStringList &urls)
 {
     QList<FileCheck> checks;
@@ -251,122 +265,153 @@ bool ModelIntegrity::startChecks(const QString &modelId, const QList<FileCheck> 
     ++m_generation; // the queued callbacks of a previous run die
     m_busy = true;
     m_checks = files;
-    for (FileCheck &check : m_checks)
+    m_hashable.clear();
+    m_readBytes.clear();
+    m_totalBytes = 0;
+    m_completed = 0;
+    m_lastPercent = -1;
+    for (int i = 0; i < m_checks.size(); ++i) {
+        FileCheck &check = m_checks[i];
         check.expectedSha256 = expectedSha256For(check.localPath);
-    m_index = 0;
+        m_readBytes.append(nullptr);
+        if (check.localPath.isEmpty()) {
+            check.problem = Tr::tr("%1: the file is not in the model cache")
+                                .arg(QUrl(check.url).fileName());
+            ++m_completed;
+        } else if (check.expectedSha256.isEmpty()) {
+            // No expected sha256 in the cache layout: not verifiable, not broken.
+            check.skipped = true;
+            ++m_completed;
+        } else {
+            const qint64 size = QFileInfo(check.localPath).size();
+            m_totalBytes += size;
+            m_readBytes[i] = std::make_shared<std::atomic<qint64>>(0);
+            m_hashable.append(i);
+        }
+    }
     m_progress = Progress{0, 1, int(files.size())};
     emit progress(modelId, m_progress);
-    checkNext();
+    if (m_hashable.isEmpty())
+        aggregateAndFinish();
+    else
+        startHashing();
     return true;
 }
 
-void ModelIntegrity::checkNext()
+void ModelIntegrity::aggregateAndFinish()
 {
-    if (m_index >= m_checks.size()) {
-        QStringList problems;
-        int verified = 0;
-        int skipped = 0;
-        for (const FileCheck &check : m_checks) {
-            if (!check.problem.isEmpty())
-                problems << check.problem;
-            else if (check.skipped)
-                ++skipped;
-            else
-                ++verified;
-        }
-        if (!problems.isEmpty())
-            finish(Result::Failed, problems.join(QStringLiteral("; ")));
-        else if (verified == 0)
-            // "passed" would be a lie: nothing was actually verified.
-            finish(Result::Unverifiable,
-                   Tr::tr("No file could be verified by sha256 (%1 not "
-                          "verifiable: the cache does not record the "
-                          "published sha256 for them, e.g. when it stores "
-                          "plain files instead of symlinks to the blobs).")
-                       .arg(skipped));
+    QStringList problems;
+    int verified = 0;
+    int skipped = 0;
+    for (const FileCheck &check : m_checks) {
+        if (!check.problem.isEmpty())
+            problems << check.problem;
+        else if (check.skipped)
+            ++skipped;
         else
-            finish(Result::Passed,
-                   Tr::tr("Integrity check passed: %1 file(s) verified by "
-                          "sha256%2.")
-                       .arg(verified)
-                       .arg(skipped > 0
-                                ? Tr::tr(", %1 not verifiable").arg(skipped)
-                                : QString()));
-        return;
+            ++verified;
     }
-    FileCheck &check = m_checks[m_index];
-    if (check.localPath.isEmpty()) {
-        check.problem = Tr::tr("%1: the file is not in the model cache")
-                            .arg(QUrl(check.url).fileName());
-        ++m_index;
-        checkNext();
-        return;
-    }
-    if (check.expectedSha256.isEmpty()) {
-        // No expected sha256 in the cache layout: not verifiable, not broken.
-        check.skipped = true;
-        ++m_index;
-        checkNext();
-        return;
-    }
-    hashFile(m_index);
+    if (!problems.isEmpty())
+        finish(Result::Failed, problems.join(QStringLiteral("; ")));
+    else if (verified == 0)
+        // "passed" would be a lie: nothing was actually verified.
+        finish(Result::Unverifiable,
+               Tr::tr("No file could be verified by sha256 (%1 not "
+                      "verifiable: the cache does not record the "
+                      "published sha256 for them, e.g. when it stores "
+                      "plain files instead of symlinks to the blobs).")
+                    .arg(skipped));
+    else
+        finish(Result::Passed,
+               Tr::tr("Integrity check passed: %1 file(s) verified by "
+                      "sha256%2.")
+                    .arg(verified)
+                    .arg(skipped > 0
+                             ? Tr::tr(", %1 not verifiable").arg(skipped)
+                             : QString()));
 }
 
-void ModelIntegrity::hashFile(int index)
+void ModelIntegrity::startHashing()
 {
     const int generation = m_generation;
-    const QString path = m_checks.at(index).localPath;
-    const int totalFiles = m_checks.size();
-    // One queued emit per percent step (the hash runs on a worker thread;
-    // the shared int outlives this function).
-    auto lastPercent = std::make_shared<int>(-1);
-    // The future is not needed: the generation counter invalidates the
-    // result if the check is cancelled or restarted.
-    Q_UNUSED(QtConcurrent::run([this, generation, index, path, totalFiles, lastPercent] {
-        const QString sha = sha256OfFile(path, [this, generation, index, totalFiles,
-                                                lastPercent](qint64 read, qint64 total) {
-            const int percent = total > 0
-                                    ? qBound(0, int(100.0 * (index + double(read) / total)
-                                                       / totalFiles),
-                                              99)
-                                    : 99;
-            if (percent == *lastPercent)
+    const int workers = qBound(1, int(QThread::idealThreadCount() / 2), 4);
+    QtTaskTree::GroupItems items;
+    items << QtTaskTree::ParallelLimit(workers);
+    for (const int index : std::as_const(m_hashable)) {
+        const QString path = m_checks.at(index).localPath;
+        const std::shared_ptr<std::atomic<qint64>> readBytes = m_readBytes.at(index);
+        // Copy the progress inputs: the workers must not read members the main
+        // thread could touch once this run is over.
+        const QVector<std::shared_ptr<std::atomic<qint64>>> readBytesAll = m_readBytes;
+        const qint64 totalBytes = m_totalBytes;
+        // The setup lambda forwards `generation` to the thread function below.
+        const auto onSetup = [this, generation, path, readBytes, readBytesAll, totalBytes](
+                                 QtTaskTree::QThreadFunction<QString> &task) {
+            task.setThreadFunctionData(
+                [this, generation, path, readBytes, readBytesAll, totalBytes] {
+                    // Byte-weighted progress over all files (hashed in parallel).
+                    return sha256OfFile(
+                        path,
+                        [this, generation, readBytes, readBytesAll, totalBytes](qint64 read, qint64) {
+                            readBytes->store(read);
+                            qint64 done = 0;
+                            for (const auto &bytes : readBytesAll)
+                                if (bytes)
+                                    done += bytes->load(std::memory_order_relaxed);
+                            const int percent = totalBytes > 0
+                                                    ? qBound(0, int(100.0 * done / totalBytes),
+                                                             99)
+                                                    : 99;
+                            // Racy throttle: two workers may emit the same percent twice - harmless.
+                            if (percent == m_lastPercent.load(std::memory_order_relaxed))
+                                return;
+                            m_lastPercent.store(percent, std::memory_order_relaxed);
+                            QMetaObject::invokeMethod(
+                                this, [this, generation, percent] {
+                                    if (generation != m_generation || !m_busy)
+                                        return;
+                                    m_progress = Progress{percent,
+                                                          m_completed.load(std::memory_order_relaxed) + 1,
+                                                          int(m_checks.size())};
+                                    emit progress(m_modelId, m_progress);
+                                },
+                                Qt::QueuedConnection);
+                        });
+                });
+        };
+        // Main thread, when this file's hashing task is done.
+        const auto onDone = [this, generation, index](
+                                const QtTaskTree::QThreadFunction<QString> &task) {
+            // Defensive: a superseded run must not touch the new run's state.
+            if (generation != m_generation || !m_busy)
                 return;
-            *lastPercent = percent;
-            QMetaObject::invokeMethod(this,
-                                      [this, generation, index, totalFiles, percent] {
-                                          if (generation != m_generation || !m_busy)
-                                              return;
-                                          m_progress =
-                                              Progress{percent, index + 1, totalFiles};
-                                          emit progress(m_modelId, m_progress);
-                                      },
-                                      Qt::QueuedConnection);
-        });
-        QMetaObject::invokeMethod(this,
-                                  [this, generation, index, path, sha] {
-                                      if (generation != m_generation || !m_busy)
-                                          return;
-                                      FileCheck &check = m_checks[index];
-                                      if (sha.isEmpty())
-                                          check.problem = Tr::tr(
-                                              "%1: the file could not be read")
-                                                              .arg(QFileInfo(path)
-                                                                      .fileName());
-                                      else if (sha != check.expectedSha256)
-                                          check.problem = Tr::tr(
-                                              "%1: the sha256 does not match the "
-                                              "published one - the download is "
-                                              "corrupt")
-                                                              .arg(QFileInfo(path)
-                                                                      .fileName());
-                                      // Advance: without it checkNext() would
-                                      // hash the same file again, forever.
-                                      ++m_index;
-                                      checkNext();
-                                  },
-                                  Qt::QueuedConnection);
-    }));
+            const QString sha = task.result();
+            FileCheck &check = m_checks[index];
+            const QString name = QUrl(check.url).fileName();
+            if (sha.isEmpty())
+                check.problem = Tr::tr("%1: the file could not be read").arg(name);
+            else if (sha != check.expectedSha256)
+                check.problem =
+                    Tr::tr("%1: the sha256 does not match the published one - "
+                           "the download is corrupt")
+                        .arg(name);
+            ++m_completed;
+        };
+        items << QtTaskTree::QThreadFunctionTask<QString>(onSetup, onDone);
+    }
+    auto *const tree =
+        new QtTaskTree::QTaskTree(QtTaskTree::Group{std::move(items)}, this);
+    m_tree = tree;
+    // The tree must not be destroyed from its own done handler (QTCREATORBUG-30204),
+    // so ownership is handed to the event loop.
+    QObject::connect(tree, &QtTaskTree::QTaskTree::done, this,
+                     [this, tree](QtTaskTree::DoneWith) {
+                         m_tree = nullptr;
+                         tree->deleteLater();
+                         aggregateAndFinish();
+                     },
+                     Qt::SingleShotConnection);
+    tree->start();
 }
 
 void ModelIntegrity::finish(Result result, const QString &message)

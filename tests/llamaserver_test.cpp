@@ -10,6 +10,7 @@
 
 #include <QDir>
 #include <QFile>
+#include <QCryptographicHash>
 #include <QHash>
 #include <QProcessEnvironment>
 #include <QTemporaryDir>
@@ -154,6 +155,7 @@ private slots:
     void integrity_localPathFallbackWithoutRefs();
     void integrity_sha256OfFile();
     void integrity_quantFromPath();
+    void integrity_parallelVerify();
 
     void catalog_full();
     void catalog_modalitiesFromFlags();
@@ -1068,6 +1070,95 @@ void LlamaServerTest::integrity_quantFromPath()
     // Per-quant subdirectories match too.
     QCOMPARE(quantFromPath(QStringLiteral("Q8_0/model.gguf")), QStringLiteral("Q8_0"));
     QCOMPARE(quantFromPath(QStringLiteral("model.gguf")), QString());
+}
+
+void LlamaServerTest::integrity_parallelVerify()
+{
+    // End-to-end run of the parallel hashing path: a fake HF cache with two
+    // hashable files plus one plain (not verifiable) one.
+    QTemporaryDir cache;
+    QVERIFY(cache.isValid());
+    const QString repoDir = cache.filePath(QStringLiteral("models--org--repo"));
+    QDir().mkpath(repoDir + QStringLiteral("/refs"));
+    QDir().mkpath(repoDir + QStringLiteral("/snapshots/abc123"));
+    QDir().mkpath(repoDir + QStringLiteral("/blobs"));
+    {
+        QFile ref(repoDir + QStringLiteral("/refs/main"));
+        QVERIFY(ref.open(QFile::WriteOnly));
+        ref.write("abc123\n");
+    }
+
+    const auto shaOf = [](const QByteArray &content) {
+        return QString::fromLatin1(
+            QCryptographicHash::hash(content, QCryptographicHash::Sha256).toHex());
+    };
+    const auto addFile = [&](const QString &name, const QByteArray &content) {
+        const Utils::FilePath blob =
+            Utils::FilePath::fromString(repoDir + QStringLiteral("/blobs/")) / shaOf(content);
+        QVERIFY(blob.writeFileContents(content).has_value());
+        const Utils::FilePath snapshot =
+            Utils::FilePath::fromString(repoDir + QStringLiteral("/snapshots/abc123/")) / name;
+        QVERIFY(blob.createSymLink(snapshot).has_value());
+    };
+
+    CacheEnvGuard guard;
+    qputenv("LLAMA_CACHE", cache.path().toUtf8());
+
+    // A good cache: both hashable files pass, the plain one is skipped.
+    addFile(QStringLiteral("model-a.gguf"), QByteArrayLiteral("aaa"));
+    addFile(QStringLiteral("model-b.gguf"), QByteArrayLiteral("bbb"));
+    touchFile(repoDir + QStringLiteral("/snapshots/abc123/plain.gguf"));
+
+    {
+        ModelIntegrity integrity;
+        int finishedCount = 0;
+        ModelIntegrity::Result result{};
+        QString message;
+        int progressCount = 0;
+        QObject::connect(&integrity, &ModelIntegrity::finished,
+                         [&](const QString &, ModelIntegrity::Result r, const QString &msg, bool) {
+                             ++finishedCount;
+                             result = r;
+                             message = msg;
+                         });
+        QObject::connect(&integrity, &ModelIntegrity::progress,
+                         [&](const QString &, const ModelIntegrity::Progress &) { ++progressCount; });
+        QVERIFY(integrity.verifyModel(QStringLiteral("org/repo")));
+        QTRY_COMPARE_WITH_TIMEOUT(finishedCount, 1, 10000);
+        QCOMPARE(result, ModelIntegrity::Result::Passed);
+        QVERIFY2(message.contains(QStringLiteral("2 file(s) verified")),
+                 qPrintable(message));
+        QVERIFY(!integrity.isChecking());
+        // >= 1 is guaranteed by the initial emit; intermediate percents are not
+        // observable with fixtures this small.
+        QVERIFY(progressCount > 0);
+    }
+
+    // Corrupting one blob's content fails the check (the blob is named after
+    // the sha256 the snapshot expects, so only the content diverges).
+    {
+        const Utils::FilePath blob =
+            Utils::FilePath::fromString(repoDir + QStringLiteral("/blobs/"))
+            / shaOf(QByteArrayLiteral("bbb"));
+        QVERIFY(blob.writeFileContents(QByteArrayLiteral("wrong")).has_value());
+
+        ModelIntegrity integrity;
+        int finishedCount = 0;
+        ModelIntegrity::Result result{};
+        QString message;
+        QObject::connect(&integrity, &ModelIntegrity::finished,
+                         [&](const QString &, ModelIntegrity::Result r, const QString &msg, bool) {
+                             ++finishedCount;
+                             result = r;
+                             message = msg;
+                         });
+        QVERIFY(integrity.verifyModel(QStringLiteral("org/repo")));
+        QTRY_COMPARE_WITH_TIMEOUT(finishedCount, 1, 10000);
+        QCOMPARE(result, ModelIntegrity::Result::Failed);
+        QVERIFY2(message.contains(QStringLiteral("model-b.gguf"))
+                     && message.contains(QStringLiteral("sha256 does not match")),
+                 qPrintable(message));
+    }
 }
 
 void LlamaServerTest::hostMemory_budget()
