@@ -27,6 +27,7 @@
 #include <QProgressBar>
 #include <QPushButton>
 #include <QTreeWidget>
+#include <QTimer>
 #include <QVBoxLayout>
 #include <QScreen>
 
@@ -184,10 +185,15 @@ ModelDownloadDialog::ModelDownloadDialog(QWidget *parent)
                    const QString &message) {
                 if (modelId != m_lastDownloadId)
                     return;
+                m_verifying = false;
+                m_progress->setVisible(false);
+                if (QTreeWidgetItem *item = findItem(modelId)) {
+                    // The row says "Verifying..." while the check runs.
+                    setTreeItemStatus(item, result == ModelIntegrity::Result::Failed
+                                               ? Tr::tr("Verify failed")
+                                               : Tr::tr("Installed"));
+                }
                 if (result == ModelIntegrity::Result::Failed) {
-                    // The row says "Installed" already; the check says otherwise.
-                    if (QTreeWidgetItem *item = findItem(modelId))
-                        setTreeItemStatus(item, Tr::tr("Verify failed"));
                     m_status->setText(Tr::tr("The download is complete, but the "
                                              "integrity check failed: %1 Remove "
                                              "the model on the Server settings "
@@ -197,6 +203,20 @@ ModelDownloadDialog::ModelDownloadDialog(QWidget *parent)
                 }
                 // Passed (or nothing verifiable): the message says it all.
                 m_status->setText(message);
+            });
+    // The check's percent lands on the progress bar, like the download's.
+    connect(&integrity(), &ModelIntegrity::progress, this,
+            [this](const QString &modelId, const ModelIntegrity::Progress &progress) {
+                if (!m_verifying || modelId != m_lastDownloadId)
+                    return;
+                m_progress->setRange(0, 100);
+                m_progress->setValue(progress.percent);
+                m_status->setText(progress.fileCount > 1
+                                      ? Tr::tr("Verifying integrity: %1%% (%2 of %3 files)")
+                                            .arg(progress.percent)
+                                            .arg(progress.file)
+                                            .arg(progress.fileCount)
+                                      : Tr::tr("Verifying integrity: %1%").arg(progress.percent));
             });
     if (server().isDownloading()) {
         m_downloading = true;
@@ -486,11 +506,27 @@ void ModelDownloadDialog::onDownloadFinished(bool success, const QString &messag
     m_status->setText(message);
     if (m_downloadItem) {
         if (success) {
-            setTreeItemStatus(m_downloadItem, Tr::tr("Installed"));
             const QString id = m_downloadItem->data(0, Qt::UserRole).toString();
             m_installedIds.insert(id);
             m_incompleteIds.remove(id);
+            // The post-download check starts right after this signal; the row
+            // says "Verifying..." until its result lands (see the connects).
+            setTreeItemStatus(m_downloadItem, Tr::tr("Verifying..."));
+            m_verifying = true;
+            m_progress->setRange(0, 0);
+            m_progress->setVisible(true);
+            m_status->setText(Tr::tr("Verifying %1...").arg(id));
             server().refreshModels();
+            // A dropped check (one is already running) never reports: fall back
+            // to "Installed"; a started one is already busy when this timer fires.
+            QTimer::singleShot(0, this, [this, id] {
+                if (m_verifying && !integrity().isChecking(id)) {
+                    m_verifying = false;
+                    m_progress->setVisible(false);
+                    if (QTreeWidgetItem *item = findItem(id))
+                        setTreeItemStatus(item, Tr::tr("Installed"));
+                }
+            });
         } else {
             setTreeItemStatus(m_downloadItem, Tr::tr("Failed"));
         }

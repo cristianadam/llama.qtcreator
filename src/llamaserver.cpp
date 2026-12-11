@@ -778,13 +778,16 @@ void LlamaServer::downloadModel(const QString &modelId)
     m_downloadUrls.clear();
     m_sseBuffer.clear();
     // Taskbar/Dock progress (Qt Creator's task view gets the same task).
-    m_downloadFuture = std::make_unique<QFutureInterface<void>>();
-    m_downloadFuture->setProgressRange(0, 100);
-    Core::ProgressManager::addTask(m_downloadFuture->future(),
-                                   Tr::tr("Downloading %1").arg(modelId),
-                                   Constants::LLAMACPP_TASK_MODEL_DOWNLOAD,
-                                   Core::ProgressManager::ShowInApplicationIcon);
-    m_downloadFuture->reportStarted();
+    // Skipped when the Core plugin is not initialized (test binaries).
+    if (Core::ProgressManager::instance()) {
+        m_downloadFuture = std::make_unique<QFutureInterface<void>>();
+        m_downloadFuture->setProgressRange(0, 100);
+        Core::ProgressManager::addTask(m_downloadFuture->future(),
+                                       Tr::tr("Downloading %1").arg(modelId),
+                                       Constants::LLAMACPP_TASK_MODEL_DOWNLOAD,
+                                       Core::ProgressManager::ShowInApplicationIcon);
+        m_downloadFuture->reportStarted();
+    }
     emit downloadStarted(modelId);
 
     // The SSE stream first, so no early progress event is missed; without it the model-list watch is the fallback.

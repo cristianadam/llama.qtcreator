@@ -1,7 +1,10 @@
 #include "modelintegrity.h"
 
+#include "llamaconstants.h"
 #include "llamaserver.h"
 #include "llamatr.h"
+
+#include <coreplugin/progressmanager/progressmanager.h>
 
 #include <utils/filepath.h>
 
@@ -270,6 +273,17 @@ bool ModelIntegrity::startChecks(const QString &modelId, const QList<FileCheck> 
     }
     ++m_generation; // the queued callbacks of a previous run die
     m_busy = true;
+    // Taskbar/Dock progress (Qt Creator's task view gets the same task), like a download's.
+    // Skipped when the Core plugin is not initialized (test binaries).
+    if (Core::ProgressManager::instance()) {
+        m_future = std::make_unique<QFutureInterface<void>>();
+        m_future->setProgressRange(0, 100);
+        Core::ProgressManager::addTask(m_future->future(),
+                                       Tr::tr("Verifying %1").arg(modelId),
+                                       Constants::LLAMACPP_TASK_MODEL_VERIFY,
+                                       Core::ProgressManager::ShowInApplicationIcon);
+        m_future->reportStarted();
+    }
     m_checks = files;
     m_hashable.clear();
     m_readBytes.clear();
@@ -340,6 +354,9 @@ void ModelIntegrity::aggregateAndFinish()
 void ModelIntegrity::startHashing()
 {
     const int generation = m_generation;
+    // Copy the future pointer like the other progress inputs below (the main
+    // thread resets the member in finish()); it stays valid until the tree is done.
+    QFutureInterface<void> *const future = m_future.get();
     const int workers = qBound(1, int(QThread::idealThreadCount() / 2), 4);
     QtTaskTree::GroupItems items;
     items << QtTaskTree::ParallelLimit(workers);
@@ -351,14 +368,14 @@ void ModelIntegrity::startHashing()
         const QVector<std::shared_ptr<std::atomic<qint64>>> readBytesAll = m_readBytes;
         const qint64 totalBytes = m_totalBytes;
         // The setup lambda forwards `generation` to the thread function below.
-        const auto onSetup = [this, generation, path, readBytes, readBytesAll, totalBytes](
+        const auto onSetup = [this, generation, path, readBytes, readBytesAll, totalBytes, future](
                                  QtTaskTree::QThreadFunction<QString> &task) {
             task.setThreadFunctionData(
-                [this, generation, path, readBytes, readBytesAll, totalBytes] {
+                [this, generation, path, readBytes, readBytesAll, totalBytes, future] {
                     // Byte-weighted progress over all files (hashed in parallel).
                     return sha256OfFile(
                         path,
-                        [this, generation, readBytes, readBytesAll, totalBytes](qint64 read, qint64) {
+                        [this, generation, readBytes, readBytesAll, totalBytes, future](qint64 read, qint64) {
                             readBytes->store(read);
                             qint64 done = 0;
                             for (const auto &bytes : readBytesAll)
@@ -372,6 +389,8 @@ void ModelIntegrity::startHashing()
                             if (percent == m_lastPercent.load(std::memory_order_relaxed))
                                 return;
                             m_lastPercent.store(percent, std::memory_order_relaxed);
+                            if (future)
+                                future->setProgressValue(percent);
                             QMetaObject::invokeMethod(
                                 this, [this, generation, percent] {
                                     if (generation != m_generation || !m_busy)
@@ -426,6 +445,10 @@ void ModelIntegrity::finish(Result result, const QString &message)
 {
     m_busy = false;
     m_progress = Progress{};
+    if (m_future) {
+        m_future->reportFinished();
+        m_future.reset();
+    }
     if (result == Result::Passed) {
         m_notes.remove(m_modelId); // a passed manual check clears the old note
         m_brokenFiles.remove(m_modelId);

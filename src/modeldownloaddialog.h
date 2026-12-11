@@ -67,6 +67,7 @@ private:
     QString m_lastDownloadId;
     bool m_loading = false;
     bool m_downloading = false;
+    bool m_verifying = false; // the post-download integrity check is running
     QTreeWidgetItem *m_downloadItem = nullptr;
 };
 

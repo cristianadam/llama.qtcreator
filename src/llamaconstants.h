@@ -54,4 +54,7 @@ namespace LlamaCpp::Constants {
     // Task type of a model download (the Core::ProgressManager task).
     const char LLAMACPP_TASK_MODEL_DOWNLOAD[] = "LlamaCpp.Task.ModelDownload";
 
+    // Task type of a model integrity check (the Core::ProgressManager task).
+    const char LLAMACPP_TASK_MODEL_VERIFY[] = "LlamaCpp.Task.ModelVerify";
+
 } // namespace LlamaCpp::Constants

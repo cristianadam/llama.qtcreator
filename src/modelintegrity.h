@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QFutureInterface>
 #include <QHash>
 #include <QList>
 #include <QObject>
@@ -129,6 +130,8 @@ private:
     int m_generation = 0; // a new run invalidates the queued callbacks of the old one
     bool m_busy = false;
     bool m_manual = false; // the run came from the "Verify integrity" action
+    // The Core::ProgressManager task of the running check (like a download's).
+    std::unique_ptr<QFutureInterface<void>> m_future;
     Progress m_progress;
 };
 
