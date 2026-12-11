@@ -27,13 +27,13 @@ using namespace Utils;
 namespace LlamaCpp::Tools::Mxc {
 
 // The Microsoft MXC release the Windows sandbox is pinned to (the @microsoft/mxc-sdk npm package, the
-// same binaries as the microsoft/mxc v1.1.0 release). A published release never changes, so the
+// same binaries as the microsoft/mxc v1.2.0 release). A published release never changes, so the
 // checksums belong to this version and no other.
-const char packageVersion[] = "1.1.0";
+const char packageVersion[] = "1.2.0";
 const char packageProject[] = "https://github.com/microsoft/mxc";
 const char packageLicense[] = "https://github.com/microsoft/mxc/blob/main/LICENSE";
-const char packageUrl[] = "https://registry.npmjs.org/@microsoft/mxc-sdk/-/mxc-sdk-1.1.0.tgz";
-const char packageSha256[] = "22806bcc1ff61768c47c8463905129cd479a96bcfcd54c9acf93f316e4b82e19";
+const char packageUrl[] = "https://registry.npmjs.org/@microsoft/mxc-sdk/-/mxc-sdk-1.2.0.tgz";
+const char packageSha256[] = "558cf66934a8f0c7f20f5dfd22821ce0f1f65dba0de169cba88defb77135e40d";
 
 // The launcher binary the sandbox wraps commands in, inside the package. The
 // release ships one build per architecture, each pinned to its own size and
@@ -51,13 +51,13 @@ static const BinarySpec &binarySpec()
 {
     static const BinarySpec x64{
         "package/bin/x64/wxc-exec.exe",
-        12700520,
-        "6d466c6b0109bab4bcace6738e11f886d801ea977346db49707488fcbd3afc8a",
+        13121848,
+        "9c2b91cee2a44e11b0b34a625effdbdfc241352385f720f2b309309289425f81",
     };
     static const BinarySpec arm64{
         "package/bin/arm64/wxc-exec.exe",
-        7278392,
-        "afbffebc7ba0ef06c6cd24eff0a3792db3e25faca388e4aaca092745ea328fd6",
+        7584064,
+        "e068714a4de7d7e1a865cad18b523641e4bd11d383e9bafdd5196b0a094987ac",
     };
     return QSysInfo::buildCpuArchitecture() == QLatin1String("arm64") ? arm64 : x64;
 }
@@ -71,7 +71,7 @@ bool isSupportedPlatform()
 {
     if (!HostOsInfo::isWindowsHost())
         return false;
-    // MXC 1.1.0 ships a Windows build for x86-64 and arm64 only.
+    // MXC 1.2.0 ships a Windows build for x86-64 and arm64 only.
     const QString architecture = QSysInfo::buildCpuArchitecture();
     return architecture == QLatin1String("x86_64") || architecture == QLatin1String("arm64");
 }
