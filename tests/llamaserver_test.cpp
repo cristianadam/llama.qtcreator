@@ -151,6 +151,7 @@ private slots:
     void classify_tokenizerNotAuth();
 
     void integrity_expectedSha256();
+    void integrity_contentSizeOf();
     void integrity_localPathForUrl();
     void integrity_localPathFallbackWithoutRefs();
     void integrity_sha256OfFile();
@@ -979,6 +980,21 @@ void LlamaServerTest::integrity_expectedSha256()
     const Utils::FilePath plain = snapshotDir / "plain.gguf";
     QVERIFY(plain.writeFileContents(QByteArrayLiteral("data")).has_value());
     QVERIFY(expectedSha256For(plain.path()).isEmpty());
+}
+
+void LlamaServerTest::integrity_contentSizeOf()
+{
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+    const Utils::FilePath blob = Utils::FilePath::fromString(dir.path()) / "blob";
+    QVERIFY(blob.writeFileContents(QByteArrayLiteral("0123456789")).has_value());
+    // The progress total must be the content size even through a symlink:
+    // QFileInfo::size() reports 0 for it on Windows.
+    const Utils::FilePath link = Utils::FilePath::fromString(dir.path()) / "model.gguf";
+    QVERIFY(blob.createSymLink(link).has_value());
+    QCOMPARE(contentSizeOf(link.path()), qint64(10));
+    QCOMPARE(contentSizeOf(blob.path()), qint64(10));
+    QCOMPARE(contentSizeOf((link.parentDir() / QStringLiteral("gone")).path()), qint64(0));
 }
 
 void LlamaServerTest::integrity_localPathForUrl()

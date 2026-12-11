@@ -129,6 +129,16 @@ QString sha256OfFile(const QString &path,
     return QString::fromLatin1(hash.result().toHex());
 }
 
+qint64 contentSizeOf(const QString &path)
+{
+    // Via an open handle, which follows symlinks on every platform: on
+    // Windows QFileInfo::size() reports 0 for the cache's symlinks.
+    QFile file(path);
+    if (!file.open(QFile::ReadOnly))
+        return 0;
+    return file.size();
+}
+
 QString quantFromPath(const QString &relativePath)
 {
     for (const QString &component : relativePath.split(QLatin1Char('/'))) {
@@ -303,7 +313,7 @@ bool ModelIntegrity::startChecks(const QString &modelId, const QList<FileCheck> 
             check.skipped = true;
             ++m_completed;
         } else {
-            const qint64 size = QFileInfo(check.localPath).size();
+            const qint64 size = contentSizeOf(check.localPath);
             m_totalBytes += size;
             m_readBytes[i] = std::make_shared<std::atomic<qint64>>(0);
             m_hashable.append(i);

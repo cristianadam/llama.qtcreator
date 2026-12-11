@@ -32,6 +32,10 @@ QString expectedSha256For(const QString &path);
 QString sha256OfFile(const QString &path,
                      std::function<void(qint64 bytesRead, qint64 totalSize)> onProgress = {});
 
+// The size of a file's content, following symlinks (0 when unreadable);
+// QFileInfo::size() reports 0 for symlinks on Windows.
+qint64 contentSizeOf(const QString &path);
+
 // The quant tag of a repo-relative path (the file name or a path component,
 // so per-quant subdirectories like "Q4_K_M/model.gguf" match too).
 QString quantFromPath(const QString &relativePath);
