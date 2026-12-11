@@ -139,15 +139,15 @@
     </message>
     <message>
         <location line="+180"/>
-        <location filename="../src/serversettingswidget.cpp" line="+355"/>
+        <location filename="../src/serversettingswidget.cpp" line="+364"/>
         <location line="+4"/>
         <source>Stop server</source>
         <translation>Zastavit server</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/serversettingswidget.cpp" line="-412"/>
-        <location line="+404"/>
+        <location filename="../src/serversettingswidget.cpp" line="-421"/>
+        <location line="+413"/>
         <location line="+12"/>
         <location filename="../src/llamaplugin.h" line="+3"/>
         <source>Start server</source>
@@ -237,7 +237,7 @@
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
         <location filename="../src/llamaplugin.cpp" line="-1548"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
-        <location filename="../src/serversettingswidget.cpp" line="-293"/>
+        <location filename="../src/serversettingswidget.cpp" line="-302"/>
         <location line="+7"/>
         <location line="+28"/>
         <location line="+34"/>
@@ -1996,7 +1996,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+139"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+140"/>
         <source>Close</source>
         <translation>Zavřít</translation>
     </message>
@@ -3707,12 +3707,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Server neodpověděl do dvou minut. Důvod najdete ve jeho výstupu.</translation>
     </message>
     <message>
-        <location line="+621"/>
+        <location line="+654"/>
         <source>The server could not be started%1.</source>
         <translation>Server se nepodařilo spustit%1.</translation>
     </message>
     <message>
-        <location line="-532"/>
+        <location line="-565"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>Nebyl nalezen žádný binární soubor llama.cpp. Stáhněte ho, nebo nastavte jeho cestu na této stránce nastavení.</translation>
     </message>
@@ -3768,12 +3768,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Server požadavek odmítl: %1</translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+64"/>
         <source>Downloading %1</source>
         <translation>Stahování %1</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+29"/>
         <source>The connection to the server was lost.</source>
         <translation>Připojení ke serveru bylo ztraceno.</translation>
     </message>
@@ -3790,22 +3790,22 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+78"/>
+        <location line="+108"/>
         <source>The download is complete.</source>
         <translation>Stahování je dokončeno.</translation>
     </message>
     <message>
-        <location line="-67"/>
+        <location line="-97"/>
         <source>The download failed%1.</source>
         <translation>Stahování selhalo%1.</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+39"/>
         <source>A download is already running.</source>
         <translation>Stahování už běží.</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+61"/>
         <source>The download failed; the partial files stay, so downloading again resumes it.</source>
         <translation>Stahování selhalo; částečné soubory zůstávají, takže opětovným stahováním se pokračuje tam, kde skončilo.</translation>
     </message>
@@ -3841,14 +3841,14 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+20"/>
-        <location line="+207"/>
+        <location line="+226"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>Stáhnout</translation>
     </message>
     <message>
-        <location line="-280"/>
+        <location line="-299"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Běžící server stáhne model z Hugging Face do své mezipaměti modelů a poté ho uvede v seznamu. Kvantizaci určuje vybrané sestavení.</translation>
     </message>
@@ -3859,22 +3859,32 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+39"/>
-        <location line="+30"/>
+        <location line="+49"/>
         <source>Downloading %1...</source>
         <translation>Stahování %1...</translation>
     </message>
     <message>
-        <location line="-15"/>
+        <location line="-32"/>
         <source>Verify failed</source>
         <translation>Ověření selhalo</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>The download is complete, but the integrity check failed: %1 Remove the model on the Server settings page and download it again.</source>
         <translation>Stahování je dokončeno, ale ověření integrity selhalo: %1 Odeberte model na stránce nastavení Server a stáhněte ho znovu.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+18"/>
+        <source>Verifying integrity: %1%% (%2 of %3 files)</source>
+        <translation>Ověřování integrity: %1%% (%2 ze souborů %3)</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Verifying integrity: %1%</source>
+        <translation>Ověřování integrity: %1%</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>Loading the llama.app model catalog...</source>
         <translation>Načítání katalogu modelů llama.app...</translation>
     </message>
@@ -3953,13 +3963,14 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Pokračovat</translation>
     </message>
     <message>
-        <location line="-76"/>
-        <location line="+153"/>
+        <location line="-238"/>
+        <location line="+162"/>
+        <location line="+171"/>
         <source>Installed</source>
         <translation>Nainstalováno</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-74"/>
         <source>Model may not fit this machine</source>
         <translation>Model se možná nevejde do tohoto stroje</translation>
     </message>
@@ -3998,7 +4009,17 @@ Přesto stáhnout?</translation>
         <translation>Stahování: %1...</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+18"/>
+        <source>Verifying...</source>
+        <translation>Ověřování...</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Verifying %1...</source>
+        <translation>Ověřování %1...</translation>
+    </message>
+    <message>
+        <location line="+13"/>
         <source>Failed</source>
         <translation>Selhalo</translation>
     </message>
@@ -4110,24 +4131,24 @@ Přesto stáhnout?</translation>
     <message>
         <location line="+3"/>
         <location line="+299"/>
-        <location line="+225"/>
+        <location line="+234"/>
         <source>Load model</source>
         <translation>Načíst model</translation>
     </message>
     <message>
-        <location line="-523"/>
+        <location line="-532"/>
         <source>Loads the selected model on the server (starts its model process), or unloads it when it is running.</source>
         <translation>Načte vybraný model na serveru (spustí jeho proces modelu), nebo ho odstaví, pokud běží.</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+327"/>
+        <location line="+336"/>
         <location line="+175"/>
         <source>Remove model</source>
         <translation>Odebrat model</translation>
     </message>
     <message>
-        <location line="-500"/>
+        <location line="-509"/>
         <source>Removes the selected model from the server&apos;s model cache (a model that was downloaded by the server).</source>
         <translation>Odebere vybraný model z mezipaměti modelů serveru (model stažený serverem).</translation>
     </message>
@@ -4189,12 +4210,12 @@ Přesto stáhnout?</translation>
     <message>
         <location line="+77"/>
         <location line="+6"/>
-        <location line="+110"/>
+        <location line="+119"/>
         <source>Integrity check</source>
         <translation>Ověření integrity</translation>
     </message>
     <message>
-        <location line="-115"/>
+        <location line="-124"/>
         <source>The model &quot;%1&quot; passed the integrity check:
 %2</source>
         <translation>Model &quot;%1&quot; ověření integrity prošel:
@@ -4225,12 +4246,12 @@ Stáhněte ho znovu (pravým kliknutím) a nahraďte tak poškozené soubory.</t
     </message>
     <message>
         <location line="+56"/>
-        <location line="+225"/>
+        <location line="+234"/>
         <source>Unload model</source>
         <translation>Odstavit model</translation>
     </message>
     <message>
-        <location line="-219"/>
+        <location line="-228"/>
         <source>Resume download</source>
         <translation>Pokračovat ve stahování</translation>
     </message>
@@ -4240,27 +4261,46 @@ Stáhněte ho znovu (pravým kliknutím) a nahraďte tak poškozené soubory.</t
         <translation>Pokračuje v přerušeném stahování tam, kde skončilo: server ponechal částečné soubory.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+11"/>
         <source>Re-download</source>
         <translation>Stáhnout znovu</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <source>The integrity check failed for this model: removes the broken files and downloads them again; the intact files stay.</source>
+        <translation>Ověření integrity tohoto modelu selhalo: odebere poškozené soubory a stáhne je znovu; neporušené soubory zůstanou.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
         <source>The integrity check failed for this model: removes its files and downloads it again.</source>
         <translation>Ověření integrity tohoto modelu selhalo: odebere jeho soubory a stáhne ho znovu.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+5"/>
         <source>Re-download model</source>
         <translation>Stáhnout model znovu</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
-        <translation>Model &quot;%1&quot; ověření integrity neprošel. Odebrat jeho soubory a stáhnout ho znovu?</translation>
+        <source>The model &quot;%1&quot; did not pass the integrity check. %2</source>
+        <translation>Model &quot;%1&quot; ověření integrity neprošel. %2</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+4"/>
+        <source>Remove the broken files and download them again?</source>
+        <translation>Odebrat poškozené soubory a stáhnout je znovu?</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Remove its files and download it again?</source>
+        <translation>Odebrat jeho soubory a stáhnout ho znovu?</translation>
+    </message>
+    <message>
+        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
+        <translation type="vanished">Model &quot;%1&quot; ověření integrity neprošel. Odebrat jeho soubory a stáhnout ho znovu?</translation>
+    </message>
+    <message>
+        <location line="+13"/>
         <source>Verify integrity</source>
         <translation>Ověřit integrity</translation>
     </message>
@@ -5047,12 +5087,17 @@ Pracovní adresář: %2</translation>
         <translation type="vanished">Příkazový řádek pískoviště Windows je příliš dlouhý (%1 z %2 znaků); prostředí procesu je pravděpodobně příliš velké. V nastavení Llama zrušte zaškrtnutí &apos;Přikazy v pískovišti&apos;, abyste příkazy spouštěli bez pískoviště.</translation>
     </message>
     <message>
-        <location filename="../src/modelintegrity.cpp" line="+247"/>
+        <location filename="../src/modelintegrity.cpp" line="+270"/>
         <source>No model files to verify (the files are not in the model cache).</source>
         <translation>Nejsou žádné soubory modelu k ověření (soubory nejsou v mezipaměti modelů).</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+12"/>
+        <source>Verifying %1</source>
+        <translation>Ověřování %1</translation>
+    </message>
+    <message>
+        <location line="+57"/>
         <source>No file could be verified by sha256 (%1 not verifiable: the cache does not record the published sha256 for them, e.g. when it stores plain files instead of symlinks to the blobs).</source>
         <translation>Žádný soubor se nepodařilo ověřit pomocí sha256 (%1 nelze ověřit: mezipaměť pro ně nezaznamenává zveřejněné sha256, např. když ukládá obyčejné soubory místo odkazů na blobs).</translation>
     </message>
@@ -5067,17 +5112,17 @@ Pracovní adresář: %2</translation>
         <translation>, %1 nelze ověřit</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-52"/>
         <source>%1: the file is not in the model cache</source>
         <translation>%1: soubor není v mezipaměti modelů</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+119"/>
         <source>%1: the file could not be read</source>
         <translation>%1: soubor se nepodařilo načíst</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>%1: the sha256 does not match the published one - the download is corrupt</source>
         <translation>%1: sha256 neodpovídá zveřejněné - stahování je poškozené</translation>
     </message>

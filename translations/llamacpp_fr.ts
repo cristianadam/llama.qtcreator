@@ -341,15 +341,15 @@ Souhaitez-vous l&apos;écraser ?</translation>
     </message>
     <message>
         <location line="+180"/>
-        <location filename="../src/serversettingswidget.cpp" line="+355"/>
+        <location filename="../src/serversettingswidget.cpp" line="+364"/>
         <location line="+4"/>
         <source>Stop server</source>
         <translation>Arrêter le serveur</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/serversettingswidget.cpp" line="-412"/>
-        <location line="+404"/>
+        <location filename="../src/serversettingswidget.cpp" line="-421"/>
+        <location line="+413"/>
         <location line="+12"/>
         <location filename="../src/llamaplugin.h" line="+3"/>
         <source>Start server</source>
@@ -439,7 +439,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
         <location filename="../src/llamaplugin.cpp" line="-1548"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
-        <location filename="../src/serversettingswidget.cpp" line="-293"/>
+        <location filename="../src/serversettingswidget.cpp" line="-302"/>
         <location line="+7"/>
         <location line="+28"/>
         <location line="+34"/>
@@ -2225,7 +2225,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+139"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+140"/>
         <source>Close</source>
         <translation>Fermer</translation>
     </message>
@@ -3490,12 +3490,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Le serveur n&apos;a pas répondu dans les deux minutes. Consultez sa sortie pour la raison.</translation>
     </message>
     <message>
-        <location line="+621"/>
+        <location line="+654"/>
         <source>The server could not be started%1.</source>
         <translation>Le serveur n&apos;a pas pu être démarré%1.</translation>
     </message>
     <message>
-        <location line="-532"/>
+        <location line="-565"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>Aucun binaire llama.cpp n&apos;a été trouvé. Téléchargez-le ou définissez son chemin sur cette page des paramètres.</translation>
     </message>
@@ -3551,12 +3551,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Le serveur a refusé la requête : %1</translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+64"/>
         <source>Downloading %1</source>
         <translation>Téléchargement de %1</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+29"/>
         <source>The connection to the server was lost.</source>
         <translation>La connexion au serveur a été perdue.</translation>
     </message>
@@ -3573,22 +3573,22 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+78"/>
+        <location line="+108"/>
         <source>The download is complete.</source>
         <translation>Le téléchargement est terminé.</translation>
     </message>
     <message>
-        <location line="-67"/>
+        <location line="-97"/>
         <source>The download failed%1.</source>
         <translation>Le téléchargement a échoué%1.</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+39"/>
         <source>A download is already running.</source>
         <translation>Un téléchargement est déjà en cours.</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+61"/>
         <source>The download failed; the partial files stay, so downloading again resumes it.</source>
         <translation>Le téléchargement a échoué ; les fichiers partiels sont conservés, de sorte qu&apos;un nouveau téléchargement reprend là où il s&apos;était arrêté.</translation>
     </message>
@@ -3624,14 +3624,14 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+20"/>
-        <location line="+207"/>
+        <location line="+226"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>Télécharger</translation>
     </message>
     <message>
-        <location line="-280"/>
+        <location line="-299"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Le serveur en cours d&apos;exécution télécharge le modèle depuis Hugging Face dans son cache de modèles, puis l&apos;ajoute à la liste. La quantification est épinglée par la version compilée sélectionnée.</translation>
     </message>
@@ -3642,22 +3642,32 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+39"/>
-        <location line="+30"/>
+        <location line="+49"/>
         <source>Downloading %1...</source>
         <translation>Téléchargement de %1...</translation>
     </message>
     <message>
-        <location line="-15"/>
+        <location line="-32"/>
         <source>Verify failed</source>
         <translation>Échec de la vérification</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>The download is complete, but the integrity check failed: %1 Remove the model on the Server settings page and download it again.</source>
         <translation>Le téléchargement est terminé, mais la vérification d&apos;intégrité a échoué : %1 Supprimez le modèle sur la page des paramètres Serveur et téléchargez-le à nouveau.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+18"/>
+        <source>Verifying integrity: %1%% (%2 of %3 files)</source>
+        <translation>Vérification de l&apos;intégrité : %1%% (%2 sur %3 fichiers)</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Verifying integrity: %1%</source>
+        <translation>Vérification de l&apos;intégrité : %1%</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>Loading the llama.app model catalog...</source>
         <translation>Chargement du catalogue des modèles llama.app...</translation>
     </message>
@@ -3736,13 +3746,14 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Reprendre</translation>
     </message>
     <message>
-        <location line="-76"/>
-        <location line="+153"/>
+        <location line="-238"/>
+        <location line="+162"/>
+        <location line="+171"/>
         <source>Installed</source>
         <translation>Installé</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-74"/>
         <source>Model may not fit this machine</source>
         <translation>Le modèle risque de ne pas tenir sur cette machine</translation>
     </message>
@@ -3781,7 +3792,17 @@ Télécharger quand même ?</translation>
         <translation>Téléchargement : %1...</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+18"/>
+        <source>Verifying...</source>
+        <translation>Vérification...</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Verifying %1...</source>
+        <translation>Vérification de %1...</translation>
+    </message>
+    <message>
+        <location line="+13"/>
         <source>Failed</source>
         <translation>Échec</translation>
     </message>
@@ -3893,24 +3914,24 @@ Télécharger quand même ?</translation>
     <message>
         <location line="+3"/>
         <location line="+299"/>
-        <location line="+225"/>
+        <location line="+234"/>
         <source>Load model</source>
         <translation>Charger le modèle</translation>
     </message>
     <message>
-        <location line="-523"/>
+        <location line="-532"/>
         <source>Loads the selected model on the server (starts its model process), or unloads it when it is running.</source>
         <translation>Charge le modèle sélectionné sur le serveur (démarrer son processus de modèle), ou le décharge s&apos;il est en cours d&apos;exécution.</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+327"/>
+        <location line="+336"/>
         <location line="+175"/>
         <source>Remove model</source>
         <translation>Supprimer le modèle</translation>
     </message>
     <message>
-        <location line="-500"/>
+        <location line="-509"/>
         <source>Removes the selected model from the server&apos;s model cache (a model that was downloaded by the server).</source>
         <translation>Supprime le modèle sélectionné du cache de modèles du serveur (un modèle téléchargé par le serveur).</translation>
     </message>
@@ -3972,12 +3993,12 @@ Télécharger quand même ?</translation>
     <message>
         <location line="+77"/>
         <location line="+6"/>
-        <location line="+110"/>
+        <location line="+119"/>
         <source>Integrity check</source>
         <translation>Vérification d&apos;intégrité</translation>
     </message>
     <message>
-        <location line="-115"/>
+        <location line="-124"/>
         <source>The model &quot;%1&quot; passed the integrity check:
 %2</source>
         <translation>Le modèle «&#xa0;%1&#xa0;» a passé la vérification d&apos;intégrité :
@@ -4008,12 +4029,12 @@ Re-téléchargez-le (clic droit) pour remplacer les fichiers endommagés.</trans
     </message>
     <message>
         <location line="+56"/>
-        <location line="+225"/>
+        <location line="+234"/>
         <source>Unload model</source>
         <translation>Décharger le modèle</translation>
     </message>
     <message>
-        <location line="-219"/>
+        <location line="-228"/>
         <source>Resume download</source>
         <translation>Reprendre le téléchargement</translation>
     </message>
@@ -4023,27 +4044,46 @@ Re-téléchargez-le (clic droit) pour remplacer les fichiers endommagés.</trans
         <translation>Reprend le téléchargement interrompu là où il s&apos;était arrêté : le serveur a conservé les fichiers partiels.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+11"/>
         <source>Re-download</source>
         <translation>Re-télécharger</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <source>The integrity check failed for this model: removes the broken files and downloads them again; the intact files stay.</source>
+        <translation>La vérification d&apos;intégrité a échoué pour ce modèle : supprime les fichiers endommagés et les télécharge à nouveau ; les fichiers intacts sont conservés.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
         <source>The integrity check failed for this model: removes its files and downloads it again.</source>
         <translation>La vérification d&apos;intégrité a échoué pour ce modèle : supprime ses fichiers et le télécharge à nouveau.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+5"/>
         <source>Re-download model</source>
         <translation>Re-télécharger le modèle</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
-        <translation>Le modèle «&#xa0;%1&#xa0;» n&apos;a pas passé la vérification d&apos;intégrité. Supprimer ses fichiers et le télécharger à nouveau ?</translation>
+        <source>The model &quot;%1&quot; did not pass the integrity check. %2</source>
+        <translation>Le modèle &quot;%1&quot; n&apos;a pas passé la vérification d&apos;intégrité. %2</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+4"/>
+        <source>Remove the broken files and download them again?</source>
+        <translation>Supprimer les fichiers endommagés et les télécharger à nouveau ?</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Remove its files and download it again?</source>
+        <translation>Supprimer ses fichiers et le télécharger à nouveau ?</translation>
+    </message>
+    <message>
+        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
+        <translation type="vanished">Le modèle «&#xa0;%1&#xa0;» n&apos;a pas passé la vérification d&apos;intégrité. Supprimer ses fichiers et le télécharger à nouveau ?</translation>
+    </message>
+    <message>
+        <location line="+13"/>
         <source>Verify integrity</source>
         <translation>Vérifier l&apos;intégrité</translation>
     </message>
@@ -4930,12 +4970,17 @@ Dossier de travail : %2</translation>
         <translation type="vanished">%1 octets écrits avec succès dans %2.</translation>
     </message>
     <message>
-        <location filename="../src/modelintegrity.cpp" line="+247"/>
+        <location filename="../src/modelintegrity.cpp" line="+270"/>
         <source>No model files to verify (the files are not in the model cache).</source>
         <translation>Aucun fichier de modèle à vérifier (les fichiers ne sont pas dans le cache de modèles).</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+12"/>
+        <source>Verifying %1</source>
+        <translation>Vérification de %1</translation>
+    </message>
+    <message>
+        <location line="+57"/>
         <source>No file could be verified by sha256 (%1 not verifiable: the cache does not record the published sha256 for them, e.g. when it stores plain files instead of symlinks to the blobs).</source>
         <translation>Aucun fichier n&apos;a pu être vérifié par sha256 (%1 non vérifiable : le cache n&apos;enregistre pas les sha256 publiés pour eux, par exemple lorsqu&apos;il stocke des fichiers ordinaires au lieu de liens symboliques vers les blobs).</translation>
     </message>
@@ -4950,17 +4995,17 @@ Dossier de travail : %2</translation>
         <translation>, %1 non vérifiable</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-52"/>
         <source>%1: the file is not in the model cache</source>
         <translation>%1 : le fichier n&apos;est pas dans le cache de modèles</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+119"/>
         <source>%1: the file could not be read</source>
         <translation>%1 : le fichier n&apos;a pas pu être lu</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>%1: the sha256 does not match the published one - the download is corrupt</source>
         <translation>%1 : le sha256 ne correspond pas à celui publié - le téléchargement est corrompu</translation>
     </message>

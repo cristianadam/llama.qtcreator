@@ -280,7 +280,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+139"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+140"/>
         <source>Close</source>
         <translation>Închide</translation>
     </message>
@@ -929,15 +929,15 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="+233"/>
-        <location filename="../src/serversettingswidget.cpp" line="+355"/>
+        <location filename="../src/serversettingswidget.cpp" line="+364"/>
         <location line="+4"/>
         <source>Stop server</source>
         <translation>Oprește serverul</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/serversettingswidget.cpp" line="-412"/>
-        <location line="+404"/>
+        <location filename="../src/serversettingswidget.cpp" line="-421"/>
+        <location line="+413"/>
         <location line="+12"/>
         <location filename="../src/llamaplugin.h" line="+182"/>
         <source>Start server</source>
@@ -1126,7 +1126,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="-265"/>
-        <location filename="../src/serversettingswidget.cpp" line="-373"/>
+        <location filename="../src/serversettingswidget.cpp" line="-382"/>
         <source>Server</source>
         <translation>Server</translation>
     </message>
@@ -3169,12 +3169,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Serverul nu a răspuns în două minute. Consultați ieșirea sa pentru motiv.</translation>
     </message>
     <message>
-        <location line="+621"/>
+        <location line="+654"/>
         <source>The server could not be started%1.</source>
         <translation>Serverul nu a putut fi pornit%1.</translation>
     </message>
     <message>
-        <location line="-532"/>
+        <location line="-565"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>Nu a fost găsit niciun binar llama.cpp. Descărcați-l sau setați calea sa pe această pagină de setări.</translation>
     </message>
@@ -3230,12 +3230,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Serverul a refuzat cererea: %1</translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+64"/>
         <source>Downloading %1</source>
         <translation>Se descarcă %1</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+29"/>
         <source>The connection to the server was lost.</source>
         <translation>Conexiunea la server s-a pierdut.</translation>
     </message>
@@ -3252,22 +3252,22 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+78"/>
+        <location line="+108"/>
         <source>The download is complete.</source>
         <translation>Descărcarea este completă.</translation>
     </message>
     <message>
-        <location line="-67"/>
+        <location line="-97"/>
         <source>The download failed%1.</source>
         <translation>Descărcarea a eșuat%1.</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+39"/>
         <source>A download is already running.</source>
         <translation>O descărcare rulează deja.</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+61"/>
         <source>The download failed; the partial files stay, so downloading again resumes it.</source>
         <translation>Descărcarea a eșuat; fișierele parțiale rămân, astfel încât o nouă descărcare o reia de unde s-a oprit.</translation>
     </message>
@@ -3303,14 +3303,14 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+20"/>
-        <location line="+207"/>
+        <location line="+226"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+63"/>
         <source>Download</source>
         <translation>Descarcă</translation>
     </message>
     <message>
-        <location line="-280"/>
+        <location line="-299"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Serverul în funcțiune descarcă modelul de pe Hugging Face în memoria tampon a modelelor și îl listează ulterior. Cuantizarea este fixată de build-ul selectat.</translation>
     </message>
@@ -3321,22 +3321,32 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+39"/>
-        <location line="+30"/>
+        <location line="+49"/>
         <source>Downloading %1...</source>
         <translation>Se descarcă %1...</translation>
     </message>
     <message>
-        <location line="-15"/>
+        <location line="-32"/>
         <source>Verify failed</source>
         <translation>Verificare eșuată</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>The download is complete, but the integrity check failed: %1 Remove the model on the Server settings page and download it again.</source>
         <translation>Descărcarea este completă, dar verificarea integrității a eșuat: %1 Eliminați modelul de pe pagina de setări Server și descărcați-l din nou.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+18"/>
+        <source>Verifying integrity: %1%% (%2 of %3 files)</source>
+        <translation>Se verifică integritatea: %1%% (%2 din %3 fișiere)</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Verifying integrity: %1%</source>
+        <translation>Se verifică integritatea: %1%</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>Loading the llama.app model catalog...</source>
         <translation>Se încarcă catalogul de modele llama.app...</translation>
     </message>
@@ -3415,13 +3425,14 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Reluează</translation>
     </message>
     <message>
-        <location line="-76"/>
-        <location line="+153"/>
+        <location line="-238"/>
+        <location line="+162"/>
+        <location line="+171"/>
         <source>Installed</source>
         <translation>Instalat</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-74"/>
         <source>Model may not fit this machine</source>
         <translation>Modelul s-ar putea să nu se încadreze pe această mașină</translation>
     </message>
@@ -3460,7 +3471,17 @@ Descărcați oricum?</translation>
         <translation>Se descarcă: %1...</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+18"/>
+        <source>Verifying...</source>
+        <translation>Se verifică...</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Verifying %1...</source>
+        <translation>Se verifică %1...</translation>
+    </message>
+    <message>
+        <location line="+13"/>
         <source>Failed</source>
         <translation>Eșuat</translation>
     </message>
@@ -3572,24 +3593,24 @@ Descărcați oricum?</translation>
     <message>
         <location line="+3"/>
         <location line="+299"/>
-        <location line="+225"/>
+        <location line="+234"/>
         <source>Load model</source>
         <translation>Încarcă model</translation>
     </message>
     <message>
-        <location line="-523"/>
+        <location line="-532"/>
         <source>Loads the selected model on the server (starts its model process), or unloads it when it is running.</source>
         <translation>Încarcă modelul selectat pe server (pornește procesul său de model) sau îl descarcă când este în funcțiune.</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+327"/>
+        <location line="+336"/>
         <location line="+175"/>
         <source>Remove model</source>
         <translation>Elimină modelul</translation>
     </message>
     <message>
-        <location line="-500"/>
+        <location line="-509"/>
         <source>Removes the selected model from the server&apos;s model cache (a model that was downloaded by the server).</source>
         <translation>Elimină modelul selectat din memoria tampon cu modele a serverului (un model descărcat de server).</translation>
     </message>
@@ -3651,12 +3672,12 @@ Descărcați oricum?</translation>
     <message>
         <location line="+77"/>
         <location line="+6"/>
-        <location line="+110"/>
+        <location line="+119"/>
         <source>Integrity check</source>
         <translation>Verificarea integrității</translation>
     </message>
     <message>
-        <location line="-115"/>
+        <location line="-124"/>
         <source>The model &quot;%1&quot; passed the integrity check:
 %2</source>
         <translation>Modelul &quot;%1&quot; a trecut verificarea integrității:
@@ -3687,12 +3708,12 @@ Descărcați-l din nou (faceți clic cu dreapta) pentru a înlocui fișierele de
     </message>
     <message>
         <location line="+56"/>
-        <location line="+225"/>
+        <location line="+234"/>
         <source>Unload model</source>
         <translation>Descarcă modelul</translation>
     </message>
     <message>
-        <location line="-219"/>
+        <location line="-228"/>
         <source>Resume download</source>
         <translation>Reluează descărcarea</translation>
     </message>
@@ -3702,27 +3723,46 @@ Descărcați-l din nou (faceți clic cu dreapta) pentru a înlocui fișierele de
         <translation>Continuă descărcarea întreruptă de unde s-a oprit: serverul a păstrat fișierele parțiale.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+11"/>
         <source>Re-download</source>
         <translation>Descarcă din nou</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <source>The integrity check failed for this model: removes the broken files and downloads them again; the intact files stay.</source>
+        <translation>Verificarea integrității a eșuat pentru acest model: elimină fișierele defecte și le descarcă din nou; fișierele intacte rămân.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
         <source>The integrity check failed for this model: removes its files and downloads it again.</source>
         <translation>Verificarea integrității a eșuat pentru acest model: elimină fișierele sale și îl descarcă din nou.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+5"/>
         <source>Re-download model</source>
         <translation>Descarcă modelul din nou</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
-        <translation>Modelul &quot;%1&quot; nu a trecut verificarea integrității. Se elimină fișierele sale și se descarcă din nou?</translation>
+        <source>The model &quot;%1&quot; did not pass the integrity check. %2</source>
+        <translation>Modelul &quot;%1&quot; nu a trecut verificarea integrității. %2</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+4"/>
+        <source>Remove the broken files and download them again?</source>
+        <translation>Se elimină fișierele defecte și se descarcă din nou?</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Remove its files and download it again?</source>
+        <translation>Se elimină fișierele sale și se descarcă din nou?</translation>
+    </message>
+    <message>
+        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
+        <translation type="vanished">Modelul &quot;%1&quot; nu a trecut verificarea integrității. Se elimină fișierele sale și se descarcă din nou?</translation>
+    </message>
+    <message>
+        <location line="+13"/>
         <source>Verify integrity</source>
         <translation>Verifică integritatea</translation>
     </message>
@@ -4609,12 +4649,17 @@ Director de lucru: %2</translation>
         <translation type="vanished">S-au scris cu succes %1 octeți în %2.</translation>
     </message>
     <message>
-        <location filename="../src/modelintegrity.cpp" line="+247"/>
+        <location filename="../src/modelintegrity.cpp" line="+270"/>
         <source>No model files to verify (the files are not in the model cache).</source>
         <translation>Nu sunt fișiere de model de verificat (fișierele nu sunt în memoria tampon a modelelor).</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+12"/>
+        <source>Verifying %1</source>
+        <translation>Se verifică %1</translation>
+    </message>
+    <message>
+        <location line="+57"/>
         <source>No file could be verified by sha256 (%1 not verifiable: the cache does not record the published sha256 for them, e.g. when it stores plain files instead of symlinks to the blobs).</source>
         <translation>Niciun fișier nu a putut fi verificat cu sha256 (%1 neverificabile: memoria tampon nu înregistrează sha256-urile publicate pentru ele, de exemplu când stochează fișiere obișnuite în loc de legături simbolice către blob-uri).</translation>
     </message>
@@ -4629,17 +4674,17 @@ Director de lucru: %2</translation>
         <translation>, %1 neverificabile</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-52"/>
         <source>%1: the file is not in the model cache</source>
         <translation>%1: fișierul nu este în memoria tampon a modelelor</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+119"/>
         <source>%1: the file could not be read</source>
         <translation>%1: fișierul nu a putut fi citit</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>%1: the sha256 does not match the published one - the download is corrupt</source>
         <translation>%1: sha256 nu corespunde cu cel publicat - descărcarea este coruptă</translation>
     </message>

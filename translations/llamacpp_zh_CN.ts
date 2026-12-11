@@ -143,15 +143,15 @@
     </message>
     <message>
         <location line="+180"/>
-        <location filename="../src/serversettingswidget.cpp" line="+355"/>
+        <location filename="../src/serversettingswidget.cpp" line="+364"/>
         <location line="+4"/>
         <source>Stop server</source>
         <translation>停止服务器</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/serversettingswidget.cpp" line="-412"/>
-        <location line="+404"/>
+        <location filename="../src/serversettingswidget.cpp" line="-421"/>
+        <location line="+413"/>
         <location line="+12"/>
         <location filename="../src/llamaplugin.h" line="+3"/>
         <source>Start server</source>
@@ -245,7 +245,7 @@
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
         <location filename="../src/llamaplugin.cpp" line="-1548"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
-        <location filename="../src/serversettingswidget.cpp" line="-293"/>
+        <location filename="../src/serversettingswidget.cpp" line="-302"/>
         <location line="+7"/>
         <location line="+28"/>
         <location line="+34"/>
@@ -2000,7 +2000,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+139"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+140"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
@@ -3729,12 +3729,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>服务器在两分钟内没有响应。原因请查看其输出。</translation>
     </message>
     <message>
-        <location line="+621"/>
+        <location line="+654"/>
         <source>The server could not be started%1.</source>
         <translation>无法启动服务器%1。</translation>
     </message>
     <message>
-        <location line="-532"/>
+        <location line="-565"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>未找到 llama.cpp 可执行文件。请下载它，或在本设置页面设置其路径。</translation>
     </message>
@@ -3790,12 +3790,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>服务器拒绝了请求：%1</translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+64"/>
         <source>Downloading %1</source>
         <translation>正在下载 %1……</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+29"/>
         <source>The connection to the server was lost.</source>
         <translation>与服务器的连接已丢失。</translation>
     </message>
@@ -3812,22 +3812,22 @@ You can type any other prompt - they are remembered for next time.</source>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+78"/>
+        <location line="+108"/>
         <source>The download is complete.</source>
         <translation>下载已完成。</translation>
     </message>
     <message>
-        <location line="-67"/>
+        <location line="-97"/>
         <source>The download failed%1.</source>
         <translation>下载失败%1。</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+39"/>
         <source>A download is already running.</source>
         <translation>已有下载正在运行。</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+61"/>
         <source>The download failed; the partial files stay, so downloading again resumes it.</source>
         <translation>下载失败；已下载的部分文件保留，重新下载时会继续。</translation>
     </message>
@@ -3863,14 +3863,14 @@ You can type any other prompt - they are remembered for next time.</source>
     </message>
     <message>
         <location line="+20"/>
-        <location line="+207"/>
+        <location line="+226"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>下载</translation>
     </message>
     <message>
-        <location line="-280"/>
+        <location line="-299"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>运行中的服务器会从 Hugging Face 下载模型到其模型缓存，然后将其列入列表。量化版本由所选的构建固定。</translation>
     </message>
@@ -3881,22 +3881,32 @@ You can type any other prompt - they are remembered for next time.</source>
     </message>
     <message>
         <location line="+39"/>
-        <location line="+30"/>
+        <location line="+49"/>
         <source>Downloading %1...</source>
         <translation>正在下载 %1……</translation>
     </message>
     <message>
-        <location line="-15"/>
+        <location line="-32"/>
         <source>Verify failed</source>
         <translation>验证失败</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>The download is complete, but the integrity check failed: %1 Remove the model on the Server settings page and download it again.</source>
         <translation>下载已完成，但完整性检查失败：%1 请在服务器设置页面移除该模型并重新下载。</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+18"/>
+        <source>Verifying integrity: %1%% (%2 of %3 files)</source>
+        <translation>正在验证完整性：%1%%（%3 个文件中的第 %2 个）</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Verifying integrity: %1%</source>
+        <translation>正在验证完整性：%1%</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>Loading the llama.app model catalog...</source>
         <translation>正在加载 llama.app 模型目录……</translation>
     </message>
@@ -3975,13 +3985,14 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>继续</translation>
     </message>
     <message>
-        <location line="-76"/>
-        <location line="+153"/>
+        <location line="-238"/>
+        <location line="+162"/>
+        <location line="+171"/>
         <source>Installed</source>
         <translation>已安装</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-74"/>
         <source>Model may not fit this machine</source>
         <translation>模型可能无法装下此机器</translation>
     </message>
@@ -4020,7 +4031,17 @@ Download anyway?</source>
         <translation>正在下载：%1……</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+18"/>
+        <source>Verifying...</source>
+        <translation>正在验证……</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Verifying %1...</source>
+        <translation>正在验证 %1……</translation>
+    </message>
+    <message>
+        <location line="+13"/>
         <source>Failed</source>
         <translation>失败</translation>
     </message>
@@ -4132,24 +4153,24 @@ Download anyway?</source>
     <message>
         <location line="+3"/>
         <location line="+299"/>
-        <location line="+225"/>
+        <location line="+234"/>
         <source>Load model</source>
         <translation>加载模型</translation>
     </message>
     <message>
-        <location line="-523"/>
+        <location line="-532"/>
         <source>Loads the selected model on the server (starts its model process), or unloads it when it is running.</source>
         <translation>在服务器上加载所选模型（启动其模型进程），如果它正在运行则将其卸载。</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+327"/>
+        <location line="+336"/>
         <location line="+175"/>
         <source>Remove model</source>
         <translation>移除模型</translation>
     </message>
     <message>
-        <location line="-500"/>
+        <location line="-509"/>
         <source>Removes the selected model from the server&apos;s model cache (a model that was downloaded by the server).</source>
         <translation>从服务器的模型缓存中移除所选模型（由服务器下载的模型）。</translation>
     </message>
@@ -4211,12 +4232,12 @@ Download anyway?</source>
     <message>
         <location line="+77"/>
         <location line="+6"/>
-        <location line="+110"/>
+        <location line="+119"/>
         <source>Integrity check</source>
         <translation>完整性检查</translation>
     </message>
     <message>
-        <location line="-115"/>
+        <location line="-124"/>
         <source>The model &quot;%1&quot; passed the integrity check:
 %2</source>
         <translation>模型 &quot;%1&quot; 已通过完整性检查：
@@ -4247,12 +4268,12 @@ Re-download it (right-click) to replace the broken files.</source>
     </message>
     <message>
         <location line="+56"/>
-        <location line="+225"/>
+        <location line="+234"/>
         <source>Unload model</source>
         <translation>卸载模型</translation>
     </message>
     <message>
-        <location line="-219"/>
+        <location line="-228"/>
         <source>Resume download</source>
         <translation>继续下载</translation>
     </message>
@@ -4262,27 +4283,46 @@ Re-download it (right-click) to replace the broken files.</source>
         <translation>从停止处继续中断的下载：服务器保留了部分文件。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+11"/>
         <source>Re-download</source>
         <translation>重新下载</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <source>The integrity check failed for this model: removes the broken files and downloads them again; the intact files stay.</source>
+        <translation>此模型的完整性检查失败：将移除损坏的文件并重新下载；完好的文件会保留。</translation>
+    </message>
+    <message>
+        <location line="+2"/>
         <source>The integrity check failed for this model: removes its files and downloads it again.</source>
         <translation>此模型的完整性检查失败：将移除其文件并重新下载。</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+5"/>
         <source>Re-download model</source>
         <translation>重新下载模型</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
-        <translation>模型 &quot;%1&quot; 未通过完整性检查。是否移除其文件并重新下载？</translation>
+        <source>The model &quot;%1&quot; did not pass the integrity check. %2</source>
+        <translation>模型 &quot;%1&quot; 未通过完整性检查。%2</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+4"/>
+        <source>Remove the broken files and download them again?</source>
+        <translation>移除损坏的文件并重新下载吗？</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Remove its files and download it again?</source>
+        <translation>移除其文件并重新下载吗？</translation>
+    </message>
+    <message>
+        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
+        <translation type="vanished">模型 &quot;%1&quot; 未通过完整性检查。是否移除其文件并重新下载？</translation>
+    </message>
+    <message>
+        <location line="+13"/>
         <source>Verify integrity</source>
         <translation>验证完整性</translation>
     </message>
@@ -5069,12 +5109,17 @@ Working directory: %2</source>
         <translation type="vanished">Windows 沙箱命令行过长（%2 个字符中的 %1 个）；进程环境可能过大。请在 Llama 设置中取消勾选“沙箱化命令”以在无沙箱的情况下运行命令。</translation>
     </message>
     <message>
-        <location filename="../src/modelintegrity.cpp" line="+247"/>
+        <location filename="../src/modelintegrity.cpp" line="+270"/>
         <source>No model files to verify (the files are not in the model cache).</source>
         <translation>没有可验证的模型文件（文件不在模型缓存中）。</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+12"/>
+        <source>Verifying %1</source>
+        <translation>正在验证 %1</translation>
+    </message>
+    <message>
+        <location line="+57"/>
         <source>No file could be verified by sha256 (%1 not verifiable: the cache does not record the published sha256 for them, e.g. when it stores plain files instead of symlinks to the blobs).</source>
         <translation>没有文件能通过 sha256 验证（%1 无法验证：缓存未记录为其发布的 sha256，例如当它存储普通文件而非指向 blob 的符号链接时）。</translation>
     </message>
@@ -5089,17 +5134,17 @@ Working directory: %2</source>
         <translation>，%1 无法验证</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-52"/>
         <source>%1: the file is not in the model cache</source>
         <translation>%1：该文件不在模型缓存中</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+119"/>
         <source>%1: the file could not be read</source>
         <translation>%1：无法读取该文件</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>%1: the sha256 does not match the published one - the download is corrupt</source>
         <translation>%1：sha256 与发布的不匹配 - 下载的文件已损坏</translation>
     </message>

@@ -143,15 +143,15 @@
     </message>
     <message>
         <location line="+180"/>
-        <location filename="../src/serversettingswidget.cpp" line="+355"/>
+        <location filename="../src/serversettingswidget.cpp" line="+364"/>
         <location line="+4"/>
         <source>Stop server</source>
         <translation>Остановить сервер</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/serversettingswidget.cpp" line="-412"/>
-        <location line="+404"/>
+        <location filename="../src/serversettingswidget.cpp" line="-421"/>
+        <location line="+413"/>
         <location line="+12"/>
         <location filename="../src/llamaplugin.h" line="+3"/>
         <source>Start server</source>
@@ -245,7 +245,7 @@
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
         <location filename="../src/llamaplugin.cpp" line="-1548"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
-        <location filename="../src/serversettingswidget.cpp" line="-293"/>
+        <location filename="../src/serversettingswidget.cpp" line="-302"/>
         <location line="+7"/>
         <location line="+28"/>
         <location line="+34"/>
@@ -2000,7 +2000,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+139"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+140"/>
         <source>Close</source>
         <translation>Закрыть</translation>
     </message>
@@ -3720,12 +3720,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Сервер не ответил в течение двух минут. Причина — в его выводе.</translation>
     </message>
     <message>
-        <location line="+621"/>
+        <location line="+654"/>
         <source>The server could not be started%1.</source>
         <translation>Не удалось запустить сервер%1.</translation>
     </message>
     <message>
-        <location line="-532"/>
+        <location line="-565"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>Двоичный файл llama.cpp не найден. Скачайте его или укажите путь на этой странице настроек.</translation>
     </message>
@@ -3781,12 +3781,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Сервер отклонил запрос: %1</translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+64"/>
         <source>Downloading %1</source>
         <translation>Скачивание %1</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+29"/>
         <source>The connection to the server was lost.</source>
         <translation>Соединение с сервером потеряно.</translation>
     </message>
@@ -3803,22 +3803,22 @@ You can type any other prompt - they are remembered for next time.</source>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+78"/>
+        <location line="+108"/>
         <source>The download is complete.</source>
         <translation>Загрузка завершена.</translation>
     </message>
     <message>
-        <location line="-67"/>
+        <location line="-97"/>
         <source>The download failed%1.</source>
         <translation>Загрузка не удалась%1.</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+39"/>
         <source>A download is already running.</source>
         <translation>Загрузка уже выполняется.</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+61"/>
         <source>The download failed; the partial files stay, so downloading again resumes it.</source>
         <translation>Загрузка не удалась; частичные файлы сохранены, поэтому повторная загрузка продолжится с того же места.</translation>
     </message>
@@ -3854,14 +3854,14 @@ You can type any other prompt - they are remembered for next time.</source>
     </message>
     <message>
         <location line="+20"/>
-        <location line="+207"/>
+        <location line="+226"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>Скачать</translation>
     </message>
     <message>
-        <location line="-280"/>
+        <location line="-299"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Работающий сервер скачивает модель с Hugging Face в свой кэш моделей и затем добавляет её в список. Квантизация закреплена выбранной сборкой.</translation>
     </message>
@@ -3872,22 +3872,32 @@ You can type any other prompt - they are remembered for next time.</source>
     </message>
     <message>
         <location line="+39"/>
-        <location line="+30"/>
+        <location line="+49"/>
         <source>Downloading %1...</source>
         <translation>Загрузка %1...</translation>
     </message>
     <message>
-        <location line="-15"/>
+        <location line="-32"/>
         <source>Verify failed</source>
         <translation>Проверка не удалась</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>The download is complete, but the integrity check failed: %1 Remove the model on the Server settings page and download it again.</source>
         <translation>Загрузка завершена, но проверка целостности не удалась: %1 Удалите модель на странице настроек сервера и скачайте её снова.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+18"/>
+        <source>Verifying integrity: %1%% (%2 of %3 files)</source>
+        <translation>Проверка целостности: %1%% (%2 из %3 файлов)</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Verifying integrity: %1%</source>
+        <translation>Проверка целостности: %1%</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>Loading the llama.app model catalog...</source>
         <translation>Загрузка каталога моделей llama.app...</translation>
     </message>
@@ -3966,13 +3976,14 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Продолжить</translation>
     </message>
     <message>
-        <location line="-76"/>
-        <location line="+153"/>
+        <location line="-238"/>
+        <location line="+162"/>
+        <location line="+171"/>
         <source>Installed</source>
         <translation>Установлена</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-74"/>
         <source>Model may not fit this machine</source>
         <translation>Модель может не поместиться на эту машину</translation>
     </message>
@@ -4011,7 +4022,17 @@ Download anyway?</source>
         <translation>Загрузка: %1...</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+18"/>
+        <source>Verifying...</source>
+        <translation>Проверка...</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Verifying %1...</source>
+        <translation>Проверка %1...</translation>
+    </message>
+    <message>
+        <location line="+13"/>
         <source>Failed</source>
         <translation>Ошибка</translation>
     </message>
@@ -4123,24 +4144,24 @@ Download anyway?</source>
     <message>
         <location line="+3"/>
         <location line="+299"/>
-        <location line="+225"/>
+        <location line="+234"/>
         <source>Load model</source>
         <translation>Загрузить модель</translation>
     </message>
     <message>
-        <location line="-523"/>
+        <location line="-532"/>
         <source>Loads the selected model on the server (starts its model process), or unloads it when it is running.</source>
         <translation>Загружает выбранную модель на сервер (запускает её процесс модели) или разгружает её, если она работает.</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+327"/>
+        <location line="+336"/>
         <location line="+175"/>
         <source>Remove model</source>
         <translation>Удалить модель</translation>
     </message>
     <message>
-        <location line="-500"/>
+        <location line="-509"/>
         <source>Removes the selected model from the server&apos;s model cache (a model that was downloaded by the server).</source>
         <translation>Удаляет выбранную модель из кэша моделей сервера (модель, скачанная сервером).</translation>
     </message>
@@ -4202,12 +4223,12 @@ Download anyway?</source>
     <message>
         <location line="+77"/>
         <location line="+6"/>
-        <location line="+110"/>
+        <location line="+119"/>
         <source>Integrity check</source>
         <translation>Проверка целостности</translation>
     </message>
     <message>
-        <location line="-115"/>
+        <location line="-124"/>
         <source>The model &quot;%1&quot; passed the integrity check:
 %2</source>
         <translation>Модель &quot;%1&quot; прошла проверку целостности:
@@ -4238,12 +4259,12 @@ Re-download it (right-click) to replace the broken files.</source>
     </message>
     <message>
         <location line="+56"/>
-        <location line="+225"/>
+        <location line="+234"/>
         <source>Unload model</source>
         <translation>Разгрузить модель</translation>
     </message>
     <message>
-        <location line="-219"/>
+        <location line="-228"/>
         <source>Resume download</source>
         <translation>Возобновить загрузку</translation>
     </message>
@@ -4253,27 +4274,46 @@ Re-download it (right-click) to replace the broken files.</source>
         <translation>Продолжает прерванную загрузку с того места, где она остановилась: сервер сохранил частичные файлы.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+11"/>
         <source>Re-download</source>
         <translation>Скачать заново</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <source>The integrity check failed for this model: removes the broken files and downloads them again; the intact files stay.</source>
+        <translation>Проверка целостности не удалась для этой модели: удаляет повреждённые файлы и скачивает их снова; неповреждённые файлы остаются.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
         <source>The integrity check failed for this model: removes its files and downloads it again.</source>
         <translation>Проверка целостности не удалась для этой модели: удаляет её файлы и скачивает её снова.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+5"/>
         <source>Re-download model</source>
         <translation>Скачать модель заново</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
-        <translation>Модель &quot;%1&quot; не прошла проверку целостности. Удалить её файлы и скачать её снова?</translation>
+        <source>The model &quot;%1&quot; did not pass the integrity check. %2</source>
+        <translation>Модель &quot;%1&quot; не прошла проверку целостности. %2</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+4"/>
+        <source>Remove the broken files and download them again?</source>
+        <translation>Удалить повреждённые файлы и скачать их снова?</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Remove its files and download it again?</source>
+        <translation>Удалить её файлы и скачать её снова?</translation>
+    </message>
+    <message>
+        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
+        <translation type="vanished">Модель &quot;%1&quot; не прошла проверку целостности. Удалить её файлы и скачать её снова?</translation>
+    </message>
+    <message>
+        <location line="+13"/>
         <source>Verify integrity</source>
         <translation>Проверить целостность</translation>
     </message>
@@ -5060,12 +5100,17 @@ Working directory: %2</source>
         <translation type="vanished">Командная строка песочницы Windows слишком длинная (%1 из %2 символов); окружение процесса, вероятно, слишком велико. Снимите отметку &apos;Песочница для команд&apos; в настройках Llama, чтобы выполнять команды без песочницы.</translation>
     </message>
     <message>
-        <location filename="../src/modelintegrity.cpp" line="+247"/>
+        <location filename="../src/modelintegrity.cpp" line="+270"/>
         <source>No model files to verify (the files are not in the model cache).</source>
         <translation>Нет файлов модели для проверки (файлы отсутствуют в кэше моделей).</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+12"/>
+        <source>Verifying %1</source>
+        <translation>Проверка %1</translation>
+    </message>
+    <message>
+        <location line="+57"/>
         <source>No file could be verified by sha256 (%1 not verifiable: the cache does not record the published sha256 for them, e.g. when it stores plain files instead of symlinks to the blobs).</source>
         <translation>Ни один файл не удалось проверить по sha256 (%1 невозможно проверить: кэш не фиксирует опубликованные значения sha256 для них, например, если он хранит обычные файлы вместо символьных ссылок на объекты).</translation>
     </message>
@@ -5080,17 +5125,17 @@ Working directory: %2</source>
         <translation>, %1 невозможно проверить</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-52"/>
         <source>%1: the file is not in the model cache</source>
         <translation>%1: файл отсутствует в кэше моделей</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+119"/>
         <source>%1: the file could not be read</source>
         <translation>%1: файл не удалось прочитать</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>%1: the sha256 does not match the published one - the download is corrupt</source>
         <translation>%1: значение sha256 не совпадает с опубликованным - скачанный файл повреждён</translation>
     </message>

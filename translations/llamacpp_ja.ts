@@ -154,15 +154,15 @@
     </message>
     <message>
         <location line="+180"/>
-        <location filename="../src/serversettingswidget.cpp" line="+355"/>
+        <location filename="../src/serversettingswidget.cpp" line="+364"/>
         <location line="+4"/>
         <source>Stop server</source>
         <translation>サーバーを停止</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/serversettingswidget.cpp" line="-412"/>
-        <location line="+404"/>
+        <location filename="../src/serversettingswidget.cpp" line="-421"/>
+        <location line="+413"/>
         <location line="+12"/>
         <location filename="../src/llamaplugin.h" line="+3"/>
         <source>Start server</source>
@@ -719,7 +719,7 @@
     </message>
     <message>
         <location line="+9"/>
-        <location filename="../src/serversettingswidget.cpp" line="-373"/>
+        <location filename="../src/serversettingswidget.cpp" line="-382"/>
         <source>Server</source>
         <translation>サーバー</translation>
     </message>
@@ -2060,7 +2060,7 @@ You can type any other prompt – they are remembered for next time.</source>
     <message>
         <location line="+467"/>
         <location line="+34"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+110"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+111"/>
         <source>Details</source>
         <translation>詳細</translation>
     </message>
@@ -3332,12 +3332,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>サーバーが 2 分以内に返答しませんでした。理由はその出力を確認してください。</translation>
     </message>
     <message>
-        <location line="+621"/>
+        <location line="+654"/>
         <source>The server could not be started%1.</source>
         <translation>サーバーを開始できませんでした%1。</translation>
     </message>
     <message>
-        <location line="-532"/>
+        <location line="-565"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>llama.cpp バイナリが見つかりません。ダウンロードするか、この設定ページでそのパスを設定してください。</translation>
     </message>
@@ -3393,12 +3393,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>サーバーがリクエストを拒否しました: %1</translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+64"/>
         <source>Downloading %1</source>
         <translation>%1 をダウンロード中</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+29"/>
         <source>The connection to the server was lost.</source>
         <translation>サーバーへの接続が切断されました。</translation>
     </message>
@@ -3415,22 +3415,22 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+78"/>
+        <location line="+108"/>
         <source>The download is complete.</source>
         <translation>ダウンロードが完了しました。</translation>
     </message>
     <message>
-        <location line="-67"/>
+        <location line="-97"/>
         <source>The download failed%1.</source>
         <translation>ダウンロードに失敗しました%1。</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+39"/>
         <source>A download is already running.</source>
         <translation>ダウンロードが既に実行されています。</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+61"/>
         <source>The download failed; the partial files stay, so downloading again resumes it.</source>
         <translation>ダウンロードに失敗しました。部分ファイルは残されているため、再度ダウンロードすると再開されます。</translation>
     </message>
@@ -3466,14 +3466,14 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+20"/>
-        <location line="+207"/>
+        <location line="+226"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>ダウンロード</translation>
     </message>
     <message>
-        <location line="-280"/>
+        <location line="-299"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>実行中のサーバーが Hugging Face からモデルをそのモデルキャッシュにダウンロードし、その後一覧に表示します。量子化は選択したビルドによって固定されます。</translation>
     </message>
@@ -3484,22 +3484,32 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+39"/>
-        <location line="+30"/>
+        <location line="+49"/>
         <source>Downloading %1...</source>
         <translation>%1 をダウンロード中...</translation>
     </message>
     <message>
-        <location line="-15"/>
+        <location line="-32"/>
         <source>Verify failed</source>
         <translation>検証失敗</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>The download is complete, but the integrity check failed: %1 Remove the model on the Server settings page and download it again.</source>
         <translation>ダウンロードは完了しましたが、整合性チェックに失敗しました: %1 サーバー設定ページでモデルを削除して、再度ダウンロードしてください。</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+18"/>
+        <source>Verifying integrity: %1%% (%2 of %3 files)</source>
+        <translation>整合性検証中: %1%%（%3 ファイル中 %2）</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Verifying integrity: %1%</source>
+        <translation>整合性検証中: %1%</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>Loading the llama.app model catalog...</source>
         <translation>llama.app のモデルカタログを読み込んでいます...</translation>
     </message>
@@ -3578,13 +3588,14 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>再開</translation>
     </message>
     <message>
-        <location line="-76"/>
-        <location line="+153"/>
+        <location line="-238"/>
+        <location line="+162"/>
+        <location line="+171"/>
         <source>Installed</source>
         <translation>インストール済み</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-74"/>
         <source>Model may not fit this machine</source>
         <translation>モデルがこのマシンに収まらない可能性あり</translation>
     </message>
@@ -3623,7 +3634,17 @@ Download anyway?</source>
         <translation>ダウンロード中: %1...</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+18"/>
+        <source>Verifying...</source>
+        <translation>検証中...</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Verifying %1...</source>
+        <translation>%1 を検証中...</translation>
+    </message>
+    <message>
+        <location line="+13"/>
         <source>Failed</source>
         <translation>失敗</translation>
     </message>
@@ -3735,24 +3756,24 @@ Download anyway?</source>
     <message>
         <location line="+3"/>
         <location line="+299"/>
-        <location line="+225"/>
+        <location line="+234"/>
         <source>Load model</source>
         <translation>モデルを読み込む</translation>
     </message>
     <message>
-        <location line="-523"/>
+        <location line="-532"/>
         <source>Loads the selected model on the server (starts its model process), or unloads it when it is running.</source>
         <translation>選択したモデルをサーバーに読み込みます（そのモデルプロセスを開始します）。実行中の場合は読み込みを解除します。</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+327"/>
+        <location line="+336"/>
         <location line="+175"/>
         <source>Remove model</source>
         <translation>モデルを削除</translation>
     </message>
     <message>
-        <location line="-500"/>
+        <location line="-509"/>
         <source>Removes the selected model from the server&apos;s model cache (a model that was downloaded by the server).</source>
         <translation>選択したモデルをサーバーのモデルキャッシュから削除します（サーバーがダウンロードしたモデル）。</translation>
     </message>
@@ -3814,12 +3835,12 @@ Download anyway?</source>
     <message>
         <location line="+77"/>
         <location line="+6"/>
-        <location line="+110"/>
+        <location line="+119"/>
         <source>Integrity check</source>
         <translation>整合性チェック</translation>
     </message>
     <message>
-        <location line="-115"/>
+        <location line="-124"/>
         <source>The model &quot;%1&quot; passed the integrity check:
 %2</source>
         <translation>モデル &quot;%1&quot; は整合性チェックに合格しました:
@@ -3850,12 +3871,12 @@ Re-download it (right-click) to replace the broken files.</source>
     </message>
     <message>
         <location line="+56"/>
-        <location line="+225"/>
+        <location line="+234"/>
         <source>Unload model</source>
         <translation>モデルの読み込みを解除</translation>
     </message>
     <message>
-        <location line="-219"/>
+        <location line="-228"/>
         <source>Resume download</source>
         <translation>ダウンロードを再開</translation>
     </message>
@@ -3865,27 +3886,46 @@ Re-download it (right-click) to replace the broken files.</source>
         <translation>中断したダウンロードを停止した場所から継続します: サーバーは部分ファイルを保持しています。</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+11"/>
         <source>Re-download</source>
         <translation>再ダウンロード</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <source>The integrity check failed for this model: removes the broken files and downloads them again; the intact files stay.</source>
+        <translation>このモデルの整合性チェックに失敗しました: 破損したファイルを削除して再度ダウンロードします。正常なファイルはそのまま残ります。</translation>
+    </message>
+    <message>
+        <location line="+2"/>
         <source>The integrity check failed for this model: removes its files and downloads it again.</source>
         <translation>このモデルの整合性チェックに失敗しました: そのファイルを削除して再度ダウンロードします。</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+5"/>
         <source>Re-download model</source>
         <translation>モデルを再ダウンロード</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
-        <translation>モデル &quot;%1&quot; は整合性チェックに合格しませんでした。そのファイルを削除して再度ダウンロードしますか?</translation>
+        <source>The model &quot;%1&quot; did not pass the integrity check. %2</source>
+        <translation>モデル &quot;%1&quot; は整合性チェックに合格しませんでした。%2</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+4"/>
+        <source>Remove the broken files and download them again?</source>
+        <translation>破損したファイルを削除して再度ダウンロードしますか?</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Remove its files and download it again?</source>
+        <translation>そのファイルを削除して再度ダウンロードしますか?</translation>
+    </message>
+    <message>
+        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
+        <translation type="vanished">モデル &quot;%1&quot; は整合性チェックに合格しませんでした。そのファイルを削除して再度ダウンロードしますか?</translation>
+    </message>
+    <message>
+        <location line="+13"/>
         <source>Verify integrity</source>
         <translation>整合性を検証</translation>
     </message>
@@ -4772,12 +4812,17 @@ Working directory: %2</source>
         <translation type="vanished">%2 に %1 バイトを正常に書き込みました。</translation>
     </message>
     <message>
-        <location filename="../src/modelintegrity.cpp" line="+247"/>
+        <location filename="../src/modelintegrity.cpp" line="+270"/>
         <source>No model files to verify (the files are not in the model cache).</source>
         <translation>検証するモデルファイルがありません（ファイルがモデルキャッシュにありません）。</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+12"/>
+        <source>Verifying %1</source>
+        <translation>%1 を検証中</translation>
+    </message>
+    <message>
+        <location line="+57"/>
         <source>No file could be verified by sha256 (%1 not verifiable: the cache does not record the published sha256 for them, e.g. when it stores plain files instead of symlinks to the blobs).</source>
         <translation>sha256 で検証できたファイルはありません（%1 検証不可: キャッシュが公開されている sha256 を記録していないためです。たとえば、キャッシュが blob へのシンボリックリンクではなくプレーンファイルとして保存している場合）。</translation>
     </message>
@@ -4792,17 +4837,17 @@ Working directory: %2</source>
         <translation>、%1 検証不可</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-52"/>
         <source>%1: the file is not in the model cache</source>
         <translation>%1: ファイルがモデルキャッシュにありません</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+119"/>
         <source>%1: the file could not be read</source>
         <translation>%1: ファイルを読み取れませんでした</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>%1: the sha256 does not match the published one - the download is corrupt</source>
         <translation>%1: sha256 が公開されているものと一致しません - ダウンロードが破損しています</translation>
     </message>

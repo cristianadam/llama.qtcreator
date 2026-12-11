@@ -139,15 +139,15 @@
     </message>
     <message>
         <location line="+180"/>
-        <location filename="../src/serversettingswidget.cpp" line="+355"/>
+        <location filename="../src/serversettingswidget.cpp" line="+364"/>
         <location line="+4"/>
         <source>Stop server</source>
         <translation>Zaustavi server</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/serversettingswidget.cpp" line="-412"/>
-        <location line="+404"/>
+        <location filename="../src/serversettingswidget.cpp" line="-421"/>
+        <location line="+413"/>
         <location line="+12"/>
         <location filename="../src/llamaplugin.h" line="+3"/>
         <source>Start server</source>
@@ -237,7 +237,7 @@
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
         <location filename="../src/llamaplugin.cpp" line="-1548"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
-        <location filename="../src/serversettingswidget.cpp" line="-293"/>
+        <location filename="../src/serversettingswidget.cpp" line="-302"/>
         <location line="+7"/>
         <location line="+28"/>
         <location line="+34"/>
@@ -1992,7 +1992,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+139"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+140"/>
         <source>Close</source>
         <translation>Zatvori</translation>
     </message>
@@ -3676,12 +3676,12 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Server nije odgovorio u roku od dvije minute. Razlog pogledajte u njegovu izlazu.</translation>
     </message>
     <message>
-        <location line="+621"/>
+        <location line="+654"/>
         <source>The server could not be started%1.</source>
         <translation>Server se ne može pokrenuti%1.</translation>
     </message>
     <message>
-        <location line="-532"/>
+        <location line="-565"/>
         <source>No llama.cpp binary was found. Download it or set its path on this settings page.</source>
         <translation>Izvedbena datoteka llama.cpp nije pronađena. Preuzmite je ili postavite njezinu putanju na ovoj stranici postavaka.</translation>
     </message>
@@ -3737,12 +3737,12 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Server je odbio zahtjev: %1</translation>
     </message>
     <message>
-        <location line="+62"/>
+        <location line="+64"/>
         <source>Downloading %1</source>
         <translation>Preuzimanje %1</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+29"/>
         <source>The connection to the server was lost.</source>
         <translation>Poveznica s serverom je prekinuta.</translation>
     </message>
@@ -3759,22 +3759,22 @@ Authorization: Bearer &lt;token&gt;</source>
     </message>
     <message>
         <location line="-4"/>
-        <location line="+78"/>
+        <location line="+108"/>
         <source>The download is complete.</source>
         <translation>Preuzimanje je dovršeno.</translation>
     </message>
     <message>
-        <location line="-67"/>
+        <location line="-97"/>
         <source>The download failed%1.</source>
         <translation>Preuzimanje nije uspjelo%1.</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+39"/>
         <source>A download is already running.</source>
         <translation>Preuzimanje je već u tijeku.</translation>
     </message>
     <message>
-        <location line="+34"/>
+        <location line="+61"/>
         <source>The download failed; the partial files stay, so downloading again resumes it.</source>
         <translation>Preuzimanje nije uspjelo; djelomične datoteke ostaju, pa se ponovnim pokretanjem preuzimanje nastavlja tamo gdje je stalo.</translation>
     </message>
@@ -3810,14 +3810,14 @@ Authorization: Bearer &lt;token&gt;</source>
     </message>
     <message>
         <location line="+20"/>
-        <location line="+207"/>
+        <location line="+226"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>Preuzmi</translation>
     </message>
     <message>
-        <location line="-280"/>
+        <location line="-299"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Pokrenuti server preuzima model s Hugging Facea u svoj keš modela i zatim ga navodi. Kvantizacija je fiksirana odabranom izgradnjom.</translation>
     </message>
@@ -3828,22 +3828,32 @@ Authorization: Bearer &lt;token&gt;</source>
     </message>
     <message>
         <location line="+39"/>
-        <location line="+30"/>
+        <location line="+49"/>
         <source>Downloading %1...</source>
         <translation>Preuzimanje %1...</translation>
     </message>
     <message>
-        <location line="-15"/>
+        <location line="-32"/>
         <source>Verify failed</source>
         <translation>Provjera nije uspjela</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+4"/>
         <source>The download is complete, but the integrity check failed: %1 Remove the model on the Server settings page and download it again.</source>
         <translation>Preuzimanje je dovršeno, ali provjera cjelovitosti nije uspjela: %1 Uklonite model na stranici postavaka Server i preuzmite ga ponovno.</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+18"/>
+        <source>Verifying integrity: %1%% (%2 of %3 files)</source>
+        <translation>Provjeravanje cjelovitosti: %1%% (%2 od %3 datoteka)</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Verifying integrity: %1%</source>
+        <translation>Provjeravanje cjelovitosti: %1%</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>Loading the llama.app model catalog...</source>
         <translation>Učitavanje kataloga modela llama.app...</translation>
     </message>
@@ -3922,13 +3932,14 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Nastavi</translation>
     </message>
     <message>
-        <location line="-76"/>
-        <location line="+153"/>
+        <location line="-238"/>
+        <location line="+162"/>
+        <location line="+171"/>
         <source>Installed</source>
         <translation>Instalirano</translation>
     </message>
     <message>
-        <location line="-56"/>
+        <location line="-74"/>
         <source>Model may not fit this machine</source>
         <translation>Model možda neće stati na ovaj stroj</translation>
     </message>
@@ -3967,7 +3978,17 @@ Preuzeti ipak?</translation>
         <translation>Preuzimanje: %1...</translation>
     </message>
     <message>
-        <location line="+19"/>
+        <location line="+18"/>
+        <source>Verifying...</source>
+        <translation>Provjeravanje...</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Verifying %1...</source>
+        <translation>Provjeravanje %1...</translation>
+    </message>
+    <message>
+        <location line="+13"/>
         <source>Failed</source>
         <translation>Neuspješno</translation>
     </message>
@@ -4079,24 +4100,24 @@ Preuzeti ipak?</translation>
     <message>
         <location line="+3"/>
         <location line="+299"/>
-        <location line="+225"/>
+        <location line="+234"/>
         <source>Load model</source>
         <translation>Učitaj model</translation>
     </message>
     <message>
-        <location line="-523"/>
+        <location line="-532"/>
         <source>Loads the selected model on the server (starts its model process), or unloads it when it is running.</source>
         <translation>Učitava odabrani model na serveru (pokreće njegov proces modela) ili ga odučitava kada radi.</translation>
     </message>
     <message>
         <location line="+3"/>
-        <location line="+327"/>
+        <location line="+336"/>
         <location line="+175"/>
         <source>Remove model</source>
         <translation>Ukloni model</translation>
     </message>
     <message>
-        <location line="-500"/>
+        <location line="-509"/>
         <source>Removes the selected model from the server&apos;s model cache (a model that was downloaded by the server).</source>
         <translation>Uklanja odabrani model iz keša modela servera (model koji je preuzeo server).</translation>
     </message>
@@ -4158,12 +4179,12 @@ Preuzeti ipak?</translation>
     <message>
         <location line="+77"/>
         <location line="+6"/>
-        <location line="+110"/>
+        <location line="+119"/>
         <source>Integrity check</source>
         <translation>Provjera cjelovitosti</translation>
     </message>
     <message>
-        <location line="-115"/>
+        <location line="-124"/>
         <source>The model &quot;%1&quot; passed the integrity check:
 %2</source>
         <translation>Model &quot;%1&quot; je prošao provjeru cjelovitosti:
@@ -4194,12 +4215,12 @@ Ponovno ga preuzmite (desni klik) da biste zamijenili oštećene datoteke.</tran
     </message>
     <message>
         <location line="+56"/>
-        <location line="+225"/>
+        <location line="+234"/>
         <source>Unload model</source>
         <translation>Odučitaj model</translation>
     </message>
     <message>
-        <location line="-219"/>
+        <location line="-228"/>
         <source>Resume download</source>
         <translation>Nastavi preuzimanje</translation>
     </message>
@@ -4209,27 +4230,46 @@ Ponovno ga preuzmite (desni klik) da biste zamijenili oštećene datoteke.</tran
         <translation>Nastavlja prekinuto preuzimanje tamo gdje je stalo: server je zadržao djelomične datoteke.</translation>
     </message>
     <message>
-        <location line="+8"/>
+        <location line="+11"/>
         <source>Re-download</source>
         <translation>Ponovno preuzmi</translation>
     </message>
     <message>
-        <location line="+1"/>
+        <location line="+2"/>
+        <source>The integrity check failed for this model: removes the broken files and downloads them again; the intact files stay.</source>
+        <translation>Provjera cjelovitosti nije uspjela za ovaj model: uklanja neispravne datoteke i ponovno ih preuzima; neoštećene datoteke ostaju.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
         <source>The integrity check failed for this model: removes its files and downloads it again.</source>
         <translation>Provjera cjelovitosti nije uspjela za ovaj model: uklanja njegove datoteke i ponovno ga preuzima.</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="+5"/>
         <source>Re-download model</source>
         <translation>Ponovno preuzmi model</translation>
     </message>
     <message>
         <location line="+1"/>
-        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
-        <translation>Model &quot;%1&quot; nije prošao provjeru cjelovitosti. Ukloniti njegove datoteke i ponovno ga preuzeti?</translation>
+        <source>The model &quot;%1&quot; did not pass the integrity check. %2</source>
+        <translation>Model &quot;%1&quot; nije prošao provjeru cjelovitosti. %2</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+4"/>
+        <source>Remove the broken files and download them again?</source>
+        <translation>Ukloniti neispravne datoteke i ponovno ih preuzeti?</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Remove its files and download it again?</source>
+        <translation>Ukloniti njegove datoteke i ponovno ga preuzeti?</translation>
+    </message>
+    <message>
+        <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
+        <translation type="vanished">Model &quot;%1&quot; nije prošao provjeru cjelovitosti. Ukloniti njegove datoteke i ponovno ga preuzeti?</translation>
+    </message>
+    <message>
+        <location line="+13"/>
         <source>Verify integrity</source>
         <translation>Provjeri cjelovitost</translation>
     </message>
@@ -5012,12 +5052,17 @@ Radni direktorij: %2</translation>
         <translation type="vanished">Komandna linija Windows sandboka je preduga (%1 od %2 znaka); okruženje procesa je vjerojatno preveliko. Odznačite &apos;Sandbox komande&apos; u postavkama Llama za izvršavanje komandi bez sandboka.</translation>
     </message>
     <message>
-        <location filename="../src/modelintegrity.cpp" line="+247"/>
+        <location filename="../src/modelintegrity.cpp" line="+270"/>
         <source>No model files to verify (the files are not in the model cache).</source>
         <translation>Nema datoteka modela za provjeru (datoteke nisu u kešu modela).</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+12"/>
+        <source>Verifying %1</source>
+        <translation>Provjeravanje %1</translation>
+    </message>
+    <message>
+        <location line="+57"/>
         <source>No file could be verified by sha256 (%1 not verifiable: the cache does not record the published sha256 for them, e.g. when it stores plain files instead of symlinks to the blobs).</source>
         <translation>Nijedna datoteka se nije mogla provjeriti po sha256 (%1 se ne može provjeriti: keš ne bilježi objavljene sha256 za njih, npr. kada pohranjuje obične datoteke umjesto simboličkih veza na blobove).</translation>
     </message>
@@ -5032,17 +5077,17 @@ Radni direktorij: %2</translation>
         <translation>, %1 se ne može provjeriti</translation>
     </message>
     <message>
-        <location line="+6"/>
+        <location line="-52"/>
         <source>%1: the file is not in the model cache</source>
         <translation>%1: datoteka nije u kešu modela</translation>
     </message>
     <message>
-        <location line="+53"/>
+        <location line="+119"/>
         <source>%1: the file could not be read</source>
         <translation>%1: datoteka se ne može pročitati</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="+3"/>
         <source>%1: the sha256 does not match the published one - the download is corrupt</source>
         <translation>%1: sha256 ne odgovara objavljenom - preuzimanje je oštećeno</translation>
     </message>
