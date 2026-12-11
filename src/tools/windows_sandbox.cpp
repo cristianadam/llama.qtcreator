@@ -320,6 +320,17 @@ struct LiveProbe
     QProcess *process = nullptr;
     LiveProbeState state = LiveProbeState::NotRun;
     QString failure; // a complete, actionable message when the state is Failed
+    // The shell the result was verified for; a changed shell invalidates it.
+    QString shellPath;
+    QString shellRoot;
+};
+
+/*! The outcome of a live probe check: the state, plus the failure message to
+    report when there is one. */
+struct LiveProbeResult
+{
+    LiveProbeState state = LiveProbeState::NotRun;
+    QString failure;
 };
 
 // Keyed by the executable, as the Sandbox settings page may point
@@ -392,21 +403,18 @@ bool liveProbePassed(QProcess &process,
     return ok;
 }
 
-/*! Checks that the container really isolates, with one real sandboxed command
-    and positive/negative controls (a workdir write works, a canary read/write in the home dir fails). Runs asynchronously (the first call reports Running, the command gets a retry hint); the result is cached per executable, a failure re-probes.
-    A host-side timer kills a probe that outlives the container timeout plus a margin. */
-LiveProbeState liveProbeState(const Utils::FilePath &exe,
+/*! (Re)starts the live probe for \a probe (a NotRun or Failed entry); the
+    result is delivered with the finished signal. Returns Running, or Failed
+    with the setup error in probe.failure. */
+LiveProbeState startLiveProbe(LiveProbe &probe,
+                              const Utils::FilePath &exe,
                               const QProcessEnvironment &env,
                               const QString &shellPath,
                               const QString &shellRoot)
 {
-    LiveProbe &probe = liveProbes()[exe];
-    // A cached success costs nothing; a probe that is up right now only has
-    // to be waited for. NotRun (a fresh entry) and Failed both fall through
-    // and (re)start the probe below.
-    if (probe.state == LiveProbeState::Ok || probe.state == LiveProbeState::Running)
-        return probe.state;
-    probe = LiveProbe{}; // a fresh (NotRun) or failed probe (re)starts here
+    probe = LiveProbe{};
+    probe.shellPath = shellPath;
+    probe.shellRoot = shellRoot;
     qCDebug(windowsSandboxLog) << "starting live isolation probe for" << exe.toUserOutput();
 
     QTemporaryDir *workdir = new QTemporaryDir;
@@ -502,13 +510,16 @@ LiveProbeState liveProbeState(const Utils::FilePath &exe,
             process->kill();
         }
     });
-    const auto onFinished = [exe, process, workdir, workdirPath, homeProbePath,
-                             outsideWrite] {
+    const auto onFinished = [exe, shellPath, shellRoot, process, workdir, workdirPath,
+                             homeProbePath, outsideWrite] {
         const bool ok = liveProbePassed(*process, workdirPath, outsideWrite);
         process->deleteLater();
         delete workdir;
         QDir(homeProbePath).removeRecursively();
         LiveProbe &probe = liveProbes()[exe];
+        // A newer probe (e.g. after a shell change) owns the entry now.
+        if (probe.shellPath != shellPath || probe.shellRoot != shellRoot)
+            return;
         probe.process = nullptr;
         if (ok) {
             probe.state = LiveProbeState::Ok;
@@ -530,6 +541,40 @@ LiveProbeState liveProbeState(const Utils::FilePath &exe,
     process->start(exe.toFSPathString(), { QStringLiteral("--config-base64"), encoded });
     return probe.state;
 }
+
+/*! Checks that the container really isolates, with one real sandboxed command
+    and positive/negative controls. Runs asynchronously (the first call reports
+    Running); a failure is reported to the caller and re-probed in the background. */
+LiveProbeResult liveProbeState(const Utils::FilePath &exe,
+                               const QProcessEnvironment &env,
+                               const QString &shellPath,
+                               const QString &shellRoot)
+{
+    LiveProbe &probe = liveProbes()[exe];
+    // The probe verifies the whole configuration, shell included: a result
+    // only counts for the shell it was produced for.
+    const bool sameShell = probe.shellPath == shellPath && probe.shellRoot == shellRoot;
+    // A cached success costs nothing; a probe that is up right now only has
+    // to be waited for.
+    if (probe.state == LiveProbeState::Ok && sameShell)
+        return { LiveProbeState::Ok, {} };
+    if (probe.state == LiveProbeState::Running && sameShell)
+        return { LiveProbeState::Running, probe.failure };
+    if (probe.state == LiveProbeState::Running) {
+        // The running probe verifies the old shell; stop it (its finished
+        // handler drops the stale result and cleans up).
+        qCDebug(windowsSandboxLog)
+            << "live isolation probe shell changed; restarting the probe";
+        probe.process->kill();
+    }
+    // NotRun, Failed, or a probe of the old shell: (re)start it, keeping the
+    // previous failure message only while the shell is unchanged.
+    const QString previousFailure = sameShell ? probe.failure : QString();
+    if (startLiveProbe(probe, exe, env, shellPath, shellRoot)
+        == LiveProbeState::Failed)
+        return { LiveProbeState::Failed, probe.failure };
+    return { LiveProbeState::Running, previousFailure };
+}
 #else
 // The build check and the live probe only make sense against the real
 // container; the wrapper construction stays testable on any platform.
@@ -541,12 +586,12 @@ quint32 windowsBuildNumber()
 {
     return 0;
 }
-LiveProbeState liveProbeState(const Utils::FilePath &,
-                              const QProcessEnvironment &,
-                              const QString &,
-                              const QString &)
+LiveProbeResult liveProbeState(const Utils::FilePath &,
+                               const QProcessEnvironment &,
+                               const QString &,
+                               const QString &)
 {
-    return LiveProbeState::Ok;
+    return { LiveProbeState::Ok, {} };
 }
 #endif
 
@@ -703,17 +748,19 @@ WindowsSandboxSpec windowsSandboxSpec(const QString &cwd,
         shellRoot = root.root;
     }
 
-    const LiveProbeState liveState = liveProbeState(exe, env, shellPath, shellRoot);
-    if (liveState == LiveProbeState::Running) {
-        qCDebug(windowsSandboxLog)
-            << "live isolation probe still running; deferring the command";
-        spec.error = Tr::tr("The Windows sandbox (Microsoft MXC) is verifying its "
-                            "isolation for the first time; run the command again in a "
-                            "few seconds.");
-        return spec;
-    }
-    if (liveState == LiveProbeState::Failed) {
-        spec.error = liveProbes().value(exe).failure;
+    const LiveProbeResult live = liveProbeState(exe, env, shellPath, shellRoot);
+    if (live.state != LiveProbeState::Ok) {
+        if (!live.failure.isEmpty()) {
+            // The real reason (of this or the last probe): report it instead
+            // of hiding it behind the first-run retry hint.
+            spec.error = live.failure;
+        } else {
+            qCDebug(windowsSandboxLog)
+                << "live isolation probe still running; deferring the command";
+            spec.error = Tr::tr("The Windows sandbox (Microsoft MXC) is verifying its "
+                                "isolation for the first time; run the command again in a "
+                                "few seconds.");
+        }
         return spec;
     }
 
