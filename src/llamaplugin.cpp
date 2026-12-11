@@ -790,9 +790,6 @@ void LlamaPlugin::fim(int pos_x, int pos_y, bool isAuto, const QStringList &prev
     auto [prefix, middle, suffix, line_cur, line_cur_prefix, line_cur_suffix, indent]
         = fim_ctx_local(editor, pos_x, pos_y, prev);
 
-    if (isAuto && line_cur_suffix.size() > settings().maxLineSuffix.value())
-        return;
-
     m_indentLast = indent;
 
     // compute multiple hashes that can be used to generate a completion for which the first few lines

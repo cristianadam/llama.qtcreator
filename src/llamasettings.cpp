@@ -181,14 +181,6 @@ LlamaSettings::LlamaSettings()
         Tr::tr("Trigger FIM (Fill-in-the-Middle) completion automatically once the user "
                "stops typing (navigating the code with the cursor does not trigger it)."));
 
-    maxLineSuffix.setDisplayName(Tr::tr("Max Line Suffix"));
-    maxLineSuffix.setSettingsKey("MaxlineSuffix");
-    maxLineSuffix.setLabelText(Tr::tr("Max Line Suffix:"));
-    maxLineSuffix.setDefaultValue(8);
-    maxLineSuffix.setToolTip(Tr::tr("Do not auto-trigger FIM completion if there are more than "
-                                    "this number of characters to the right of the cursor."));
-    maxLineSuffix.setRange(0, 65535);
-
     maxCacheKeys.setDisplayName(Tr::tr("Max Cache Keys"));
     maxCacheKeys.setSettingsKey("MaxCacheKeys");
     maxCacheKeys.setLabelText(Tr::tr("Max Cache Keys:"));
@@ -945,7 +937,6 @@ LlamaSettings::LlamaSettings()
     tMaxPredictMs.setEnabler(&enableFim);
     showInfo.setEnabler(&enableFim);
     autoFim.setEnabler(&enableFim);
-    maxLineSuffix.setEnabler(&enableFim);
     maxCacheKeys.setEnabler(&enableFim);
     ringNChunks.setEnabler(&enableFim);
     ringChunkSize.setEnabler(&enableFim);

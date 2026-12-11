@@ -205,7 +205,6 @@ Core::IOptionsPageWidget *createFimSettingsWidget()
         Row {s.tMaxPredictMs, st}, br,
         Row {s.showInfo, st}, br,
         Row {s.autoFim}, br,
-        Row {s.maxLineSuffix, st}, br,
         Row {s.maxCacheKeys, st}, br,
         hr, br,
         Row {s.ringNChunks, st}, br,

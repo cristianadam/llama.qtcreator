@@ -32,7 +32,6 @@ public:
     Utils::IntegerAspect tMaxPredictMs{this};
     Utils::IntegerAspect showInfo{this};
     Utils::BoolAspect autoFim{this};
-    Utils::IntegerAspect maxLineSuffix{this};
     Utils::IntegerAspect maxCacheKeys{this};
 
     Utils::IntegerAspect ringNChunks{this};
