@@ -8,12 +8,12 @@
         <translation type="vanished">llama.cpp 会話</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.cpp" line="+147"/>
+        <location filename="../src/llamaplugin.cpp" line="+146"/>
         <source>llama.cpp coversation</source>
         <translation>llama.cpp 会話</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.h" line="+154"/>
+        <location filename="../src/llamaplugin.h" line="+173"/>
         <source>Request llama.cpp Suggestion</source>
         <translation>llama.cpp に提案を依頼する</translation>
     </message>
@@ -65,7 +65,7 @@
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
         <location filename="../src/llamaplugin.cpp" line="-28"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
-        <location filename="../src/serversettingswidget.cpp" line="+474"/>
+        <location filename="../src/serversettingswidget.cpp" line="+476"/>
         <location line="+7"/>
         <location line="+28"/>
         <location line="+34"/>
@@ -190,12 +190,12 @@
         <translation>モデルを選択して読み込みます。選択したモデルをもう一度クリックすると、読み込みが解除されて選択がリセットされます。</translation>
     </message>
     <message>
-        <location line="+270"/>
+        <location line="+352"/>
         <source>[llama.cpp] Error fetching fim completion from %1: %2</source>
         <translation>[llama.cpp] %1 からの FIM 完成の取得に失敗しました: %2</translation>
     </message>
     <message>
-        <location line="+674"/>
+        <location line="+683"/>
         <source>llama.cpp %1 server (model: %2): invalid endpoint %3</source>
         <translation>llama.cpp %1 サーバー（モデル: %2）: 無効なエンドポイント %3</translation>
     </message>
@@ -416,12 +416,11 @@
         <translation>推論に関する追加情報を表示します（0 - 無効、1 - ステータスバー、2 - インライン）。</translation>
     </message>
     <message>
-        <location line="+8"/>
         <source>Trigger FIM (Fill-in-the-Middle) completion automatically on cursor movement.</source>
-        <translation>カーソルが移動した際に、自動的に FIM（Fill-in-the-Middle）完成をトリガーします。</translation>
+        <translation type="vanished">カーソルが移動した際に、自動的に FIM（Fill-in-the-Middle）完成をトリガーします。</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+11"/>
         <source>Max Line Suffix</source>
         <translation>最大行サフィックス</translation>
     </message>
@@ -677,7 +676,7 @@
         <translation>温度</translation>
     </message>
     <message>
-        <location line="-264"/>
+        <location line="-265"/>
         <source>Summarize the title of the conversation in a few words including one emoji. Use the language used in the conversation. Use plain text, no markdown.</source>
         <translation>会話のタイトルを絵文字1つを含む数語で要約してください。会話で使用されている言語を使用してください。プレーンテキストで、Markdown は使用しないでください。</translation>
     </message>
@@ -769,7 +768,12 @@
         <translation>位置ごとにキャッシュする補完数（リングバッファ）。次の補完/前の補完のショートカット（Ctrl+G のあと Down/Up）で切り替えます。</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+43"/>
+        <source>Trigger FIM (Fill-in-the-Middle) completion automatically once the user stops typing (navigating the code with the cursor does not trigger it).</source>
+        <translation>ユーザーが入力を停止した際に、自動的に FIM（Fill-in-the-Middle）完成をトリガーします（カーソルでコード内を移動してもトリガーされません）。</translation>
+    </message>
+    <message>
+        <location line="+15"/>
         <source>Max number of cached context keys to keep in the result cache. Each key can hold up to &apos;Completions per Position&apos; individual completions.</source>
         <translation>結果キャッシュに保持するキャッシュ済みコンテキストキーの最大数。各キーは &apos;位置ごとの補完数&apos; 個の個別の補完を保持できます。</translation>
     </message>
@@ -1857,7 +1861,19 @@
         <translation>このメッセージを削除</translation>
     </message>
     <message>
-        <location line="+276"/>
+        <location line="+26"/>
+        <location line="+4"/>
+        <source>Go to source</source>
+        <translation>ソースに移動</translation>
+    </message>
+    <message>
+        <location line="-3"/>
+        <location line="+4"/>
+        <source>Go to source in new split</source>
+        <translation>新しい分割ウィンドウでソースに移動</translation>
+    </message>
+    <message>
+        <location line="+297"/>
         <source>Image</source>
         <translation>イメージ</translation>
     </message>
@@ -1996,7 +2012,7 @@ Do you want to overwrite it?</source>
         <translation>llama.cpp 会話</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-549"/>
+        <location filename="../src/llamasettings.cpp" line="-550"/>
         <source>Create a summary of {selection}</source>
         <translation>{selection} の要約を作成</translation>
     </message>
@@ -2044,7 +2060,7 @@ You can type any other prompt – they are remembered for next time.</source>
     <message>
         <location line="+467"/>
         <location line="+34"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+109"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+110"/>
         <source>Details</source>
         <translation>詳細</translation>
     </message>
@@ -2185,7 +2201,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">前の検索結果</translation>
     </message>
     <message>
-        <location line="+210"/>
+        <location line="+222"/>
         <source>Send to Llama Chat</source>
         <translation>Llama チャットに送信</translation>
     </message>
@@ -2240,7 +2256,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>人間エディター</translation>
     </message>
     <message>
-        <location line="-2001"/>
+        <location line="-2013"/>
         <source>model</source>
         <translation>モデル</translation>
     </message>
@@ -2255,7 +2271,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>ドラフトモデル</translation>
     </message>
     <message>
-        <location line="+925"/>
+        <location line="+937"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>%1 に接続しています。現在のディレクトリは %2 です。</translation>
     </message>
@@ -2375,7 +2391,7 @@ You can type any other prompt – they are remembered for next time.</source>
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+24"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+29"/>
         <source>Close</source>
         <translation>閉じる</translation>
     </message>
@@ -2480,7 +2496,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>続きの質問:</translation>
     </message>
     <message>
-        <location line="-566"/>
+        <location line="-578"/>
         <source>Queued messages - sent after the current step</source>
         <translation>キューに入ったメッセージ - 現在のステップの後に送信されます</translation>
     </message>
@@ -2489,7 +2505,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">速度: %1 トークン/秒</translation>
     </message>
     <message>
-        <location line="+1594"/>
+        <location line="+1606"/>
         <source>&lt;b&gt;Prompt:&lt;/b&gt;&lt;br&gt;Tokens: %1&lt;br&gt;Time: %2 ms&lt;br&gt;Speed: %3 t/s&lt;br&gt;&lt;br&gt;&lt;b&gt;Generation:&lt;/b&gt;&lt;br&gt;Tokens: %4&lt;br&gt;Time: %5 ms&lt;br&gt;Speed: %6 t/s</source>
         <translation>&lt;b&gt;プロンプト:&lt;/b&gt;&lt;br&gt;トークン数: %1&lt;br&gt;処理時間: %2 ミリ秒&lt;br&gt;速度: %3 トークン/秒&lt;br&gt;&lt;br&gt;&lt;b&gt;生成:&lt;/b&gt;&lt;br&gt;トークン数: %4&lt;br&gt;処理時間: %5 ミリ秒&lt;br&gt;速度: %6 トークン/秒</translation>
     </message>
@@ -2611,7 +2627,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">圧縮</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1691"/>
+        <location filename="../src/llamachateditor.cpp" line="-1703"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>タイトル</translation>
@@ -3066,7 +3082,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>コンテキストウィンドウがいっぱいになる前に作業を新しい会話に引き継ぐには、Llama 設定で &quot;自動的に新しい会話で継続する&quot; を有効にしてください。</translation>
     </message>
     <message>
-        <location line="+271"/>
+        <location line="+308"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>ループを検出しました: このツール呼び出し（%1）がこの会話で同じ引数により %2 回実行されています。立ち往生しているようです - 繰り返しても結果は変わりません。別の方法を試すか、最終的な回答を提示してください。</translation>
     </message>
@@ -3075,7 +3091,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">作業を続けるために、新しい会話で継続してください。</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-250"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**注意:** 返信は切り詰められました: モデルが出力トークンの最大数に達しました。</translation>
     </message>
@@ -3147,7 +3163,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>読み取り専用ディレクトリ:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+593"/>
+        <location filename="../src/llamasettings.cpp" line="+594"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>サンドボックス内で読み取り可能な追加ディレクトリ。読み取りを制限するのは Windows のプロセスコンテナのみ（他のプラットフォームはすでにファイルシステムを読み取り専用として公開している）ため、これは Windows で有効になります。</translation>
@@ -3221,7 +3237,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>シンタックス定義: ダウンロードを開始</translation>
     </message>
     <message>
-        <location filename="../src/llamamarkdownwidget.cpp" line="+136"/>
+        <location filename="../src/llamamarkdownwidget.cpp" line="+138"/>
         <source>Toggle the details of the tool usage. Ctrl+click (Cmd on macOS) on the content collapses the block.</source>
         <translation>ツールの使用詳細の表示/非表示を切り替えます。コンテンツを Ctrl+クリック（macOS では Cmd）すると、ブロックが折りたたまれます。</translation>
     </message>
@@ -3424,7 +3440,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>サーバーが予期せず終了しました（コード %1）%2。</translation>
     </message>
     <message>
-        <location filename="../src/modeldownloaddialog.cpp" line="-36"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="-41"/>
         <source>Download models</source>
         <translation>モデルをダウンロード</translation>
     </message>
@@ -3449,15 +3465,15 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>メモリ</translation>
     </message>
     <message>
-        <location line="+15"/>
-        <location line="+204"/>
+        <location line="+20"/>
+        <location line="+207"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>ダウンロード</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-280"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>実行中のサーバーが Hugging Face からモデルをそのモデルキャッシュにダウンロードし、その後一覧に表示します。量子化は選択したビルドによって固定されます。</translation>
     </message>
@@ -3467,7 +3483,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>停止</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+39"/>
         <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>%1 をダウンロード中...</translation>
@@ -3536,7 +3552,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>厳しい可能性あり</translation>
     </message>
     <message>
-        <location filename="../src/modeldownloaddialog.cpp" line="+38"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+40"/>
         <source>Estimated ~%1 in memory - over this machine&apos;s ~%2 budget.</source>
         <translation>メモリ使用量は約 %1 と推定 - このマシンの約 %2 の予算を超過しています。</translation>
     </message>
@@ -4794,7 +4810,7 @@ Working directory: %2</source>
 <context>
     <name>Tr</name>
     <message>
-        <location filename="../src/tools/apply_patch_tool.cpp" line="+170"/>
+        <location filename="../src/tools/apply_patch_tool.cpp" line="+172"/>
         <source>Add %1</source>
         <translation>%1 を追加</translation>
     </message>
@@ -4845,9 +4861,9 @@ Working directory: %2</source>
         <translation>削除済み</translation>
     </message>
     <message>
-        <location line="+86"/>
+        <location line="+125"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+387"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+408"/>
         <source>file</source>
         <translation>ファイル</translation>
     </message>
@@ -4998,7 +5014,7 @@ Working directory: %2</source>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-101"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-122"/>
         <source>Edit file</source>
         <translation>ファイルを編集</translation>
     </message>
@@ -5014,8 +5030,8 @@ Working directory: %2</source>
         <translation>%1 を編集</translation>
     </message>
     <message>
-        <location line="+25"/>
-        <location filename="../src/tools/write_tool.cpp" line="+135"/>
+        <location line="+46"/>
+        <location filename="../src/tools/write_tool.cpp" line="+148"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>ツールエラー: &quot;path&quot; は空でない文字列でなければなりません。</translation>
     </message>
@@ -5937,7 +5953,7 @@ Working directory: %2</source>
         <translation>Windows サンドボックスのコマンドラインが長すぎます（%2 文字中 %1 文字）。プロセス環境が大きすぎる可能性があります。Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを外して、サンドボックスなしでコマンドを実行できます。</translation>
     </message>
     <message>
-        <location filename="../src/tools/write_tool.cpp" line="-63"/>
+        <location filename="../src/tools/write_tool.cpp" line="-76"/>
         <source>Write file</source>
         <translation>ファイルを書き込む</translation>
     </message>
@@ -5948,7 +5964,7 @@ Working directory: %2</source>
         <translation>%1 に書き込む</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+51"/>
         <source>Tool error: &quot;content&quot; is required.</source>
         <translation>ツールエラー: &quot;content&quot; が必要です。</translation>
     </message>

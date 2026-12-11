@@ -4,12 +4,12 @@
 <context>
     <name>LlamaCpp</name>
     <message>
-        <location filename="../src/llamaplugin.cpp" line="+147"/>
+        <location filename="../src/llamaplugin.cpp" line="+146"/>
         <source>llama.cpp coversation</source>
         <translation>llama.cpp-Konversation</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.h" line="+154"/>
+        <location filename="../src/llamaplugin.h" line="+173"/>
         <source>Request llama.cpp Suggestion</source>
         <translation>llama.cpp-Vorschlag anfordern</translation>
     </message>
@@ -116,7 +116,7 @@
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/serversettingswidget.cpp" line="+404"/>
+        <location filename="../src/serversettingswidget.cpp" line="+406"/>
         <source>Models</source>
         <translation>Modelle</translation>
     </message>
@@ -175,12 +175,12 @@
         <translation>Wählt das Modell aus und lädt es. Klicken Sie das ausgewählte Modell erneut an, um es zu entladen und die Auswahl zurückzusetzen.</translation>
     </message>
     <message>
-        <location line="+270"/>
+        <location line="+352"/>
         <source>[llama.cpp] Error fetching fim completion from %1: %2</source>
         <translation>[llama.cpp] Fehler beim Abrufen der FIM-Vervollständigung von %1: %2</translation>
     </message>
     <message>
-        <location line="+674"/>
+        <location line="+683"/>
         <source>llama.cpp %1 server (model: %2): invalid endpoint %3</source>
         <translation>llama.cpp-%1-Server (Modell: %2): ungültiger Endpoint %3</translation>
     </message>
@@ -235,7 +235,7 @@
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1457"/>
+        <location filename="../src/llamaplugin.cpp" line="-1548"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-293"/>
         <location line="+7"/>
@@ -404,12 +404,11 @@
         <translation>Automatische FIM-Vervollständigung</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Trigger FIM (Fill-in-the-Middle) completion automatically on cursor movement.</source>
-        <translation>Löst die FIM (Fill-in-the-Middle)-Vervollständigung automatisch bei Cursorbewegung aus.</translation>
+        <translation type="vanished">Löst die FIM (Fill-in-the-Middle)-Vervollständigung automatisch bei Cursorbewegung aus.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+6"/>
         <source>Max Line Suffix</source>
         <translation>Maximale Zeilenlänge für Suffix</translation>
     </message>
@@ -438,7 +437,7 @@
         <translation type="vanished">Maximale Anzahl der zwischengespeicherten Vervollständigungen, die im Ergebnis-Cache behalten werden sollen.</translation>
     </message>
     <message>
-        <location line="-174"/>
+        <location line="-175"/>
         <source>Summarize the title of the conversation in a few words including one emoji. Use the language used in the conversation. Use plain text, no markdown.</source>
         <translation>Fassen Sie den Titel der Konversation in wenigen Worten zusammen, einschließlich eines Emojis. Verwenden Sie die in der Konversation verwendete Sprache. Verwenden Sie reinen Text, kein Markdown.</translation>
     </message>
@@ -530,7 +529,12 @@
         <translation>Anzahl der pro Position zu zwischenspeichernden Vervollständigungen (Ringpuffer). Verwenden Sie die Shortcuts für nächste/vorherige Vervollständigung (Strg+G, dann Pfeil nach unten/oben), um zwischen ihnen zu wechseln.</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+43"/>
+        <source>Trigger FIM (Fill-in-the-Middle) completion automatically once the user stops typing (navigating the code with the cursor does not trigger it).</source>
+        <translation>Löst die FIM (Fill-in-the-Middle)-Vervollständigung automatisch aus, sobald der Benutzer das Tippen stoppt (das Navigieren im Code mit dem Cursor löst sie nicht aus).</translation>
+    </message>
+    <message>
+        <location line="+15"/>
         <source>Max number of cached context keys to keep in the result cache. Each key can hold up to &apos;Completions per Position&apos; individual completions.</source>
         <translation>Maximale Anzahl der im Ergebnis-Cache zu haltenden zwischengespeicherten Kontextschlüssel. Jeder Schlüssel kann bis zu &apos;Vervollständigungen pro Position&apos; individuelle Vervollständigungen enthalten.</translation>
     </message>
@@ -1794,7 +1798,7 @@
         <translation type="vanished">Vorheriges Suchergebnis</translation>
     </message>
     <message>
-        <location line="+210"/>
+        <location line="+222"/>
         <source>Send to Llama Chat</source>
         <translation>An Llama-Chat senden</translation>
     </message>
@@ -1827,12 +1831,12 @@
         <translation type="vanished">Nachfragefragen:</translation>
     </message>
     <message>
-        <location line="-486"/>
+        <location line="-498"/>
         <source>Queued messages - sent after the current step</source>
         <translation>In der Warteschlange stehende Nachrichten - gesendet nach dem aktuellen Schritt</translation>
     </message>
     <message>
-        <location line="+391"/>
+        <location line="+403"/>
         <source>Download definitions</source>
         <translation>Definitionen herunterladen</translation>
     </message>
@@ -1869,7 +1873,7 @@
         <translation>Human Editor</translation>
     </message>
     <message>
-        <location line="-2001"/>
+        <location line="-2013"/>
         <source>model</source>
         <translation>Modell</translation>
     </message>
@@ -1884,7 +1888,7 @@
         <translation>Entwurfsmodell</translation>
     </message>
     <message>
-        <location line="+925"/>
+        <location line="+937"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Verbunden mit %1, aktuelles Verzeichnis: %2</translation>
     </message>
@@ -1984,7 +1988,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+133"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+139"/>
         <source>Close</source>
         <translation>Schließen</translation>
     </message>
@@ -2262,7 +2266,19 @@
         <translation>Diese Nachricht löschen</translation>
     </message>
     <message>
-        <location line="+276"/>
+        <location line="+26"/>
+        <location line="+4"/>
+        <source>Go to source</source>
+        <translation>Zum Quellcode</translation>
+    </message>
+    <message>
+        <location line="-3"/>
+        <location line="+4"/>
+        <source>Go to source in new split</source>
+        <translation>Zum Quellcode in neuem geteiltem Fenster</translation>
+    </message>
+    <message>
+        <location line="+297"/>
         <source>Image</source>
         <translation>Bild</translation>
     </message>
@@ -2412,7 +2428,7 @@ Möchten Sie sie überschreiben?</translation>
         <translation>llama.cpp-Konversationen</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-938"/>
+        <location filename="../src/llamasettings.cpp" line="-939"/>
         <source>Create a summary of {selection}</source>
         <translation>Zusammenfassung von **„{selection}“** erstellen</translation>
     </message>
@@ -2474,7 +2490,7 @@ Sie können beliebige andere Prompts eingeben - diese werden für spätere Verwe
     <message>
         <location line="+467"/>
         <location line="+34"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="-24"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="-29"/>
         <source>Details</source>
         <translation>Details</translation>
     </message>
@@ -3258,7 +3274,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Kompaktierung</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1691"/>
+        <location filename="../src/llamachateditor.cpp" line="-1703"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Titel</translation>
@@ -3441,7 +3457,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Aktivieren Sie &quot;Automatisch in einer neuen Konversation fortsetzen&quot; in den Llama-Einstellungen, um die Arbeit zu übergeben, bevor das Kontextfenster voll ist.</translation>
     </message>
     <message>
-        <location line="+271"/>
+        <location line="+308"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Schleife erkannt: Dieser genaue Tool-Aufruf (%1) wurde in dieser Konversation jetzt %2 Mal mit identischen Argumenten ausgeführt. Sie scheinen festgefahren zu sein - es zu wiederholen ändert nichts am Ergebnis. Versuchen Sie einen anderen Ansatz oder geben Sie Ihre endgültige Antwort.</translation>
     </message>
@@ -3450,7 +3466,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">In einer neuen Konversation fortsetzen, um weiterzuarbeiten.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-250"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Hinweis:** Die Antwort wurde gekürzt: Das Modell hat die maximale Anzahl an Ausgabetokens erreicht.</translation>
     </message>
@@ -3522,7 +3538,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Schreibgeschützte Verzeichnisse:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+593"/>
+        <location filename="../src/llamasettings.cpp" line="+594"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Zusätzliche Verzeichnisse, die innerhalb der Sandbox lesbar sind. Nur der Windows-Prozesscontainer schränkt Lesevorgänge ein (die anderen Plattformen stellen das Dateisystem bereits schreibgeschützt dar), daher greift dies nur auf Windows.</translation>
@@ -3596,7 +3612,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Syntaxdefinitionen: Download wird gestartet</translation>
     </message>
     <message>
-        <location filename="../src/llamamarkdownwidget.cpp" line="+136"/>
+        <location filename="../src/llamamarkdownwidget.cpp" line="+138"/>
         <source>Toggle the details of the tool usage. Ctrl+click (Cmd on macOS) on the content collapses the block.</source>
         <translation>Blendet die Details der Werkzeugverwendung ein- bzw. aus. Ein Ctrl-Klick (Cmd auf macOS) auf den Inhalt klappt den Block zusammen.</translation>
     </message>
@@ -3824,15 +3840,15 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Speicher</translation>
     </message>
     <message>
-        <location line="+15"/>
-        <location line="+204"/>
+        <location line="+20"/>
+        <location line="+207"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>Herunterladen</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-280"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Der laufende Server lädt das Modell von Hugging Face in seinen Modell-Cache herunter und listet es anschließend auf. Die Quantisierung ist durch den gewählten Build festgelegt.</translation>
     </message>
@@ -3842,7 +3858,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Stoppen</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+39"/>
         <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>Lade %1 herunter...</translation>
@@ -3911,7 +3927,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>kann knapp werden</translation>
     </message>
     <message>
-        <location filename="../src/modeldownloaddialog.cpp" line="+38"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+40"/>
         <source>Estimated ~%1 in memory - over this machine&apos;s ~%2 budget.</source>
         <translation>Geschätzte ~%1 Speicher - über dem ~%2-Budget dieses Rechners.</translation>
     </message>
@@ -5069,7 +5085,7 @@ Arbeitsverzeichnis: %2</translation>
 <context>
     <name>Tr</name>
     <message>
-        <location filename="../src/tools/apply_patch_tool.cpp" line="+170"/>
+        <location filename="../src/tools/apply_patch_tool.cpp" line="+172"/>
         <source>Add %1</source>
         <translation>%1 hinzufügen</translation>
     </message>
@@ -5120,9 +5136,9 @@ Arbeitsverzeichnis: %2</translation>
         <translation>gelöscht</translation>
     </message>
     <message>
-        <location line="+86"/>
+        <location line="+125"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+387"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+408"/>
         <source>file</source>
         <translation>Datei</translation>
     </message>
@@ -5273,7 +5289,7 @@ Arbeitsverzeichnis: %2</translation>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-101"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-122"/>
         <source>Edit file</source>
         <translation>Datei bearbeiten</translation>
     </message>
@@ -5289,8 +5305,8 @@ Arbeitsverzeichnis: %2</translation>
         <translation>%1 bearbeiten</translation>
     </message>
     <message>
-        <location line="+25"/>
-        <location filename="../src/tools/write_tool.cpp" line="+135"/>
+        <location line="+46"/>
+        <location filename="../src/tools/write_tool.cpp" line="+148"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>Tool-Fehler: &quot;path&quot; muss eine nicht leere Zeichenfolge sein.</translation>
     </message>
@@ -6212,7 +6228,7 @@ Arbeitsverzeichnis: %2</translation>
         <translation>Die Windows-Sandbox-Befehlszeile ist zu lang (%1 von %2 Zeichen); die Prozessumgebung ist wahrscheinlich überdimensioniert. Deaktivieren Sie &apos;Befehle in Sandbox ausführen&apos; in den Llama-Einstellungen, um Befehle ohne Sandbox auszuführen.</translation>
     </message>
     <message>
-        <location filename="../src/tools/write_tool.cpp" line="-63"/>
+        <location filename="../src/tools/write_tool.cpp" line="-76"/>
         <source>Write file</source>
         <translation>Datei schreiben</translation>
     </message>
@@ -6223,7 +6239,7 @@ Arbeitsverzeichnis: %2</translation>
         <translation>%1 schreiben</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+51"/>
         <source>Tool error: &quot;content&quot; is required.</source>
         <translation>Tool-Fehler: &quot;content&quot; ist erforderlich.</translation>
     </message>

@@ -8,12 +8,12 @@
         <translation type="vanished">llama.cpp 对话</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.h" line="+154"/>
+        <location filename="../src/llamaplugin.h" line="+173"/>
         <source>Request llama.cpp Suggestion</source>
         <translation>请求 llama.cpp 建议</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.cpp" line="+158"/>
+        <location filename="../src/llamaplugin.cpp" line="+157"/>
         <source>Request llama.cpp suggestion at the current editor&apos;s cursor position.</source>
         <translation>在当前编辑器光标位置请求 llama.cpp 的建议或补全。</translation>
     </message>
@@ -120,7 +120,7 @@
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/serversettingswidget.cpp" line="+404"/>
+        <location filename="../src/serversettingswidget.cpp" line="+406"/>
         <source>Models</source>
         <translation>模型</translation>
     </message>
@@ -179,12 +179,12 @@
         <translation>选择并加载模型。再次单击已选择的模型即可卸载它并重置选择。</translation>
     </message>
     <message>
-        <location line="+270"/>
+        <location line="+352"/>
         <source>[llama.cpp] Error fetching fim completion from %1: %2</source>
         <translation>[llama.cpp] 从 %1 获取 FIM 补全时出错：%2</translation>
     </message>
     <message>
-        <location line="+674"/>
+        <location line="+683"/>
         <source>llama.cpp %1 server (model: %2): invalid endpoint %3</source>
         <translation>llama.cpp %1 服务器（模型：%2）：无效端点 %3</translation>
     </message>
@@ -243,7 +243,7 @@
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1457"/>
+        <location filename="../src/llamaplugin.cpp" line="-1548"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-293"/>
         <location line="+7"/>
@@ -411,12 +411,11 @@
         <translation>自动 FIM</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Trigger FIM (Fill-in-the-Middle) completion automatically on cursor movement.</source>
-        <translation>在光标移动时自动触发 FIM（填充中间）补全功能。</translation>
+        <translation type="vanished">在光标移动时自动触发 FIM（填充中间）补全功能。</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+6"/>
         <source>Max Line Suffix</source>
         <translation>最大行后缀字符数</translation>
     </message>
@@ -445,7 +444,7 @@
         <translation type="vanished">在结果缓存中保留的最大缓存补全数量。</translation>
     </message>
     <message>
-        <location line="-174"/>
+        <location line="-175"/>
         <source>Summarize the title of the conversation in a few words including one emoji. Use the language used in the conversation. Use plain text, no markdown.</source>
         <translation>用几个词（包含一个表情符号）概括对话标题。使用对话中使用的语言。使用纯文本，不要使用 Markdown。</translation>
     </message>
@@ -542,7 +541,12 @@
         <translation>每个位置要缓存的补全数量（环形缓冲区）。使用下一个/上一个补全快捷键（Ctrl+G 然后向下/向上键）来循环浏览它们。</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+43"/>
+        <source>Trigger FIM (Fill-in-the-Middle) completion automatically once the user stops typing (navigating the code with the cursor does not trigger it).</source>
+        <translation>在用户停止输入后自动触发 FIM（填充中间）补全功能（使用光标在代码中导航不会触发它）。</translation>
+    </message>
+    <message>
+        <location line="+15"/>
         <source>Max number of cached context keys to keep in the result cache. Each key can hold up to &apos;Completions per Position&apos; individual completions.</source>
         <translation>结果缓存中要保留的已缓存上下文键的最大数量。每个键最多可容纳“每个位置的补全数量”个独立补全。</translation>
     </message>
@@ -1806,7 +1810,7 @@
         <translation type="vanished">上一搜索结果</translation>
     </message>
     <message>
-        <location line="+210"/>
+        <location line="+222"/>
         <source>Send to Llama Chat</source>
         <translation>发送到 Llama 聊天</translation>
     </message>
@@ -1861,7 +1865,7 @@
         <translation>人工编辑器</translation>
     </message>
     <message>
-        <location line="-2001"/>
+        <location line="-2013"/>
         <source>model</source>
         <translation>模型</translation>
     </message>
@@ -1876,7 +1880,7 @@
         <translation>草稿模型</translation>
     </message>
     <message>
-        <location line="+925"/>
+        <location line="+937"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>你已连接到 %1，使用 %2 作为当前目录</translation>
     </message>
@@ -1996,7 +2000,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+133"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+139"/>
         <source>Close</source>
         <translation>关闭</translation>
     </message>
@@ -2101,7 +2105,7 @@
         <translation>后续问题：</translation>
     </message>
     <message>
-        <location line="-566"/>
+        <location line="-578"/>
         <source>Queued messages - sent after the current step</source>
         <translation>排队消息 - 在当前步骤之后发送</translation>
     </message>
@@ -2110,7 +2114,7 @@
         <translation type="vanished">速度：%1 令牌/秒</translation>
     </message>
     <message>
-        <location line="+1594"/>
+        <location line="+1606"/>
         <source>&lt;b&gt;Prompt:&lt;/b&gt;&lt;br&gt;Tokens: %1&lt;br&gt;Time: %2 ms&lt;br&gt;Speed: %3 t/s&lt;br&gt;&lt;br&gt;&lt;b&gt;Generation:&lt;/b&gt;&lt;br&gt;Tokens: %4&lt;br&gt;Time: %5 ms&lt;br&gt;Speed: %6 t/s</source>
         <translation>&lt;b&gt;提示：&lt;/b&gt;&lt;br&gt;令牌数：%1&lt;br&gt;时间：%2 毫秒&lt;br&gt;速度：%3 令牌/秒&lt;br&gt;&lt;br&gt;&lt;b&gt;生成：&lt;/b&gt;&lt;br&gt;令牌数：%4&lt;br&gt;时间：%5 毫秒&lt;br&gt;速度：%6 令牌/秒</translation>
     </message>
@@ -2274,7 +2278,19 @@
         <translation>删除此消息</translation>
     </message>
     <message>
-        <location line="+276"/>
+        <location line="+26"/>
+        <location line="+4"/>
+        <source>Go to source</source>
+        <translation>转至源代码</translation>
+    </message>
+    <message>
+        <location line="-3"/>
+        <location line="+4"/>
+        <source>Go to source in new split</source>
+        <translation>在新分栏中转至源代码</translation>
+    </message>
+    <message>
+        <location line="+297"/>
         <source>Image</source>
         <translation>图像</translation>
     </message>
@@ -2418,7 +2434,7 @@ Do you want to overwrite it?</source>
         <translation>llama.cpp 会话</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-938"/>
+        <location filename="../src/llamasettings.cpp" line="-939"/>
         <source>Create a summary of {selection}</source>
         <translation>为所选内容创建摘要</translation>
     </message>
@@ -2466,7 +2482,7 @@ You can type any other prompt – they are remembered for next time.</source>
     <message>
         <location line="+467"/>
         <location line="+34"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="-24"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="-29"/>
         <source>Details</source>
         <translation>详细信息</translation>
     </message>
@@ -3280,7 +3296,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">压缩</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1691"/>
+        <location filename="../src/llamachateditor.cpp" line="-1703"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>标题</translation>
@@ -3463,7 +3479,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>在 Llama 设置中启用“自动在新对话中继续”，以便在上下文窗口填满之前将工作移交给新对话。</translation>
     </message>
     <message>
-        <location line="+271"/>
+        <location line="+308"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>检测到循环：在此对话中，完全相同的工具调用（%1）已使用相同的参数发出 %2 次。你似乎卡住了——重复它不会改变结果。请尝试其他方法，或给出你的最终答案。</translation>
     </message>
@@ -3472,7 +3488,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">在新对话中继续以推进工作。</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-250"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**注意：** 回复被截断：模型已达到最大输出令牌数。</translation>
     </message>
@@ -3544,7 +3560,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>只读目录：</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+593"/>
+        <location filename="../src/llamasettings.cpp" line="+594"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>沙箱内可读的附加目录。只有 Windows 进程容器会限制读取（其他平台已经以只读方式暴露文件系统），因此这仅在 Windows 上生效。</translation>
@@ -3618,7 +3634,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>语法定义：开始下载</translation>
     </message>
     <message>
-        <location filename="../src/llamamarkdownwidget.cpp" line="+136"/>
+        <location filename="../src/llamamarkdownwidget.cpp" line="+138"/>
         <source>Toggle the details of the tool usage. Ctrl+click (Cmd on macOS) on the content collapses the block.</source>
         <translation>切换工具使用的详细信息。在内容上按 Ctrl+点击（macOS 上为 Cmd）可折叠该块。</translation>
     </message>
@@ -3846,15 +3862,15 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>内存</translation>
     </message>
     <message>
-        <location line="+15"/>
-        <location line="+204"/>
+        <location line="+20"/>
+        <location line="+207"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>下载</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-280"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>运行中的服务器会从 Hugging Face 下载模型到其模型缓存，然后将其列入列表。量化版本由所选的构建固定。</translation>
     </message>
@@ -3864,7 +3880,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>停止</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+39"/>
         <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>正在下载 %1……</translation>
@@ -3933,7 +3949,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>可能吃紧</translation>
     </message>
     <message>
-        <location filename="../src/modeldownloaddialog.cpp" line="+38"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+40"/>
         <source>Estimated ~%1 in memory - over this machine&apos;s ~%2 budget.</source>
         <translation>预计内存占用 ~%1 - 超出此机器的 ~%2 预算。</translation>
     </message>
@@ -5091,7 +5107,7 @@ Working directory: %2</source>
 <context>
     <name>Tr</name>
     <message>
-        <location filename="../src/tools/apply_patch_tool.cpp" line="+170"/>
+        <location filename="../src/tools/apply_patch_tool.cpp" line="+172"/>
         <source>Add %1</source>
         <translation>添加 %1</translation>
     </message>
@@ -5142,9 +5158,9 @@ Working directory: %2</source>
         <translation>已删除</translation>
     </message>
     <message>
-        <location line="+86"/>
+        <location line="+125"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+387"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+408"/>
         <source>file</source>
         <translation>文件</translation>
     </message>
@@ -5295,7 +5311,7 @@ Working directory: %2</source>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-101"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-122"/>
         <source>Edit file</source>
         <translation>编辑文件</translation>
     </message>
@@ -5311,8 +5327,8 @@ Working directory: %2</source>
         <translation>编辑 %1</translation>
     </message>
     <message>
-        <location line="+25"/>
-        <location filename="../src/tools/write_tool.cpp" line="+135"/>
+        <location line="+46"/>
+        <location filename="../src/tools/write_tool.cpp" line="+148"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>工具错误：“path” 必须是非空字符串。</translation>
     </message>
@@ -6234,7 +6250,7 @@ Working directory: %2</source>
         <translation>Windows 沙箱命令行过长（%2 个字符中的 %1 个）；进程环境可能过大。请在 Llama 设置中取消勾选“沙箱化命令”以在无沙箱的情况下运行命令。</translation>
     </message>
     <message>
-        <location filename="../src/tools/write_tool.cpp" line="-63"/>
+        <location filename="../src/tools/write_tool.cpp" line="-76"/>
         <source>Write file</source>
         <translation>写入文件</translation>
     </message>
@@ -6245,7 +6261,7 @@ Working directory: %2</source>
         <translation>写入 %1</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+51"/>
         <source>Tool error: &quot;content&quot; is required.</source>
         <translation>工具错误：“content” 为必填项。</translation>
     </message>

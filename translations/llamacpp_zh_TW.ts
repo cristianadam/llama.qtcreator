@@ -4,12 +4,12 @@
 <context>
     <name>LlamaCpp</name>
     <message>
-        <location filename="../src/llamaplugin.cpp" line="+147"/>
+        <location filename="../src/llamaplugin.cpp" line="+146"/>
         <source>llama.cpp coversation</source>
         <translation>llama.cpp 對話</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.h" line="+154"/>
+        <location filename="../src/llamaplugin.h" line="+173"/>
         <source>Request llama.cpp Suggestion</source>
         <translation>請求 llama.cpp 建議</translation>
     </message>
@@ -116,7 +116,7 @@
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/serversettingswidget.cpp" line="+404"/>
+        <location filename="../src/serversettingswidget.cpp" line="+406"/>
         <source>Models</source>
         <translation>模型</translation>
     </message>
@@ -175,12 +175,12 @@
         <translation>選取並載入模型。再次點擊已選取的模型即可將其卸載並重設選取狀態。</translation>
     </message>
     <message>
-        <location line="+270"/>
+        <location line="+352"/>
         <source>[llama.cpp] Error fetching fim completion from %1: %2</source>
         <translation>[llama.cpp] 從 %1 獲取 FIM 完成時出錯：%2</translation>
     </message>
     <message>
-        <location line="+674"/>
+        <location line="+683"/>
         <source>llama.cpp %1 server (model: %2): invalid endpoint %3</source>
         <translation>llama.cpp %1 伺服器（模型：%2）：無效端點 %3</translation>
     </message>
@@ -235,7 +235,7 @@
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1457"/>
+        <location filename="../src/llamaplugin.cpp" line="-1548"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-293"/>
         <location line="+7"/>
@@ -403,12 +403,11 @@
         <translation>自動 FIM</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Trigger FIM (Fill-in-the-Middle) completion automatically on cursor movement.</source>
-        <translation>在游標移動時自動觸發 FIM（填充中間）完成。</translation>
+        <translation type="vanished">在游標移動時自動觸發 FIM（填充中間）完成。</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+6"/>
         <source>Max Line Suffix</source>
         <translation>最大行後置</translation>
     </message>
@@ -437,7 +436,7 @@
         <translation type="vanished">在 result_cache 中要保留的最大快取完成數量。</translation>
     </message>
     <message>
-        <location line="-174"/>
+        <location line="-175"/>
         <source>Summarize the title of the conversation in a few words including one emoji. Use the language used in the conversation. Use plain text, no markdown.</source>
         <translation>用幾個字（包含一個 emoji）概括對話標題。使用對話中使用的語言。使用純文字，不要 markdown。</translation>
     </message>
@@ -534,7 +533,12 @@
         <translation>每個位置要快取的補全數量（環形緩衝區）。使用下一個/上一個補全快捷鍵（Ctrl+G 然後向下/向上）來切換它們。</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+43"/>
+        <source>Trigger FIM (Fill-in-the-Middle) completion automatically once the user stops typing (navigating the code with the cursor does not trigger it).</source>
+        <translation>在使用者停止輸入後自動觸發 FIM（填充中間）完成（使用游標在程式碼中移動不會觸發它）。</translation>
+    </message>
+    <message>
+        <location line="+15"/>
         <source>Max number of cached context keys to keep in the result cache. Each key can hold up to &apos;Completions per Position&apos; individual completions.</source>
         <translation>結果快取中要保留的最大快取上下文鍵數。每個鍵最多可容納「每個位置的補全數」個個別補全。</translation>
     </message>
@@ -1798,7 +1802,7 @@
         <translation type="vanished">上一個搜尋結果</translation>
     </message>
     <message>
-        <location line="+210"/>
+        <location line="+222"/>
         <source>Send to Llama Chat</source>
         <translation>傳送至 Llama 聊天</translation>
     </message>
@@ -1831,12 +1835,12 @@
         <translation type="vanished">後續問題：</translation>
     </message>
     <message>
-        <location line="-486"/>
+        <location line="-498"/>
         <source>Queued messages - sent after the current step</source>
         <translation>佇列中的訊息 - 在目前的步驟之後發送</translation>
     </message>
     <message>
-        <location line="+391"/>
+        <location line="+403"/>
         <source>Download definitions</source>
         <translation>下載定義</translation>
     </message>
@@ -1873,7 +1877,7 @@
         <translation>人工編輯器</translation>
     </message>
     <message>
-        <location line="-2001"/>
+        <location line="-2013"/>
         <source>model</source>
         <translation>模型</translation>
     </message>
@@ -1888,7 +1892,7 @@
         <translation>草稿模型</translation>
     </message>
     <message>
-        <location line="+925"/>
+        <location line="+937"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>你已連線到 %1，以 %2 作為目前目錄</translation>
     </message>
@@ -1988,7 +1992,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+133"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+139"/>
         <source>Close</source>
         <translation>關閉</translation>
     </message>
@@ -2266,7 +2270,19 @@
         <translation>刪除此訊息</translation>
     </message>
     <message>
-        <location line="+276"/>
+        <location line="+26"/>
+        <location line="+4"/>
+        <source>Go to source</source>
+        <translation>前往原始碼</translation>
+    </message>
+    <message>
+        <location line="-3"/>
+        <location line="+4"/>
+        <source>Go to source in new split</source>
+        <translation>在新分割中前往原始碼</translation>
+    </message>
+    <message>
+        <location line="+297"/>
         <source>Image</source>
         <translation>圖片</translation>
     </message>
@@ -2409,7 +2425,7 @@ Do you want to overwrite it?</source>
         <translation>llama.cpp 對話</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-938"/>
+        <location filename="../src/llamasettings.cpp" line="-939"/>
         <source>Create a summary of {selection}</source>
         <translation>建立 {selection} 的摘要</translation>
     </message>
@@ -2471,7 +2487,7 @@ You can type any other prompt - they are remembered for next time.</source>
     <message>
         <location line="+467"/>
         <location line="+34"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="-24"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="-29"/>
         <source>Details</source>
         <translation>詳細資訊</translation>
     </message>
@@ -3263,7 +3279,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">壓縮</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1691"/>
+        <location filename="../src/llamachateditor.cpp" line="-1703"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>標題</translation>
@@ -3446,7 +3462,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>在 Llama 設定中啟用「自動在新對話中繼續」，以便在上下文窗口填滿前將工作交接給新對話。</translation>
     </message>
     <message>
-        <location line="+271"/>
+        <location line="+308"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>偵測到循環：在此對話中，完全相同的工具呼叫（%1）已使用相同參數發出 %2 次。您似乎卡住了——重複執行不會改變結果。請嘗試其他方法，或提供您的最終答案。</translation>
     </message>
@@ -3455,7 +3471,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">請在新對話中繼續工作。</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-250"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**注意：**回覆已被截斷：模型達到了最大輸出代幣數量。</translation>
     </message>
@@ -3527,7 +3543,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>唯讀目錄：</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+593"/>
+        <location filename="../src/llamasettings.cpp" line="+594"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>沙箱內可讀取的其他目錄。只有 Windows 程序容器會限制讀取（其他平台已經以唯讀方式暴露檔案系統），所以這只在 Windows 上生效。</translation>
@@ -3601,7 +3617,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>語法定義：開始下載</translation>
     </message>
     <message>
-        <location filename="../src/llamamarkdownwidget.cpp" line="+136"/>
+        <location filename="../src/llamamarkdownwidget.cpp" line="+138"/>
         <source>Toggle the details of the tool usage. Ctrl+click (Cmd on macOS) on the content collapses the block.</source>
         <translation>切換工具使用的詳細資訊。在內容上按 Ctrl+點擊（macOS 上是 Cmd）可摺疊該區塊。</translation>
     </message>
@@ -3829,15 +3845,15 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>記憶體</translation>
     </message>
     <message>
-        <location line="+15"/>
-        <location line="+204"/>
+        <location line="+20"/>
+        <location line="+207"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>下載</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-280"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>正在執行的伺服器會從 Hugging Face 下載模型到其模型快取，並隨後將其列入清單。量化版本由所選的構建固定。</translation>
     </message>
@@ -3847,7 +3863,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>停止</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+39"/>
         <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>正在下載 %1...</translation>
@@ -3916,7 +3932,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>可能較緊</translation>
     </message>
     <message>
-        <location filename="../src/modeldownloaddialog.cpp" line="+38"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+40"/>
         <source>Estimated ~%1 in memory - over this machine&apos;s ~%2 budget.</source>
         <translation>記憶體預估約 %1——超過此機器的約 %2 預算。</translation>
     </message>
@@ -5074,7 +5090,7 @@ Working directory: %2</source>
 <context>
     <name>Tr</name>
     <message>
-        <location filename="../src/tools/apply_patch_tool.cpp" line="+170"/>
+        <location filename="../src/tools/apply_patch_tool.cpp" line="+172"/>
         <source>Add %1</source>
         <translation>新增 %1</translation>
     </message>
@@ -5125,9 +5141,9 @@ Working directory: %2</source>
         <translation>已刪除</translation>
     </message>
     <message>
-        <location line="+86"/>
+        <location line="+125"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+387"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+408"/>
         <source>file</source>
         <translation>檔案</translation>
     </message>
@@ -5278,7 +5294,7 @@ Working directory: %2</source>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-101"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-122"/>
         <source>Edit file</source>
         <translation>編輯檔案</translation>
     </message>
@@ -5294,8 +5310,8 @@ Working directory: %2</source>
         <translation>編輯 %1</translation>
     </message>
     <message>
-        <location line="+25"/>
-        <location filename="../src/tools/write_tool.cpp" line="+135"/>
+        <location line="+46"/>
+        <location filename="../src/tools/write_tool.cpp" line="+148"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>工具錯誤：&quot;path&quot; 必須是非空字串。</translation>
     </message>
@@ -6217,7 +6233,7 @@ Working directory: %2</source>
         <translation>Windows 沙箱命令列太長（%1 / %2 個字元）；程序環境可能過大。在 Llama 設定中取消勾選「沙箱命令」以在沒有沙箱的情況下執行命令。</translation>
     </message>
     <message>
-        <location filename="../src/tools/write_tool.cpp" line="-63"/>
+        <location filename="../src/tools/write_tool.cpp" line="-76"/>
         <source>Write file</source>
         <translation>寫入檔案</translation>
     </message>
@@ -6228,7 +6244,7 @@ Working directory: %2</source>
         <translation>寫入 %1</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+51"/>
         <source>Tool error: &quot;content&quot; is required.</source>
         <translation>工具錯誤：需要 &quot;content&quot;。</translation>
     </message>

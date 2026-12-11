@@ -99,7 +99,7 @@
         <translation type="vanished">Rezultatul anterior</translation>
     </message>
     <message>
-        <location line="+210"/>
+        <location line="+222"/>
         <source>Send to Llama Chat</source>
         <translation>Trimite la Llama Chat</translation>
     </message>
@@ -145,7 +145,7 @@
         <translation>Human Editor</translation>
     </message>
     <message>
-        <location line="-2001"/>
+        <location line="-2013"/>
         <source>model</source>
         <translation>model</translation>
     </message>
@@ -160,7 +160,7 @@
         <translation>model draft</translation>
     </message>
     <message>
-        <location line="+925"/>
+        <location line="+937"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Sunteți conectat la %1, cu %2 ca director curent</translation>
     </message>
@@ -280,7 +280,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+133"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+139"/>
         <source>Close</source>
         <translation>Închide</translation>
     </message>
@@ -615,7 +615,7 @@
         <translation>Activați „Automatically continue in a new conversation” (Continuare automată într-o conversație nouă) în setările Llama pentru a preda lucrul unei conversații noi înainte ca fereastra de context să se umple.</translation>
     </message>
     <message>
-        <location line="+271"/>
+        <location line="+308"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Detectată buclă: acest apel de unealtă exact (%1) a fost acum emis de %2 ori cu aceiași parametri în această conversație. Se pare că sunteți blocat - repetarea lui nu va schimba rezultatul. Încercați o altă abordare sau furnizați răspunsul final.</translation>
     </message>
@@ -624,7 +624,7 @@
         <translation type="vanished">Continuați într-o conversație nouă pentru a continua lucrul.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-250"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Notă:** Răspunsul a fost trunchiat: modelul a atins numărul maxim de tokeni de ieșire.</translation>
     </message>
@@ -684,7 +684,19 @@
         <translation>Șterge acest mesaj</translation>
     </message>
     <message>
-        <location line="+276"/>
+        <location line="+26"/>
+        <location line="+4"/>
+        <source>Go to source</source>
+        <translation>Mergi la sursă</translation>
+    </message>
+    <message>
+        <location line="-3"/>
+        <location line="+4"/>
+        <source>Go to source in new split</source>
+        <translation>Mergi la sursă în divizare nouă</translation>
+    </message>
+    <message>
+        <location line="+297"/>
         <source>Image</source>
         <translation>Imagine</translation>
     </message>
@@ -695,7 +707,7 @@
     </message>
     <message>
         <location line="+4"/>
-        <location filename="../src/serversettingswidget.cpp" line="+319"/>
+        <location filename="../src/serversettingswidget.cpp" line="+321"/>
         <source>Refresh</source>
         <translation>Reîmprospătează</translation>
     </message>
@@ -811,7 +823,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="+139"/>
+        <location filename="../src/llamaplugin.cpp" line="+138"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="+155"/>
         <location line="+7"/>
@@ -927,7 +939,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <location filename="../src/serversettingswidget.cpp" line="-412"/>
         <location line="+404"/>
         <location line="+12"/>
-        <location filename="../src/llamaplugin.h" line="+163"/>
+        <location filename="../src/llamaplugin.h" line="+182"/>
         <source>Start server</source>
         <translation>Pornește serverul</translation>
     </message>
@@ -953,12 +965,12 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Selectează și încarcă modelul. Dați din nou click pe modelul selectat pentru a-l descărca și a reseta selecția.</translation>
     </message>
     <message>
-        <location line="+270"/>
+        <location line="+352"/>
         <source>[llama.cpp] Error fetching fim completion from %1: %2</source>
         <translation>[llama.cpp] S-a produs o eroare la preluarea completării FIM de la %1: %2</translation>
     </message>
     <message>
-        <location line="+674"/>
+        <location line="+683"/>
         <source>llama.cpp %1 server (model: %2): invalid endpoint %3</source>
         <translation>serverul llama.cpp %1 (model: %2): punct de intrare nevalid %3</translation>
     </message>
@@ -1299,12 +1311,16 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>FIM automat</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Trigger FIM (Fill-in-the-Middle) completion automatically on cursor movement.</source>
-        <translation>Declanșează automat completarea FIM (Fill-in-the-Middle) la mișcarea cursorului.</translation>
+        <translation type="vanished">Declanșează automat completarea FIM (Fill-in-the-Middle) la mișcarea cursorului.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+3"/>
+        <source>Trigger FIM (Fill-in-the-Middle) completion automatically once the user stops typing (navigating the code with the cursor does not trigger it).</source>
+        <translation>Declanșează automat completarea FIM (Fill-in-the-Middle) imediat ce utilizatorul oprește tastarea (navigarea în cod cu cursorul nu o declanșează).</translation>
+    </message>
+    <message>
+        <location line="+3"/>
         <source>Max Line Suffix</source>
         <translation>Sufix maxim de linie</translation>
     </message>
@@ -2500,7 +2516,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+467"/>
         <location line="+34"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="-24"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="-29"/>
         <source>Details</source>
         <translation>Detalii</translation>
     </message>
@@ -3058,7 +3074,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Definiții de sintaxă: se începe descărcarea</translation>
     </message>
     <message>
-        <location filename="../src/llamamarkdownwidget.cpp" line="+136"/>
+        <location filename="../src/llamamarkdownwidget.cpp" line="+138"/>
         <source>Toggle the details of the tool usage. Ctrl+click (Cmd on macOS) on the content collapses the block.</source>
         <translation>Comută detaliile utilizării uneltei. Ctrl+click (Cmd pe macOS) pe conținut împachetează blocul.</translation>
     </message>
@@ -3286,15 +3302,15 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Memorie</translation>
     </message>
     <message>
-        <location line="+15"/>
-        <location line="+204"/>
+        <location line="+20"/>
+        <location line="+207"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+63"/>
         <source>Download</source>
         <translation>Descarcă</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-280"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Serverul în funcțiune descarcă modelul de pe Hugging Face în memoria tampon a modelelor și îl listează ulterior. Cuantizarea este fixată de build-ul selectat.</translation>
     </message>
@@ -3304,7 +3320,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Oprește</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+39"/>
         <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>Se descarcă %1...</translation>
@@ -3373,7 +3389,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>s-ar putea să fie la limită</translation>
     </message>
     <message>
-        <location filename="../src/modeldownloaddialog.cpp" line="+38"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+40"/>
         <source>Estimated ~%1 in memory - over this machine&apos;s ~%2 budget.</source>
         <translation>Estimat ~%1 în memorie - peste bugetul de ~%2 al acestei mașini.</translation>
     </message>
@@ -4631,7 +4647,7 @@ Director de lucru: %2</translation>
 <context>
     <name>Tr</name>
     <message>
-        <location filename="../src/tools/apply_patch_tool.cpp" line="+170"/>
+        <location filename="../src/tools/apply_patch_tool.cpp" line="+172"/>
         <source>Add %1</source>
         <translation>Adaugă %1</translation>
     </message>
@@ -4682,9 +4698,9 @@ Director de lucru: %2</translation>
         <translation>șters</translation>
     </message>
     <message>
-        <location line="+86"/>
+        <location line="+125"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+387"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+408"/>
         <source>file</source>
         <translation>fișierul</translation>
     </message>
@@ -4835,7 +4851,7 @@ Director de lucru: %2</translation>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-101"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-122"/>
         <source>Edit file</source>
         <translation>Modificare fișier</translation>
     </message>
@@ -4851,8 +4867,8 @@ Director de lucru: %2</translation>
         <translation>modifică %1</translation>
     </message>
     <message>
-        <location line="+25"/>
-        <location filename="../src/tools/write_tool.cpp" line="+135"/>
+        <location line="+46"/>
+        <location filename="../src/tools/write_tool.cpp" line="+148"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>Eroare de unelță: &quot;path&quot; trebuie să fie un șir nevid.</translation>
     </message>
@@ -5719,7 +5735,7 @@ Director de lucru: %2</translation>
         <translation>Linia de comandă a sandboxului Windows este prea lungă (%1 din %2 caractere); mediul de proces este probabil prea mare. Debifați &apos;Sandbox commands&apos; în setările Llama pentru a rula comenzi fără sandbox.</translation>
     </message>
     <message>
-        <location filename="../src/tools/write_tool.cpp" line="-63"/>
+        <location filename="../src/tools/write_tool.cpp" line="-76"/>
         <source>Write file</source>
         <translation>Scriere fișier</translation>
     </message>
@@ -5730,7 +5746,7 @@ Director de lucru: %2</translation>
         <translation>scrie %1</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+51"/>
         <source>Tool error: &quot;content&quot; is required.</source>
         <translation>Eroare de unelță: &quot;content&quot; este obligatoriu.</translation>
     </message>

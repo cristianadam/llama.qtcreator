@@ -4,12 +4,12 @@
 <context>
     <name>LlamaCpp</name>
     <message>
-        <location filename="../src/llamaplugin.cpp" line="+147"/>
+        <location filename="../src/llamaplugin.cpp" line="+146"/>
         <source>llama.cpp coversation</source>
         <translation>llama.cpp razgovor</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.h" line="+154"/>
+        <location filename="../src/llamaplugin.h" line="+173"/>
         <source>Request llama.cpp Suggestion</source>
         <translation>Zatraži predlog za llama.cpp</translation>
     </message>
@@ -116,7 +116,7 @@
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/serversettingswidget.cpp" line="+404"/>
+        <location filename="../src/serversettingswidget.cpp" line="+406"/>
         <source>Models</source>
         <translation>Modeli</translation>
     </message>
@@ -175,12 +175,12 @@
         <translation>Odabire i učitava model. Ponovno kliknite na odabrani model da biste ga odučili i vratili odabir.</translation>
     </message>
     <message>
-        <location line="+270"/>
+        <location line="+352"/>
         <source>[llama.cpp] Error fetching fim completion from %1: %2</source>
         <translation>[llama.cpp] Greška prilikom dohvaćanja FIM dovršenja iz %1: %2</translation>
     </message>
     <message>
-        <location line="+674"/>
+        <location line="+683"/>
         <source>llama.cpp %1 server (model: %2): invalid endpoint %3</source>
         <translation>llama.cpp %1 server (model: %2): neispravna krajnja točka %3</translation>
     </message>
@@ -235,7 +235,7 @@
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1457"/>
+        <location filename="../src/llamaplugin.cpp" line="-1548"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-293"/>
         <location line="+7"/>
@@ -403,12 +403,11 @@
         <translation>Automatsko FIM dovršenje</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Trigger FIM (Fill-in-the-Middle) completion automatically on cursor movement.</source>
-        <translation>Automatski pokreni generiranje FIM (Fill-in-the-Middle) pri pomicanju pokazivača.</translation>
+        <translation type="vanished">Automatski pokreni generiranje FIM (Fill-in-the-Middle) pri pomicanju pokazivača.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+6"/>
         <source>Max Line Suffix</source>
         <translation>Maksimalan broj znakova nakon pokazivača za automatsko FIM</translation>
     </message>
@@ -437,7 +436,7 @@
         <translation type="vanished">Maksimalan broj generiranih odgovora koji se čuvaju u kešu rezultata.</translation>
     </message>
     <message>
-        <location line="-174"/>
+        <location line="-175"/>
         <source>Summarize the title of the conversation in a few words including one emoji. Use the language used in the conversation. Use plain text, no markdown.</source>
         <translation>Sažmi naslov razgovora u nekoliko riječi uključujući jedan emoji. Koristi jezik koji se koristi u razgovoru. Koristi običan tekst, bez markdowna.</translation>
     </message>
@@ -534,7 +533,12 @@
         <translation>Broj dovršenja za keširanje po poziciji (prstenasti bufer). Koristite prečace Sljedeće/Prethodno dovršenje (Ctrl+G zatim Down/Up) za prebacivanje između njih.</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+43"/>
+        <source>Trigger FIM (Fill-in-the-Middle) completion automatically once the user stops typing (navigating the code with the cursor does not trigger it).</source>
+        <translation>Automatski pokreni generiranje FIM (Fill-in-the-Middle) čim korisnik prestane tipkati (pomicanje pokazivačem kroz kod ne pokreće ga).</translation>
+    </message>
+    <message>
+        <location line="+15"/>
         <source>Max number of cached context keys to keep in the result cache. Each key can hold up to &apos;Completions per Position&apos; individual completions.</source>
         <translation>Najveći broj keširanih kontekstnih ključeva koji se zadržavaju u kešu rezultata. Svaki ključ može sadržavati do &apos;Dovršenja po poziciji&apos; pojedinačnih dovršenja.</translation>
     </message>
@@ -1798,7 +1802,7 @@
         <translation type="vanished">Prethodni rezultat pretrage</translation>
     </message>
     <message>
-        <location line="+210"/>
+        <location line="+222"/>
         <source>Send to Llama Chat</source>
         <translation>Pošalji u Llama razgovor</translation>
     </message>
@@ -1831,12 +1835,12 @@
         <translation type="vanished">Nadaljnja pitanja:</translation>
     </message>
     <message>
-        <location line="-486"/>
+        <location line="-498"/>
         <source>Queued messages - sent after the current step</source>
         <translation>Poruke u redu čekanja - šalju se nakon trenutačnoga koraka</translation>
     </message>
     <message>
-        <location line="+391"/>
+        <location line="+403"/>
         <source>Download definitions</source>
         <translation>Preuzmi definicije</translation>
     </message>
@@ -1873,7 +1877,7 @@
         <translation>Ljudski urednik</translation>
     </message>
     <message>
-        <location line="-2001"/>
+        <location line="-2013"/>
         <source>model</source>
         <translation>model</translation>
     </message>
@@ -1888,7 +1892,7 @@
         <translation>draft model</translation>
     </message>
     <message>
-        <location line="+925"/>
+        <location line="+937"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Povezani ste s %1, s %2 kao trenutnim direktorijem</translation>
     </message>
@@ -1988,7 +1992,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+133"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+139"/>
         <source>Close</source>
         <translation>Zatvori</translation>
     </message>
@@ -2266,7 +2270,19 @@
         <translation>Izbriši ovu poruku</translation>
     </message>
     <message>
-        <location line="+276"/>
+        <location line="+26"/>
+        <location line="+4"/>
+        <source>Go to source</source>
+        <translation>Idi na izvor</translation>
+    </message>
+    <message>
+        <location line="-3"/>
+        <location line="+4"/>
+        <source>Go to source in new split</source>
+        <translation>Idi na izvor u novoj podjeli</translation>
+    </message>
+    <message>
+        <location line="+297"/>
         <source>Image</source>
         <translation>Slika</translation>
     </message>
@@ -2406,7 +2422,7 @@ Do you want to overwrite it?</source>
         <translation>Razgovori s alatom llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-938"/>
+        <location filename="../src/llamasettings.cpp" line="-939"/>
         <source>Create a summary of {selection}</source>
         <translation>Stvori sažetak za izabrani dio {selection}</translation>
     </message>
@@ -2468,7 +2484,7 @@ Možete unijeti bilo koji drugi prompt - oni će biti zapamćeni za sljedeći pu
     <message>
         <location line="+467"/>
         <location line="+34"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="-24"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="-29"/>
         <source>Details</source>
         <translation>Detalji</translation>
     </message>
@@ -3227,7 +3243,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation type="vanished">Sažimanje</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1691"/>
+        <location filename="../src/llamachateditor.cpp" line="-1703"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Naslov</translation>
@@ -3410,7 +3426,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Omogućite &quot;Automatski nastavi u novom razgovoru&quot; u postavkama Llama da se rad preda novom razgovoru prije nego što se prozor konteksta ispuni.</translation>
     </message>
     <message>
-        <location line="+271"/>
+        <location line="+308"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Otkrivena petlja: ovaj isti poziv alata (%1) sada je %2 puta izveden s identičnim argumentima u ovom razgovoru. Čini se da ste zaglavili - ponavljanje neće promijeniti rezultat. Pokušajte drugi pristup ili dajte svoj konačni odgovor.</translation>
     </message>
@@ -3419,7 +3435,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation type="vanished">Nastavite u novom razgovoru kako biste mogli nastaviti s radom.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-250"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Napomena:** Odgovor je skraćen: model je postigao najveći broj izlaznih tokena.</translation>
     </message>
@@ -3491,7 +3507,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Direktoriji samo za čitanje:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+593"/>
+        <location filename="../src/llamasettings.cpp" line="+594"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Dodatni direktoriji čitljivi unutar sandboka. Samo Windows procesni kontejner ograničava čitanje (ostale platforme već izlažu datotečni sustav samo za čitanje), pa ovo stupa na snagu na Windowsu.</translation>
@@ -3565,7 +3581,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Definicije sintakse: pokretanje preuzimanja</translation>
     </message>
     <message>
-        <location filename="../src/llamamarkdownwidget.cpp" line="+136"/>
+        <location filename="../src/llamamarkdownwidget.cpp" line="+138"/>
         <source>Toggle the details of the tool usage. Ctrl+click (Cmd on macOS) on the content collapses the block.</source>
         <translation>Prikazuje ili sakriva detalje korištenja alata. Ctrl+klik (Cmd na macOS-u) na sadržaj sklapa blok.</translation>
     </message>
@@ -3793,15 +3809,15 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Memorija</translation>
     </message>
     <message>
-        <location line="+15"/>
-        <location line="+204"/>
+        <location line="+20"/>
+        <location line="+207"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>Preuzmi</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-280"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Pokrenuti server preuzima model s Hugging Facea u svoj keš modela i zatim ga navodi. Kvantizacija je fiksirana odabranom izgradnjom.</translation>
     </message>
@@ -3811,7 +3827,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Zaustavi</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+39"/>
         <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>Preuzimanje %1...</translation>
@@ -3880,7 +3896,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>možda će biti tesno</translation>
     </message>
     <message>
-        <location filename="../src/modeldownloaddialog.cpp" line="+38"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+40"/>
         <source>Estimated ~%1 in memory - over this machine&apos;s ~%2 budget.</source>
         <translation>Procjena ~%1 u memoriji - iznad proračuna od ~%2 ovog stroja.</translation>
     </message>
@@ -5034,7 +5050,7 @@ Radni direktorij: %2</translation>
 <context>
     <name>Tr</name>
     <message>
-        <location filename="../src/tools/apply_patch_tool.cpp" line="+170"/>
+        <location filename="../src/tools/apply_patch_tool.cpp" line="+172"/>
         <source>Add %1</source>
         <translation>Dodaj %1</translation>
     </message>
@@ -5085,9 +5101,9 @@ Radni direktorij: %2</translation>
         <translation>izbrisano</translation>
     </message>
     <message>
-        <location line="+86"/>
+        <location line="+125"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+387"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+408"/>
         <source>file</source>
         <translation>datoteka</translation>
     </message>
@@ -5236,7 +5252,7 @@ Radni direktorij: %2</translation>
         <translation>Radni direktorij: %1\n\n</translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-101"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-122"/>
         <source>Edit file</source>
         <translation>Uredi datoteku</translation>
     </message>
@@ -5252,8 +5268,8 @@ Radni direktorij: %2</translation>
         <translation>uredi %1</translation>
     </message>
     <message>
-        <location line="+25"/>
-        <location filename="../src/tools/write_tool.cpp" line="+135"/>
+        <location line="+46"/>
+        <location filename="../src/tools/write_tool.cpp" line="+148"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>Greška alata: &quot;path&quot; mora biti neprazan string.</translation>
     </message>
@@ -6167,7 +6183,7 @@ Radni direktorij: %2</translation>
         <translation>Windows sandbox komandna linija je preduga (%1 od %2 znaka); okruženje procesa je vjerojatno preveliko. Odznačite &apos;Sandbox komande&apos; u postavkama Llama za izvršavanje komandi bez sandboka.</translation>
     </message>
     <message>
-        <location filename="../src/tools/write_tool.cpp" line="-63"/>
+        <location filename="../src/tools/write_tool.cpp" line="-76"/>
         <source>Write file</source>
         <translation>Zapiši datoteku</translation>
     </message>
@@ -6178,7 +6194,7 @@ Radni direktorij: %2</translation>
         <translation>zapiši %1</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+51"/>
         <source>Tool error: &quot;content&quot; is required.</source>
         <translation>Greška alata: &quot;content&quot; je obavezan.</translation>
     </message>

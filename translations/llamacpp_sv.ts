@@ -8,12 +8,12 @@
         <translation type="vanished">llama.cpp konversation</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.cpp" line="+147"/>
+        <location filename="../src/llamaplugin.cpp" line="+146"/>
         <source>llama.cpp coversation</source>
         <translation>llama.cpp konversation</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.h" line="+154"/>
+        <location filename="../src/llamaplugin.h" line="+173"/>
         <source>Request llama.cpp Suggestion</source>
         <translation>Begär förslag från llama.cpp</translation>
     </message>
@@ -120,7 +120,7 @@
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/serversettingswidget.cpp" line="+404"/>
+        <location filename="../src/serversettingswidget.cpp" line="+406"/>
         <source>Models</source>
         <translation>Modeller</translation>
     </message>
@@ -179,12 +179,12 @@
         <translation>Väljer och laddar modellen. Klicka på den valda modellen igen för att avladda den och rensa valet.</translation>
     </message>
     <message>
-        <location line="+270"/>
+        <location line="+352"/>
         <source>[llama.cpp] Error fetching fim completion from %1: %2</source>
         <translation>[llama.cpp] Fel vid hämtning av FIM-komplettering från %1: %2</translation>
     </message>
     <message>
-        <location line="+674"/>
+        <location line="+683"/>
         <source>llama.cpp %1 server (model: %2): invalid endpoint %3</source>
         <translation>llama.cpp %1-server (modell: %2): ogiltig slutpunkt %3</translation>
     </message>
@@ -239,7 +239,7 @@
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1457"/>
+        <location filename="../src/llamaplugin.cpp" line="-1548"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-293"/>
         <location line="+7"/>
@@ -342,7 +342,7 @@
         <translation type="vanished">Föregående sökträff</translation>
     </message>
     <message>
-        <location line="+210"/>
+        <location line="+222"/>
         <source>Send to Llama Chat</source>
         <translation>Skicka till Llama-chatt</translation>
     </message>
@@ -375,12 +375,12 @@
         <translation type="vanished">Uppföljningsfrågor:</translation>
     </message>
     <message>
-        <location line="-486"/>
+        <location line="-498"/>
         <source>Queued messages - sent after the current step</source>
         <translation>Köade meddelanden - skickas efter det aktuella steget</translation>
     </message>
     <message>
-        <location line="+391"/>
+        <location line="+403"/>
         <source>Download definitions</source>
         <translation>Hämta definitioner</translation>
     </message>
@@ -417,7 +417,7 @@
         <translation>Människoredigerare</translation>
     </message>
     <message>
-        <location line="-2001"/>
+        <location line="-2013"/>
         <source>model</source>
         <translation>modell</translation>
     </message>
@@ -432,7 +432,7 @@
         <translation>draft-modell</translation>
     </message>
     <message>
-        <location line="+925"/>
+        <location line="+937"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Du är ansluten till %1 och använder %2 som aktuell katalog</translation>
     </message>
@@ -532,7 +532,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+133"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+139"/>
         <source>Close</source>
         <translation>Stäng</translation>
     </message>
@@ -805,7 +805,19 @@
         <translation>Ta bort detta meddelande</translation>
     </message>
     <message>
-        <location line="+276"/>
+        <location line="+26"/>
+        <location line="+4"/>
+        <source>Go to source</source>
+        <translation>Gå till källa</translation>
+    </message>
+    <message>
+        <location line="-3"/>
+        <location line="+4"/>
+        <source>Go to source in new split</source>
+        <translation>Gå till källa i ny delning</translation>
+    </message>
+    <message>
+        <location line="+297"/>
         <source>Image</source>
         <translation>Bild</translation>
     </message>
@@ -876,7 +888,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
     <message>
         <location line="+467"/>
         <location line="+34"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="-24"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="-29"/>
         <source>Details</source>
         <translation>Detaljer</translation>
     </message>
@@ -1606,12 +1618,11 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Automatisk FIM</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Trigger FIM (Fill-in-the-Middle) completion automatically on cursor movement.</source>
-        <translation>Utlös FIM-komplettering (Fill-in-the-Middle) automatiskt när markören rör sig.</translation>
+        <translation type="vanished">Utlös FIM-komplettering (Fill-in-the-Middle) automatiskt när markören rör sig.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+6"/>
         <source>Max Line Suffix</source>
         <translation>Maximalt radsuffix</translation>
     </message>
@@ -1640,7 +1651,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Maximalt antal cachade kompletteringar att behålla i result_cache.</translation>
     </message>
     <message>
-        <location line="-174"/>
+        <location line="-175"/>
         <source>Summarize the title of the conversation in a few words including one emoji. Use the language used in the conversation. Use plain text, no markdown.</source>
         <translation>Sammanfatta konversationens titel med några ord inklusive en emoji. Använd det språk som används i konversationen. Använd ren text, ingen markdown.</translation>
     </message>
@@ -1741,7 +1752,12 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Antal kompletteringar som ska cachas per position (ringbuffert). Använd genvägarna Nästa/Föregående komplettering (Ctrl+G och sedan Ned/Upp) för att byta mellan dem.</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+43"/>
+        <source>Trigger FIM (Fill-in-the-Middle) completion automatically once the user stops typing (navigating the code with the cursor does not trigger it).</source>
+        <translation>Utlös FIM-komplettering (Fill-in-the-Middle) automatiskt så fort användaren slutar skriva (att navigera i koden med markören utlöser inte kompletteringen).</translation>
+    </message>
+    <message>
+        <location line="+15"/>
         <source>Max number of cached context keys to keep in the result cache. Each key can hold up to &apos;Completions per Position&apos; individual completions.</source>
         <translation>Maximalt antal cachade kontextnycklar att behålla i resultatcachen. Varje nyckel kan innehålla upp till &apos;Kompletteringar per position&apos; enskilda kompletteringar.</translation>
     </message>
@@ -3002,7 +3018,7 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation type="vanished">Komprimering</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1691"/>
+        <location filename="../src/llamachateditor.cpp" line="-1703"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Titel</translation>
@@ -3457,7 +3473,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Aktivera &quot;Fortsätt automatiskt i en ny konversation&quot; i Llama-inställningarna för att överlämna arbetet till en ny konversation innan kontextfönstret fylls.</translation>
     </message>
     <message>
-        <location line="+271"/>
+        <location line="+308"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Loop upptäckt: detta exakta verktygsanrop (%1) har nu utförts %2 gånger med identiska argument i denna konversation. Du verkar ha fastnat - att upprepa det kommer inte att ändra resultatet. Prova ett annat tillvägagångssätt, eller ge ditt slutliga svar.</translation>
     </message>
@@ -3466,7 +3482,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Fortsätt i en ny konversation för att kunna fortsätta arbeta.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-250"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Obs:** Svaret avklipptes: modellen nådde maximalt antal producerade token.</translation>
     </message>
@@ -3612,7 +3628,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Syntaxdefinitioner: hämtning startar</translation>
     </message>
     <message>
-        <location filename="../src/llamamarkdownwidget.cpp" line="+136"/>
+        <location filename="../src/llamamarkdownwidget.cpp" line="+138"/>
         <source>Toggle the details of the tool usage. Ctrl+click (Cmd on macOS) on the content collapses the block.</source>
         <translation>Byta mellan att visa eller dölja detaljerna om verktygsanvändning. Ctrl+klick (Cmd på macOS) på innehållet hopviker blocket.</translation>
     </message>
@@ -3840,15 +3856,15 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Minne</translation>
     </message>
     <message>
-        <location line="+15"/>
-        <location line="+204"/>
+        <location line="+20"/>
+        <location line="+207"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+63"/>
         <source>Download</source>
         <translation>Hämta</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-280"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Den körande servern hämtar modellen från Hugging Face till dess modellcache och listar den därefter. Kvantiseringen är fastställd av den valda builden.</translation>
     </message>
@@ -3858,7 +3874,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Stoppa</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+39"/>
         <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>Hämtar %1...</translation>
@@ -3927,7 +3943,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>kan vara trångt</translation>
     </message>
     <message>
-        <location filename="../src/modeldownloaddialog.cpp" line="+38"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+40"/>
         <source>Estimated ~%1 in memory - over this machine&apos;s ~%2 budget.</source>
         <translation>Uppskattat ~%1 i minne - över denna machines ~%2-budget.</translation>
     </message>
@@ -5085,7 +5101,7 @@ Arbetskatalog: %2</translation>
 <context>
     <name>Tr</name>
     <message>
-        <location filename="../src/tools/apply_patch_tool.cpp" line="+170"/>
+        <location filename="../src/tools/apply_patch_tool.cpp" line="+172"/>
         <source>Add %1</source>
         <translation>Lägg till %1</translation>
     </message>
@@ -5136,9 +5152,9 @@ Arbetskatalog: %2</translation>
         <translation>raderad</translation>
     </message>
     <message>
-        <location line="+86"/>
+        <location line="+125"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+387"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+408"/>
         <source>file</source>
         <translation>fil</translation>
     </message>
@@ -5289,7 +5305,7 @@ Arbetskatalog: %2</translation>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-101"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-122"/>
         <source>Edit file</source>
         <translation>Redigera fil</translation>
     </message>
@@ -5305,8 +5321,8 @@ Arbetskatalog: %2</translation>
         <translation>redigera %1</translation>
     </message>
     <message>
-        <location line="+25"/>
-        <location filename="../src/tools/write_tool.cpp" line="+135"/>
+        <location line="+46"/>
+        <location filename="../src/tools/write_tool.cpp" line="+148"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>Verktygsfel: &quot;path&quot; måste vara en icke-tom sträng.</translation>
     </message>
@@ -6228,7 +6244,7 @@ Arbetskatalog: %2</translation>
         <translation>Windows-sandboxens kommandorad är för lång (%1 av %2 tecken); processmiljön är troligen för stor. Avmarkera &apos;Sandboxkommandon&apos; i Llama-inställningarna för att köra kommandon utan sandbox.</translation>
     </message>
     <message>
-        <location filename="../src/tools/write_tool.cpp" line="-63"/>
+        <location filename="../src/tools/write_tool.cpp" line="-76"/>
         <source>Write file</source>
         <translation>Skriv fil</translation>
     </message>
@@ -6239,7 +6255,7 @@ Arbetskatalog: %2</translation>
         <translation>skriv %1</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+51"/>
         <source>Tool error: &quot;content&quot; is required.</source>
         <translation>Verktygsfel: &quot;content&quot; krävs.</translation>
     </message>

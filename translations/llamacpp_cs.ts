@@ -4,12 +4,12 @@
 <context>
     <name>LlamaCpp</name>
     <message>
-        <location filename="../src/llamaplugin.cpp" line="+147"/>
+        <location filename="../src/llamaplugin.cpp" line="+146"/>
         <source>llama.cpp coversation</source>
         <translation>Konverzace s llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamaplugin.h" line="+154"/>
+        <location filename="../src/llamaplugin.h" line="+173"/>
         <source>Request llama.cpp Suggestion</source>
         <translation>Požádat o návrh llama.cpp</translation>
     </message>
@@ -116,7 +116,7 @@
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/serversettingswidget.cpp" line="+404"/>
+        <location filename="../src/serversettingswidget.cpp" line="+406"/>
         <source>Models</source>
         <translation>Modely</translation>
     </message>
@@ -175,12 +175,12 @@
         <translation>Vybere a načte model. Kliknutím na vybraný model ho znovu odstavíte a zrušíte výběr.</translation>
     </message>
     <message>
-        <location line="+270"/>
+        <location line="+352"/>
         <source>[llama.cpp] Error fetching fim completion from %1: %2</source>
         <translation>[llama.cpp] Chyba při načítání dokončení FIM z %1: %2</translation>
     </message>
     <message>
-        <location line="+674"/>
+        <location line="+683"/>
         <source>llama.cpp %1 server (model: %2): invalid endpoint %3</source>
         <translation>Server llama.cpp %1 (model: %2): neplatný konečný bod %3</translation>
     </message>
@@ -235,7 +235,7 @@
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1457"/>
+        <location filename="../src/llamaplugin.cpp" line="-1548"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-293"/>
         <location line="+7"/>
@@ -408,12 +408,11 @@
         <translation>Automatické FIM</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Trigger FIM (Fill-in-the-Middle) completion automatically on cursor movement.</source>
-        <translation>Automaticky spouštět dokončení FIM (Fill-in-the-Middle) při pohybu kurzoru.</translation>
+        <translation type="vanished">Automaticky spouštět dokončení FIM (Fill-in-the-Middle) při pohybu kurzoru.</translation>
     </message>
     <message>
-        <location line="+2"/>
+        <location line="+6"/>
         <source>Max Line Suffix</source>
         <translation>Maximální příponový znak v řádku</translation>
     </message>
@@ -442,7 +441,7 @@
         <translation type="vanished">Maximální počet uložených dokončení, které mají zůstat v mezipaměti výsledků.</translation>
     </message>
     <message>
-        <location line="-174"/>
+        <location line="-175"/>
         <source>Summarize the title of the conversation in a few words including one emoji. Use the language used in the conversation. Use plain text, no markdown.</source>
         <translation>Shrňte název konverzace v několika slovech včetně jednoho emotikonu. Použijte jazyk, který se v konverzaci používá. Použijte obyčejný text, bez markdownu.</translation>
     </message>
@@ -538,7 +537,12 @@
         <translation>Počet dokončení ukládaných do mezipaměti pro každou pozici (cyklická vyrovnávací paměť). K přepínání mezi nimi použijte zkratky Další/Předchozí dokončení (Ctrl+G a pak šipku dolů/nahoru).</translation>
     </message>
     <message>
-        <location line="+57"/>
+        <location line="+43"/>
+        <source>Trigger FIM (Fill-in-the-Middle) completion automatically once the user stops typing (navigating the code with the cursor does not trigger it).</source>
+        <translation>Automaticky spouštět dokončení FIM (Fill-in-the-Middle), jakmile uživatel přestane psát (pohyb kurzorem po kódu jej nespouští).</translation>
+    </message>
+    <message>
+        <location line="+15"/>
         <source>Max number of cached context keys to keep in the result cache. Each key can hold up to &apos;Completions per Position&apos; individual completions.</source>
         <translation>Maximální počet klíčů kontextu uchovávaných v mezipaměti výsledků. Každý klíč může obsahovat až &apos;Dokončení na pozici&apos; jednotlivých dokončení.</translation>
     </message>
@@ -1802,7 +1806,7 @@
         <translation type="vanished">Předchozí výsledek vyhledávání</translation>
     </message>
     <message>
-        <location line="+210"/>
+        <location line="+222"/>
         <source>Send to Llama Chat</source>
         <translation>Odeslat do chatu Llama</translation>
     </message>
@@ -1835,12 +1839,12 @@
         <translation type="vanished">Následující otázky:</translation>
     </message>
     <message>
-        <location line="-486"/>
+        <location line="-498"/>
         <source>Queued messages - sent after the current step</source>
         <translation>Zprávy ve frontě - odešlou se po aktuálním kroku</translation>
     </message>
     <message>
-        <location line="+391"/>
+        <location line="+403"/>
         <source>Download definitions</source>
         <translation>Stáhnout definice</translation>
     </message>
@@ -1877,7 +1881,7 @@
         <translation>Lidský editor</translation>
     </message>
     <message>
-        <location line="-2001"/>
+        <location line="-2013"/>
         <source>model</source>
         <translation>model</translation>
     </message>
@@ -1892,7 +1896,7 @@
         <translation>konceptuální model</translation>
     </message>
     <message>
-        <location line="+925"/>
+        <location line="+937"/>
         <source>You are connected to %1 using %2 as current directory</source>
         <translation>Jste připojeni k %1, aktuální adresář je %2</translation>
     </message>
@@ -1992,7 +1996,7 @@
     </message>
     <message>
         <location line="+6"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="+133"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+139"/>
         <source>Close</source>
         <translation>Zavřít</translation>
     </message>
@@ -2286,7 +2290,19 @@ Chcete ho přepsat?</translation>
         <translation>Smažit tuto zprávu</translation>
     </message>
     <message>
-        <location line="+276"/>
+        <location line="+26"/>
+        <location line="+4"/>
+        <source>Go to source</source>
+        <translation>Přejít na zdroj</translation>
+    </message>
+    <message>
+        <location line="-3"/>
+        <location line="+4"/>
+        <source>Go to source in new split</source>
+        <translation>Přejít na zdroj v novém rozdělení</translation>
+    </message>
+    <message>
+        <location line="+297"/>
         <source>Image</source>
         <translation>Obrázek</translation>
     </message>
@@ -2404,7 +2420,7 @@ Chcete ho přepsat?</translation>
         <translation>Konverzace LlamaCpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-938"/>
+        <location filename="../src/llamasettings.cpp" line="-939"/>
         <source>Create a summary of {selection}</source>
         <translation>Vytvořit shrnutí výběru</translation>
     </message>
@@ -2466,7 +2482,7 @@ Můžete zadat jakýkoli jiný prompt - budou uloženy pro příští použití.
     <message>
         <location line="+467"/>
         <location line="+34"/>
-        <location filename="../src/modeldownloaddialog.cpp" line="-24"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="-29"/>
         <source>Details</source>
         <translation>Podrobnosti</translation>
     </message>
@@ -3258,7 +3274,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Stlačení</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1691"/>
+        <location filename="../src/llamachateditor.cpp" line="-1703"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Název</translation>
@@ -3441,7 +3457,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>V nastavení Llama zapněte &quot;Automaticky pokračovat v nové konverzaci&quot;, aby se práce předala nové konverzaci, než se okno kontextu zaplní.</translation>
     </message>
     <message>
-        <location line="+271"/>
+        <location line="+308"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Zjištěna smyčka: tento přesný tool call (%1) byl v této konverzaci se stejnými argumenty již %2× zadán. Zřejmě jste uvázli - opakování nezmění výsledek. Zkuste jiný postup nebo poskytněte konečnou odpověď.</translation>
     </message>
@@ -3450,7 +3466,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Pokračujte v nové konverzaci, abyste mohli dál pracovat.</translation>
     </message>
     <message>
-        <location line="-213"/>
+        <location line="-250"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Poznámka:** Odpověď byla oříznuta: model dosáhl maximálního počtu výstupních tokenů.</translation>
     </message>
@@ -3522,7 +3538,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Adresáře pouze pro čtení:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+593"/>
+        <location filename="../src/llamasettings.cpp" line="+594"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Další adresáře čitelné uvnitř pískoviště. Čtení omezuje pouze procesový kontejner Windows (ostatní platformy již souborový systém vystavují pouze pro čtení), takže toto nastavení platí na Windows.</translation>
@@ -3596,7 +3612,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Definice syntaxe: stahování se spouští</translation>
     </message>
     <message>
-        <location filename="../src/llamamarkdownwidget.cpp" line="+136"/>
+        <location filename="../src/llamamarkdownwidget.cpp" line="+138"/>
         <source>Toggle the details of the tool usage. Ctrl+click (Cmd on macOS) on the content collapses the block.</source>
         <translation>Zapnout/vypnout podrobnosti použití nástrojů. Ctrl+klik (na macOS Cmd) na obsah sbalí blok.</translation>
     </message>
@@ -3824,15 +3840,15 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Paměť</translation>
     </message>
     <message>
-        <location line="+15"/>
-        <location line="+204"/>
+        <location line="+20"/>
+        <location line="+207"/>
         <location line="+75"/>
         <location filename="../src/serversettingswidget.cpp" line="+138"/>
         <source>Download</source>
         <translation>Stáhnout</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-280"/>
         <source>The running server downloads the model from Hugging Face into its model cache and lists it afterwards. The quant is pinned by the selected build.</source>
         <translation>Běžící server stáhne model z Hugging Face do své mezipaměti modelů a poté ho uvede v seznamu. Kvantizaci určuje vybrané sestavení.</translation>
     </message>
@@ -3842,7 +3858,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Zastavit</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+39"/>
         <location line="+30"/>
         <source>Downloading %1...</source>
         <translation>Stahování %1...</translation>
@@ -3911,7 +3927,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>může být těsné</translation>
     </message>
     <message>
-        <location filename="../src/modeldownloaddialog.cpp" line="+38"/>
+        <location filename="../src/modeldownloaddialog.cpp" line="+40"/>
         <source>Estimated ~%1 in memory - over this machine&apos;s ~%2 budget.</source>
         <translation>Odhadovaná spotřeba paměti ~%1 - nad rozpočtem ~%2 tohoto stroje.</translation>
     </message>
@@ -5069,7 +5085,7 @@ Pracovní adresář: %2</translation>
 <context>
     <name>Tr</name>
     <message>
-        <location filename="../src/tools/apply_patch_tool.cpp" line="+170"/>
+        <location filename="../src/tools/apply_patch_tool.cpp" line="+172"/>
         <source>Add %1</source>
         <translation>Přidat %1</translation>
     </message>
@@ -5120,9 +5136,9 @@ Pracovní adresář: %2</translation>
         <translation>smazáno</translation>
     </message>
     <message>
-        <location line="+86"/>
+        <location line="+125"/>
         <location line="+14"/>
-        <location filename="../src/tools/edit_file_tool.cpp" line="+387"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="+408"/>
         <source>file</source>
         <translation>soubor</translation>
     </message>
@@ -5273,7 +5289,7 @@ Pracovní adresář: %2</translation>
 </translation>
     </message>
     <message>
-        <location filename="../src/tools/edit_file_tool.cpp" line="-101"/>
+        <location filename="../src/tools/edit_file_tool.cpp" line="-122"/>
         <source>Edit file</source>
         <translation>Upravit soubor</translation>
     </message>
@@ -5289,8 +5305,8 @@ Pracovní adresář: %2</translation>
         <translation>upravit %1</translation>
     </message>
     <message>
-        <location line="+25"/>
-        <location filename="../src/tools/write_tool.cpp" line="+135"/>
+        <location line="+46"/>
+        <location filename="../src/tools/write_tool.cpp" line="+148"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
         <translation>Chyba nástroje: &quot;path&quot; musí být neprázdný řetězec.</translation>
     </message>
@@ -6212,7 +6228,7 @@ Pracovní adresář: %2</translation>
         <translation>Příkazový řádek pískoviště Windows je příliš dlouhý (%1 z %2 znaků); prostředí procesu je pravděpodobně příliš velké. V nastavení Llama zrušte zaškrtnutí &apos;Přikazy v pískovišti&apos;, abyste příkazy spouštěli bez pískoviště.</translation>
     </message>
     <message>
-        <location filename="../src/tools/write_tool.cpp" line="-63"/>
+        <location filename="../src/tools/write_tool.cpp" line="-76"/>
         <source>Write file</source>
         <translation>Zapsat soubor</translation>
     </message>
@@ -6223,7 +6239,7 @@ Pracovní adresář: %2</translation>
         <translation>zapsat %1</translation>
     </message>
     <message>
-        <location line="+38"/>
+        <location line="+51"/>
         <source>Tool error: &quot;content&quot; is required.</source>
         <translation>Chyba nástroje: vyžaduje se &quot;content&quot;.</translation>
     </message>
