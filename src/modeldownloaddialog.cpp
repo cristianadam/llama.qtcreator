@@ -212,7 +212,7 @@ ModelDownloadDialog::ModelDownloadDialog(QWidget *parent)
                 m_progress->setRange(0, 100);
                 m_progress->setValue(progress.percent);
                 m_status->setText(progress.fileCount > 1
-                                      ? Tr::tr("Verifying integrity: %1%% (%2 of %3 files)")
+                                      ? Tr::tr("Verifying integrity: %1% (%2 of %3 files)")
                                             .arg(progress.percent)
                                             .arg(progress.file)
                                             .arg(progress.fileCount)
