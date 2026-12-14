@@ -74,6 +74,10 @@ public:
     // "default", "off" or a reasoning level (sent as reasoning_effort or
     // thinking_budget_tokens), as in the llama.cpp web UI.
     Utils::StringAspect thinkingLevel{this};
+    // Web UI's "Exclude reasoning from context": when off, the assistant's
+    // thinking is sent back via the reasoning_content field (the web UI's
+    // default); when on, it is stripped from the history.
+    Utils::BoolAspect excludeReasoningFromContext{this};
     // Chat font size as a percentage of the editor font (100 = editor size);
     // adjusted with Ctrl+mouse-wheel or the zoom commands, no options entry.
     Utils::IntegerAspect chatFontZoom{this};

@@ -284,6 +284,7 @@ Core::IOptionsPageWidget *createChatSettingsWidget()
         Column {
             s.toolsEnabled, br,
             s.selectionPromptButton, br,
+            s.excludeReasoningFromContext, br,
             Row {s.autoHandoff}, br,
             Row {s.handoffThreshold, st}, br,
             s.customJson, br,

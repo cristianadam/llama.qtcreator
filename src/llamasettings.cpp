@@ -445,6 +445,16 @@ LlamaSettings::LlamaSettings()
         "reasoning_effort) or, when it honours none, token budgets - low 512, "
         "medium 2048, high 8192, max unlimited - like the llama.cpp web UI."));
 
+    excludeReasoningFromContext.setDisplayName(Tr::tr("Exclude Reasoning from Context"));
+    excludeReasoningFromContext.setSettingsKey("ExcludeReasoningFromContext");
+    excludeReasoningFromContext.setLabelText(
+            Tr::tr("Exclude reasoning from context"));
+    excludeReasoningFromContext.setDefaultValue(false);
+    excludeReasoningFromContext.setToolTip(Tr::tr(
+        "Strip thinking from previous messages before sending. When off, thinking "
+        "is sent back via the reasoning_content field so the model sees its own "
+        "chain-of-thought across turns (the llama.cpp web UI's default)."));
+
     // No options-page entry: the chat font zoom is adjusted with
     // Ctrl+mouse-wheel over the conversation or the chat zoom commands.
     chatFontZoom.setDisplayName(Tr::tr("Chat Font Zoom"));

@@ -2388,6 +2388,15 @@ QJsonArray ChatManager::normalizeMsgsForAPI(const QVector<Message> &msgs, bool i
                             out["tool_calls"] = e["tool_calls"].toJsonArray();
                     }
                 }
+                // Send the inline thinking via reasoning_content like the web UI (stripped when
+                // the setting asks); a thinking-only message keeps its content as-is.
+                const auto [thinking, rest] =
+                        ThinkingSectionParser::parseThinkingSection(msg.content);
+                if (!thinking.isEmpty() && !rest.trimmed().isEmpty()) {
+                    out["content"] = rest;
+                    if (!settings().excludeReasoningFromContext.value())
+                        out["reasoning_content"] = thinking;
+                }
             } else if (msg.role == "tool") {
                 for (const QVariantMap &e : msg.extra) {
                     if (e.contains("tool_result")) {
