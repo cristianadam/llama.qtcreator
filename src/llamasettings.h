@@ -68,6 +68,9 @@ public:
     // conversation titles and follow-up suggestions. Empty means: use the
     // active chat model.
     Utils::StringAspect utilityModel{this};
+    // Optional decision model (a Laya/Kev-style GGUF on the chat server) consulted when the
+    // loop detector sees a near-duplicate cluster; empty disables the judgement.
+    Utils::StringAspect loopJudgeModel{this};
     // "default", "off" or a reasoning level (sent as reasoning_effort or
     // thinking_budget_tokens), as in the llama.cpp web UI.
     Utils::StringAspect thinkingLevel{this};
@@ -146,6 +149,9 @@ public:
     // Prompt that writes the handoff document when a conversation is
     // continued in a new one; the document seeds the first message.
     Utils::StringAspect handoffPrompt{this};
+    // Question text of the loop-judge decision model (see loopJudgeModel); the answer is
+    // a fixed two-option choice (progress/stuck), so only the wording is editable.
+    Utils::StringAspect loopJudgePrompt{this};
     // Toggled by the "Follow up" button in the chat status bar: when on,
     // follow-up question suggestions are generated after each complete reply.
     Utils::BoolAspect followUpEnabled{this};
@@ -188,6 +194,7 @@ LlamaSettings &settings();
 QString defaultTitlePrompt();
 QString defaultFollowUpPrompt();
 QString defaultHandoffPrompt();
+QString defaultLoopJudgePrompt();
 QStringList defaultLocatorPrompts();
 
 class LlamaProjectSettings : public Utils::AspectContainer

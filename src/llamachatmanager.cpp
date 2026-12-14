@@ -245,10 +245,10 @@ ChatManager::ChatManager(QObject *parent)
     });
     m_serverCheckTimer.start();
 
-    // A newly configured FIM/utility model must be loaded on the router (the settings only
-    // store the name); the chat selection is loaded by selectModel() itself.
+    // A newly configured FIM/utility/loop-judge model must be loaded on the router.
     settings().modelFim.addOnChanged(this, [this] { ensureConfiguredModelsLoaded(); });
     settings().utilityModel.addOnChanged(this, [this] { ensureConfiguredModelsLoaded(); });
+    settings().loopJudgeModel.addOnChanged(this, [this] { ensureConfiguredModelsLoaded(); });
     settings().lastSelectedModel.addOnChanged(
         this, [this] { selectModel(settings().lastSelectedModel.value()); });
 
@@ -784,6 +784,8 @@ bool ChatManager::isConfiguredModel(const QString &id) const
 {
     if (id == settings().utilityModel.value())
         return true;
+    if (id == settings().loopJudgeModel.value())
+        return true;
     return id == settings().modelFim.value() && fimEndpointIsChatServer();
 }
 
@@ -791,6 +793,8 @@ void ChatManager::ensureConfiguredModelsLoaded()
 {
     if (!settings().utilityModel.value().isEmpty())
         requestModelLoad(settings().utilityModel.value());
+    if (!settings().loopJudgeModel.value().isEmpty())
+        requestModelLoad(settings().loopJudgeModel.value());
     if (!settings().modelFim.value().isEmpty())
         requestModelLoad(settings().modelFim.value());
 }
@@ -1302,6 +1306,7 @@ void ChatManager::sendMessage(const QString &convId,
     // A user message breaks any tool-call streak (runaway guard).
     m_consecutiveToolTurns.remove(convId);
     m_toolCallLoopDetectors.remove(convId);
+    cancelLoopJudge(convId);
 
     // Mid-run steering: the message is queued and handed to the model at the next loop point,
     // and persisted there - the in-flight assistant message is not committed yet.
@@ -1976,6 +1981,7 @@ bool ChatManager::handoffConversation(const QString &convId, qint64 leafNodeId)
     // queued steering messages were sent before this one.
     m_consecutiveToolTurns.remove(convId);
     m_toolCallLoopDetectors.remove(convId);
+    cancelLoopJudge(convId);
     promptMsg.parent = flushSteeringQueue(convId, leafNodeId);
     m_storage->appendMsg(promptMsg, promptMsg.parent);
 
@@ -2082,6 +2088,10 @@ void ChatManager::stopGenerating(const QString &convId)
             if (tool)
                 tool->abort();
     }
+
+    // A stopped run is a fresh start: drop any in-flight loop-judge verdict (the detector
+    // window is kept, so a resumed loop is still recognized).
+    cancelLoopJudge(convId);
 }
 
 void ChatManager::replaceMessageAndGenerate(const QString &convId,
@@ -2097,6 +2107,7 @@ void ChatManager::replaceMessageAndGenerate(const QString &convId,
     // and the steering messages queued for the old branch are stale.
     m_consecutiveToolTurns.remove(convId);
     m_toolCallLoopDetectors.remove(convId);
+    cancelLoopJudge(convId);
     m_steeringQueue.remove(convId);
     emit steeringQueueChanged(convId, 0);
 
@@ -3065,6 +3076,129 @@ qint64 ChatManager::appendPendingLoopHint(const QString &convId, qint64 leafId,
     return leafId;
 }
 
+// The loop judge is consulted only on near-duplicate clusters; its verdict gates the *next*
+// calls. A bare argmax is not enough - "stuck" must also carry a minimum probability.
+static constexpr double kLoopJudgeStuckProbability = 0.6;
+// A "stuck" verdict is disarmed after this many skipped near-duplicate calls and the judge is
+// consulted again, so one false verdict cannot suppress calls for the whole conversation.
+static constexpr int kMaxStuckSkips = 3;
+
+QString ChatManager::loopJudgeStateText(const QString &convId) const
+{
+    // The recent calls, summarized: name + arguments with newlines collapsed and a length
+    // cap (the decision checkpoints have a 512-token context).
+    static constexpr int kMaxCalls = 6;
+    static constexpr int kMaxArgChars = 150;
+    QString text;
+    const auto it = m_toolCallLoopDetectors.constFind(convId);
+    if (it != m_toolCallLoopDetectors.cend()) {
+        const QStringList recent = it->recentCalls();
+        int n = 0;
+        for (int i = qMax(0, recent.size() - kMaxCalls); i < recent.size(); ++i) {
+            const QString &sig = recent.at(i);
+            const int nl = sig.indexOf(QLatin1Char('\n'));
+            const QString name = nl == -1 ? sig : sig.left(nl);
+            QString args = nl == -1 ? QString() : sig.mid(nl + 1);
+            args.replace(QLatin1Char('\n'), QLatin1Char(' '));
+            if (args.size() > kMaxArgChars)
+                args = args.left(kMaxArgChars) + QStringLiteral("...");
+            text += QStringLiteral("call %1: %2 %3\n").arg(++n).arg(name, args);
+        }
+    }
+    return QStringLiteral("The coding agent issued these tool calls in a row:\n") + text;
+}
+
+void ChatManager::startLoopJudgeQuery(const QString &convId, int clusterAtQuery)
+{
+    LoopJudgeState &judge = m_loopJudgeStates[convId];
+    // Defensive: never overwrite the reply pointer without dropping it first, or its
+    // finished() handler (which compares pointers) would apply the stale verdict.
+    if (judge.reply) {
+        QNetworkReply *old = judge.reply;
+        judge.reply = nullptr;
+        old->abort(); // delivers finished() synchronously; the handler drops the verdict
+    }
+    judge.pending = true;
+
+    const QString prompt = settings().loopJudgePrompt.value().trimmed();
+    QJsonObject looping;
+    looping["type"] = QStringLiteral("choice");
+    looping["instructions"] = prompt.isEmpty() ? defaultLoopJudgePrompt() : prompt;
+    QJsonObject criteria;
+    // Not translatable: the criteria are part of the decision schema the small
+    // model scores against, and decision models do not handle many languages.
+    criteria["progress"] = QStringLiteral("yes, the calls explore or change something different each time");
+    criteria["stuck"] = QStringLiteral("no, the agent keeps doing the same thing");
+    looping["criteria"] = criteria;
+
+    QJsonObject payload;
+    payload["model"] = settings().loopJudgeModel.value();
+    payload["state"] = loopJudgeStateText(convId);
+    payload["questions"] = QJsonObject{{QStringLiteral("looping"), looping}};
+
+    QNetworkRequest req(QUrl(settings().chatEndpoint.value() + "/v1/systemone"));
+    req.setHeader(QNetworkRequest::ContentTypeHeader, "application/json");
+    req.setTransferTimeout(10000);
+    if (!settings().chatApiKey.value().isEmpty())
+        req.setRawHeader("Authorization", ("Bearer " + settings().chatApiKey.value()).toUtf8());
+
+    QNetworkReply *reply = m_network.post(req, QJsonDocument(payload).toJson());
+    judge.reply = reply;
+
+    connect(reply, &QNetworkReply::finished, [this, reply, convId, clusterAtQuery]() {
+        reply->deleteLater();
+        // The state may have been reset meanwhile (user message, replace, stop) - or a
+        // newer query is in flight: drop the verdict.
+        const auto it = m_loopJudgeStates.constFind(convId);
+        if (it == m_loopJudgeStates.cend() || it->reply != reply)
+            return;
+        LoopJudgeState &judge = m_loopJudgeStates[convId];
+        judge.pending = false;
+        judge.reply = nullptr;
+
+        QString choice;
+        double stuckProbability = 0.0;
+        if (reply->error() == QNetworkReply::NoError) {
+            const QJsonDocument doc = QJsonDocument::fromJson(reply->readAll());
+            const QJsonObject answer = doc.object().value("answers").toObject()
+                                               .value("looping").toObject();
+            choice = answer.value("choice").toString();
+            stuckProbability = answer.value("probabilities").toObject()
+                                       .value("stuck").toDouble();
+        }
+        if (choice.isEmpty()) {
+            // Judge unreachable or malformed answer: fail open; the next query needs the
+            // cluster to grow another fuzzyRepeatLimit (+1) calls.
+            qCWarning(llamaChatTools) << "Loop judge query failed:" << reply->errorString();
+            judge.progressJudgedUpTo = clusterAtQuery + 1;
+            return;
+        }
+        if (choice == QLatin1String("stuck") && stuckProbability >= kLoopJudgeStuckProbability) {
+            judge.stuck = true;
+            judge.stuckSkips = 0;
+            qCInfo(llamaChatTools) << "Loop judge: stuck (p(stuck)=" << stuckProbability
+                                   << ") in conversation" << convId;
+        } else {
+            judge.progressJudgedUpTo = clusterAtQuery;
+            qCInfo(llamaChatTools) << "Loop judge: progress (p(stuck)=" << stuckProbability
+                                   << ") in conversation" << convId;
+        }
+    });
+}
+
+void ChatManager::cancelLoopJudge(const QString &convId)
+{
+    const auto it = m_loopJudgeStates.find(convId);
+    if (it == m_loopJudgeStates.end())
+        return;
+    QNetworkReply *reply = it->reply;
+    m_loopJudgeStates.erase(it);
+    // abort() delivers finished(), whose handler drops the verdict (the state is
+    // already gone) and deletes the reply.
+    if (reply)
+        reply->abort();
+}
+
 void ChatManager::executeToolAndSendResult(const QString &convId,
                                            const Message &assistantMsg,
                                            const ToolCall &tool,
@@ -3112,30 +3246,35 @@ void ChatManager::executeToolAndSendResult(const QString &convId,
     const QString signature = toolCallSignature(tool.name, tool.arguments);
     ToolCallLoopDetector &detector = m_toolCallLoopDetectors[convId];
     const int occurrence = detector.record(signature);
-    if (occurrence >= detector.repeatLimit()) {
-        // The hint goes into a *user* message - small models talk past a tool result - while the
-        // call still needs one; detector/counter stay set, so a repeat trips the hint again.
+
+    // Skips a flagged call and gives the model a hint as a *user* message - small models
+    // talk past a tool result - while the call still needs a result; the detector stays set.
+    auto tripLoopStop = [this, convId, &assistantMsg, onChunk, batch](
+                                const ToolCall &tool, const QString &hint) {
         const qint64 toolMsgId = appendFailedToolResult(assistantMsg, tool,
                                                         QStringLiteral("Tool call skipped: loop detected."));
         onChunk(toolMsgId);
-        const QString loopHint = Tr::tr("Loop detected: this exact tool call (%1) has now been issued "
-                                        "%2 times with identical arguments in this conversation. You "
-                                        "appear to be stuck - repeating it will not change the result. "
-                                        "Try a different approach, or provide your final answer.")
-                                     .arg(tool.name)
-                                     .arg(occurrence);
         if (batch) {
             // This path is synchronous, so a still-running sibling would finish last and the
             // hint would never be appended; the last finisher continues from it instead.
             // (Two loop-detected calls in one batch keep the first hint.)
             if (batch->loopHint.isEmpty())
-                batch->loopHint = loopHint;
+                batch->loopHint = hint;
             if (--batch->remaining > 0)
                 return;
         }
-        const qint64 userMsgId = appendUserMessage(convId, toolMsgId, batch ? batch->loopHint : loopHint);
+        const qint64 userMsgId = appendUserMessage(convId, toolMsgId, batch ? batch->loopHint : hint);
         onChunk(userMsgId);
         continueFromLeaf(convId, userMsgId, onChunk);
+    };
+
+    if (occurrence >= detector.repeatLimit()) {
+        tripLoopStop(tool, Tr::tr("Loop detected: this exact tool call (%1) has now been issued "
+                                  "%2 times with identical arguments in this conversation. You "
+                                  "appear to be stuck - repeating it will not change the result. "
+                                  "Try a different approach, or provide your final answer.")
+                               .arg(tool.name)
+                               .arg(occurrence));
         return;
     }
 
@@ -3157,6 +3296,40 @@ void ChatManager::executeToolAndSendResult(const QString &convId,
                            "again with valid JSON arguments.")
                 .arg(err.errorString()));
         return;
+    }
+
+    // Near-duplicate loop detection: when a decision model is configured, a cluster of
+    // fuzzyRepeatLimit() near-identical well-formed calls asks it (in parallel) if the agent
+    // is stuck (malformed ones are still recorded in the detector window above).
+    if (!settings().loopJudgeModel.value().isEmpty()) {
+        const int cluster = detector.clusterSize(signature);
+        LoopJudgeState &judge = m_loopJudgeStates[convId];
+        // The repeat-limit floor also covers a cluster that shrank via window eviction since
+        // the verdict armed: below it, the model has moved on to other calls.
+        if (judge.stuck && cluster >= detector.repeatLimit()) {
+            if (judge.stuckSkips >= kMaxStuckSkips) {
+                // The verdict has skipped its bounded number of calls: disarm it and let the
+                // judge be consulted again, in case the model has since made progress.
+                judge.stuck = false;
+                judge.stuckSkips = 0;
+                judge.progressJudgedUpTo = 0;
+                qCInfo(llamaChatTools) << "Loop judge: verdict disarmed after"
+                                       << kMaxStuckSkips << "skips in conversation" << convId;
+            } else {
+                ++judge.stuckSkips;
+                tripLoopStop(tool, Tr::tr("Loop detected: you keep re-issuing substantially the same "
+                                          "tool call (%1) with only trivial differences, and a review "
+                                          "of your recent calls confirmed you are stuck - repeating it "
+                                          "will not change the result. Try a different approach, or "
+                                          "provide your final answer.")
+                                       .arg(tool.name));
+                return;
+            }
+        }
+        if (cluster >= detector.fuzzyRepeatLimit()
+            && cluster >= judge.progressJudgedUpTo + detector.fuzzyRepeatLimit()
+            && !judge.pending)
+            startLoopJudgeQuery(convId, cluster);
     }
 
     qCInfo(llamaChatTools).noquote() << "Calling tool:" << tool.name << "with arguments:\n"
@@ -3309,6 +3482,7 @@ void ChatManager::deleteConversation(const QString &convId)
     m_abortControllers.remove(convId);
     m_consecutiveToolTurns.remove(convId);
     m_toolCallLoopDetectors.remove(convId);
+    cancelLoopJudge(convId);
     m_activeTools.remove(convId);
     // Tools that are still winding down after abort() must find the stop
     // flag when they report back, or they would start a new turn in the

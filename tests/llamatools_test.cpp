@@ -692,6 +692,8 @@ private slots:
     void toolCallSignature_malformedFallback();
     void toolCallLoopDetector_occurrenceCounts();
     void toolCallLoopDetector_windowEviction();
+    void callSimilarity_nearDuplicatesAndDistinct();
+    void toolCallLoopDetector_clusterSize();
 
     // Memory search (FTS5 index over past conversations + tool)
     void memoryIndex_chunkContent();
@@ -8236,6 +8238,107 @@ void LlamaToolsTest::toolCallLoopDetector_windowEviction()
     detector.record(QStringLiteral("y"));
     detector.record(QStringLiteral("z")); // "a" evicted
     QCOMPARE(detector.record(QStringLiteral("a")), 1);
+}
+
+void LlamaToolsTest::callSimilarity_nearDuplicatesAndDistinct()
+{
+    // Identical signatures are fully similar.
+    const QString a = toolCallSignature(QStringLiteral("bash"),
+                                        QStringLiteral("{\"command\": \"ls -la\"}"));
+    QCOMPARE(callSimilarity(a, a), 1.0);
+
+    // Only the digits differ (the tt474/tt475 case): identical after digit collapse.
+    const QString filler = QStringLiteral("alpha beta gamma delta epsilon zeta eta theta iota kappa");
+    const QString a474 = toolCallSignature(QStringLiteral("bash"),
+        QStringLiteral("{\"command\": \"cat > /tmp/tt474.cc <<EOF %1 EOF; "
+                       "safec++ -fsyntax-only -std=c++20 /tmp/tt474.cc 2>&1 | head -6\"}")
+            .arg(filler));
+    const QString a475 = toolCallSignature(QStringLiteral("bash"),
+        QStringLiteral("{\"command\": \"cat > /tmp/tt475.cc <<EOF %1 EOF; "
+                       "safec++ -fsyntax-only -std=c++20 /tmp/tt475.cc 2>&1 | head -6\"}")
+            .arg(filler));
+    QVERIFY(callSimilarity(a474, a475) >= ToolCallLoopDetector::kClusterSimilarity);
+
+    // A one-token difference in a long command stays above the threshold...
+    const QString a476 = toolCallSignature(QStringLiteral("bash"),
+        QStringLiteral("{\"command\": \"cat > /tmp/tt476.cc <<EOF %1 lambda EOF; "
+                       "safec++ -fsyntax-only -std=c++20 /tmp/tt476.cc 2>&1 | head -6\"}")
+            .arg(filler));
+    QVERIFY(callSimilarity(a474, a476) >= ToolCallLoopDetector::kClusterSimilarity);
+
+    // ...while genuinely different calls fall below it (measured: ~0.71, ~0.85).
+    const QString readA = toolCallSignature(QStringLiteral("read_file"),
+                                            QStringLiteral("{\"file_path\": \"src/a.cpp\"}"));
+    const QString readB = toolCallSignature(QStringLiteral("read_file"),
+                                            QStringLiteral("{\"file_path\": \"src/b.cpp\"}"));
+    QVERIFY(callSimilarity(readA, readB) < ToolCallLoopDetector::kClusterSimilarity);
+
+    const QString editX = toolCallSignature(QStringLiteral("edit_file"),
+        QStringLiteral("{\"path\": \"src/foo.cpp\", \"edits\": [{\"oldText\": "
+                       "\"int x = 1;\", \"newText\": \"int x = 2;\"}]}"));
+    const QString editY = toolCallSignature(QStringLiteral("edit_file"),
+        QStringLiteral("{\"path\": \"src/foo.cpp\", \"edits\": [{\"oldText\": "
+                       "\"int y = 1;\", \"newText\": \"int y = 2;\"}]}"));
+    QVERIFY(callSimilarity(editX, editY) < ToolCallLoopDetector::kClusterSimilarity);
+
+    // Empty token sets are fully similar (nothing to distinguish).
+    QCOMPARE(callSimilarity(QString(), QString()), 1.0);
+
+    // Letters of any script are kept whole: an accented letter does not split its token
+    // (it used to, so "café"/"cafe"-style pairs could be mistaken for duplicates).
+    QVERIFY(callSimilarityTokens(QStringLiteral("ls caf\u00e9.txt")).contains(QStringLiteral("caf\u00e9")));
+    const QString accentA = toolCallSignature(QStringLiteral("bash"),
+                                              QStringLiteral("{\"command\": \"cat caf\u00e9.txt\"}"));
+    const QString accentB = toolCallSignature(QStringLiteral("bash"),
+                                              QStringLiteral("{\"command\": \"cat cafe.txt\"}"));
+    QVERIFY(callSimilarity(accentA, accentB) < ToolCallLoopDetector::kClusterSimilarity);
+}
+
+void LlamaToolsTest::toolCallLoopDetector_clusterSize()
+{
+    ToolCallLoopDetector detector; // window 12, limit 3, fuzzy limit 5
+    QCOMPARE(detector.fuzzyRepeatLimit(), ToolCallLoopDetector::kDefaultFuzzyRepeatLimit);
+
+    // Near-duplicate variants (digits differ) grow one cluster.
+    for (int i = 474; i <= 478; ++i) {
+        const QString sig = toolCallSignature(
+            QStringLiteral("bash"),
+            QStringLiteral("{\"command\": \"cat > /tmp/tt%1.cc <<EOF ... EOF; "
+                           "safec++ -fsyntax-only /tmp/tt%1.cc\"}").arg(i));
+        detector.record(sig);
+        QCOMPARE(detector.clusterSize(sig), i - 474 + 1);
+    }
+
+    // A distinct call starts its own cluster of one.
+    const QString other = toolCallSignature(QStringLiteral("read_file"),
+                                            QStringLiteral("{\"file_path\": \"src/main.cpp\"}"));
+    detector.record(other);
+    QCOMPARE(detector.clusterSize(other), 1);
+
+    // Exact repeats count towards the cluster too.
+    const QString dup = toolCallSignature(QStringLiteral("bash"),
+        QStringLiteral("{\"command\": \"cat > /tmp/tt474.cc <<EOF ... EOF; "
+                       "safec++ -fsyntax-only /tmp/tt474.cc\"}"));
+    detector.record(dup);
+    QCOMPARE(detector.clusterSize(dup), 6);
+
+    // recentCalls() exposes the window, oldest first.
+    QCOMPARE(detector.recentCalls().size(), 7);
+
+    // Eviction shrinks the cluster.
+    ToolCallLoopDetector small(3, 3, 2);
+    for (int i = 1; i <= 3; ++i) {
+        const QString sig = toolCallSignature(QStringLiteral("bash"),
+                                              QStringLiteral("{\"command\": \"cmd %1\"}").arg(i));
+        small.record(sig);
+    }
+    QCOMPARE(small.clusterSize(toolCallSignature(QStringLiteral("bash"),
+                                                 QStringLiteral("{\"command\": \"cmd 3\"}"))),
+             3);
+    small.record(QStringLiteral("unrelated call about something entirely different"));
+    QCOMPARE(small.clusterSize(toolCallSignature(QStringLiteral("bash"),
+                                                 QStringLiteral("{\"command\": \"cmd 3\"}"))),
+             2);
 }
 
 // ============================================================================

@@ -45,6 +45,15 @@ QString defaultHandoffPrompt()
                   "handoff document.");
 }
 
+QString defaultLoopJudgePrompt()
+{
+    // Not translatable: only the decision model reads it, and decision models
+    // do not handle many languages. Progress-first wording: the base decision
+    // checkpoints lean toward whichever option is framed as the positive one
+    // (measured: 8/8 vs 4/8 on a loop benchmark).
+    return QStringLiteral("Do these tool calls show the agent making progress toward its goal?");
+}
+
 QStringList defaultLocatorPrompts()
 {
     return {Tr::tr("Create a summary of {selection}"),
@@ -471,6 +480,27 @@ LlamaSettings::LlamaSettings()
                "follow-up suggestions; use a small model to keep the main chat "
                "model free. The entries are the models served by the server; a "
                "name can also be typed. Default uses the active chat model."));
+
+    loopJudgeModel.setDisplayName(Tr::tr("Loop Judge Model"));
+    loopJudgeModel.setSettingsKey("LoopJudgeModel");
+    loopJudgeModel.setLabelText(Tr::tr("Loop Judge Model:"));
+    loopJudgeModel.setDefaultValue("");
+    loopJudgeModel.setDisplayStyle(StringAspect::LineEditDisplay);
+    loopJudgeModel.setToolTip(
+        Tr::tr("Optional decision model used to judge whether the chat model is "
+               "stuck repeating near-identical tool calls (the exact-repeat loop "
+               "detector works without it). Needs a decision-model GGUF served by "
+               "the chat server, e.g. ggml-org/Laya-GGUF:Q8_0 or "
+               "ggml-org/Kev-0.8B-GGUF:Q8_0. The entries are the models served by "
+               "the server; a name can also be typed. Empty disables the judgement."));
+
+    loopJudgePrompt.setDisplayName(Tr::tr("Loop Judge Prompt"));
+    loopJudgePrompt.setSettingsKey("LoopJudgePrompt");
+    loopJudgePrompt.setDefaultValue(defaultLoopJudgePrompt());
+    loopJudgePrompt.setToolTip(
+        Tr::tr("Question asked to the loop judge model about the recent tool calls. "
+               "The answer is a fixed progress/stuck choice, so only the wording is "
+               "editable."));
 
     titlePrompt.setDisplayName(Tr::tr("Conversation Title Prompt"));
     titlePrompt.setSettingsKey("TitlePrompt");

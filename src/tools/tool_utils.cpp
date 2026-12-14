@@ -18,6 +18,7 @@
 #include <QMenu>
 #include <QPoint>
 #include <QProcessEnvironment>
+#include <QRegularExpression>
 #include <QSet>
 #include <QStandardPaths>
 #include <QWidget>
@@ -806,4 +807,36 @@ QString toolCallSignature(const QString &name, const QString &arguments)
     if (doc.isObject())
         args = QString::fromUtf8(doc.toJson(QJsonDocument::Compact));
     return name + QLatin1Char('\n') + args;
+}
+
+QSet<QString> callSimilarityTokens(const QString &signature)
+{
+    // Lowercase, collapse digit runs to '#' (so tt474/tt475/tt482 converge), then keep letter
+    // tokens of any script ('#' included, so "tt#" stays one token). Non-ASCII letters are
+    // kept, so calls differing only in a non-ASCII character are not mistaken for duplicates.
+    static const QRegularExpression kDigits(QStringLiteral("[0-9]+"));
+    static const QRegularExpression kToken(QStringLiteral("[\\p{L}#]+"));
+    QString normalized = signature.toLower();
+    normalized.replace(kDigits, QStringLiteral("#"));
+    QSet<QString> tokens;
+    auto match = kToken.globalMatch(normalized);
+    while (match.hasNext())
+        tokens.insert(match.next().captured());
+    return tokens;
+}
+
+double callSimilarity(const QString &a, const QString &b)
+{
+    QSet<QString> tokensA = callSimilarityTokens(a);
+    QSet<QString> tokensB = callSimilarityTokens(b);
+    if (tokensA.isEmpty() && tokensB.isEmpty())
+        return 1.0;
+    // unite()/intersect() mutate in place in Qt 6 - work on copies.
+    QSet<QString> unionSet = tokensA;
+    unionSet.unite(tokensB);
+    if (unionSet.isEmpty())
+        return 1.0;
+    QSet<QString> intersection = tokensA;
+    intersection.intersect(tokensB);
+    return double(intersection.size()) / double(unionSet.size());
 }

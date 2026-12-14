@@ -3,6 +3,7 @@
 #include <QPoint>
 #include <QList>
 #include <QProcessEnvironment>
+#include <QSet>
 #include <QString>
 #include <QStringList>
 
@@ -161,16 +162,27 @@ QString repairJson(const QString &json);
 //! whitespace and repairable JSON malformations do not hide a repeat.
 QString toolCallSignature(const QString &name, const QString &arguments);
 
+//! Token set of a tool-call signature for fuzzy comparison: lowercased, digit runs
+//! collapsed to '#', split on non-letter characters (letters of any script are kept).
+QSet<QString> callSimilarityTokens(const QString &signature);
+
+//! Jaccard similarity (0..1) of two tool-call signatures' token sets.
+double callSimilarity(const QString &a, const QString &b);
+
 //! Repeated-tool-call loop detector (one per conversation, not thread-safe): keeps the recent
-//! call signatures and reports a recorded signature's occurrence count.
+//! call signatures and reports a recorded signature's occurrence count, plus the size of the
+//! *near-duplicate cluster* a signature belongs to (similarity >= kClusterSimilarity).
 class ToolCallLoopDetector
 {
 public:
     static constexpr int kDefaultWindow = 12; //!< recent calls kept
     static constexpr int kDefaultRepeatLimit = 3; //!< occurrence count that means "stuck"
+    static constexpr int kDefaultFuzzyRepeatLimit = 5; //!< near-duplicate cluster size that is suspicious
+    static constexpr double kClusterSimilarity = 0.9; //!< token similarity that counts as "the same call"
 
-    ToolCallLoopDetector(int window = kDefaultWindow, int repeatLimit = kDefaultRepeatLimit)
-        : m_window(window), m_repeatLimit(repeatLimit)
+    ToolCallLoopDetector(int window = kDefaultWindow, int repeatLimit = kDefaultRepeatLimit,
+                         int fuzzyRepeatLimit = kDefaultFuzzyRepeatLimit)
+        : m_window(window), m_repeatLimit(repeatLimit), m_fuzzyRepeatLimit(fuzzyRepeatLimit)
     {}
 
     //! Records \a signature and returns its 1-based occurrence count within the window;
@@ -184,10 +196,27 @@ public:
         return count;
     }
 
+    //! Number of recent calls (after record(), so including \a signature itself) that are
+    //! near-duplicates of it; a count >= fuzzyRepeatLimit() means the model is stuck.
+    int clusterSize(const QString &signature) const
+    {
+        int count = 0;
+        for (const QString &recent : m_recent) {
+            if (recent == signature || callSimilarity(signature, recent) >= kClusterSimilarity)
+                ++count;
+        }
+        return count;
+    }
+
+    //! The recent signatures, oldest first (for the decision model's state text).
+    QStringList recentCalls() const { return m_recent; }
+
     int repeatLimit() const { return m_repeatLimit; }
+    int fuzzyRepeatLimit() const { return m_fuzzyRepeatLimit; }
 
 private:
     int m_window;
     int m_repeatLimit;
+    int m_fuzzyRepeatLimit;
     QStringList m_recent;
 };

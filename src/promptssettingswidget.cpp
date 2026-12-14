@@ -129,6 +129,10 @@ void PromptsSettingsWidget::rebuild()
                                           s.handoffPrompt.value(),
                                           defaultHandoffPrompt(),
                                           false));
+    chatGroup->appendChild(new PromptItem(Tr::tr("Loop Judge"),
+                                          s.loopJudgePrompt.value(),
+                                          defaultLoopJudgePrompt(),
+                                          false));
     m_model->rootItem()->appendChild(chatGroup);
 
     auto *locatorGroup = new GroupItem(Tr::tr("Locator (\"ll\")"), locatorGroupId());
@@ -246,15 +250,15 @@ void PromptsSettingsWidget::writeSettingsFromModel()
             if (!prompt)
                 continue;
             if (group->groupId() == chatGroupId()) {
-                // The chat prompts are fixed: the first child is the title
-                // prompt, the second the follow-up prompt and the third the
-                // handoff prompt.
+                // The chat prompts are fixed: title, follow-up, handoff, loop-judge.
                 if (c == 0)
                     s.titlePrompt.setValue(prompt->text());
                 else if (c == 1)
                     s.followUpPrompt.setValue(prompt->text());
-                else
+                else if (c == 2)
                     s.handoffPrompt.setValue(prompt->text());
+                else if (c == 3)
+                    s.loopJudgePrompt.setValue(prompt->text());
             } else {
                 locator << prompt->text();
             }
