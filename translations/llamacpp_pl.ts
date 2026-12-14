@@ -136,7 +136,7 @@
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/llamasettings.cpp" line="+61"/>
+        <location filename="../src/llamasettings.cpp" line="+70"/>
         <location line="+1"/>
         <source>Enable FIM</source>
         <translation>Włącz FIM</translation>
@@ -179,7 +179,7 @@
         <translation>Wybiera i ładuje model. Kliknięcie wybranego modelu ponownie go wyładowuje i resetuje wybór.</translation>
     </message>
     <message>
-        <location line="+352"/>
+        <location line="+349"/>
         <source>[llama.cpp] Error fetching fim completion from %1: %2</source>
         <translation>[llama.cpp] Błąd pobierania wypełnienia FIM z %1: %2</translation>
     </message>
@@ -226,7 +226,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+356"/>
+        <location filename="../src/llamasettingspages.cpp" line="+363"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -239,7 +239,7 @@
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1548"/>
+        <location filename="../src/llamaplugin.cpp" line="-1545"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-302"/>
         <location line="+7"/>
@@ -249,7 +249,7 @@
         <translation>llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-342"/>
+        <location filename="../src/llamasettingspages.cpp" line="-349"/>
         <source>Tools</source>
         <translation>Narzędzia</translation>
     </message>
@@ -411,22 +411,19 @@
         <translation type="vanished">Automatycznie uruchamiaj uzupełnianie FIM (Fill-in-the-Middle) podczas poruszania kursorem.</translation>
     </message>
     <message>
-        <location line="+6"/>
         <source>Max Line Suffix</source>
-        <translation>Maksymalna liczba znaków sufiksu linii</translation>
+        <translation type="vanished">Maksymalna liczba znaków sufiksu linii</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Max Line Suffix:</source>
-        <translation>Maksymalna liczba znaków sufiksu linii:</translation>
+        <translation type="vanished">Maksymalna liczba znaków sufiksu linii:</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Do not auto-trigger FIM completion if there are more than this number of characters to the right of the cursor.</source>
-        <translation>Nie uruchamiaj automatycznie uzupełniania FIM, jeśli po prawej stronie kursora jest więcej znaków niż podana liczba.</translation>
+        <translation type="vanished">Nie uruchamiaj automatycznie uzupełniania FIM, jeśli po prawej stronie kursora jest więcej znaków niż podana liczba.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Max Cache Keys</source>
         <translation>Maksymalna liczba kluczy pamięci podręcznej</translation>
     </message>
@@ -440,7 +437,7 @@
         <translation type="vanished">Maksymalna liczba uzupełnień w pamięci podręcznej do przechowywania.</translation>
     </message>
     <message>
-        <location line="-175"/>
+        <location line="-176"/>
         <source>Summarize the title of the conversation in a few words including one emoji. Use the language used in the conversation. Use plain text, no markdown.</source>
         <translation>Podsumuj tytuł konwersacji w kilku słowach, włączając jedną emoję. Użyj języka używanego w konwersacji. Użyj zwykłego tekstu, bez markdown.</translation>
     </message>
@@ -459,7 +456,7 @@
         <translation>Powyższa konwersacja jest długa i zostanie kontynuowana w nowej konwersacji z nowym oknem kontekstu. Napisz dokument przekazania, który pozwoli nowej konwersacji kontynuować pracę bez przerwy, bez widzenia wcześniejszych wiadomości. Zbuduj go jako markdown z następującymi sekcjami: ## Zadanie (o co poprosił użytkownik i ogólny cel), ## Kluczowe decyzje (ważne decyzje, ograniczenia i preferencje), ## Wykonana praca (dotknięte pliki, wykonane polecenia, zmiany w kodzie i ich rezultaty), ## Obecny stan (co jest zakończone, co w toku, napotkane błędy) i ## Następne kroki (co zrobić dalej, aby zakończyć zadanie). Bądź precyzyjny i konkretny: zachowaj ścieżki plików, nazwy funkcji i dokładne wartości. Nie odpowiadaj na ostatnią wiadomość użytkownika; tylko napisz dokument przekazania.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+26"/>
         <source>Create a commit message for the uncommitted changes.
 
 {git_diff}</source>
@@ -493,7 +490,12 @@
         <translation>Serwer</translation>
     </message>
     <message>
-        <location line="+265"/>
+        <location line="+192"/>
+        <source>Disabled</source>
+        <translation>Wyłączone</translation>
+    </message>
+    <message>
+        <location line="+80"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>&quot;duckduckgo&quot; nie wymaga klucza API; &quot;searxng&quot; wymaga tylko adresu URL Twojej instancji</translation>
     </message>
@@ -542,7 +544,7 @@
         <translation>Automatycznie uruchamiaj uzupełnianie FIM (Fill-in-the-Middle), gdy tylko użytkownik przestanie pisać (poruszanie kursorem po kodzie go nie uruchamia).</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+7"/>
         <source>Max number of cached context keys to keep in the result cache. Each key can hold up to &apos;Completions per Position&apos; individual completions.</source>
         <translation>Maksymalna liczba kluczy kontekstu w pamięci podręcznej wyników. Każdy klucz może zawierać do &apos;Uzupełnień na pozycję&apos; poszczególnych uzupełnień.</translation>
     </message>
@@ -977,7 +979,32 @@
         <translation>Poziom myślenia (wnioskowania) dla modeli zdolnych do myślenia. &quot;default&quot; używa wartości domyślnej modelu, a &quot;off&quot; wyłącza myślenie. Konkretny poziom to ten, który szablon czatu modelu respektuje (przesyłany jako reasoning_effort) lub, gdy nie respektuje żadnego, budżety tokenów - low 512, medium 2048, high 8192, max bez limitu - jak w interfejsie webowym llama.cpp.</translation>
     </message>
     <message>
-        <location line="+311"/>
+        <location line="+43"/>
+        <source>Loop Judge Model</source>
+        <translation>Model oceny pętli</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loop Judge Model:</source>
+        <translation>Model oceny pętli:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Optional decision model used to judge whether the chat model is stuck repeating near-identical tool calls (the exact-repeat loop detector works without it). Needs a decision-model GGUF served by the chat server, e.g. ggml-org/Laya-GGUF:Q8_0 or ggml-org/Kev-0.8B-GGUF:Q8_0. The entries are the models served by the server; a name can also be typed. Empty disables the judgement.</source>
+        <translation>Opcjonalny model decyzyjny używany do oceniania, czy model czatu utknął w powtarzaniu prawie identycznych wywołań narzędzi (detektor pętli dokładnych powtórek działa bez niego). Wymaga pliku GGUF modelu decyzyjnego udostępnianego przez serwer czatu, np. ggml-org/Laya-GGUF:Q8_0 lub ggml-org/Kev-0.8B-GGUF:Q8_0. Wpisy to modele udostępniane przez serwer; nazwę można też wpisać. Puste pole wyłącza ocenianie.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Loop Judge Prompt</source>
+        <translation>Polecenie oceny pętli</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Question asked to the loop judge model about the recent tool calls. The answer is a fixed progress/stuck choice, so only the wording is editable.</source>
+        <translation>Pytanie zadawane modelowi oceny pętli o ostatnie wywołania narzędzi. Odpowiedź to stały wybór postęp/utknięcie, więc edytowalne jest tylko sformułowanie.</translation>
+    </message>
+    <message>
+        <location line="+272"/>
         <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key), &quot;tavily&quot; (requires an API key) or &quot;searxng&quot; (self-hosted metasearch, requires the instance URL).</source>
         <translation>Moduł backendu używany przez narzędzie websearch: &quot;duckduckgo&quot; (domyślnie, bez klucza API), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, wymaga klucza API i identyfikatora silnika wyszukiwania), &quot;brave&quot; (Brave Search API, wymaga klucza API), &quot;tavily&quot; (wymaga klucza API) lub &quot;searxng&quot; (self-hosted metasearch, wymaga adresu URL instancji).</translation>
     </message>
@@ -1017,7 +1044,7 @@
         <translation>Token Hugging Face (utwórz go pod adresem %1), przekazywany serwerowi jako HF_TOKEN: odblokowuje ograniczone lub prywatne repozytoria modeli i znosi limit szybkości anonimowego pobierania. Zarządzany serwer jest ponownie uruchamiany, gdy się zmieni.</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+50"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
         <translation>Nadpisuje globalne ustawienie &apos;Piaskownica poleceń&apos; dla tego projektu. Patrz globalne ustawienie na stronie Piaskownicy Llama, aby dowiedzieć się, co piaskownica ogranicza.</translation>
     </message>
@@ -1026,12 +1053,12 @@
         <translation type="vanished">Ostatnio wybrany model</translation>
     </message>
     <message>
-        <location line="-497"/>
+        <location line="-517"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Model używany do żądań pomocniczych, takich jak tytuły konwersacji i sugestie pytań uzupełniających; użyj małego modelu, aby główny model czatu pozostał wolny. Pozycje to modele udostępniane przez serwer; można też wpisać nazwę. Domyślnie używany jest aktywny model czatu.</translation>
     </message>
     <message>
-        <location line="+142"/>
+        <location line="+163"/>
         <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the working directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable in the Windows runtime section (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured below.</source>
         <translation>Jeśli zaznaczone, narzędzia czatu są ograniczone do piaskownicy: polecenia bash są uruchamiane w piaskownicy platformy, która blokuje zapisywanie w lokalizacjach systemowych (bubblewrap/bwrap na Linuxie, sandbox-exec na macOS, kontener procesów Microsoft MXC na Windowsie), a narzędzia plikowe mogą zapisywać tylko w katalogu roboczym i lokalizacjach tymczasowych. Lokalizacje poświadczeń (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nie są czytelne dla żadnego narzędzia, a polecenia w piaskownicy nie mają dostępu do sieci (narzędzia webfetch i websearch nie są dotknięte). Na Windowsie piaskownica używa przypiętego środowiska uruchomieniowego wxc-exec.exe, które można pobrać w sekcji środowiska uruchomieniowego Windows (można tam wskazać własne środowisko uruchomieniowe), i wymaga Windows 11 24H2 lub nowszego. Dodatkowe katalogi i polityka sieci są konfigurowane poniżej.</translation>
     </message>
@@ -1075,7 +1102,7 @@
         <translation type="vanished">Pokaż tokeny na sekundę w interfejsie czatu.</translation>
     </message>
     <message>
-        <location line="-262"/>
+        <location line="-283"/>
         <source>Thinking Level</source>
         <translation>Poziom myślenia</translation>
     </message>
@@ -1084,7 +1111,7 @@
         <translation type="vanished">Poziom myślenia (wnioskowania) dla modeli zdolnych do myślenia. &quot;default&quot; używa wartości domyślnej modelu, &quot;off&quot; wyłącza myślenie, a konkretne poziomy to te, które serwer zgłasza dla szablonu czatu modelu.</translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+273"/>
         <source>ripgrep:</source>
         <translation>ripgrep:</translation>
     </message>
@@ -1106,7 +1133,7 @@
         <translation type="vanished">Poziom myślenia (wnioskowania) dla modeli zdolnych do myślenia: &quot;default&quot;, &quot;off&quot;, &quot;low&quot;, &quot;medium&quot;, &quot;high&quot; lub &quot;max&quot;.</translation>
     </message>
     <message>
-        <location line="-242"/>
+        <location line="-263"/>
         <source>Chat Font Zoom</source>
         <translation>Zbliżenie czcionki czatu</translation>
     </message>
@@ -1141,7 +1168,7 @@
         <translation>Model pomocniczy:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-79"/>
+        <location filename="../src/llamasettingspages.cpp" line="-87"/>
         <source>Default: chat model</source>
         <translation>Domyślnie: model czatu</translation>
     </message>
@@ -1150,7 +1177,7 @@
         <translation type="vanished">Model używany do żądań pomocniczych, takich jak tytuły konwersacji i sugestie pytań uzupełniających. Użyj małego modelu, aby główny model czatu pozostał wolny. Zostaw puste, aby użyć aktywnego modelu czatu.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+23"/>
+        <location filename="../src/llamasettings.cpp" line="+44"/>
         <source>Handoff Prompt</source>
         <translation>Polecenie przekazania</translation>
     </message>
@@ -1410,7 +1437,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+353"/>
+        <location line="+352"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Piaskownica poleceń</translation>
@@ -1424,15 +1451,15 @@
         <translation type="vanished">Jeśli zaznaczone, narzędzia czatu są ograniczone do piaskownicy: polecenia bash są uruchamiane w piaskownicy platformy, która blokuje zapisywanie w lokalizacjach systemowych (bubblewrap/bwrap na Linuxie, sandbox-exec na macOS, srt-win z @anthropic-ai/sandbox-runtime na Windowsie), a narzędzia plikowe mogą zapisywać tylko w katalogu projektu i lokalizacjach tymczasowych. Lokalizacje poświadczeń (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nie są czytelne dla żadnego narzędzia, a polecenia w piaskownicy nie mają dostępu do sieci (narzędzia webfetch i websearch nie są dotknięte). Na Windowsie piaskownica wymaga jednorazowej instalacji: &apos;npx @anthropic-ai/sandbox-runtime windows-install&apos; (jedno okno UAC); plik wykonywalny srt-win musi być w PATH (LLAMA_SRT_WIN może na niego wskazywać).</translation>
     </message>
     <message>
-        <location line="-265"/>
+        <location line="-264"/>
         <location line="+1"/>
-        <location line="+277"/>
+        <location line="+276"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Wczytaj instrukcje projektu</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-276"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Jeśli zaznaczone, plik instrukcji bieżącego projektu jest dołączany do systemowej wiadomości czatu. Plik to AGENTS.md, z przejściem na CLAUDE.md, i jest wyszukiwany w katalogu projektu, aż do korzenia repozytorium git, dzięki czemu monorepo może przechowywać jeden plik instrukcji dla wszystkich swoich projektów. Pliki większe niż 32 KB są przycinane.</translation>
     </message>
@@ -1699,7 +1726,7 @@
         <translation type="vanished">Nadpisuje globalne ustawienie &apos;Piaskownica poleceń&apos; dla tego projektu. Patrz globalne ustawienie na stronie Narzędzia Llama, aby dowiedzieć się, co piaskownica ogranicza.</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+74"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>Nadpisuje globalne ustawienie &apos;Wczytaj instrukcje projektu&apos; dla tego projektu. Patrz globalne ustawienie na stronie Narzędzia Llama, aby dowiedzieć się, co jest wczytywane.</translation>
     </message>
@@ -1708,7 +1735,7 @@
         <translation type="vanished">&quot;duckduckgo&quot; nie wymaga klucza API</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+144"/>
+        <location filename="../src/llamasettingspages.cpp" line="+152"/>
         <source>Web Search</source>
         <translation>Wyszukiwanie w sieci</translation>
     </message>
@@ -1720,7 +1747,7 @@
     <message>
         <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-218"/>
+        <location filename="../src/llamasettingspages.cpp" line="-225"/>
         <source>Default</source>
         <translation>Domyślny</translation>
     </message>
@@ -2002,7 +2029,7 @@
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+118"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+120"/>
         <source>Select Working Directory</source>
         <translation>Wybierz katalog roboczy</translation>
     </message>
@@ -2053,7 +2080,7 @@
     </message>
     <message>
         <location line="+42"/>
-        <location filename="../src/llamasettingspages.cpp" line="+52"/>
+        <location filename="../src/llamasettingspages.cpp" line="+51"/>
         <source>No model</source>
         <translation>Brak modelu</translation>
     </message>
@@ -2422,7 +2449,7 @@ Czy chcesz go nadpisać?</translation>
         <translation>Konwersacje llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-939"/>
+        <location filename="../src/llamasettings.cpp" line="-951"/>
         <source>Create a summary of {selection}</source>
         <translation>Stwórz podsumowanie {selekcji}</translation>
     </message>
@@ -2943,12 +2970,12 @@ Możesz wpisać inne polecenie – zostaną zapamiętane na kolejny raz.</transl
         <translation type="vanished">Piaskownica (polecenia, katalogi, sieć) jest konfigurowana na stronie ustawień Piaskownicy.</translation>
     </message>
     <message>
-        <location line="+228"/>
+        <location line="+232"/>
         <source>Edit</source>
         <translation>Edytuj</translation>
     </message>
     <message>
-        <location line="-164"/>
+        <location line="-168"/>
         <source>The search and find tools use ripgrep, which is not installed on this system.</source>
         <translation>Narzędzia search i find używają ripgrep, który nie jest zainstalowany na tym systemie.</translation>
     </message>
@@ -2966,7 +2993,7 @@ Możesz wpisać inne polecenie – zostaną zapamiętane na kolejny raz.</transl
         <translation type="vanished">Środowisko uruchomieniowe piaskownicy Windows: %1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+364"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+368"/>
         <location line="+11"/>
         <source>URL: %1</source>
         <translation>URL: %1</translation>
@@ -3008,7 +3035,7 @@ Możesz wpisać inne polecenie – zostaną zapamiętane na kolejny raz.</transl
         <translation type="vanished">Wbudowany serwer MCP Qt Creator, zarządzany przez samego Qt Creator (Narzędzia → MCP w ustawieniach Qt Creator).</translation>
     </message>
     <message>
-        <location line="-419"/>
+        <location line="-423"/>
         <source>Browse...</source>
         <translation>Przeglądaj...</translation>
     </message>
@@ -3066,7 +3093,7 @@ Możesz wpisać inne polecenie – zostaną zapamiętane na kolejny raz.</transl
         <translation>Ten bash może się zainicjalizować w piaskownicy Windows.</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+46"/>
         <source>bash (Windows)</source>
         <translation>bash (Windows)</translation>
     </message>
@@ -3137,7 +3164,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-930"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-934"/>
         <source>Description</source>
         <translation>Opis</translation>
     </message>
@@ -3158,7 +3185,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+32"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+416"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+420"/>
         <source>Name: %1</source>
         <translation>Nazwa: %1</translation>
     </message>
@@ -3260,11 +3287,16 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation>Przekazanie</translation>
     </message>
     <message>
+        <location line="+4"/>
+        <source>Loop Judge</source>
+        <translation>Ocena pętli</translation>
+    </message>
+    <message>
         <source>Only the first line of a prompt is shown in the locator menu; the full text is sent to the model. &quot;{selection}&quot; is replaced with the selected text.</source>
         <translation type="vanished">W menu lokalizatora wyświetlana jest tylko pierwsza linia polecenia; pełny tekst jest wysyłany do modelu. &quot;{selection}&quot; jest zastępowane zaznaczonym tekstem.</translation>
     </message>
     <message>
-        <location line="-44"/>
+        <location line="-48"/>
         <source>Prompt</source>
         <translation>Polecenie</translation>
     </message>
@@ -3284,7 +3316,7 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation>Tytuł</translation>
     </message>
     <message>
-        <location filename="../src/promptssettingswidget.cpp" line="+11"/>
+        <location filename="../src/promptssettingswidget.cpp" line="+15"/>
         <source>Locator (&quot;ll&quot;)</source>
         <translation>Lokalizator (&quot;ll&quot;)</translation>
     </message>
@@ -3337,7 +3369,7 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation type="vanished">nazwa &quot;%1&quot; koliduje z %2 – zachowano pierwszą</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
         <source>Error:</source>
         <translation>Błąd:</translation>
     </message>
@@ -3382,7 +3414,7 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation type="vanished">Konwersacja skompaktowana – wcześniejsze wiadomości zostały podsumowane, aby zmieścić się w oknie kontekstu.</translation>
     </message>
     <message>
-        <location line="+1237"/>
+        <location line="+1243"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Konwersacja nie mieści się już w oknie kontekstu modelu.</translation>
     </message>
@@ -3427,12 +3459,12 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation type="vanished">Żądanie przekazania zwróciło pusty dokument.</translation>
     </message>
     <message>
-        <location line="-840"/>
+        <location line="-846"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Tworzenie nowej konwersacji, aby kontynuować tę...</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+50"/>
         <source>Continuation of %1</source>
         <translation>Kontynuacja %1</translation>
     </message>
@@ -3446,7 +3478,7 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
 </translation>
     </message>
     <message>
-        <location line="+782"/>
+        <location line="+787"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Konwersacja jest zbyt długa, aby ją przekazać: historia wraz z dokumentem przekazania nie mieszczą się już w oknie kontekstu modelu.</translation>
     </message>
@@ -3461,16 +3493,21 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation>Włącz &quot;Automatycznie kontynuuj w nowej konwersacji&quot; w ustawieniach Llama, aby przekazać pracę do nowej konwersacji, zanim okno kontekstu się zapełni.</translation>
     </message>
     <message>
-        <location line="+308"/>
+        <location line="+448"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Wykryto pętlę: to dokładne wywołanie narzędzia (%1) zostało już wydane %2 razy z identycznymi argumentami w tej konwersacji. Wygląda na to, że utknąłeś - powtarzanie go nie zmieni wyniku. Spróbuj innego podejścia albo podaj swoją ostateczną odpowiedź.</translation>
+    </message>
+    <message>
+        <location line="+48"/>
+        <source>Loop detected: you keep re-issuing substantially the same tool call (%1) with only trivial differences, and a review of your recent calls confirmed you are stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
+        <translation>Wykryto pętlę: wciąż powtarzasz w istocie to samo wywołanie narzędzia (%1) z tylko drobnymi różnicami, a przegląd twoich ostatnich wywołań potwierdził, że utknąłeś - powtarzanie go nie zmieni wyniku. Spróbuj innego podejścia albo podaj swoją ostateczną odpowiedź.</translation>
     </message>
     <message>
         <source>Continue in a new conversation to keep working.</source>
         <translation type="vanished">Kontynuuj w nowej konwersacji, aby pracować dalej.</translation>
     </message>
     <message>
-        <location line="-250"/>
+        <location line="-438"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Uwaga:** Odpowiedź została skrócona: model osiągnął maksymalną liczbę tokenów wyjściowych.</translation>
     </message>
@@ -3542,7 +3579,7 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation>Katalogi tylko do odczytu:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+594"/>
+        <location filename="../src/llamasettings.cpp" line="+607"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Dodatkowe katalogi dostępne do odczytu wewnątrz piaskownicy. Tylko kontener procesów Windows ogranicza odczyt (inne platformy już udostępniają system plików tylko do odczytu), więc ma to skutek na Windowsie.</translation>
@@ -3565,7 +3602,7 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
     </message>
     <message>
         <location line="+14"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-211"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-215"/>
         <location line="+86"/>
         <source>Download...</source>
         <translation>Pobierz...</translation>
@@ -3878,12 +3915,11 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation>Pobieranie zakończone, ale weryfikacja integralności nie powiodła się: %1 Usuń model na stronie ustawień Serwer i pobierz go ponownie.</translation>
     </message>
     <message>
-        <location line="+18"/>
         <source>Verifying integrity: %1%% (%2 of %3 files)</source>
-        <translation>Trwa weryfikacja integralności: %1%% (%2 z %3 plików)</translation>
+        <translation type="vanished">Trwa weryfikacja integralności: %1%% (%2 z %3 plików)</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+22"/>
         <source>Verifying integrity: %1%</source>
         <translation>Trwa weryfikacja integralności: %1%</translation>
     </message>
@@ -3974,7 +4010,12 @@ Możesz wpisać inne polecenie - zostaną zapamiętane na kolejny raz.</translat
         <translation>Zainstalowany</translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-312"/>
+        <source>Verifying integrity: %1% (%2 of %3 files)</source>
+        <translation>Trwa weryfikacja integralności: %1% (%2 z %3 plików)</translation>
+    </message>
+    <message>
+        <location line="+238"/>
         <source>Model may not fit this machine</source>
         <translation>Model może nie zmieścić się na tej maszynie</translation>
     </message>
@@ -5091,7 +5132,7 @@ Katalog roboczy: %2</translation>
         <translation type="vanished">Wiersz polecenia piaskownicy Windows jest za długi (%1 z %2 znaków); środowisko procesu jest prawdopodobnie zbyt duże. Odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama, aby uruchamiać polecenia bez piaskownicy.</translation>
     </message>
     <message>
-        <location filename="../src/modelintegrity.cpp" line="+270"/>
+        <location filename="../src/modelintegrity.cpp" line="+280"/>
         <source>No model files to verify (the files are not in the model cache).</source>
         <translation>Brak plików modelu do weryfikacji (pliki nie są w pamięci podręcznej modeli).</translation>
     </message>
@@ -6085,7 +6126,7 @@ Katalog roboczy: %2</translation>
         <translation>Lista zadań zaktualizowana: ukończono %1 z %2.</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+553"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+554"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>Dostęp do &quot;%1&quot; nie jest dozwolony: ścieżki urządzeń i udostępnień administracyjnych nie są dostępne w piaskownicy.</translation>
     </message>
@@ -6223,7 +6264,7 @@ Katalog roboczy: %2</translation>
         <translation>Moduł backendu piaskownicy Windows (wxc-exec) zgłosił kontener MXC jako niedostępny (kod zakończenia %1): %2 %3</translation>
     </message>
     <message>
-        <location line="+327"/>
+        <location line="+335"/>
         <source>The Windows sandbox could not set up its live isolation probe (temporary directory or home canary). %1</source>
         <translation>Piaskownica Windows nie mogła przygotować badania izolacji na żywo (katalog tymczasowy lub plik canary w katalogu domowym). %1</translation>
     </message>
@@ -6242,7 +6283,7 @@ Katalog roboczy: %2</translation>
         <translation type="vanished">Bash w &quot;%1&quot; nie należy do rozpoznanej instalacji Git for Windows ani MSYS2, więc piaskownica Windows nie może przyznać mu wąskiej lokalizacji tylko do odczytu. Zainstaluj Git for Windows (https://git-scm.com/download/win) i umieść jego bash na początku PATH, albo odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama.</translation>
     </message>
     <message>
-        <location line="+186"/>
+        <location line="+223"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Piaskownica Windows (Microsoft MXC) wymaga Windows 11 24H2 (build %1) lub nowszego; ten system ma build %2. Odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama, aby uruchamiać polecenia bez piaskownicy.</translation>
     </message>
@@ -6252,27 +6293,27 @@ Katalog roboczy: %2</translation>
         <translation>Nie znaleziono wxc-exec.exe (środowiska uruchomieniowego piaskownicy Windows Microsoft MXC). %1</translation>
     </message>
     <message>
-        <location line="-158"/>
+        <location line="-192"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Piaskownica Windows (Microsoft MXC) nie przeszła testu izolacji na żywo: nie udało się zweryfikować, że polecenie w piaskownicy jest ograniczone. %1</translation>
     </message>
     <message>
-        <location line="-457"/>
+        <location line="-468"/>
         <source>Download it from the Llama.cpp Chat Sandbox settings page (a pinned, checksum-verified Microsoft MXC release); a runtime of one&apos;s own can be pointed to there. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Pobierz je ze strony ustawień Piaskownicy czatu Llama.cpp (przypięte, zweryfikowane sumą kontrolną wydanie Microsoft MXC); można tam wskazać własne środowisko uruchomieniowe. Alternatywnie odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama, aby uruchamiać polecenia bez piaskownicy.</translation>
     </message>
     <message>
-        <location line="+497"/>
+        <location line="+542"/>
         <source>The bash at &quot;%1&quot; is not part of a recognized niubash, Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or download niubash from the Llama.cpp Chat tools settings page, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation>Bash w &quot;%1&quot; nie należy do rozpoznanej instalacji niubash, Git for Windows lub MSYS2, więc piaskownica Windows nie może przyznać mu wąskiego zakresu dostępu tylko do odczytu. Zainstaluj Git for Windows (https://git-scm.com/download/win) i umieść jego bash na pierwszym miejscu w PATH, albo pobierz niubash ze strony ustawień narzędzi czatu Llama.cpp, albo odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama.</translation>
     </message>
     <message>
-        <location line="+150"/>
+        <location line="+155"/>
         <source>The Windows sandbox (Microsoft MXC) is verifying its isolation for the first time; run the command again in a few seconds.</source>
         <translation>Piaskownica Windows (Microsoft MXC) weryfikuje swoją izolację po raz pierwszy; uruchom polecenie ponownie za kilka sekund.</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+13"/>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Wiersz polecenia piaskownicy Windows jest za długi (%1 z %2 znaków); środowisko procesu jest prawdopodobnie zbyt duże. Odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama, aby uruchamiać polecenia bez piaskownicy.</translation>
     </message>

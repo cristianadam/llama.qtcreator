@@ -136,7 +136,7 @@
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/llamasettings.cpp" line="+61"/>
+        <location filename="../src/llamasettings.cpp" line="+70"/>
         <location line="+1"/>
         <source>Enable FIM</source>
         <translation>Включить FIM</translation>
@@ -179,7 +179,7 @@
         <translation>Выбирает и загружает модель. Повторный щелчок по выбранной модели разгружает её и сбрасывает выбор.</translation>
     </message>
     <message>
-        <location line="+352"/>
+        <location line="+349"/>
         <source>[llama.cpp] Error fetching fim completion from %1: %2</source>
         <translation>[llama.cpp] Ошибка получения FIM-предсказания от %1: %2</translation>
     </message>
@@ -226,7 +226,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+356"/>
+        <location filename="../src/llamasettingspages.cpp" line="+363"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -243,7 +243,7 @@
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1548"/>
+        <location filename="../src/llamaplugin.cpp" line="-1545"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-302"/>
         <location line="+7"/>
@@ -253,7 +253,7 @@
         <translation>llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-342"/>
+        <location filename="../src/llamasettingspages.cpp" line="-349"/>
         <source>Tools</source>
         <translation>Инструменты</translation>
     </message>
@@ -415,22 +415,19 @@
         <translation type="vanished">Автоматически активировать завершение FIM (Fill-in-the-Middle) при перемещении курсора.</translation>
     </message>
     <message>
-        <location line="+6"/>
         <source>Max Line Suffix</source>
-        <translation>Максимальный суффикс строки</translation>
+        <translation type="vanished">Максимальный суффикс строки</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Max Line Suffix:</source>
-        <translation>Максимальный суффикс строки:</translation>
+        <translation type="vanished">Максимальный суффикс строки:</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Do not auto-trigger FIM completion if there are more than this number of characters to the right of the cursor.</source>
-        <translation>Не активировать завершение FIM автоматически, если справа от курсора более этого количества символов.</translation>
+        <translation type="vanished">Не активировать завершение FIM автоматически, если справа от курсора более этого количества символов.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Max Cache Keys</source>
         <translation>Максимальное количество ключей кэша</translation>
     </message>
@@ -444,7 +441,7 @@
         <translation type="vanished">Максимальное количество завершений в кэше, которые необходимо сохранять.</translation>
     </message>
     <message>
-        <location line="-175"/>
+        <location line="-176"/>
         <source>Summarize the title of the conversation in a few words including one emoji. Use the language used in the conversation. Use plain text, no markdown.</source>
         <translation>Сведите название разговора к нескольким словам, включив один эмодзи. Используйте язык, на котором ведётся разговор. Используйте обычный текст без markdown.</translation>
     </message>
@@ -463,7 +460,7 @@
         <translation>Вышеприведённый разговор длинный и будет продолжён в новом разговоре со свежим окном контекста. Напишите документ передачи, позволяющий новому разговору продолжить работу без перебоев, не видя предыдущих сообщений. Структурируйте его как markdown со следующими разделами: ## Task (что просил пользователь и общая цель), ## Key Decisions (важные решения, ограничения и предпочтения), ## Work Done (изменённые файлы, выполненные команды, изменения кода и их результаты), ## Current State (что завершено, что в процессе, возникшие ошибки) и ## Next Steps (что нужно сделать дальше, чтобы завершить задачу). Будьте точны и конкретны: сохраняйте пути к файлам, имена функций и точные значения. Не отвечайте на последнее сообщение пользователя; только напишите документ передачи.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+26"/>
         <source>Create a commit message for the uncommitted changes.
 
 {git_diff}</source>
@@ -497,7 +494,12 @@
         <translation>Сервер</translation>
     </message>
     <message>
-        <location line="+265"/>
+        <location line="+192"/>
+        <source>Disabled</source>
+        <translation>Отключено</translation>
+    </message>
+    <message>
+        <location line="+80"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>&quot;duckduckgo&quot; не требует ключа API; для &quot;searxng&quot; нужен только URL вашего экземпляра</translation>
     </message>
@@ -546,7 +548,7 @@
         <translation>Автоматически активировать завершение FIM (Fill-in-the-Middle), как только пользователь перестаёт печатать (перемещение курсора по коду его не активирует).</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+7"/>
         <source>Max number of cached context keys to keep in the result cache. Each key can hold up to &apos;Completions per Position&apos; individual completions.</source>
         <translation>Максимальное количество кэшированных ключей контекста, сохраняемых в кэше результатов. Каждый ключ может содержать до &apos;Предсказаний на позицию&apos; отдельных предсказаний.</translation>
     </message>
@@ -981,7 +983,32 @@
         <translation>Уровень мышления (рассуждения) для моделей, поддерживающих мышление. &quot;default&quot; использует значение по умолчанию модели, а &quot;off&quot; отключает мышление. Конкретные уровни — это те, которые шаблон чата модели поддерживает (отправляется как reasoning_effort) или, если он не поддерживает ни одного, бюджеты токенов - low 512, medium 2048, high 8192, max без ограничений - как в веб-интерфейсе llama.cpp.</translation>
     </message>
     <message>
-        <location line="+311"/>
+        <location line="+43"/>
+        <source>Loop Judge Model</source>
+        <translation>Модель оценки цикла</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loop Judge Model:</source>
+        <translation>Модель оценки цикла:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Optional decision model used to judge whether the chat model is stuck repeating near-identical tool calls (the exact-repeat loop detector works without it). Needs a decision-model GGUF served by the chat server, e.g. ggml-org/Laya-GGUF:Q8_0 or ggml-org/Kev-0.8B-GGUF:Q8_0. The entries are the models served by the server; a name can also be typed. Empty disables the judgement.</source>
+        <translation>Необязательная модель принятия решений, которая оценивает, застряла ли модель чата, повторяя почти идентичные вызовы инструментов (детектор циклов точных повторов работает и без неё). Требуется GGUF модели принятия решений, предоставляемый сервером чата, например ggml-org/Laya-GGUF:Q8_0 или ggml-org/Kev-0.8B-GGUF:Q8_0. Элементы — это модели, предоставляемые сервером; имя также можно ввести. Пустое значение отключает оценку.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Loop Judge Prompt</source>
+        <translation>Запрос оценки цикла</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Question asked to the loop judge model about the recent tool calls. The answer is a fixed progress/stuck choice, so only the wording is editable.</source>
+        <translation>Вопрос, задаваемый модели оценки цикла о недавних вызовах инструментов. Ответ — фиксированный выбор прогресс/застрял, поэтому редактируется только формулировка.</translation>
+    </message>
+    <message>
+        <location line="+272"/>
         <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key), &quot;tavily&quot; (requires an API key) or &quot;searxng&quot; (self-hosted metasearch, requires the instance URL).</source>
         <translation>Бэкенд, используемый инструментом websearch: &quot;duckduckgo&quot; (по умолчанию, не требует ключа API), &quot;exa&quot; (API поиска Exa), &quot;google&quot; (Custom Search JSON API, требуется ключ API и идентификатор поисковой системы), &quot;brave&quot; (Brave Search API, требуется ключ API), &quot;tavily&quot; (требуется ключ API) или &quot;searxng&quot; (самостоятельная метапоисковая система, требуется URL экземпляра).</translation>
     </message>
@@ -1021,7 +1048,7 @@
         <translation>Токен Hugging Face (создайте его на %1), передаётся серверу как HF_TOKEN: он открывает доступ к репозиториям моделей с ограниченным доступом или частным и снимает лимит скорости анонимных загрузок. Управляемый сервер перезапускается при его изменении.</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+50"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
         <translation>Переопределяет глобальную настройку &apos;Песочница для команд&apos; для этого проекта. О том, что ограничивает песочница, см. глобальную настройку на странице песочницы Llama.</translation>
     </message>
@@ -1030,12 +1057,12 @@
         <translation type="vanished">Последняя выбранная модель</translation>
     </message>
     <message>
-        <location line="-497"/>
+        <location line="-517"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Модель, используемая для вспомогательных запросов, таких как заголовки разговоров и дополнительные предложения. Используйте небольшую модель, чтобы основная чат-модель оставалась свободной. В списке — модели, которые предоставляет сервер; имя можно также ввести вручную. По умолчанию используется активная чат-модель.</translation>
     </message>
     <message>
-        <location line="+142"/>
+        <location line="+163"/>
         <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the working directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable in the Windows runtime section (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured below.</source>
         <translation>Если отмечено, инструменты чата ограничены песочницей: команды bash выполняются в системной песочнице, блокирующей запись в системные расположения (bubblewrap/bwrap на Linux, sandbox-exec на macOS, контейнер процессов Microsoft MXC на Windows), а файловые инструменты могут записывать только в рабочий каталог и временные расположения. Расположения с учётными данными (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) не читаются ни одним инструментом, а команды в песочнице не имеют сетевого доступа (на инструменты webfetch и websearch это не распространяется). На Windows песочница использует закреплённый рантайм wxc-exec.exe, который можно скачать в разделе &quot;Рантайм Windows&quot; (там можно указать собственный рантайм), и требуется Windows 11 24H2 или новее. Дополнительные каталоги и сетевая политика настраиваются ниже.</translation>
     </message>
@@ -1079,7 +1106,7 @@
         <translation type="vanished">Отображать количество токенов в секунду в интерфейсе чата.</translation>
     </message>
     <message>
-        <location line="-262"/>
+        <location line="-283"/>
         <source>Thinking Level</source>
         <translation>Уровень мышления</translation>
     </message>
@@ -1088,7 +1115,7 @@
         <translation type="vanished">Уровень мышления (рассуждения) для моделей, поддерживающих мышление. &quot;default&quot; использует значение по умолчанию модели, &quot;off&quot; отключает мышление, а конкретные уровни — это те, которые сервер сообщает для шаблона чата модели.</translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+273"/>
         <source>ripgrep:</source>
         <translation>ripgrep:</translation>
     </message>
@@ -1110,7 +1137,7 @@
         <translation type="vanished">Уровень мышления (рассуждения) для моделей, поддерживающих мышление: &quot;default&quot;, &quot;off&quot;, &quot;low&quot;, &quot;medium&quot;, &quot;high&quot; или &quot;max&quot;.</translation>
     </message>
     <message>
-        <location line="-242"/>
+        <location line="-263"/>
         <source>Chat Font Zoom</source>
         <translation>Масштаб шрифта чата</translation>
     </message>
@@ -1145,7 +1172,7 @@
         <translation>Вспомогательная модель:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-79"/>
+        <location filename="../src/llamasettingspages.cpp" line="-87"/>
         <source>Default: chat model</source>
         <translation>По умолчанию: чат-модель</translation>
     </message>
@@ -1154,7 +1181,7 @@
         <translation type="vanished">Модель, используемая для вспомогательных запросов, таких как заголовки разговоров и дополнительные предложения. Используйте небольшую модель, чтобы основная чат-модель оставалась свободной. Оставьте пустым, чтобы использовать активную чат-модель.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+23"/>
+        <location filename="../src/llamasettings.cpp" line="+44"/>
         <source>Handoff Prompt</source>
         <translation>Запрос передачи</translation>
     </message>
@@ -1414,7 +1441,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+353"/>
+        <location line="+352"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Песочница для команд</translation>
@@ -1428,15 +1455,15 @@
         <translation type="vanished">Если отмечено, инструменты чата ограничены песочницей: команды bash выполняются в системной песочнице, блокирующей запись в системные расположения (bubblewrap/bwrap на Linux, sandbox-exec на macOS, srt-win из @anthropic-ai/sandbox-runtime на Windows), а файловые инструменты могут записывать только в каталог проекта и временные расположения. Расположения с учётными данными (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) не читаются ни одним инструментом, а команды в песочнице не имеют сетевого доступа (на инструменты webfetch и websearch это не распространяется). На Windows песочница требует однократной установки: &apos;npx @anthropic-ai/sandbox-runtime windows-install&apos; (один запрос UAC); исполняемый файл srt-win должен находиться в PATH (переменная LLAMA_SRT_WIN может указывать на него).</translation>
     </message>
     <message>
-        <location line="-265"/>
+        <location line="-264"/>
         <location line="+1"/>
-        <location line="+277"/>
+        <location line="+276"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Загружать инструкции проекта</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-276"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Если отмечено, файл инструкций проекта текущего проекта добавляется к системному сообщению чата. Файл — AGENTS.md, при его отсутствии CLAUDE.md; поиск начинается в каталоге проекта и продолжается до корня git-репозитория, чтобы в monorepo можно было хранить один файл инструкций для всех проектов. Файлы больше 32 КБ усекаются.</translation>
     </message>
@@ -1703,7 +1730,7 @@
         <translation type="vanished">Переопределяет глобальную настройку &apos;Песочница для команд&apos; для этого проекта. О том, что ограничивает песочница, см. глобальную настройку на странице инструментов Llama.</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+74"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>Переопределяет глобальную настройку &apos;Загружать инструкции проекта&apos; для этого проекта. О том, что загружается, см. глобальную настройку на странице инструментов Llama.</translation>
     </message>
@@ -1712,7 +1739,7 @@
         <translation type="vanished">Для &quot;duckduckgo&quot; не требуется ключ API</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+144"/>
+        <location filename="../src/llamasettingspages.cpp" line="+152"/>
         <source>Web Search</source>
         <translation>Веб-поиск</translation>
     </message>
@@ -1724,7 +1751,7 @@
     <message>
         <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-218"/>
+        <location filename="../src/llamasettingspages.cpp" line="-225"/>
         <source>Default</source>
         <translation>По умолчанию</translation>
     </message>
@@ -2006,7 +2033,7 @@
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+118"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+120"/>
         <source>Select Working Directory</source>
         <translation>Выберите рабочий каталог</translation>
     </message>
@@ -2057,7 +2084,7 @@
     </message>
     <message>
         <location line="+42"/>
-        <location filename="../src/llamasettingspages.cpp" line="+52"/>
+        <location filename="../src/llamasettingspages.cpp" line="+51"/>
         <source>No model</source>
         <translation>Нет модели</translation>
     </message>
@@ -2425,7 +2452,7 @@ Do you want to overwrite it?</source>
         <translation>Разговоры llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-939"/>
+        <location filename="../src/llamasettings.cpp" line="-951"/>
         <source>Create a summary of {selection}</source>
         <translation>Создать сводку для выделенного</translation>
     </message>
@@ -2952,12 +2979,12 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">Песочница (команды, каталоги, сеть) настраивается на странице настроек песочницы.</translation>
     </message>
     <message>
-        <location line="+228"/>
+        <location line="+232"/>
         <source>Edit</source>
         <translation>Править</translation>
     </message>
     <message>
-        <location line="-164"/>
+        <location line="-168"/>
         <source>The search and find tools use ripgrep, which is not installed on this system.</source>
         <translation>Инструменты search и find используют ripgrep, который не установлен на этой системе.</translation>
     </message>
@@ -2975,7 +3002,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">Рантайм песочницы Windows: %1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+364"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+368"/>
         <location line="+11"/>
         <source>URL: %1</source>
         <translation>URL: %1</translation>
@@ -3017,7 +3044,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">Встроенный MCP-сервер Qt Creator, управляемый самим Qt Creator (Инструменты → MCP в настройках Qt Creator).</translation>
     </message>
     <message>
-        <location line="-419"/>
+        <location line="-423"/>
         <source>Browse...</source>
         <translation>Обзор...</translation>
     </message>
@@ -3075,7 +3102,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>Этот bash может инициализироваться внутри песочницы Windows.</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+46"/>
         <source>bash (Windows)</source>
         <translation>bash (Windows)</translation>
     </message>
@@ -3146,7 +3173,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-930"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-934"/>
         <source>Description</source>
         <translation>Описание</translation>
     </message>
@@ -3167,7 +3194,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+32"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+416"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+420"/>
         <source>Name: %1</source>
         <translation>Имя: %1</translation>
     </message>
@@ -3269,11 +3296,16 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Передача</translation>
     </message>
     <message>
+        <location line="+4"/>
+        <source>Loop Judge</source>
+        <translation>Оценка цикла</translation>
+    </message>
+    <message>
         <source>Only the first line of a prompt is shown in the locator menu; the full text is sent to the model. &quot;{selection}&quot; is replaced with the selected text.</source>
         <translation type="vanished">В меню локатора отображается только первая строка запроса; полный текст отправляется модели. &quot;{selection}&quot; заменяется выделенным текстом.</translation>
     </message>
     <message>
-        <location line="-44"/>
+        <location line="-48"/>
         <source>Prompt</source>
         <translation>Запрос</translation>
     </message>
@@ -3293,7 +3325,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Заголовок</translation>
     </message>
     <message>
-        <location filename="../src/promptssettingswidget.cpp" line="+11"/>
+        <location filename="../src/promptssettingswidget.cpp" line="+15"/>
         <source>Locator (&quot;ll&quot;)</source>
         <translation>Локатор (&quot;ll&quot;)</translation>
     </message>
@@ -3346,7 +3378,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">имя &quot;%1&quot; конфликтует с %2 – сохраняется первое</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
         <source>Error:</source>
         <translation>Ошибка:</translation>
     </message>
@@ -3391,7 +3423,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Разговор свёрнут – предыдущие сообщения были суммированы для размещения в окне контекста.</translation>
     </message>
     <message>
-        <location line="+1237"/>
+        <location line="+1243"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Разговор больше не помещается в окно контекста модели.</translation>
     </message>
@@ -3436,12 +3468,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Запрос передачи вернул пустой документ.</translation>
     </message>
     <message>
-        <location line="-840"/>
+        <location line="-846"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Создаётся новый разговор для продолжения этого...</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+50"/>
         <source>Continuation of %1</source>
         <translation>Продолжение %1</translation>
     </message>
@@ -3455,7 +3487,7 @@ You can type any other prompt - they are remembered for next time.</source>
 </translation>
     </message>
     <message>
-        <location line="+782"/>
+        <location line="+787"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Разговор слишком длинный для передачи: история плюс документ передачи больше не помещаются в окно контекста модели.</translation>
     </message>
@@ -3470,16 +3502,21 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Включите &quot;Автоматически продолжать в новом разговоре&quot; в настройках Llama, чтобы передать работу новому разговору до заполнения окна контекста.</translation>
     </message>
     <message>
-        <location line="+308"/>
+        <location line="+448"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Обнаружен цикл: этот вызов инструмента (%1) был выполнен уже %2 раз(а) с одинаковыми аргументами в этом разговоре. Похоже, вы застряли - повторение не изменит результат. Попробуйте другой подход или дайте итоговый ответ.</translation>
+    </message>
+    <message>
+        <location line="+48"/>
+        <source>Loop detected: you keep re-issuing substantially the same tool call (%1) with only trivial differences, and a review of your recent calls confirmed you are stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
+        <translation>Обнаружен цикл: вы продолжаете выдавать практически тот же вызов инструмента (%1) с лишь незначительными отличиями, и проверка ваших недавних вызовов подтвердила, что вы застряли - повторение не изменит результат. Попробуйте другой подход или дайте итоговый ответ.</translation>
     </message>
     <message>
         <source>Continue in a new conversation to keep working.</source>
         <translation type="vanished">Продолжите в новом разговоре, чтобы работать дальше.</translation>
     </message>
     <message>
-        <location line="-250"/>
+        <location line="-438"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Примечание:** Ответ был обрезан: модель достигла максимального количества выходных токенов.</translation>
     </message>
@@ -3551,7 +3588,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Каталоги только для чтения:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+594"/>
+        <location filename="../src/llamasettings.cpp" line="+607"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Дополнительные каталоги, доступные для чтения в песочнице. Ограничение на чтение действует только в контейнере процессов Windows (на других платформах файловая система и так доступна только для чтения), поэтому это вступает в силу на Windows.</translation>
@@ -3574,7 +3611,7 @@ You can type any other prompt - they are remembered for next time.</source>
     </message>
     <message>
         <location line="+14"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-211"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-215"/>
         <location line="+86"/>
         <source>Download...</source>
         <translation>Скачать...</translation>
@@ -3887,12 +3924,11 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Загрузка завершена, но проверка целостности не удалась: %1 Удалите модель на странице настроек сервера и скачайте её снова.</translation>
     </message>
     <message>
-        <location line="+18"/>
         <source>Verifying integrity: %1%% (%2 of %3 files)</source>
-        <translation>Проверка целостности: %1%% (%2 из %3 файлов)</translation>
+        <translation type="vanished">Проверка целостности: %1%% (%2 из %3 файлов)</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+22"/>
         <source>Verifying integrity: %1%</source>
         <translation>Проверка целостности: %1%</translation>
     </message>
@@ -3983,7 +4019,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Установлена</translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-312"/>
+        <source>Verifying integrity: %1% (%2 of %3 files)</source>
+        <translation>Проверка целостности: %1% (%2 из %3 файлов)</translation>
+    </message>
+    <message>
+        <location line="+238"/>
         <source>Model may not fit this machine</source>
         <translation>Модель может не поместиться на эту машину</translation>
     </message>
@@ -5100,7 +5141,7 @@ Working directory: %2</source>
         <translation type="vanished">Командная строка песочницы Windows слишком длинная (%1 из %2 символов); окружение процесса, вероятно, слишком велико. Снимите отметку &apos;Песочница для команд&apos; в настройках Llama, чтобы выполнять команды без песочницы.</translation>
     </message>
     <message>
-        <location filename="../src/modelintegrity.cpp" line="+270"/>
+        <location filename="../src/modelintegrity.cpp" line="+280"/>
         <source>No model files to verify (the files are not in the model cache).</source>
         <translation>Нет файлов модели для проверки (файлы отсутствуют в кэше моделей).</translation>
     </message>
@@ -6094,7 +6135,7 @@ Working directory: %2</source>
         <translation>Список задач обновлён: выполнено %1 из %2.</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+553"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+554"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>Доступ к &quot;%1&quot; не разрешён: пути к устройствам и административные шары недоступны в песочнице.</translation>
     </message>
@@ -6232,7 +6273,7 @@ Working directory: %2</source>
         <translation>Бэкенд песочницы Windows (wxc-exec) сообщил, что контейнер MXC недоступен (код выхода %1): %2 %3</translation>
     </message>
     <message>
-        <location line="+327"/>
+        <location line="+335"/>
         <source>The Windows sandbox could not set up its live isolation probe (temporary directory or home canary). %1</source>
         <translation>Песочница Windows не смогла настроить пробу изоляции в реальном времени (временный каталог или canary-файл в домашнем каталоге). %1</translation>
     </message>
@@ -6251,7 +6292,7 @@ Working directory: %2</source>
         <translation type="vanished">bash по пути &quot;%1&quot; не входит в распознанную установку Git for Windows или MSYS2, поэтому песочница Windows не может предоставить ему узкое расположение с доступом только на чтение. Установите Git for Windows (https://git-scm.com/download/win) и поместите его bash в начале PATH, либо снимите отметку &apos;Песочница для команд&apos; в настройках Llama.</translation>
     </message>
     <message>
-        <location line="+186"/>
+        <location line="+223"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Для песочницы Windows (Microsoft MXC) требуется Windows 11 24H2 (сборка %1) или новее; сборка этой системы — %2. Снимите отметку «Песочница для команд» в настройках Llama, чтобы выполнять команды без песочницы.</translation>
     </message>
@@ -6261,27 +6302,27 @@ Working directory: %2</source>
         <translation>wxc-exec.exe (рантайм песочницы Windows Microsoft MXC) не найден. %1</translation>
     </message>
     <message>
-        <location line="-158"/>
+        <location line="-192"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Песочница Windows (Microsoft MXC) не прошла проверку изоляции: не удалось проверить, что команда в песочнице ограничена. %1</translation>
     </message>
     <message>
-        <location line="-457"/>
+        <location line="-468"/>
         <source>Download it from the Llama.cpp Chat Sandbox settings page (a pinned, checksum-verified Microsoft MXC release); a runtime of one&apos;s own can be pointed to there. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Скачайте его со страницы настроек песочницы Llama.cpp Chat (закреплённый выпуск Microsoft MXC с проверенной контрольной суммой); там можно указать свой рантайм. В качестве альтернативы снимите отметку &apos;Песочница для команд&apos; в настройках Llama, чтобы выполнять команды без песочницы.</translation>
     </message>
     <message>
-        <location line="+497"/>
+        <location line="+542"/>
         <source>The bash at &quot;%1&quot; is not part of a recognized niubash, Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or download niubash from the Llama.cpp Chat tools settings page, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation>Bash по адресу &quot;%1&quot; не входит в распознаваемую установку niubash, Git for Windows или MSYS2, поэтому песочница Windows не может выдать ему узкое расположение только для чтения. Установите Git for Windows (https://git-scm.com/download/win) и поставьте его bash первым в PATH, или скачайте niubash на странице настроек инструментов Llama.cpp Chat, или снимите отметку &apos;Песочница для команд&apos; в настройках Llama.</translation>
     </message>
     <message>
-        <location line="+150"/>
+        <location line="+155"/>
         <source>The Windows sandbox (Microsoft MXC) is verifying its isolation for the first time; run the command again in a few seconds.</source>
         <translation>Песочница Windows (Microsoft MXC) впервые проверяет свою изоляцию; повторите команду через несколько секунд.</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+13"/>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Командная строка песочницы Windows слишком длинная (%1 из %2 символов); среда процесса, вероятно, чрезмерно велика. Снимите отметку &apos;Песочница для команд&apos; в настройках Llama, чтобы выполнять команды без песочницы.</translation>
     </message>

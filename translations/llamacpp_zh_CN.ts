@@ -136,7 +136,7 @@
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/llamasettings.cpp" line="+61"/>
+        <location filename="../src/llamasettings.cpp" line="+70"/>
         <location line="+1"/>
         <source>Enable FIM</source>
         <translation>启用 FIM</translation>
@@ -179,7 +179,7 @@
         <translation>选择并加载模型。再次单击已选择的模型即可卸载它并重置选择。</translation>
     </message>
     <message>
-        <location line="+352"/>
+        <location line="+349"/>
         <source>[llama.cpp] Error fetching fim completion from %1: %2</source>
         <translation>[llama.cpp] 从 %1 获取 FIM 补全时出错：%2</translation>
     </message>
@@ -226,7 +226,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+356"/>
+        <location filename="../src/llamasettingspages.cpp" line="+363"/>
         <source>FIM</source>
         <translation>FIM 补全</translation>
     </message>
@@ -243,7 +243,7 @@
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1548"/>
+        <location filename="../src/llamaplugin.cpp" line="-1545"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-302"/>
         <location line="+7"/>
@@ -253,7 +253,7 @@
         <translation>llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-342"/>
+        <location filename="../src/llamasettingspages.cpp" line="-349"/>
         <source>Tools</source>
         <translation>工具</translation>
     </message>
@@ -415,22 +415,19 @@
         <translation type="vanished">在光标移动时自动触发 FIM（填充中间）补全功能。</translation>
     </message>
     <message>
-        <location line="+6"/>
         <source>Max Line Suffix</source>
-        <translation>最大行后缀字符数</translation>
+        <translation type="vanished">最大行后缀字符数</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Max Line Suffix:</source>
-        <translation>最大行后缀字符数：</translation>
+        <translation type="vanished">最大行后缀字符数：</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Do not auto-trigger FIM completion if there are more than this number of characters to the right of the cursor.</source>
-        <translation>如果光标右侧有超过该数量的字符，则不自动触发 FIM 补全功能。</translation>
+        <translation type="vanished">如果光标右侧有超过该数量的字符，则不自动触发 FIM 补全功能。</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Max Cache Keys</source>
         <translation>最大缓存键数量</translation>
     </message>
@@ -444,7 +441,7 @@
         <translation type="vanished">在结果缓存中保留的最大缓存补全数量。</translation>
     </message>
     <message>
-        <location line="-175"/>
+        <location line="-176"/>
         <source>Summarize the title of the conversation in a few words including one emoji. Use the language used in the conversation. Use plain text, no markdown.</source>
         <translation>用几个词（包含一个表情符号）概括对话标题。使用对话中使用的语言。使用纯文本，不要使用 Markdown。</translation>
     </message>
@@ -463,7 +460,7 @@
         <translation>上面的对话很长，将在一个拥有全新上下文窗口的新对话中继续。请撰写一份交接文档，使新对话在无需查看之前消息的情况下即可无缝继续工作。将文档组织为包含以下章节的 markdown：## 任务（用户的要求和总体目标）、## 关键决策（重要的决策、约束和偏好）、## 已完成的工作（修改的文件、运行的命令、代码更改及其结果）、## 当前状态（已完成的内容、进行中的内容、遇到的错误）和 ## 后续步骤（接下来要做什么以完成该任务）。要精确具体：保留文件路径、函数名和确切值。不要回答用户的最后一条消息；只需撰写交接文档。</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+26"/>
         <source>Create a commit message for the uncommitted changes.
 
 {git_diff}</source>
@@ -497,7 +494,12 @@
         <translation>服务器</translation>
     </message>
     <message>
-        <location line="+265"/>
+        <location line="+192"/>
+        <source>Disabled</source>
+        <translation>已禁用</translation>
+    </message>
+    <message>
+        <location line="+80"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>&quot;duckduckgo&quot; 无需 API 密钥；&quot;searxng&quot; 只需要你的实例 URL</translation>
     </message>
@@ -546,7 +548,7 @@
         <translation>在用户停止输入后自动触发 FIM（填充中间）补全功能（使用光标在代码中导航不会触发它）。</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+7"/>
         <source>Max number of cached context keys to keep in the result cache. Each key can hold up to &apos;Completions per Position&apos; individual completions.</source>
         <translation>结果缓存中要保留的已缓存上下文键的最大数量。每个键最多可容纳“每个位置的补全数量”个独立补全。</translation>
     </message>
@@ -981,7 +983,32 @@
         <translation>支持思考的模型的思考（推理）级别。&quot;default&quot; 使用模型的默认值，&quot;off&quot; 禁用思考。具体级别为该模型的聊天模板所支持的级别（以 reasoning_effort 发送），若其不支持任何级别，则为令牌预算 - low 512、medium 2048、high 8192、max 无限制 - 与 llama.cpp 的 Web UI 相同。</translation>
     </message>
     <message>
-        <location line="+311"/>
+        <location line="+43"/>
+        <source>Loop Judge Model</source>
+        <translation>循环判定模型</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loop Judge Model:</source>
+        <translation>循环判定模型：</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Optional decision model used to judge whether the chat model is stuck repeating near-identical tool calls (the exact-repeat loop detector works without it). Needs a decision-model GGUF served by the chat server, e.g. ggml-org/Laya-GGUF:Q8_0 or ggml-org/Kev-0.8B-GGUF:Q8_0. The entries are the models served by the server; a name can also be typed. Empty disables the judgement.</source>
+        <translation>可选的决策模型，用于判定聊天模型是否卡住并重复几乎相同的工具调用（完全重复的循环检测器无需它也能工作）。需要由聊天服务器提供的决策模型 GGUF，例如 ggml-org/Laya-GGUF:Q8_0 或 ggml-org/Kev-0.8B-GGUF:Q8_0。列表项是服务器提供的模型；也可以直接输入名称。留空则禁用判定。</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Loop Judge Prompt</source>
+        <translation>循环判定提示</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Question asked to the loop judge model about the recent tool calls. The answer is a fixed progress/stuck choice, so only the wording is editable.</source>
+        <translation>向循环判定模型提出的关于最近工具调用的问题。答案是固定的“进行中/卡住”选项，因此只有措辞可编辑。</translation>
+    </message>
+    <message>
+        <location line="+272"/>
         <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key), &quot;tavily&quot; (requires an API key) or &quot;searxng&quot; (self-hosted metasearch, requires the instance URL).</source>
         <translation>websearch 工具使用的后端：&quot;duckduckgo&quot;（默认，无需 API 密钥）、&quot;exa&quot;（Exa 搜索 API）、&quot;google&quot;（Custom Search JSON API，需要 API 密钥和搜索引擎 ID）、&quot;brave&quot;（Brave Search API，需要 API 密钥）、&quot;tavily&quot;（需要 API 密钥）或 &quot;searxng&quot;（自托管元搜索，需要实例 URL）。</translation>
     </message>
@@ -1021,7 +1048,7 @@
         <translation>Hugging Face 令牌（可在 %1 创建），作为 HF_TOKEN 传递给服务器：它可解锁受限或私有的模型仓库，并解除匿名下载的速率限制。托管服务器在其更改时会重启。</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+50"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
         <translation>为该项目覆盖全局“沙箱化命令”设置。有关沙箱限制的内容，请参阅 Llama 沙箱页面上的全局设置。</translation>
     </message>
@@ -1030,12 +1057,12 @@
         <translation type="vanished">上次选择的模型</translation>
     </message>
     <message>
-        <location line="-497"/>
+        <location line="-517"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>用于辅助请求（例如对话标题和后续建议）的模型；使用小模型可以让主聊天模型保持空闲。条目是服务器提供的模型；也可以键入名称。默认使用当前激活的聊天模型。</translation>
     </message>
     <message>
-        <location line="+142"/>
+        <location line="+163"/>
         <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the working directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable in the Windows runtime section (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured below.</source>
         <translation>如果选中，聊天工具将被限制在沙箱中：bash 命令在一个阻止写入系统位置的平台沙箱中运行（Linux 上为 bubblewrap/bwrap，macOS 上为 sandbox-exec，Windows 上为 Microsoft MXC 进程容器），而文件工具只能在工作目录和临时位置中写入。凭据位置（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）对任何工具都不可读，且沙箱化命令没有网络访问权限（webfetch 和 websearch 工具不受影响）。在 Windows 上，沙箱使用固定版本的 wxc-exec.exe 运行时，可在 Windows 运行时部分中下载（也可以指向自己的运行时），并且需要 Windows 11 24H2 或更高版本。附加目录和网络策略在下方配置。</translation>
     </message>
@@ -1079,7 +1106,7 @@
         <translation type="vanished">在聊天界面中显示每秒的令牌数量。</translation>
     </message>
     <message>
-        <location line="-262"/>
+        <location line="-283"/>
         <source>Thinking Level</source>
         <translation>思考级别</translation>
     </message>
@@ -1088,7 +1115,7 @@
         <translation type="vanished">支持思考的模型的思考（推理）级别。“default” 使用模型的默认值，“off” 禁用思考，具体级别以服务器为该模型的聊天模板报告的级别为准。</translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+273"/>
         <source>ripgrep:</source>
         <translation>ripgrep：</translation>
     </message>
@@ -1110,7 +1137,7 @@
         <translation type="vanished">支持思考的模型的思考（推理）级别：“default”、“off”、“low”、“medium”、“high” 或 “max”。</translation>
     </message>
     <message>
-        <location line="-242"/>
+        <location line="-263"/>
         <source>Chat Font Zoom</source>
         <translation>聊天字体缩放</translation>
     </message>
@@ -1145,7 +1172,7 @@
         <translation>辅助模型：</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-79"/>
+        <location filename="../src/llamasettingspages.cpp" line="-87"/>
         <source>Default: chat model</source>
         <translation>默认：聊天模型</translation>
     </message>
@@ -1154,7 +1181,7 @@
         <translation type="vanished">用于辅助请求（例如对话标题和后续建议）的模型。使用小模型可以让主聊天模型保持空闲。留空则使用当前激活的聊天模型。</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+23"/>
+        <location filename="../src/llamasettings.cpp" line="+44"/>
         <source>Handoff Prompt</source>
         <translation>交接提示词</translation>
     </message>
@@ -1414,7 +1441,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+353"/>
+        <location line="+352"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>沙箱化命令</translation>
@@ -1428,15 +1455,15 @@
         <translation type="vanished">如果选中，聊天工具将被限制在沙箱中：bash 命令在一个阻止写入系统位置的平台沙箱中运行（Linux 上为 bubblewrap/bwrap，macOS 上为 sandbox-exec，Windows 上为来自 @anthropic-ai/sandbox-runtime 的 srt-win），而文件工具只能在项目目录和临时位置中写入。凭据位置（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）对任何工具都不可读，且沙箱化命令没有网络访问权限（webfetch 和 websearch 工具不受影响）。在 Windows 上，沙箱需要一次性安装：&apos;npx @anthropic-ai/sandbox-runtime windows-install&apos;（会弹出一个 UAC 提示）；srt-win 可执行文件必须在 PATH 中（LLAMA_SRT_WIN 可以指向它）。</translation>
     </message>
     <message>
-        <location line="-265"/>
+        <location line="-264"/>
         <location line="+1"/>
-        <location line="+277"/>
+        <location line="+276"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>加载项目说明</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-276"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>如果选中，当前项目的项目说明文件会被追加到聊天系统消息中。该文件为 AGENTS.md，回退到 CLAUDE.md，并在项目目录中查找，然后逐级向上查找直到 git 仓库根目录，因此一个 monorepo 可以为所有项目保留单一说明文件。大于 32 KB 的文件会被截断。</translation>
     </message>
@@ -1703,7 +1730,7 @@
         <translation type="vanished">为该项目覆盖全局“沙箱化命令”设置。有关沙箱限制的内容，请参阅 Llama 工具页面上的全局设置。</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+74"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>为该项目覆盖全局“加载项目说明”设置。有关加载的内容，请参阅 Llama 工具页面上的全局设置。</translation>
     </message>
@@ -1712,7 +1739,7 @@
         <translation type="vanished">“duckduckgo” 无需 API 密钥</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+144"/>
+        <location filename="../src/llamasettingspages.cpp" line="+152"/>
         <source>Web Search</source>
         <translation>网络搜索</translation>
     </message>
@@ -1724,7 +1751,7 @@
     <message>
         <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-218"/>
+        <location filename="../src/llamasettingspages.cpp" line="-225"/>
         <source>Default</source>
         <translation>默认</translation>
     </message>
@@ -2006,7 +2033,7 @@
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+118"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+120"/>
         <source>Select Working Directory</source>
         <translation>选择工作目录</translation>
     </message>
@@ -2057,7 +2084,7 @@
     </message>
     <message>
         <location line="+42"/>
-        <location filename="../src/llamasettingspages.cpp" line="+52"/>
+        <location filename="../src/llamasettingspages.cpp" line="+51"/>
         <source>No model</source>
         <translation>无模型</translation>
     </message>
@@ -2434,7 +2461,7 @@ Do you want to overwrite it?</source>
         <translation>llama.cpp 会话</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-939"/>
+        <location filename="../src/llamasettings.cpp" line="-951"/>
         <source>Create a summary of {selection}</source>
         <translation>为所选内容创建摘要</translation>
     </message>
@@ -2961,12 +2988,12 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">沙箱（命令、目录、网络）在沙箱设置页面上配置。</translation>
     </message>
     <message>
-        <location line="+228"/>
+        <location line="+232"/>
         <source>Edit</source>
         <translation>编辑</translation>
     </message>
     <message>
-        <location line="-164"/>
+        <location line="-168"/>
         <source>The search and find tools use ripgrep, which is not installed on this system.</source>
         <translation>search 和 find 工具使用 ripgrep，但本系统未安装 ripgrep。</translation>
     </message>
@@ -2984,7 +3011,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">Windows 沙箱运行时：%1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+364"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+368"/>
         <location line="+11"/>
         <source>URL: %1</source>
         <translation>URL：%1</translation>
@@ -3026,7 +3053,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">Qt Creator 内置的 MCP 服务器，由 Qt Creator 本身管理（Qt Creator 设置中的 工具 → MCP）。</translation>
     </message>
     <message>
-        <location line="-419"/>
+        <location line="-423"/>
         <source>Browse...</source>
         <translation>浏览...</translation>
     </message>
@@ -3084,7 +3111,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>此 bash 可以在 Windows 沙箱内初始化。</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+46"/>
         <source>bash (Windows)</source>
         <translation>bash（Windows）</translation>
     </message>
@@ -3155,7 +3182,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-930"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-934"/>
         <source>Description</source>
         <translation>描述</translation>
     </message>
@@ -3176,7 +3203,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+32"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+416"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+420"/>
         <source>Name: %1</source>
         <translation>名称：%1</translation>
     </message>
@@ -3278,11 +3305,16 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>交接</translation>
     </message>
     <message>
+        <location line="+4"/>
+        <source>Loop Judge</source>
+        <translation>循环判定</translation>
+    </message>
+    <message>
         <source>Only the first line of a prompt is shown in the locator menu; the full text is sent to the model. &quot;{selection}&quot; is replaced with the selected text.</source>
         <translation type="vanished">定位器菜单中只显示提示词的第一行；完整文本会发送给模型。“{selection}” 会被替换为选中的文本。</translation>
     </message>
     <message>
-        <location line="-44"/>
+        <location line="-48"/>
         <source>Prompt</source>
         <translation>提示词</translation>
     </message>
@@ -3302,7 +3334,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>标题</translation>
     </message>
     <message>
-        <location filename="../src/promptssettingswidget.cpp" line="+11"/>
+        <location filename="../src/promptssettingswidget.cpp" line="+15"/>
         <source>Locator (&quot;ll&quot;)</source>
         <translation>定位器（“ll”）</translation>
     </message>
@@ -3355,7 +3387,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">名称“%1”与 %2 冲突——保留第一个</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
         <source>Error:</source>
         <translation>错误：</translation>
     </message>
@@ -3400,7 +3432,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">对话已压缩 – 较早的消息已被总结以适配上下文窗口。</translation>
     </message>
     <message>
-        <location line="+1237"/>
+        <location line="+1243"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>对话已超出模型的上下文窗口。</translation>
     </message>
@@ -3445,12 +3477,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">交接请求返回了一个空文档。</translation>
     </message>
     <message>
-        <location line="-840"/>
+        <location line="-846"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>正在创建新对话以继续此对话...</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+50"/>
         <source>Continuation of %1</source>
         <translation>%1 的延续</translation>
     </message>
@@ -3464,7 +3496,7 @@ You can type any other prompt - they are remembered for next time.</source>
 </translation>
     </message>
     <message>
-        <location line="+782"/>
+        <location line="+787"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>对话过长，无法交接：历史加上交接文档已超出模型的上下文窗口。</translation>
     </message>
@@ -3479,16 +3511,21 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>在 Llama 设置中启用“自动在新对话中继续”，以便在上下文窗口填满之前将工作移交给新对话。</translation>
     </message>
     <message>
-        <location line="+308"/>
+        <location line="+448"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>检测到循环：在此对话中，完全相同的工具调用（%1）已使用相同的参数发出 %2 次。你似乎卡住了——重复它不会改变结果。请尝试其他方法，或给出你的最终答案。</translation>
+    </message>
+    <message>
+        <location line="+48"/>
+        <source>Loop detected: you keep re-issuing substantially the same tool call (%1) with only trivial differences, and a review of your recent calls confirmed you are stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
+        <translation>检测到循环：你一直在重复发出基本相同的工具调用（%1），只有细微差异，对最近调用的检查确认你卡住了——重复它不会改变结果。请尝试其他方法，或给出你的最终答案。</translation>
     </message>
     <message>
         <source>Continue in a new conversation to keep working.</source>
         <translation type="vanished">在新对话中继续以推进工作。</translation>
     </message>
     <message>
-        <location line="-250"/>
+        <location line="-438"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**注意：** 回复被截断：模型已达到最大输出令牌数。</translation>
     </message>
@@ -3560,7 +3597,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>只读目录：</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+594"/>
+        <location filename="../src/llamasettings.cpp" line="+607"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>沙箱内可读的附加目录。只有 Windows 进程容器会限制读取（其他平台已经以只读方式暴露文件系统），因此这仅在 Windows 上生效。</translation>
@@ -3583,7 +3620,7 @@ You can type any other prompt - they are remembered for next time.</source>
     </message>
     <message>
         <location line="+14"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-211"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-215"/>
         <location line="+86"/>
         <source>Download...</source>
         <translation>下载...</translation>
@@ -3896,12 +3933,11 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>下载已完成，但完整性检查失败：%1 请在服务器设置页面移除该模型并重新下载。</translation>
     </message>
     <message>
-        <location line="+18"/>
         <source>Verifying integrity: %1%% (%2 of %3 files)</source>
-        <translation>正在验证完整性：%1%%（%3 个文件中的第 %2 个）</translation>
+        <translation type="vanished">正在验证完整性：%1%%（%3 个文件中的第 %2 个）</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+22"/>
         <source>Verifying integrity: %1%</source>
         <translation>正在验证完整性：%1%</translation>
     </message>
@@ -3992,7 +4028,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>已安装</translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-312"/>
+        <source>Verifying integrity: %1% (%2 of %3 files)</source>
+        <translation>正在验证完整性：%1%（%3 个文件中的第 %2 个）</translation>
+    </message>
+    <message>
+        <location line="+238"/>
         <source>Model may not fit this machine</source>
         <translation>模型可能无法装下此机器</translation>
     </message>
@@ -5109,7 +5150,7 @@ Working directory: %2</source>
         <translation type="vanished">Windows 沙箱命令行过长（%2 个字符中的 %1 个）；进程环境可能过大。请在 Llama 设置中取消勾选“沙箱化命令”以在无沙箱的情况下运行命令。</translation>
     </message>
     <message>
-        <location filename="../src/modelintegrity.cpp" line="+270"/>
+        <location filename="../src/modelintegrity.cpp" line="+280"/>
         <source>No model files to verify (the files are not in the model cache).</source>
         <translation>没有可验证的模型文件（文件不在模型缓存中）。</translation>
     </message>
@@ -6103,7 +6144,7 @@ Working directory: %2</source>
         <translation>任务列表已更新：%2 个中已完成 %1 个。</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+553"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+554"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>不允许访问“%1”：设备路径和管理共享在沙箱内不可访问。</translation>
     </message>
@@ -6241,7 +6282,7 @@ Working directory: %2</source>
         <translation>Windows 沙箱后端（wxc-exec）报告 MXC 容器不可用（退出 %1）：%2 %3</translation>
     </message>
     <message>
-        <location line="+327"/>
+        <location line="+335"/>
         <source>The Windows sandbox could not set up its live isolation probe (temporary directory or home canary). %1</source>
         <translation>Windows 沙箱无法设置其实时隔离探测（临时目录或主目录金丝雀）。%1</translation>
     </message>
@@ -6260,7 +6301,7 @@ Working directory: %2</source>
         <translation type="vanished">“%1” 处的 bash 不属于受认可的 Git for Windows 或 MSYS2 安装，因此 Windows 沙箱无法为其授予一个狭窄的只读位置。请安装 Git for Windows（https://git-scm.com/download/win）并将其 bash 放在 PATH 最前，或在 Llama 设置中取消勾选&apos;沙箱化命令&apos;。</translation>
     </message>
     <message>
-        <location line="+186"/>
+        <location line="+223"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Windows 沙箱（Microsoft MXC）需要 Windows 11 24H2（内部版本 %1）或更高版本；本系统为内部版本 %2。请在 Llama 设置中取消勾选&apos;沙箱化命令&apos;以在无沙箱的情况下运行命令。</translation>
     </message>
@@ -6270,27 +6311,27 @@ Working directory: %2</source>
         <translation>未找到 wxc-exec.exe（Microsoft MXC Windows 沙箱运行时）。%1</translation>
     </message>
     <message>
-        <location line="-158"/>
+        <location line="-192"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Windows 沙箱（Microsoft MXC）的实时隔离检查失败：无法验证沙箱化命令已被限制在沙箱内。%1</translation>
     </message>
     <message>
-        <location line="-457"/>
+        <location line="-468"/>
         <source>Download it from the Llama.cpp Chat Sandbox settings page (a pinned, checksum-verified Microsoft MXC release); a runtime of one&apos;s own can be pointed to there. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>请从 Llama.cpp 聊天沙箱设置页面下载（固定版本、经校验和验证的 Microsoft MXC 发布版本）；也可以在那里指向自己的运行时。或者，在 Llama 设置中取消勾选“沙箱化命令”以在无沙箱的情况下运行命令。</translation>
     </message>
     <message>
-        <location line="+497"/>
+        <location line="+542"/>
         <source>The bash at &quot;%1&quot; is not part of a recognized niubash, Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or download niubash from the Llama.cpp Chat tools settings page, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation>“%1” 处的 bash 不属于受认可的 niubash、Git for Windows 或 MSYS2 安装，因此 Windows 沙箱无法为其授予一个窄范围的只读位置。请安装 Git for Windows（https://git-scm.com/download/win）并将其 bash 置于 PATH 最前面，或从 Llama.cpp 聊天工具设置页面下载 niubash，或在 Llama 设置中取消勾选“沙箱化命令”。</translation>
     </message>
     <message>
-        <location line="+150"/>
+        <location line="+155"/>
         <source>The Windows sandbox (Microsoft MXC) is verifying its isolation for the first time; run the command again in a few seconds.</source>
         <translation>Windows 沙箱（Microsoft MXC）正在首次验证其隔离状态；请在几秒后重新运行命令。</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+13"/>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Windows 沙箱命令行过长（%2 个字符中的 %1 个）；进程环境可能过大。请在 Llama 设置中取消勾选“沙箱化命令”以在无沙箱的情况下运行命令。</translation>
     </message>

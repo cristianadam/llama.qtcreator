@@ -132,7 +132,7 @@
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/llamasettings.cpp" line="+61"/>
+        <location filename="../src/llamasettings.cpp" line="+70"/>
         <location line="+1"/>
         <source>Enable FIM</source>
         <translation>FIM aktivieren</translation>
@@ -175,7 +175,7 @@
         <translation>Wählt das Modell aus und lädt es. Klicken Sie das ausgewählte Modell erneut an, um es zu entladen und die Auswahl zurückzusetzen.</translation>
     </message>
     <message>
-        <location line="+352"/>
+        <location line="+349"/>
         <source>[llama.cpp] Error fetching fim completion from %1: %2</source>
         <translation>[llama.cpp] Fehler beim Abrufen der FIM-Vervollständigung von %1: %2</translation>
     </message>
@@ -222,7 +222,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+356"/>
+        <location filename="../src/llamasettingspages.cpp" line="+363"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -235,7 +235,7 @@
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1548"/>
+        <location filename="../src/llamaplugin.cpp" line="-1545"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-302"/>
         <location line="+7"/>
@@ -245,7 +245,7 @@
         <translation>llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-342"/>
+        <location filename="../src/llamasettingspages.cpp" line="-349"/>
         <source>Tools</source>
         <translation>Werkzeuge</translation>
     </message>
@@ -408,22 +408,19 @@
         <translation type="vanished">Löst die FIM (Fill-in-the-Middle)-Vervollständigung automatisch bei Cursorbewegung aus.</translation>
     </message>
     <message>
-        <location line="+6"/>
         <source>Max Line Suffix</source>
-        <translation>Maximale Zeilenlänge für Suffix</translation>
+        <translation type="vanished">Maximale Zeilenlänge für Suffix</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Max Line Suffix:</source>
-        <translation>Maximale Zeilenlänge für Suffix:</translation>
+        <translation type="vanished">Maximale Zeilenlänge für Suffix:</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Do not auto-trigger FIM completion if there are more than this number of characters to the right of the cursor.</source>
-        <translation>Führe keine automatische FIM-Vervollständigung durch, wenn rechts vom Cursor mehr Zeichen als angegeben vorhanden sind.</translation>
+        <translation type="vanished">Führe keine automatische FIM-Vervollständigung durch, wenn rechts vom Cursor mehr Zeichen als angegeben vorhanden sind.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Max Cache Keys</source>
         <translation>Maximale Cache-Schlüsselanzahl</translation>
     </message>
@@ -437,7 +434,7 @@
         <translation type="vanished">Maximale Anzahl der zwischengespeicherten Vervollständigungen, die im Ergebnis-Cache behalten werden sollen.</translation>
     </message>
     <message>
-        <location line="-175"/>
+        <location line="-176"/>
         <source>Summarize the title of the conversation in a few words including one emoji. Use the language used in the conversation. Use plain text, no markdown.</source>
         <translation>Fassen Sie den Titel der Konversation in wenigen Worten zusammen, einschließlich eines Emojis. Verwenden Sie die in der Konversation verwendete Sprache. Verwenden Sie reinen Text, kein Markdown.</translation>
     </message>
@@ -456,7 +453,7 @@
         <translation>Die obige Konversation ist lang und wird in einer neuen Konversation mit einem frischen Kontextfenster fortgesetzt. Schreiben Sie ein Übergabedokument, mit dem die neue Konversation die Arbeit nahtlos fortsetzen kann, ohne die früheren Nachrichten zu sehen. Strukturieren Sie es als Markdown mit diesen Abschnitten: ## Aufgabe (was der Benutzer verlangt hat und das Gesamtziel), ## Wichtige Entscheidungen (wichtige Entscheidungen, Einschränkungen und Präferenzen), ## Erledigte Arbeit (berührte Dateien, ausgeführte Befehle, Codeänderungen und deren Ergebnisse), ## Aktueller Stand (was abgeschlossen ist, was in Arbeit ist, aufgetretene Fehler) und ## Nächste Schritte (was als Nächstes zu tun ist, um die Aufgabe abzuschließen). Seien Sie präzise und konkret: behalten Sie Pfade, Funktionsnamen und exakte Werte bei. Beantworten Sie die letzte Nachricht des Benutzers nicht; schreiben Sie nur das Übergabedokument.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+26"/>
         <source>Create a commit message for the uncommitted changes.
 
 {git_diff}</source>
@@ -490,7 +487,12 @@
         <translation>Server</translation>
     </message>
     <message>
-        <location line="+265"/>
+        <location line="+192"/>
+        <source>Disabled</source>
+        <translation>Deaktiviert</translation>
+    </message>
+    <message>
+        <location line="+80"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>&quot;duckduckgo&quot; benötigt keinen API-Schlüssel; für &quot;searxng&quot; genügt die URL Ihrer Instanz</translation>
     </message>
@@ -534,7 +536,7 @@
         <translation>Löst die FIM (Fill-in-the-Middle)-Vervollständigung automatisch aus, sobald der Benutzer das Tippen stoppt (das Navigieren im Code mit dem Cursor löst sie nicht aus).</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+7"/>
         <source>Max number of cached context keys to keep in the result cache. Each key can hold up to &apos;Completions per Position&apos; individual completions.</source>
         <translation>Maximale Anzahl der im Ergebnis-Cache zu haltenden zwischengespeicherten Kontextschlüssel. Jeder Schlüssel kann bis zu &apos;Vervollständigungen pro Position&apos; individuelle Vervollständigungen enthalten.</translation>
     </message>
@@ -969,7 +971,32 @@
         <translation>Denkstufe (Reasoning-Stufe) für Modelle mit Denkfähigkeit. &quot;default&quot; verwendet die Voreinstellung des Modells und &quot;off&quot; deaktiviert das Nachdenken. Die konkreten Stufen sind die, die das Chat-Template des Modells respektiert (gesendet als reasoning_effort) oder, wenn es keine respektiert, Token-Budgets - low 512, medium 2048, high 8192, max unbegrenzt - wie im Web-UI von llama.cpp.</translation>
     </message>
     <message>
-        <location line="+311"/>
+        <location line="+43"/>
+        <source>Loop Judge Model</source>
+        <translation>Schleifen-Judge-Modell</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loop Judge Model:</source>
+        <translation>Schleifen-Judge-Modell:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Optional decision model used to judge whether the chat model is stuck repeating near-identical tool calls (the exact-repeat loop detector works without it). Needs a decision-model GGUF served by the chat server, e.g. ggml-org/Laya-GGUF:Q8_0 or ggml-org/Kev-0.8B-GGUF:Q8_0. The entries are the models served by the server; a name can also be typed. Empty disables the judgement.</source>
+        <translation>Optionales Entscheidungsmodell, das bewertet, ob das Chat-Modell festgefahren ist und nahezu identische Tool-Aufrufe wiederholt (der Schleifen-Erkennung für exakte Wiederholungen bedarf es nicht). Benötigt ein Entscheidungsmodell-GGUF, das vom Chat-Server bereitgestellt wird, z. B. ggml-org/Laya-GGUF:Q8_0 oder ggml-org/Kev-0.8B-GGUF:Q8_0. Die Einträge sind die vom Server bereitgestellten Modelle; ein Name kann auch eingegeben werden. Leer lässt die Bewertung deaktivieren.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Loop Judge Prompt</source>
+        <translation>Schleifen-Judge-Prompt</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Question asked to the loop judge model about the recent tool calls. The answer is a fixed progress/stuck choice, so only the wording is editable.</source>
+        <translation>Frage, die dem Schleifen-Judge-Modell über die letzten Tool-Aufrufe gestellt wird. Die Antwort ist eine feste Auswahl zwischen Fortschritt/festgefahren, daher ist nur die Formulierung bearbeitbar.</translation>
+    </message>
+    <message>
+        <location line="+272"/>
         <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key), &quot;tavily&quot; (requires an API key) or &quot;searxng&quot; (self-hosted metasearch, requires the instance URL).</source>
         <translation>Backend, das vom websearch-Tool verwendet wird: &quot;duckduckgo&quot; (Standard, kein API-Schlüssel erforderlich), &quot;exa&quot; (Exa-Suche-API), &quot;google&quot; (Custom Search JSON API, erfordert einen API-Schlüssel und eine Suchmaschinen-ID), &quot;brave&quot; (Brave Search API, erfordert einen API-Schlüssel), &quot;tavily&quot; (erfordert einen API-Schlüssel) oder &quot;searxng&quot; (selbst gehostete Metasuche, erfordert die Instanz-URL).</translation>
     </message>
@@ -1009,7 +1036,7 @@
         <translation>Ein Hugging Face-Token (erstellen Sie eines unter %1), das an den Server als HF_TOKEN übergeben wird: Es schließt geschützte oder private Modell-Repos auf und hebt die Ratenbegrenzung für anonyme Downloads auf. Der verwaltete Server wird neu gestartet, wenn es sich ändert.</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+50"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
         <translation>Überschreibt die globale Einstellung &apos;Befehle in Sandbox ausführen&apos; für dieses Projekt. Siehe die globale Einstellung auf der Seite Llama-Sandbox für die Einschränkungen der Sandbox.</translation>
     </message>
@@ -1018,12 +1045,12 @@
         <translation type="vanished">Zuletzt ausgewähltes Modell</translation>
     </message>
     <message>
-        <location line="-497"/>
+        <location line="-517"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Modell, das für Hilfsanfragen wie Konversationstitel und Anschlussvorschläge verwendet wird; verwenden Sie ein kleines Modell, um das Haupt-Chat-Modell frei zu halten. Die Einträge sind die Modelle, die vom Server bereitgestellt werden; ein Name kann auch eingegeben werden. Standardmäßig wird das aktive Chat-Modell verwendet.</translation>
     </message>
     <message>
-        <location line="+142"/>
+        <location line="+163"/>
         <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the working directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable in the Windows runtime section (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured below.</source>
         <translation>Wenn aktiviert, sind die Chat-Tools auf eine Sandbox beschränkt: Bash-Befehle werden in einer Plattformsandbox ausgeführt, die Schreibvorgänge an Systempositionen blockiert (bubblewrap/bwrap auf Linux, sandbox-exec auf macOS, ein Microsoft-MXC-Prozesscontainer auf Windows), und die Dateitools dürfen nur innerhalb des Arbeitsverzeichnisses und in temporären Positionen schreiben. Credential-Positionen (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) sind für kein Tool lesbar, und gesandboxte Befehle haben keinen Netzwerkzugriff (die webfetch- und websearch-Tools sind nicht betroffen). Auf Windows verwendet die Sandbox die festgelegte wxc-exec.exe-Laufzeitumgebung, die im Abschnitt Windows-Laufzeitumgebung heruntergeladen werden kann (dort kann auch eine eigene Laufzeitumgebung angegeben werden), und benötigt Windows 11 24H2 oder neuer. Die zusätzlichen Verzeichnisse und die Netzwerkrichtlinie werden unten konfiguriert.</translation>
     </message>
@@ -1067,7 +1094,7 @@
         <translation type="vanished">Zeigt die Token-Geschwindigkeit pro Sekunde in der Chat-Benutzeroberfläche an.</translation>
     </message>
     <message>
-        <location line="-262"/>
+        <location line="-283"/>
         <source>Thinking Level</source>
         <translation>Denkstufe</translation>
     </message>
@@ -1076,7 +1103,7 @@
         <translation type="vanished">Denkstufe (Reasoning-Stufe) für Modelle mit Denkfähigkeit. &quot;default&quot; verwendet die Voreinstellung des Modells, &quot;off&quot; deaktiviert das Nachdenken, und die konkreten Stufen sind die, die der Server für das Chat-Template des Modells meldet.</translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+273"/>
         <source>ripgrep:</source>
         <translation>ripgrep:</translation>
     </message>
@@ -1098,7 +1125,7 @@
         <translation type="vanished">Denk- (Schlussfolgerungs-)stufe für Modelle mit Denkfähigkeit: &quot;default&quot;, &quot;off&quot;, &quot;low&quot;, &quot;medium&quot;, &quot;high&quot; oder &quot;max&quot;.</translation>
     </message>
     <message>
-        <location line="-242"/>
+        <location line="-263"/>
         <source>Chat Font Zoom</source>
         <translation>Chat-Textvergrößerung</translation>
     </message>
@@ -1133,7 +1160,7 @@
         <translation>Hilfsmodell:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-79"/>
+        <location filename="../src/llamasettingspages.cpp" line="-87"/>
         <source>Default: chat model</source>
         <translation>Standard: Chat-Modell</translation>
     </message>
@@ -1142,7 +1169,7 @@
         <translation type="vanished">Modell, das für Hilfsanfragen wie Konversationstitel und Anschlussvorschläge verwendet wird. Verwenden Sie ein kleines Modell, um das Haupt-Chat-Modell frei zu halten. Leer lassen, um das aktive Chat-Modell zu verwenden.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+23"/>
+        <location filename="../src/llamasettings.cpp" line="+44"/>
         <source>Handoff Prompt</source>
         <translation>Übergabe-Prompt</translation>
     </message>
@@ -1402,7 +1429,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+353"/>
+        <location line="+352"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Befehle in Sandbox ausführen</translation>
@@ -1416,15 +1443,15 @@
         <translation type="vanished">Wenn aktiviert, sind die Chat-Tools auf eine Sandbox beschränkt: Bash-Befehle werden in einer Plattformsandbox ausgeführt, die Schreibvorgänge an Systempositionen blockiert (bubblewrap/bwrap auf Linux, sandbox-exec auf macOS, srt-win von @anthropic-ai/sandbox-runtime auf Windows), und die Dateitools dürfen nur innerhalb des Projektverzeichnisses und in temporären Positionen schreiben. Credential-Positionen (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) sind für kein Tool lesbar, und gesandboxte Befehle haben keinen Netzwerkzugriff (die webfetch- und websearch-Tools sind nicht betroffen). Auf Windows benötigt die Sandbox eine einmalige Installation: &apos;npx @anthropic-ai/sandbox-runtime windows-install&apos; (ein UAC-Dialog); die srt-win-Executabler muss im PATH sein (LLAMA_SRT_WIN kann auf sie verweisen).</translation>
     </message>
     <message>
-        <location line="-265"/>
+        <location line="-264"/>
         <location line="+1"/>
-        <location line="+277"/>
+        <location line="+276"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Projektanweisungen laden</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-276"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Wenn aktiviert, wird die Projektanweisungsdatei des aktuellen Projekts an die Chat-Systemnachricht angehängt. Die Datei ist AGENTS.md, mit CLAUDE.md als Fallback, und wird im Projektverzeichnis gesucht und bis zur Wurzel des Git-Repositories hochsuchend verfolgt, sodass ein Monorepo eine einzige Anweisungsdatei für alle seine Projekte verwenden kann. Dateien größer als 32 KB werden abgeschnitten.</translation>
     </message>
@@ -1691,7 +1718,7 @@
         <translation type="vanished">Überschreibt die globale Einstellung &apos;Befehle in Sandbox ausführen&apos; für dieses Projekt. Was die Sandbox beschränkt, zeigt die globale Einstellung auf der Llama-Tools-Seite.</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+74"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>Überschreibt die globale Einstellung &apos;Projektanweisungen laden&apos; für dieses Projekt. Was geladen wird, zeigt die globale Einstellung auf der Llama-Tools-Seite.</translation>
     </message>
@@ -1700,7 +1727,7 @@
         <translation type="vanished">&quot;duckduckgo&quot; benötigt keinen API-Schlüssel</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+144"/>
+        <location filename="../src/llamasettingspages.cpp" line="+152"/>
         <source>Web Search</source>
         <translation>Websuche</translation>
     </message>
@@ -1712,7 +1739,7 @@
     <message>
         <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-218"/>
+        <location filename="../src/llamasettingspages.cpp" line="-225"/>
         <source>Default</source>
         <translation>Standard</translation>
     </message>
@@ -1994,7 +2021,7 @@
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+118"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+120"/>
         <source>Select Working Directory</source>
         <translation>Arbeitsverzeichnis auswählen</translation>
     </message>
@@ -2045,7 +2072,7 @@
     </message>
     <message>
         <location line="+42"/>
-        <location filename="../src/llamasettingspages.cpp" line="+52"/>
+        <location filename="../src/llamasettingspages.cpp" line="+51"/>
         <source>No model</source>
         <translation>Kein Modell</translation>
     </message>
@@ -2428,7 +2455,7 @@ Möchten Sie sie überschreiben?</translation>
         <translation>llama.cpp-Konversationen</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-939"/>
+        <location filename="../src/llamasettings.cpp" line="-951"/>
         <source>Create a summary of {selection}</source>
         <translation>Zusammenfassung von **„{selection}“** erstellen</translation>
     </message>
@@ -2961,12 +2988,12 @@ Sie können beliebige andere Prompts eingeben - diese werden für spätere Verwe
         <translation type="vanished">Sandboxing (Befehle, Verzeichnisse, Netzwerk) wird auf der Sandbox-Einstellungsseite konfiguriert.</translation>
     </message>
     <message>
-        <location line="+228"/>
+        <location line="+232"/>
         <source>Edit</source>
         <translation>Bearbeiten</translation>
     </message>
     <message>
-        <location line="-164"/>
+        <location line="-168"/>
         <source>The search and find tools use ripgrep, which is not installed on this system.</source>
         <translation>Die search- und find-Tools verwenden ripgrep, das auf diesem System nicht installiert ist.</translation>
     </message>
@@ -2984,7 +3011,7 @@ Sie können beliebige andere Prompts eingeben - diese werden für spätere Verwe
         <translation type="vanished">Windows-Sandbox-Laufzeitumgebung: %1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+364"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+368"/>
         <location line="+11"/>
         <source>URL: %1</source>
         <translation>URL: %1</translation>
@@ -3026,7 +3053,7 @@ Sie können beliebige andere Prompts eingeben - diese werden für spätere Verwe
         <translation type="vanished">Der eingebaute Qt Creator-MCP-Server, der von Qt Creator selbst verwaltet wird (Tools → MCP in den Qt Creator-Einstellungen).</translation>
     </message>
     <message>
-        <location line="-419"/>
+        <location line="-423"/>
         <source>Browse...</source>
         <translation>Durchsuchen...</translation>
     </message>
@@ -3084,7 +3111,7 @@ Sie können beliebige andere Prompts eingeben - diese werden für spätere Verwe
         <translation>Dieses Bash kann sich innerhalb der Windows-Sandbox initialisieren.</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+46"/>
         <source>bash (Windows)</source>
         <translation>Bash (Windows)</translation>
     </message>
@@ -3155,7 +3182,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-930"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-934"/>
         <source>Description</source>
         <translation>Beschreibung</translation>
     </message>
@@ -3176,7 +3203,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+32"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+416"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+420"/>
         <source>Name: %1</source>
         <translation>Name: %1</translation>
     </message>
@@ -3256,11 +3283,16 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Übergabe</translation>
     </message>
     <message>
+        <location line="+4"/>
+        <source>Loop Judge</source>
+        <translation>Schleifen-Judge</translation>
+    </message>
+    <message>
         <source>Only the first line of a prompt is shown in the locator menu; the full text is sent to the model. &quot;{selection}&quot; is replaced with the selected text.</source>
         <translation type="vanished">Im Locator-Menü wird nur die erste Zeile eines Prompts angezeigt; der vollständige Text wird an das Modell gesendet. &quot;{selection}&quot; wird durch den markierten Text ersetzt.</translation>
     </message>
     <message>
-        <location line="-44"/>
+        <location line="-48"/>
         <source>Prompt</source>
         <translation>Prompt</translation>
     </message>
@@ -3280,7 +3312,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Titel</translation>
     </message>
     <message>
-        <location filename="../src/promptssettingswidget.cpp" line="+11"/>
+        <location filename="../src/promptssettingswidget.cpp" line="+15"/>
         <source>Locator (&quot;ll&quot;)</source>
         <translation>Locator (&quot;ll&quot;)</translation>
     </message>
@@ -3333,7 +3365,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Name &quot;%1&quot; kollidiert mit %2 – der erste bleibt erhalten</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
         <source>Error:</source>
         <translation>Fehler:</translation>
     </message>
@@ -3378,7 +3410,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Konversation kompaktiert – frühere Nachrichten wurden zusammengefasst, um in das Kontextfenster zu passen.</translation>
     </message>
     <message>
-        <location line="+1237"/>
+        <location line="+1243"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Die Konversation passt nicht mehr in das Kontextfenster des Modells.</translation>
     </message>
@@ -3423,12 +3455,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Die Übergabe-Anfrage hat ein leeres Dokument zurückgegeben.</translation>
     </message>
     <message>
-        <location line="-840"/>
+        <location line="-846"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Erstelle eine neue Konversation, um diese fortzusetzen...</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+50"/>
         <source>Continuation of %1</source>
         <translation>Fortsetzung von %1</translation>
     </message>
@@ -3442,7 +3474,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 </translation>
     </message>
     <message>
-        <location line="+782"/>
+        <location line="+787"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Die Konversation ist zu lang für eine Übergabe: Verlauf plus Übergabedokument passen nicht mehr in das Kontextfenster des Modells.</translation>
     </message>
@@ -3457,16 +3489,21 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Aktivieren Sie &quot;Automatisch in einer neuen Konversation fortsetzen&quot; in den Llama-Einstellungen, um die Arbeit zu übergeben, bevor das Kontextfenster voll ist.</translation>
     </message>
     <message>
-        <location line="+308"/>
+        <location line="+448"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Schleife erkannt: Dieser genaue Tool-Aufruf (%1) wurde in dieser Konversation jetzt %2 Mal mit identischen Argumenten ausgeführt. Sie scheinen festgefahren zu sein - es zu wiederholen ändert nichts am Ergebnis. Versuchen Sie einen anderen Ansatz oder geben Sie Ihre endgültige Antwort.</translation>
+    </message>
+    <message>
+        <location line="+48"/>
+        <source>Loop detected: you keep re-issuing substantially the same tool call (%1) with only trivial differences, and a review of your recent calls confirmed you are stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
+        <translation>Schleife erkannt: Sie geben immer wieder im Wesentlichen denselben Tool-Aufruf (%1) mit nur geringfügigen Unterschieden aus, und eine Überprüfung Ihrer letzten Aufrufe hat bestätigt, dass Sie festgefahren sind - es zu wiederholen ändert nichts am Ergebnis. Versuchen Sie einen anderen Ansatz oder geben Sie Ihre endgültige Antwort.</translation>
     </message>
     <message>
         <source>Continue in a new conversation to keep working.</source>
         <translation type="vanished">In einer neuen Konversation fortsetzen, um weiterzuarbeiten.</translation>
     </message>
     <message>
-        <location line="-250"/>
+        <location line="-438"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Hinweis:** Die Antwort wurde gekürzt: Das Modell hat die maximale Anzahl an Ausgabetokens erreicht.</translation>
     </message>
@@ -3538,7 +3575,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Schreibgeschützte Verzeichnisse:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+594"/>
+        <location filename="../src/llamasettings.cpp" line="+607"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Zusätzliche Verzeichnisse, die innerhalb der Sandbox lesbar sind. Nur der Windows-Prozesscontainer schränkt Lesevorgänge ein (die anderen Plattformen stellen das Dateisystem bereits schreibgeschützt dar), daher greift dies nur auf Windows.</translation>
@@ -3561,7 +3598,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+14"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-211"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-215"/>
         <location line="+86"/>
         <source>Download...</source>
         <translation>Herunterladen...</translation>
@@ -3874,12 +3911,11 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Der Download ist abgeschlossen, aber die Integritätsprüfung ist fehlgeschlagen: %1 Entfernen Sie das Modell auf der Server-Einstellungsseite und laden Sie es erneut herunter.</translation>
     </message>
     <message>
-        <location line="+18"/>
         <source>Verifying integrity: %1%% (%2 of %3 files)</source>
-        <translation>Integrität wird geprüft: %1%% (%2 von %3 Dateien)</translation>
+        <translation type="vanished">Integrität wird geprüft: %1%% (%2 von %3 Dateien)</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+22"/>
         <source>Verifying integrity: %1%</source>
         <translation>Integrität wird geprüft: %1%</translation>
     </message>
@@ -3970,7 +4006,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Installiert</translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-312"/>
+        <source>Verifying integrity: %1% (%2 of %3 files)</source>
+        <translation>Integrität wird geprüft: %1% (%2 von %3 Dateien)</translation>
+    </message>
+    <message>
+        <location line="+238"/>
         <source>Model may not fit this machine</source>
         <translation>Modell passt möglicherweise nicht auf diesen Rechner</translation>
     </message>
@@ -5087,7 +5128,7 @@ Arbeitsverzeichnis: %2</translation>
         <translation type="vanished">Die Windows-Sandbox-Befehlszeile ist zu lang (%1 von %2 Zeichen); die Prozessumgebung ist wahrscheinlich überdimensioniert. Deaktivieren Sie &apos;Befehle in Sandbox ausführen&apos; in den Llama-Einstellungen, um Befehle ohne Sandbox auszuführen.</translation>
     </message>
     <message>
-        <location filename="../src/modelintegrity.cpp" line="+270"/>
+        <location filename="../src/modelintegrity.cpp" line="+280"/>
         <source>No model files to verify (the files are not in the model cache).</source>
         <translation>Keine Modelldateien zur Prüfung (die Dateien sind nicht im Modell-Cache).</translation>
     </message>
@@ -6081,7 +6122,7 @@ Arbeitsverzeichnis: %2</translation>
         <translation>Aufgabenliste aktualisiert: %1 von %2 abgeschlossen.</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+553"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+554"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>Zugriff auf &quot;%1&quot; ist nicht erlaubt: Gerätepfade und administrative Freigaben sind innerhalb der Sandbox nicht zugänglich.</translation>
     </message>
@@ -6219,7 +6260,7 @@ Arbeitsverzeichnis: %2</translation>
         <translation>Das Windows-Sandbox-Backend (wxc-exec) hat den MXC-Container als nicht verfügbar gemeldet (Exit %1): %2 %3</translation>
     </message>
     <message>
-        <location line="+327"/>
+        <location line="+335"/>
         <source>The Windows sandbox could not set up its live isolation probe (temporary directory or home canary). %1</source>
         <translation>Die Windows-Sandbox konnte ihren Live-Isolationstest nicht einrichten (temporäres Verzeichnis oder Home-Canary). %1</translation>
     </message>
@@ -6238,7 +6279,7 @@ Arbeitsverzeichnis: %2</translation>
         <translation type="vanished">Das Bash unter &quot;%1&quot; ist Teil keiner erkannten Git-for-Windows- oder MSYS2-Installation, daher kann die Windows-Sandbox ihm keinen engen schreibgeschützten Zugriff gewähren. Installieren Sie Git for Windows (https://git-scm.com/download/win) und stellen Sie dessen Bash an erste Stelle im PATH, oder deaktivieren Sie &apos;Befehle in Sandbox ausführen&apos; in den Llama-Einstellungen.</translation>
     </message>
     <message>
-        <location line="+186"/>
+        <location line="+223"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Die Windows-Sandbox (Microsoft MXC) benötigt Windows 11 24H2 (Build %1) oder neuer; dieses System ist Build %2. Deaktivieren Sie &apos;Befehle in Sandbox ausführen&apos; in den Llama-Einstellungen, um Befehle ohne Sandbox auszuführen.</translation>
     </message>
@@ -6248,27 +6289,27 @@ Arbeitsverzeichnis: %2</translation>
         <translation>wxc-exec.exe (die Microsoft-MXC-Windows-Sandbox-Laufzeitumgebung) wurde nicht gefunden. %1</translation>
     </message>
     <message>
-        <location line="-158"/>
+        <location line="-192"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Die Windows-Sandbox (Microsoft MXC) hat ihren Live-Isolationstest nicht bestanden: Es konnte nicht verifiziert werden, dass ein gesandboxter Befehl isoliert ist. %1</translation>
     </message>
     <message>
-        <location line="-457"/>
+        <location line="-468"/>
         <source>Download it from the Llama.cpp Chat Sandbox settings page (a pinned, checksum-verified Microsoft MXC release); a runtime of one&apos;s own can be pointed to there. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Laden Sie sie von der Llama.cpp-Chat-Sandbox-Einstellungsseite herunter (ein gepinntes, prüfsummenverifiziertes Microsoft-MXC-Release); dort kann auch eine eigene Laufzeitumgebung angegeben werden. Alternativ können Sie in den Llama-Einstellungen &apos;Befehle in Sandbox ausführen&apos; deaktivieren, um Befehle ohne Sandbox auszuführen.</translation>
     </message>
     <message>
-        <location line="+497"/>
+        <location line="+542"/>
         <source>The bash at &quot;%1&quot; is not part of a recognized niubash, Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or download niubash from the Llama.cpp Chat tools settings page, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation>Das Bash unter &quot;%1&quot; ist Teil keiner erkannten niubash-, Git-for-Windows- oder MSYS2-Installation, daher kann die Windows-Sandbox ihm keinen engen schreibgeschützten Zugriff gewähren. Installieren Sie Git for Windows (https://git-scm.com/download/win) und stellen Sie dessen Bash an erste Stelle im PATH, oder laden Sie niubash von der Llama.cpp-Chat-Tools-Einstellungsseite herunter, oder deaktivieren Sie &apos;Befehle in Sandbox ausführen&apos; in den Llama-Einstellungen.</translation>
     </message>
     <message>
-        <location line="+150"/>
+        <location line="+155"/>
         <source>The Windows sandbox (Microsoft MXC) is verifying its isolation for the first time; run the command again in a few seconds.</source>
         <translation>Die Windows-Sandbox (Microsoft MXC) verifiziert ihre Isolation zum ersten Mal; führen Sie den Befehl in wenigen Sekunden erneut aus.</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+13"/>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Die Windows-Sandbox-Befehlszeile ist zu lang (%1 von %2 Zeichen); die Prozessumgebung ist wahrscheinlich überdimensioniert. Deaktivieren Sie &apos;Befehle in Sandbox ausführen&apos; in den Llama-Einstellungen, um Befehle ohne Sandbox auszuführen.</translation>
     </message>

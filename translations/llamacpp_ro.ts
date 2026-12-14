@@ -286,7 +286,7 @@
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+118"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+120"/>
         <source>Select Working Directory</source>
         <translation>Selectați directorul de lucru</translation>
     </message>
@@ -337,7 +337,7 @@
     </message>
     <message>
         <location line="+42"/>
-        <location filename="../src/llamasettingspages.cpp" line="+52"/>
+        <location filename="../src/llamasettingspages.cpp" line="+51"/>
         <source>No model</source>
         <translation>Niciun model</translation>
     </message>
@@ -495,13 +495,13 @@
         <translation>Doriți să ștergeți toate cele %1 intrări salvate din istoricul de intrare?</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
         <source>Error:</source>
         <translation>Eroare:</translation>
     </message>
     <message>
         <source>Automatic compaction is disabled.</source>
-        <translation type="vanished">Compacția automată este dezactivată.</translation>
+        <translation type="vanished">Compactarea automată este dezactivată.</translation>
     </message>
     <message>
         <source>The conversation is already being compacted.</source>
@@ -536,13 +536,13 @@
         <translation type="vanished">Conversația a fost compactată - mesajele anterioare au fost rezumate pentru a se încadra în fereastra de context.</translation>
     </message>
     <message>
-        <location line="+1237"/>
+        <location line="+1243"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Conversația nu se mai încadrează în fereastra de context a modelului.</translation>
     </message>
     <message>
         <source>Automatic compaction is disabled; shorten or compact the conversation and try again.</source>
-        <translation type="vanished">Compacția automată este dezactivată; scurtați sau compactați conversația și încercați din nou.</translation>
+        <translation type="vanished">Compactarea automată este dezactivată; scurtați sau compactați conversația și încercați din nou.</translation>
     </message>
     <message>
         <source>The conversation is already being compacted; send the message again once the compaction has finished.</source>
@@ -581,12 +581,12 @@
         <translation type="vanished">Cererea de preluare a returnat un document gol.</translation>
     </message>
     <message>
-        <location line="-840"/>
+        <location line="-846"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Se creează o conversație nouă pentru a continua aceasta...</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+50"/>
         <source>Continuation of %1</source>
         <translation>Continuarea lui %1</translation>
     </message>
@@ -600,7 +600,7 @@
 </translation>
     </message>
     <message>
-        <location line="+782"/>
+        <location line="+787"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Conversația este prea lungă pentru a fi preluată: istoricul plus documentul de preluare nu se mai încadrează în fereastra de context a modelului.</translation>
     </message>
@@ -615,16 +615,21 @@
         <translation>Activați „Automatically continue in a new conversation” (Continuare automată într-o conversație nouă) în setările Llama pentru a preda lucrul unei conversații noi înainte ca fereastra de context să se umple.</translation>
     </message>
     <message>
-        <location line="+308"/>
+        <location line="+448"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Detectată buclă: acest apel de unealtă exact (%1) a fost acum emis de %2 ori cu aceiași parametri în această conversație. Se pare că sunteți blocat - repetarea lui nu va schimba rezultatul. Încercați o altă abordare sau furnizați răspunsul final.</translation>
+    </message>
+    <message>
+        <location line="+48"/>
+        <source>Loop detected: you keep re-issuing substantially the same tool call (%1) with only trivial differences, and a review of your recent calls confirmed you are stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
+        <translation>Detectată buclă: continuați să emiteți în esență același apel de unealtă (%1) cu doar diferențe triviale, iar o revizuire a apelurilor dumneavoastră recente a confirmat că sunteți blocat - repetarea lui nu va schimba rezultatul. Încercați o altă abordare sau furnizați răspunsul final.</translation>
     </message>
     <message>
         <source>Continue in a new conversation to keep working.</source>
         <translation type="vanished">Continuați într-o conversație nouă pentru a continua lucrul.</translation>
     </message>
     <message>
-        <location line="-250"/>
+        <location line="-438"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Notă:** Răspunsul a fost trunchiat: modelul a atins numărul maxim de tokeni de ieșire.</translation>
     </message>
@@ -855,7 +860,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+6"/>
         <source>Show a small button at the bottom of a text selection in the editor that opens the llama.cpp locator.</source>
-        <translation>Afișează un buton mic în partea de jos a unei selecții de text din editor, care deschide locatorul llama.cpp.</translation>
+        <translation>Afișează un buton mic în partea de jos a unei selecții de text din editor, care deschide localizatorul llama.cpp.</translation>
     </message>
     <message>
         <location line="+11"/>
@@ -893,7 +898,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/llamasettings.cpp" line="+61"/>
+        <location filename="../src/llamasettings.cpp" line="+70"/>
         <location line="+1"/>
         <source>Enable FIM</source>
         <translation>Activează FIM</translation>
@@ -965,7 +970,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Selectează și încarcă modelul. Dați din nou click pe modelul selectat pentru a-l descărca și a reseta selecția.</translation>
     </message>
     <message>
-        <location line="+352"/>
+        <location line="+349"/>
         <source>[llama.cpp] Error fetching fim completion from %1: %2</source>
         <translation>[llama.cpp] S-a produs o eroare la preluarea completării FIM de la %1: %2</translation>
     </message>
@@ -1012,7 +1017,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+121"/>
+        <location filename="../src/llamasettingspages.cpp" line="+129"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -1045,7 +1050,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Solicită la llama.cpp despre selecție (deschide localizatorul llama.cpp)</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-43"/>
+        <location filename="../src/llamasettings.cpp" line="-52"/>
         <source>Summarize the title of the conversation in a few words including one emoji. Use the language used in the conversation. Use plain text, no markdown.</source>
         <translation>Rezumați titlul conversației în câteva cuvinte, inclusiv un emoji. Folosiți limba folosită în conversație. Folosiți text simplu, fără markdown.</translation>
     </message>
@@ -1064,7 +1069,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Conversația de mai sus este lungă și va fi continuată într-o conversație nouă, cu o fereastră de context nouă. Redactați un document de preluare care să permită noii conversații să continue lucrul fără întrerupere, fără a vedea mesajele anterioare. Structurați-l ca markdown cu următoarele secțiuni: ## Task (ce a cerut utilizatorul și obiectivul general), ## Key Decisions (deciziile importante, constrângerile și preferințele), ## Work Done (fișierele modificate, comenzile rulate, modificările de cod și rezultatele acestora), ## Current State (ce este finalizat, ce este în curs, erorile întâlnite) și ## Next Steps (ce trebuie făcut în continuare pentru a finaliza sarcina). Fii precis și concret: păstrează căile de fișiere, numele funcțiilor și valorile exacte. Nu răspunde la ultima mesajă a utilizatorului; scrieți doar documentul de preluare.</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+25"/>
         <source>Create a summary of {selection}</source>
         <translation>Creați un rezumat al {selection}</translation>
     </message>
@@ -1097,7 +1102,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
 {diagnostics}</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-342"/>
+        <location filename="../src/llamasettingspages.cpp" line="-349"/>
         <source>Tools</source>
         <translation>Instrumente</translation>
     </message>
@@ -1112,7 +1117,12 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Sandbox</translation>
     </message>
     <message>
-        <location line="+274"/>
+        <location line="+201"/>
+        <source>Disabled</source>
+        <translation>Dezactivat</translation>
+    </message>
+    <message>
+        <location line="+80"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>&quot;duckduckgo&quot; nu necesită nicio cheie API; &quot;searxng&quot; necesită doar URL-ul instanței dvs.</translation>
     </message>
@@ -1125,7 +1135,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Activează integrarea cu llama.cpp.</translation>
     </message>
     <message>
-        <location line="-265"/>
+        <location line="-272"/>
         <location filename="../src/serversettingswidget.cpp" line="-382"/>
         <source>Server</source>
         <translation>Server</translation>
@@ -1320,22 +1330,19 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Declanșează automat completarea FIM (Fill-in-the-Middle) imediat ce utilizatorul oprește tastarea (navigarea în cod cu cursorul nu o declanșează).</translation>
     </message>
     <message>
-        <location line="+3"/>
         <source>Max Line Suffix</source>
-        <translation>Sufix maxim de linie</translation>
+        <translation type="vanished">Sufix maxim de linie</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Max Line Suffix:</source>
-        <translation>Sufix maxim de linie:</translation>
+        <translation type="vanished">Sufix maxim de linie:</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Do not auto-trigger FIM completion if there are more than this number of characters to the right of the cursor.</source>
-        <translation>Nu declanșa completarea FIM automat dacă există mai mulți caractere decât atât la dreapta cursorului.</translation>
+        <translation type="vanished">Nu declanșa completarea FIM automat dacă există mai mulți caractere decât atât la dreapta cursorului.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+3"/>
         <source>Max Cache Keys</source>
         <translation>Număr maxim de chei în memoria tampon</translation>
     </message>
@@ -1382,12 +1389,12 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+6"/>
         <source>Ring Line Scope</source>
-        <translation>Amploane linii în inel</translation>
+        <translation>Amploarea liniilor din inel</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Ring Line Scope:</source>
-        <translation>Amploane linii în inel:</translation>
+        <translation>Amploarea liniilor din inel:</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -1562,7 +1569,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+3"/>
         <source>Limits tokens to those that together have a cumulative probability of at least p</source>
-        <translation>Restringe tokenii la cei care împreună au o probabilitate cumulată de cel puțin p</translation>
+        <translation>Restrânge tokenii la cei care împreună au o probabilitate cumulată de cel puțin p</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -1577,7 +1584,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+2"/>
         <source>Limits tokens based on the minimum probability for a token to be considered, relative to the probability of the most likely token.</source>
-        <translation>Restringe tokenii în funcție de probabilitatea minimă necesară pentru ca un token să fie luat în considerare, față de probabilitatea tokenului cel mai probabil.</translation>
+        <translation>Restrânge tokenii în funcție de probabilitatea minimă necesară pentru ca un token să fie luat în considerare, față de probabilitatea tokenului cel mai probabil.</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -1667,7 +1674,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+3"/>
         <source>Limits tokens based on whether they appear in the output or not.</source>
-        <translation>Restringe tokenii în funcție de faptul dacă apar sau nu în ieșire.</translation>
+        <translation>Restrânge tokenii în funcție de faptul dacă apar sau nu în ieșire.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -1682,7 +1689,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+3"/>
         <source>Limits tokens based on how often they appear in the output.</source>
-        <translation>Restringe tokenii în funcție de cât de des apar în ieșire.</translation>
+        <translation>Restrânge tokenii în funcție de cât de des apar în ieșire.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -1795,9 +1802,34 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Modelul folosit de chat. Intrările sunt modelele servite de server; se poate tasta și un nume. &quot;Niciun model&quot; lasă chatul fără un model activ. Selectarea unui model aici îl încarcă pe server, ca lista derulantă a modelelor din chat.</translation>
     </message>
     <message>
-        <location line="+284"/>
+        <location line="+16"/>
+        <source>Loop Judge Model</source>
+        <translation>Model de evaluare a buclei</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loop Judge Model:</source>
+        <translation>Model de evaluare a buclei:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Optional decision model used to judge whether the chat model is stuck repeating near-identical tool calls (the exact-repeat loop detector works without it). Needs a decision-model GGUF served by the chat server, e.g. ggml-org/Laya-GGUF:Q8_0 or ggml-org/Kev-0.8B-GGUF:Q8_0. The entries are the models served by the server; a name can also be typed. Empty disables the judgement.</source>
+        <translation>Model de decizie opțional, folosit pentru a evalua dacă modelul de chat este blocat repetând apeluri de unelte aproape identice (detectorul de bucle pentru repetări exacte funcționează și fără el). Necesită un GGUF de model de decizie servit de serverul de chat, de ex. ggml-org/Laya-GGUF:Q8_0 sau ggml-org/Kev-0.8B-GGUF:Q8_0. Intrările sunt modelele servite de server; un nume poate fi și tastat. Gol dezactivează evaluarea.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Loop Judge Prompt</source>
+        <translation>Prompt de evaluare a buclei</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Question asked to the loop judge model about the recent tool calls. The answer is a fixed progress/stuck choice, so only the wording is editable.</source>
+        <translation>Întrebare adresată modelului de evaluare a buclei despre apelurile de unelte recente. Răspunsul este o alegere fixă progres/blocat, deci doar formularea este editabilă.</translation>
+    </message>
+    <message>
+        <location line="+272"/>
         <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key), &quot;tavily&quot; (requires an API key) or &quot;searxng&quot; (self-hosted metasearch, requires the instance URL).</source>
-        <translation>Backendul folosit de unelta websearch: &quot;duckduckgo&quot; (implicit, nu necesită cheie API), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, necesită o cheie API și un ID de motor de căutare), &quot;brave&quot; (Brave Search API, necesită o cheie API), &quot;tavily&quot; (necesită o cheie API) sau &quot;searxng&quot; (metacăutare auto-găzduită, necesită URL-ul instanței).</translation>
+        <translation>Backendul folosit de unealta websearch: &quot;duckduckgo&quot; (implicit, nu necesită cheie API), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, necesită o cheie API și un ID de motor de căutare), &quot;brave&quot; (Brave Search API, necesită o cheie API), &quot;tavily&quot; (necesită o cheie API) sau &quot;searxng&quot; (metacăutare auto-găzduită, necesită URL-ul instanței).</translation>
     </message>
     <message>
         <location line="+93"/>
@@ -1832,10 +1864,10 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+1"/>
         <source>A Hugging Face token (create one at %1), passed to the server as HF_TOKEN: it unlocks gated or private model repos and lifts the anonymous download rate limit. The managed server restarts when it changes.</source>
-        <translation>Un token Hugging Face (creeți unul la %1), transmis serverului ca HF_TOKEN: deblochează depozitele de modele cu acces restricționat sau private și ridică limita de rată a descărcărilor anonime. Serverul gestionat repornește când se modifică.</translation>
+        <translation>Un token Hugging Face (creați unul la %1), transmis serverului ca HF_TOKEN: deblochează depozitele de modele cu acces restricționat sau private și ridică limita de rată a descărcărilor anonime. Serverul gestionat repornește când se modifică.</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+50"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
         <translation>Suprascrie setarea globală &apos;Sandbox commands&apos; (Comenzi în sandbox) pentru acest proiect. Vezi setarea globală de pe pagina Llama Sandbox pentru ce restricționează sandbox-ul.</translation>
     </message>
@@ -1848,7 +1880,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Afișează tokenii pe secundă în interfața chatului.</translation>
     </message>
     <message>
-        <location line="-538"/>
+        <location line="-558"/>
         <source>Thinking Level</source>
         <translation>Nivel de gândire</translation>
     </message>
@@ -1862,7 +1894,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Modelul folosit pentru cereri auxiliare, cum ar fi titlurile conversațiilor și sugestiile de întrebări ulterioare; folosiți un model mic pentru a lăsa modelul principal de chat liber. Intrările sunt modelele servite de server; se poate tasta și un nume. Implicit se folosește modelul de chat activ.</translation>
     </message>
     <message>
-        <location line="+142"/>
+        <location line="+163"/>
         <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the working directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable in the Windows runtime section (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured below.</source>
         <translation>Dacă este bifat, uneltele de chat sunt limitate la un sandbox: comenzile bash rulează într-un sandbox de platformă care blochează scrierea în locațiile de sistem (bubblewrap/bwrap pe Linux, sandbox-exec pe macOS, un container de proces Microsoft MXC pe Windows), iar uneltele de fișiere pot scrie doar în directorul de lucru și în locațiile temporare. Locațiile de credențiale (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nu pot fi citite de nicio unealtă, iar comenzile din sandbox nu au acces la rețea (uneltele webfetch și websearch nu sunt afectate). Pe Windows, sandbox-ul folosește runtimeul wxc-exec.exe fixat la versiune, descărcabil în secțiunea de runtime pentru Windows (acolo poate fi indicat un runtime propriu), și necesită Windows 11 24H2 sau mai nou. Directoarele suplimentare și politica de rețea se configurează mai jos.</translation>
     </message>
@@ -1895,18 +1927,18 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+2"/>
         <source>The bash executable to run the bash tool with. If empty, the default bash is used (Git Bash). niubash - a native, MSYS2-free Bash - can additionally run in the Windows sandbox, where Git Bash cannot; use the Download... button to install it and Reset... to switch between the two.</source>
-        <translation>Executabilul bash cu care rulează unelta bash. Dacă este gol, este folosit bash-ul implicit (Git Bash). niubash - un Bash nativ, fără MSYS2 - poate rula suplimentar în sandboxul Windows, unde Git Bash nu poate; folosiți butonul Download... pentru a-l instala și Reset... pentru a comuta între cele două.</translation>
+        <translation>Executabilul bash cu care rulează unealta bash. Dacă este gol, este folosit bash-ul implicit (Git Bash). niubash - un Bash nativ, fără MSYS2 - poate rula suplimentar în sandboxul Windows, unde Git Bash nu poate; folosiți butonul Download... pentru a-l instala și Reset... pentru a comuta între cele două.</translation>
     </message>
     <message>
         <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key) or &quot;tavily&quot; (requires an API key).</source>
-        <translation type="vanished">Backendul folosit de unelta websearch: &quot;duckduckgo&quot; (implicit, nu necesită cheie API), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, necesită o cheie API și un ID de motor de căutare), &quot;brave&quot; (Brave Search API, necesită o cheie API) sau &quot;tavily&quot; (necesită o cheie API).</translation>
+        <translation type="vanished">Backendul folosit de unealta websearch: &quot;duckduckgo&quot; (implicit, nu necesită cheie API), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, necesită o cheie API și un ID de motor de căutare), &quot;brave&quot; (Brave Search API, necesită o cheie API) sau &quot;tavily&quot; (necesită o cheie API).</translation>
     </message>
     <message>
         <source>Thinking (reasoning) level for thinking-capable models: &quot;default&quot;, &quot;off&quot;, &quot;low&quot;, &quot;medium&quot;, &quot;high&quot; or &quot;max&quot;.</source>
         <translation type="vanished">Nivel de gândire (raționament) pentru modele capabile de gândire: &quot;default&quot;, &quot;off&quot;, &quot;low&quot;, &quot;medium&quot;, &quot;high&quot; sau &quot;max&quot;.</translation>
     </message>
     <message>
-        <location line="-250"/>
+        <location line="-271"/>
         <source>Chat Font Zoom</source>
         <translation>Zoom font chat</translation>
     </message>
@@ -1930,7 +1962,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Model auxiliar:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+186"/>
+        <location filename="../src/llamasettingspages.cpp" line="+185"/>
         <source>Default: chat model</source>
         <translation>Implicit: modelul de chat</translation>
     </message>
@@ -1939,7 +1971,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Modelul folosit pentru cereri auxiliare, cum ar fi titlurile conversațiilor și sugestiile de întrebări ulterioare. Folosiți un model mic pentru a lăsa modelul principal de chat liber. Lăsați gol pentru a folosi modelul de chat activ.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+9"/>
+        <location filename="../src/llamasettings.cpp" line="+30"/>
         <source>Conversation Title Prompt</source>
         <translation>Prompt pentru titlul conversației</translation>
     </message>
@@ -2050,12 +2082,12 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+24"/>
         <source>Locator Prompts</source>
-        <translation>Prompts de localizare</translation>
+        <translation>Prompts de localizator</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Built-in prompts of the &quot;ll&quot; locator. Only the first line of a prompt is shown in the menu; the full text is sent to the model. &quot;{selection}&quot; is replaced with the selected text, &quot;{file}&quot; and &quot;{line}&quot; with the current file and cursor line, &quot;{diagnostics}&quot; with the errors and warnings of the current file, and &quot;{git_diff}&quot; with the uncommitted changes of its git repository.</source>
-        <translation>Prompts încorporate ale localizatorului &quot;ll&quot;. În meniu este afișată doar prima linie a unui prompt; textul complet este trimis modelului. &quot;{selection}&quot; este înlocuit cu textul selectat, &quot;{file}&quot; și &quot;{line}&quot; cu fișierul curent și linia cursorului, &quot;{diagnostics}&quot; cu erorile și avertizările fișierului curent, iar &quot;{git_diff}&quot; cu modificările necommitate ale repositoriului git.</translation>
+        <translation>Prompts încorporate ale localizatorului &quot;ll&quot;. În meniu este afișată doar prima linie a unui prompt; textul complet este trimis modelului. &quot;{selection}&quot; este înlocuit cu textul selectat, &quot;{file}&quot; și &quot;{line}&quot; cu fișierul curent și linia cursorului, &quot;{diagnostics}&quot; cu erorile și avertizările fișierului curent, iar &quot;{git_diff}&quot; cu modificările necomitate ale depozitului git.</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -2108,7 +2140,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+353"/>
+        <location line="+352"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Comenzi în sandbox</translation>
@@ -2118,7 +2150,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Dacă este bifat, uneltele de chat sunt limitate la un sandbox: comenzile bash rulează într-un sandbox de platformă care blochează scrierea în locațiile de sistem (bubblewrap/bwrap pe Linux, sandbox-exec pe macOS, un container de proces Microsoft MXC pe Windows), iar uneltele de fișiere pot scrie doar în directorul proiectului și în locațiile temporare. Locațiile de credențiale (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nu pot fi citite de nicio unealtă, iar comenzile din sandbox nu au acces la rețea (uneltele webfetch și websearch nu sunt afectate). Pe Windows, sandbox-ul folosește timpul de execuție wxc-exec.exe cu versiune fixată, descărcabil din pagina de setări pentru unelte (LLAMA_WXC_EXEC poate indica acest fișier), și necesită Windows 11 24H2 sau mai nou. Directoarele suplimentare și politica de rețea se configurează în pagina de setări Sandbox.</translation>
     </message>
     <message>
-        <location line="-333"/>
+        <location line="-332"/>
         <source>Sandbox writable directories</source>
         <translation>Directoare scriabile în sandbox</translation>
     </message>
@@ -2179,20 +2211,20 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <source>A niubash bash launcher (winuxcmd\bin\bash.exe) to run the bash tool with on Windows. niubash is a native, MSYS2-free Bash, so - unlike Git Bash - it can run in the Windows sandbox. If empty, the one downloaded from this page is used, then Git Bash.</source>
-        <translation type="vanished">Un lansator bash niubash (winuxcmd\bin\bash.exe) pentru a rula unelța bash pe Windows. niubash este un Bash nativ, fără MSYS2, deci - spre deosebire de Git Bash - poate rula în sandboxul Windows. Dacă este gol, este folosit cel descărcat de pe această pagină, apoi Git Bash.</translation>
+        <translation type="vanished">Un lansator bash niubash (winuxcmd\bin\bash.exe) pentru a rula unealta bash pe Windows. niubash este un Bash nativ, fără MSYS2, deci - spre deosebire de Git Bash - poate rula în sandboxul Windows. Dacă este gol, este folosit cel descărcat de pe această pagină, apoi Git Bash.</translation>
     </message>
     <message>
         <location line="+17"/>
         <location line="+1"/>
-        <location line="+277"/>
+        <location line="+276"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Încarcă instrucțiunile proiectului</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-276"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
-        <translation>Dacă este bifat, fișierul cu instrucțiunile proiectului curent este adăugat la mesajul de sistem al chatului. Fișierul este AGENTS.md, cu revenire la CLAUDE.md, și este căutat în directorul proiectului, urcând până la rădăcina repositoriului git, astfel încât un monorepo poate păstra un singur fișier de instrucțiuni pentru toate proiectele sale. Fișierele mai mari de 32 KB sunt trunchiate.</translation>
+        <translation>Dacă este bifat, fișierul cu instrucțiunile proiectului curent este adăugat la mesajul de sistem al chatului. Fișierul este AGENTS.md, cu revenire la CLAUDE.md, și este căutat în directorul proiectului, urcând până la rădăcina depozitului git, astfel încât un monorepo poate păstra un singur fișier de instrucțiuni pentru toate proiectele sale. Fișierele mai mari de 32 KB sunt trunchiate.</translation>
     </message>
     <message>
         <location line="+11"/>
@@ -2236,7 +2268,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <source>Backend used by the websearch tool: &quot;exa&quot; (default, no API key required), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key) or &quot;tavily&quot; (requires an API key).</source>
-        <translation type="vanished">Backendul folosit de unelta websearch: &quot;exa&quot; (implicit, nu necesită cheie API), &quot;google&quot; (Custom Search JSON API, necesită o cheie API și un ID de motor de căutare), &quot;brave&quot; (Brave Search API, necesită o cheie API) sau &quot;tavily&quot; (necesită o cheie API).</translation>
+        <translation type="vanished">Backendul folosit de unealta websearch: &quot;exa&quot; (implicit, nu necesită cheie API), &quot;google&quot; (Custom Search JSON API, necesită o cheie API și un ID de motor de căutare), &quot;brave&quot; (Brave Search API, necesită o cheie API) sau &quot;tavily&quot; (necesită o cheie API).</translation>
     </message>
     <message>
         <location line="+10"/>
@@ -2251,7 +2283,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+2"/>
         <source>URL of the Exa MCP endpoint used by the websearch tool.</source>
-        <translation>URL-ul endpointului MCP Exa folosit de unelta websearch.</translation>
+        <translation>URL-ul endpointului MCP Exa folosit de unealta websearch.</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -2281,7 +2313,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+2"/>
         <source>URL of the Google Custom Search (customsearch/v1) endpoint used by the websearch tool.</source>
-        <translation>URL-ul endpointului Google Custom Search (customsearch/v1) folosit de unelta websearch.</translation>
+        <translation>URL-ul endpointului Google Custom Search (customsearch/v1) folosit de unealta websearch.</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -2326,7 +2358,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+2"/>
         <source>URL of the Brave Search API endpoint used by the websearch tool (the &quot;brave&quot; provider).</source>
-        <translation>URL-ul endpointului Brave Search API folosit de unelta websearch (furnizorul &quot;brave&quot;).</translation>
+        <translation>URL-ul endpointului Brave Search API folosit de unealta websearch (furnizorul &quot;brave&quot;).</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -2356,7 +2388,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+2"/>
         <source>URL of the Tavily search endpoint used by the websearch tool (the &quot;tavily&quot; provider).</source>
-        <translation>URL-ul endpointului de căutare Tavily folosit de unelta websearch (furnizorul &quot;tavily&quot;).</translation>
+        <translation>URL-ul endpointului de căutare Tavily folosit de unealta websearch (furnizorul &quot;tavily&quot;).</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -2474,7 +2506,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Suprascrie setarea globală „Sandbox commands” (Comenzi în sandbox) pentru acest proiect. Vezi setarea globală de pe pagina Llama Tools pentru ce restricționează sandbox-ul.</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+74"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>Suprascrie setarea globală „Load project instructions” (Încarcă instrucțiunile proiectului) pentru acest proiect. Vezi setarea globală de pe pagina Llama Tools pentru ce se încarcă.</translation>
     </message>
@@ -2483,7 +2515,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">&quot;duckduckgo&quot; nu necesită cheie API</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+144"/>
+        <location filename="../src/llamasettingspages.cpp" line="+152"/>
         <source>Web Search</source>
         <translation>Căutare web</translation>
     </message>
@@ -2539,7 +2571,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <location line="+13"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+177"/>
         <location filename="../src/skillssettingswidget.cpp" line="+61"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+198"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+202"/>
         <source>Add...</source>
         <translation>Adaugă...</translation>
     </message>
@@ -2564,7 +2596,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+16"/>
         <source>Only the first line of a prompt is shown in the locator menu; the full text is sent to the model. &quot;{selection}&quot; is replaced with the selected text, &quot;{file}&quot; and &quot;{line}&quot; with the current file and cursor line, &quot;{diagnostics}&quot; with the errors and warnings of the current file, and &quot;{git_diff}&quot; with the uncommitted changes of its git repository.</source>
-        <translation>Doar prima linie a unui prompt este afișată în meniul locator; textul complet este trimis modelului. &quot;{selection}&quot; este înlocuit cu textul selectat, &quot;{file}&quot; și &quot;{line}&quot; cu fișierul curent și linia cursorului, &quot;{diagnostics}&quot; cu erorile și avertismentele fișierului curent, iar &quot;{git_diff}&quot; cu modificările necommit-ite din repositoriul său git.</translation>
+        <translation>Doar prima linie a unui prompt este afișată în meniul localizatorului; textul complet este trimis modelului. &quot;{selection}&quot; este înlocuit cu textul selectat, &quot;{file}&quot; și &quot;{line}&quot; cu fișierul curent și linia cursorului, &quot;{diagnostics}&quot; cu erorile și avertismentele fișierului curent, iar &quot;{git_diff}&quot; cu modificările necomitate din depozitul său git.</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -2582,13 +2614,18 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Preluare</translation>
     </message>
     <message>
+        <location line="+4"/>
+        <source>Loop Judge</source>
+        <translation>Evaluarea buclei</translation>
+    </message>
+    <message>
         <source>Compaction</source>
         <translation type="vanished">Compactare</translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Locator (&quot;ll&quot;)</source>
-        <translation>Locator (&quot;ll&quot;)</translation>
+        <translation>Localizator (&quot;ll&quot;)</translation>
     </message>
     <message>
         <location filename="../src/sandboxsettingswidget.cpp" line="-191"/>
@@ -2605,7 +2642,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Directoare doar pentru citire:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-341"/>
+        <location filename="../src/llamasettings.cpp" line="-340"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Directoare suplimentare citibile în interiorul sandbox-ului. Doar containerul de procese Windows restricționează citirile (celelalte platforme expun deja sistemul de fișiere doar pentru citire), de aceea aceasta are efect doar pe Windows.</translation>
@@ -2619,7 +2656,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <location filename="../src/llamasettings.cpp" line="+9"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories that no tool may read (or write to), on top of the built-in credential locations, which are always protected.</source>
-        <translation>Directoare suplimentare care nu pot fi citite (sau scrise) de nicio unelță, în plus față de locațiile de credențiale încorporate, care sunt întotdeauna protejate.</translation>
+        <translation>Directoare suplimentare care nu pot fi citite (sau scrise) de nicio unealtă, în plus față de locațiile de credențiale încorporate, care sunt întotdeauna protejate.</translation>
     </message>
     <message>
         <location filename="../src/sandboxsettingswidget.cpp" line="+19"/>
@@ -2628,7 +2665,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="+14"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-211"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-215"/>
         <location line="+86"/>
         <source>Download...</source>
         <translation>Descarcă...</translation>
@@ -2636,7 +2673,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+11"/>
         <source>The sandboxed bash tool on Windows runs in a Microsoft MXC process container.</source>
-        <translation>Unelta bash izolată pe Windows rulează într-un container de proces Microsoft MXC.</translation>
+        <translation>Unealta bash izolată pe Windows rulează într-un container de proces Microsoft MXC.</translation>
     </message>
     <message>
         <location line="+33"/>
@@ -2689,7 +2726,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+25"/>
         <source>&quot;Sandbox commands&quot; is enabled, but %1. The bash tool refuses to run commands until the sandbox is available or the setting is disabled.</source>
-        <translation>„Sandbox commands” (Comenzi în sandbox) este activat, dar %1. Unelța bash refuză să execute comenzi până când sandbox-ul este disponibil sau setarea este dezactivată.</translation>
+        <translation>„Sandbox commands” (Comenzi în sandbox) este activat, dar %1. Unealta bash refuză să execute comenzi până când sandbox-ul este disponibil sau setarea este dezactivată.</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -2779,7 +2816,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="+32"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+416"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+420"/>
         <source>Name: %1</source>
         <translation>Nume: %1</translation>
     </message>
@@ -2804,14 +2841,14 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>%1 skilluri</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="-426"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-430"/>
         <source>Select a tool to view its definition</source>
-        <translation>Selectați o unelță pentru a-i vizualiza definiția</translation>
+        <translation>Selectați o unealtă pentru a-i vizualiza definiția</translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Tool</source>
-        <translation>Unelță</translation>
+        <translation>Unealtă</translation>
     </message>
     <message>
         <source>Download ripgrep %1</source>
@@ -2826,7 +2863,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Izolarea (comenzi, directoare, rețea) se configurează pe pagina de setări Sandbox.</translation>
     </message>
     <message>
-        <location line="+228"/>
+        <location line="+232"/>
         <source>Edit</source>
         <translation>Modifică</translation>
     </message>
@@ -2841,7 +2878,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Intern</translation>
     </message>
     <message>
-        <location line="-288"/>
+        <location line="-292"/>
         <source>The search and find tools use ripgrep, which is not installed on this system.</source>
         <translation>Uneltele search și find folosesc ripgrep, care nu este instalat pe acest sistem.</translation>
     </message>
@@ -2852,7 +2889,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location filename="../src/sandboxsettingswidget.cpp" line="-129"/>
         <source>The sandboxed bash tool on Windows uses the Microsoft MXC runtime (wxc-exec), which is not installed on this system.</source>
-        <translation>Unelța bash izolată pe Windows folosește runtimeul Microsoft MXC (wxc-exec), care nu este instalat pe acest sistem.</translation>
+        <translation>Unealta bash izolată pe Windows folosește runtimeul Microsoft MXC (wxc-exec), care nu este instalat pe acest sistem.</translation>
     </message>
     <message>
         <source>Windows sandbox runtime: %1</source>
@@ -2886,11 +2923,11 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <source>The bash tool on Windows runs Git Bash, which cannot initialize inside the Windows sandbox (microsoft/mxc#1061). niubash, a native MSYS2-free Bash that can, is not installed on this system.</source>
-        <translation type="vanished">Unelța bash pe Windows rulează Git Bash, care nu se poate inițializa în sandboxul Windows (microsoft/mxc#1061). niubash, un Bash nativ, fără MSYS2, care se poate inițializa, nu este instalat pe acest sistem.</translation>
+        <translation type="vanished">Unealta bash pe Windows rulează Git Bash, care nu se poate inițializa în sandboxul Windows (microsoft/mxc#1061). niubash, un Bash nativ, fără MSYS2, care se poate inițializa, nu este instalat pe acest sistem.</translation>
     </message>
     <message>
         <source>The bash tool on Windows runs niubash, which can initialize inside the Windows sandbox.</source>
-        <translation type="vanished">Unelța bash pe Windows rulează niubash, care se poate inițializa în sandboxul Windows.</translation>
+        <translation type="vanished">Unealta bash pe Windows rulează niubash, care se poate inițializa în sandboxul Windows.</translation>
     </message>
     <message>
         <source>niubash (Windows sandbox bash)</source>
@@ -2899,7 +2936,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+14"/>
         <source>Switch the bash tool between Git Bash (the default, cleared from the field) and the downloaded niubash (the only bash that runs in the Windows sandbox).</source>
-        <translation>Comută unelta bash între Git Bash (implicitul, șters din câmp) și niubash descărcat (singurul bash care rulează în sandboxul Windows).</translation>
+        <translation>Comută unealta bash între Git Bash (implicitul, șters din câmp) și niubash descărcat (singurul bash care rulează în sandboxul Windows).</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -2909,7 +2946,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+5"/>
         <source>The default bash (Git Bash) cannot initialize inside the Windows sandbox (microsoft/mxc#1061). Download niubash to run the bash tool in the sandbox.</source>
-        <translation>Bash-ul implicit (Git Bash) nu se poate inițializa în sandboxul Windows (microsoft/mxc#1061). Descărcați niubash pentru a rula unelta bash în sandbox.</translation>
+        <translation>Bash-ul implicit (Git Bash) nu se poate inițializa în sandboxul Windows (microsoft/mxc#1061). Descărcați niubash pentru a rula unealta bash în sandbox.</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -2917,7 +2954,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Acest bash se poate inițializa în sandboxul Windows.</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+46"/>
         <source>bash (Windows)</source>
         <translation>bash (Windows)</translation>
     </message>
@@ -2952,7 +2989,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     <message>
         <location line="+3"/>
         <source>The tools served by this server are listed below; check a tool to enable it for the chat.</source>
-        <translation>Uneltele servite de acest server sunt listate mai jos; bifați o unelță pentru a o activa în chat.</translation>
+        <translation>Uneltele servite de acest server sunt listate mai jos; bifați o unealtă pentru a o activa în chat.</translation>
     </message>
     <message>
         <location line="+8"/>
@@ -3196,17 +3233,17 @@ Authorization: Bearer &lt;token&gt;</translation>
     <message>
         <location line="+5"/>
         <source>%1 Hugging Face rate-limits anonymous downloads; wait a few minutes and resume, or set a Hugging Face token on the Server settings page to lift the limit.</source>
-        <translation>%1 Hugging Face limitează rata descărcărilor anonime; așteptați câteva minute și reluați, sau setați un token Hugging Face pe pagina de setări Server pentru a ridica limita.</translation>
+        <translation>%1 Hugging Face limitează rata descărcărilor anonime; așteptați câteva minute și reiați, sau setați un token Hugging Face pe pagina de setări Server pentru a ridica limita.</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>%1 Free up space on the model volume, then resume the download: the partial files are kept.</source>
-        <translation>%1 Eliberați spațiu pe volumul modelului, apoi reluați descărcarea: fișierele parțiale sunt păstrate.</translation>
+        <translation>%1 Eliberați spațiu pe volumul modelului, apoi reiați descărcarea: fișierele parțiale sunt păstrate.</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>%1 Check the network connection, then resume the download: the partial files are kept.</source>
-        <translation>%1 Verificați conexiunea la rețea, apoi reluați descărcarea: fișierele parțiale sunt păstrate.</translation>
+        <translation>%1 Verificați conexiunea la rețea, apoi reiați descărcarea: fișierele parțiale sunt păstrate.</translation>
     </message>
     <message>
         <location line="+183"/>
@@ -3336,14 +3373,13 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Descărcarea este completă, dar verificarea integrității a eșuat: %1 Eliminați modelul de pe pagina de setări Server și descărcați-l din nou.</translation>
     </message>
     <message>
-        <location line="+18"/>
         <source>Verifying integrity: %1%% (%2 of %3 files)</source>
-        <translation>Se verifică integritatea: %1%% (%2 din %3 fișiere)</translation>
+        <translation type="vanished">Se verifică integritatea: %1%% (%2 din %3 fișiere)</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+22"/>
         <source>Verifying integrity: %1%</source>
-        <translation>Se verifică integritatea: %1%</translation>
+        <translation>Se verifică integritatea: %1%</translation>
     </message>
     <message>
         <location line="+11"/>
@@ -3368,17 +3404,17 @@ Authorization: Bearer &lt;token&gt;</translation>
     <message>
         <location line="+6"/>
         <source>The device memory budget on this machine is ~%1; builds that will not fit are marked in the Memory column.</source>
-        <translation>Bugetul de memorie al dispozitivului pe această mașină este de ~%1; build-urile care nu se vor încadra sunt marcate în coloana Memorie.</translation>
+        <translation>Bugetul de memorie al dispozitivului pe această mașină este de ~%1; build-urile care nu se vor încadra sunt marcate în coloana Memorie.</translation>
     </message>
     <message>
         <location line="+57"/>
         <source>Won&apos;t fit</source>
-        <translation>Nu se încadrează</translation>
+        <translation>Nu se încadrează</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>May be tight</source>
-        <translation>S-ar putea să fie la limită</translation>
+        <translation>S-ar putea să fie la limită</translation>
     </message>
     <message>
         <source>The device memory budget on this machine is ~%1; builds that will not fit are marked.</source>
@@ -3422,7 +3458,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <location line="+10"/>
         <location line="+77"/>
         <source>Resume</source>
-        <translation>Reluează</translation>
+        <translation>Reia</translation>
     </message>
     <message>
         <location line="-238"/>
@@ -3432,7 +3468,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Instalat</translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-312"/>
+        <source>Verifying integrity: %1% (%2 of %3 files)</source>
+        <translation>Se verifică integritatea: %1% (%2 din %3 fișiere)</translation>
+    </message>
+    <message>
+        <location line="+238"/>
         <source>Model may not fit this machine</source>
         <translation>Modelul s-ar putea să nu se încadreze pe această mașină</translation>
     </message>
@@ -3458,7 +3499,7 @@ Descărcați oricum?</translation>
     <message>
         <location line="+0"/>
         <source>Resuming...</source>
-        <translation>Se reluează...</translation>
+        <translation>Se reia...</translation>
     </message>
     <message>
         <location line="+16"/>
@@ -3473,12 +3514,12 @@ Descărcați oricum?</translation>
     <message>
         <location line="+18"/>
         <source>Verifying...</source>
-        <translation>Se verifică...</translation>
+        <translation>Se verifică...</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Verifying %1...</source>
-        <translation>Se verifică %1...</translation>
+        <translation>Se verifică %1...</translation>
     </message>
     <message>
         <location line="+13"/>
@@ -3513,7 +3554,7 @@ Descărcați oricum?</translation>
     <message>
         <location line="+7"/>
         <source>The download did not finish: the server kept the partial files. Resume it (right-click) or remove the model.</source>
-        <translation>Descărcarea nu s-a încheiat: serverul a păstrat fișierele parțiale. Reluați-o (faceți clic cu dreapta) sau eliminați modelul.</translation>
+        <translation>Descărcarea nu s-a încheiat: serverul a păstrat fișierele parțiale. Reiați-o (faceți clic cu dreapta) sau eliminați modelul.</translation>
     </message>
     <message>
         <location line="+29"/>
@@ -3715,7 +3756,7 @@ Descărcați-l din nou (faceți clic cu dreapta) pentru a înlocui fișierele de
     <message>
         <location line="-228"/>
         <source>Resume download</source>
-        <translation>Reluează descărcarea</translation>
+        <translation>Reia descărcarea</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -3730,7 +3771,7 @@ Descărcați-l din nou (faceți clic cu dreapta) pentru a înlocui fișierele de
     <message>
         <location line="+2"/>
         <source>The integrity check failed for this model: removes the broken files and downloads them again; the intact files stay.</source>
-        <translation>Verificarea integrității a eșuat pentru acest model: elimină fișierele defecte și le descarcă din nou; fișierele intacte rămân.</translation>
+        <translation>Verificarea integrității a eșuat pentru acest model: elimină fișierele defecte și le descarcă din nou; fișierele intacte rămân.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -3745,17 +3786,17 @@ Descărcați-l din nou (faceți clic cu dreapta) pentru a înlocui fișierele de
     <message>
         <location line="+1"/>
         <source>The model &quot;%1&quot; did not pass the integrity check. %2</source>
-        <translation>Modelul &quot;%1&quot; nu a trecut verificarea integrității. %2</translation>
+        <translation>Modelul &quot;%1&quot; nu a trecut verificarea integrității. %2</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Remove the broken files and download them again?</source>
-        <translation>Se elimină fișierele defecte și se descarcă din nou?</translation>
+        <translation>Se elimină fișierele defecte și se descarcă din nou?</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Remove its files and download it again?</source>
-        <translation>Se elimină fișierele sale și se descarcă din nou?</translation>
+        <translation>Se elimină fișierele sale și se descarcă din nou?</translation>
     </message>
     <message>
         <source>The model &quot;%1&quot; did not pass the integrity check. Remove its files and download it again?</source>
@@ -3984,15 +4025,15 @@ Descărcați-l din nou (faceți clic cu dreapta) pentru a înlocui fișierele de
     </message>
     <message>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
-        <translation type="vanished">Eroare de unelță: &quot;path&quot; trebuie să fie un șir nevid.</translation>
+        <translation type="vanished">Eroare de unealtă: &quot;path&quot; trebuie să fie un șir nevid.</translation>
     </message>
     <message>
         <source>Tool error: every edit needs an &quot;oldText&quot; and a &quot;newText&quot;.</source>
-        <translation type="vanished">Eroare de unelță: fiecare modificare are nevoie de un &quot;oldText&quot; și un &quot;newText&quot;.</translation>
+        <translation type="vanished">Eroare de unealtă: fiecare modificare are nevoie de un &quot;oldText&quot; și un &quot;newText&quot;.</translation>
     </message>
     <message>
         <source>Tool error: &quot;edits&quot; must contain at least one replacement.</source>
-        <translation type="vanished">Eroare de unelță: &quot;edits&quot; trebuie să conțină cel puțin o înlocuire.</translation>
+        <translation type="vanished">Eroare de unealtă: &quot;edits&quot; trebuie să conțină cel puțin o înlocuire.</translation>
     </message>
     <message>
         <source>Cannot edit &quot;%1&quot;: file not found. Use read_file to verify the path, or write to create the file.</source>
@@ -4020,7 +4061,7 @@ Descărcați-l din nou (faceți clic cu dreapta) pentru a înlocui fișierele de
     </message>
     <message>
         <source>Error: ripgrep (rg) was not found. It can be downloaded from the Llama.cpp Chat tools settings page, or installed manually from https://github.com/BurntSushi/ripgrep, to use the find tool.</source>
-        <translation type="vanished">Eroare: ripgrep (rg) nu a fost găsit. Poate fi descărcat de pe pagina de setări a uneltelor Llama.cpp Chat sau instalat manual de pe https://github.com/BurntSushi/ripgrep, pentru a folosi unelta find.</translation>
+        <translation type="vanished">Eroare: ripgrep (rg) nu a fost găsit. Poate fi descărcat de pe pagina de setări a uneltelor Llama.cpp Chat sau instalat manual de pe https://github.com/BurntSushi/ripgrep, pentru a folosi unealta find.</translation>
     </message>
     <message>
         <source>Error: the pattern must not be empty.</source>
@@ -4118,7 +4159,7 @@ Director de lucru: %2</translation>
     </message>
     <message>
         <source>The MCP tool &quot;%1&quot; is not available (no connected MCP server serves it).</source>
-        <translation type="vanished">Unelta MCP &quot;%1&quot; nu este disponibilă (niciun server MCP conectat nu o pune la dispoziție).</translation>
+        <translation type="vanished">Unealta MCP &quot;%1&quot; nu este disponibilă (niciun server MCP conectat nu o pune la dispoziție).</translation>
     </message>
     <message>
         <source>Cannot reach the MCP server.</source>
@@ -4142,11 +4183,11 @@ Director de lucru: %2</translation>
     </message>
     <message>
         <source>MCP tool &quot;%1&quot; failed: %2</source>
-        <translation type="vanished">Unelta MCP &quot;%1&quot; a eșuat: %2</translation>
+        <translation type="vanished">Unealta MCP &quot;%1&quot; a eșuat: %2</translation>
     </message>
     <message>
         <source>MCP tool &quot;%1&quot; failed: the MCP server did not respond (connection error or timeout).</source>
-        <translation type="vanished">Unelta MCP &quot;%1&quot; a eșuat: serverul MCP nu a răspuns (eroare de conexiune sau timeout).</translation>
+        <translation type="vanished">Unealta MCP &quot;%1&quot; a eșuat: serverul MCP nu a răspuns (eroare de conexiune sau timeout).</translation>
     </message>
     <message>
         <source>The MCP server restarted; the call was not executed. Please try again.</source>
@@ -4154,7 +4195,7 @@ Director de lucru: %2</translation>
     </message>
     <message>
         <source>MCP server returned HTTP %1 for tool call.</source>
-        <translation type="vanished">Serverul MCP a returnat HTTP %1 pentru apelul de unelță.</translation>
+        <translation type="vanished">Serverul MCP a returnat HTTP %1 pentru apelul de unealtă.</translation>
     </message>
     <message>
         <source>MCP server returned an empty or malformed response.</source>
@@ -4162,7 +4203,7 @@ Director de lucru: %2</translation>
     </message>
     <message>
         <source>MCP tool &quot;%1&quot; was stopped by the user.</source>
-        <translation type="vanished">Unelta MCP &quot;%1&quot; a fost oprită de utilizator.</translation>
+        <translation type="vanished">Unealta MCP &quot;%1&quot; a fost oprită de utilizator.</translation>
     </message>
     <message>
         <source>Download the Windows sandbox runtime (MXC)</source>
@@ -4174,7 +4215,7 @@ Director de lucru: %2</translation>
     </message>
     <message>
         <source>The &apos;Sandbox commands&apos; setting confines the bash tool on Windows to a Microsoft MXC process container. The pinned wxc-exec.exe runtime is not installed on this system, so it can be downloaded here instead. MXC is published under the MIT license.</source>
-        <translation type="vanished">Setarea &apos;Comenzi în sandbox&apos; limitează unelta bash pe Windows la un container de procese Microsoft MXC. Runtimeul wxc-exec.exe fixat la versiune nu este instalat pe acest sistem, de aceea poate fi descărcat de aici în schimb. MXC este publicat sub licența MIT.</translation>
+        <translation type="vanished">Setarea &apos;Comenzi în sandbox&apos; limitează unealta bash pe Windows la un container de procese Microsoft MXC. Runtimeul wxc-exec.exe fixat la versiune nu este instalat pe acest sistem, de aceea poate fi descărcat de aici în schimb. MXC este publicat sub licența MIT.</translation>
     </message>
     <message>
         <source>The package holds no wxc-exec.exe binary.</source>
@@ -4226,7 +4267,7 @@ Director de lucru: %2</translation>
     </message>
     <message>
         <source>The bash tool on Windows normally runs Git Bash, but its MSYS2 runtime cannot initialize inside the Windows sandbox (microsoft/mxc#1061). niubash is a native, MSYS2-free Bash that can, so it can be downloaded here to run the bash tool in the sandbox. niubash is published under the MIT license.</source>
-        <translation type="vanished">Unelța bash pe Windows rulează de obicei Git Bash, dar runtime-ul său MSYS2 nu se poate inițializa în sandboxul Windows (microsoft/mxc#1061). niubash este un Bash nativ, fără MSYS2, care se poate inițializa, de aceea poate fi descărcat aici pentru a rula unelța bash în sandbox. niubash este publicat sub licența MIT.</translation>
+        <translation type="vanished">Unealta bash pe Windows rulează de obicei Git Bash, dar runtime-ul său MSYS2 nu se poate inițializa în sandboxul Windows (microsoft/mxc#1061). niubash este un Bash nativ, fără MSYS2, care se poate inițializa, de aceea poate fi descărcat aici pentru a rula unealta bash în sandbox. niubash este publicat sub licența MIT.</translation>
     </message>
     <message>
         <source>The package holds no niubash shell.</source>
@@ -4270,7 +4311,7 @@ Director de lucru: %2</translation>
     </message>
     <message>
         <source>Image &quot;%1&quot; is %2 MB large and exceeds the %3 MB read limit; resize it first (e.g. with the bash tool).</source>
-        <translation type="vanished">Imaginea &quot;%1&quot; are %2 MB și depășește limita de citire de %3 MB; redimensionați-o mai întâi (de ex. cu unelta bash).</translation>
+        <translation type="vanished">Imaginea &quot;%1&quot; are %2 MB și depășește limita de citire de %3 MB; redimensionați-o mai întâi (de ex. cu unealta bash).</translation>
     </message>
     <message>
         <source>Image file &quot;%1&quot; (%2, %3 bytes). Its content is attached as an image.</source>
@@ -4290,7 +4331,7 @@ Director de lucru: %2</translation>
     </message>
     <message>
         <source>Line %1 of &quot;%2&quot; is larger than the %3 KB read limit; the file cannot be read with this tool.</source>
-        <translation type="vanished">Linia %1 din &quot;%2&quot; este mai mare decât limita de citire de %3 KB; fișierul nu poate fi citit cu această unelță.</translation>
+        <translation type="vanished">Linia %1 din &quot;%2&quot; este mai mare decât limita de citire de %3 KB; fișierul nu poate fi citit cu această unealtă.</translation>
     </message>
     <message>
         <source> %1 KB limit reached.</source>
@@ -4346,7 +4387,7 @@ Director de lucru: %2</translation>
     </message>
     <message>
         <source>Error: ripgrep (rg) was not found. It can be downloaded from the Llama.cpp Chat tools settings page, or installed manually from https://github.com/BurntSushi/ripgrep, to use the search tool.</source>
-        <translation type="vanished">Eroare: ripgrep (rg) nu a fost găsit. Poate fi descărcat de pe pagina de setări a uneltelor Llama.cpp Chat sau instalat manual de pe https://github.com/BurntSushi/ripgrep, pentru a folosi unelta search.</translation>
+        <translation type="vanished">Eroare: ripgrep (rg) nu a fost găsit. Poate fi descărcat de pe pagina de setări a uneltelor Llama.cpp Chat sau instalat manual de pe https://github.com/BurntSushi/ripgrep, pentru a folosi unealta search.</translation>
     </message>
     <message>
         <source>Error: path does not exist: %1</source>
@@ -4386,11 +4427,11 @@ Director de lucru: %2</translation>
     </message>
     <message>
         <source>Tool error: both &quot;description&quot; and &quot;prompt&quot; are required.</source>
-        <translation type="vanished">Eroare de unelță: &quot;description&quot; și &quot;prompt&quot; sunt obligatorii.</translation>
+        <translation type="vanished">Eroare de unealtă: &quot;description&quot; și &quot;prompt&quot; sunt obligatorii.</translation>
     </message>
     <message>
         <source>Tool error: unknown subagent_type &quot;%1&quot; (expected &quot;explore&quot; or &quot;general&quot;)</source>
-        <translation type="vanished">Eroare de unelță: subagent_type necunoscut &quot;%1&quot; (așteptat &quot;explore&quot; sau &quot;general&quot;)</translation>
+        <translation type="vanished">Eroare de unealtă: subagent_type necunoscut &quot;%1&quot; (așteptat &quot;explore&quot; sau &quot;general&quot;)</translation>
     </message>
     <message>
         <source>Task: %1</source>
@@ -4418,19 +4459,19 @@ Director de lucru: %2</translation>
     </message>
     <message>
         <source>Tool error: &quot;todos&quot; must contain at least one task.</source>
-        <translation type="vanished">Eroare de unelță: &quot;todos&quot; trebuie să conțină cel puțin un task.</translation>
+        <translation type="vanished">Eroare de unealtă: &quot;todos&quot; trebuie să conțină cel puțin un task.</translation>
     </message>
     <message>
         <source>Tool error: task %1 has an empty &quot;content&quot;.</source>
-        <translation type="vanished">Eroare de unelță: taskul %1 are un &quot;content&quot; gol.</translation>
+        <translation type="vanished">Eroare de unealtă: taskul %1 are un &quot;content&quot; gol.</translation>
     </message>
     <message>
         <source>Tool error: task %1 has unknown status &quot;%2&quot; (expected &quot;pending&quot;, &quot;in_progress&quot; or &quot;completed&quot;).</source>
-        <translation type="vanished">Eroare de unelță: taskul %1 are starea necunoscută &quot;%2&quot; (așteptat &quot;pending&quot;, &quot;in_progress&quot; sau &quot;completed&quot;).</translation>
+        <translation type="vanished">Eroare de unealtă: taskul %1 are starea necunoscută &quot;%2&quot; (așteptat &quot;pending&quot;, &quot;in_progress&quot; sau &quot;completed&quot;).</translation>
     </message>
     <message>
         <source>Tool error: only one task may be &quot;in_progress&quot; at a time (%1 given).</source>
-        <translation type="vanished">Eroare de unelță: doar un singur task poate fi &quot;in_progress&quot; în același timp (%1 dat).</translation>
+        <translation type="vanished">Eroare de unealtă: doar un singur task poate fi &quot;in_progress&quot; în același timp (%1 dat).</translation>
     </message>
     <message>
         <source>Task list updated: %1 of %2 completed.</source>
@@ -4458,7 +4499,7 @@ Director de lucru: %2</translation>
     </message>
     <message>
         <source>Clear the bash override: the bash tool uses the default bash, Git Bash (a recognized bash on the PATH, then the one shipped with Git for Windows).</source>
-        <translation type="vanished">Șterge suprascrierea bash: unelta bash folosește bash-ul implicit, Git Bash (un bash recunoscut din PATH, apoi cel livrat cu Git for Windows).</translation>
+        <translation type="vanished">Șterge suprascrierea bash: unealta bash folosește bash-ul implicit, Git Bash (un bash recunoscut din PATH, apoi cel livrat cu Git for Windows).</translation>
     </message>
     <message>
         <source>Reset to niubash</source>
@@ -4526,7 +4567,7 @@ Director de lucru: %2</translation>
     </message>
     <message>
         <source>Tool error: &quot;query&quot; must be a non-empty string.</source>
-        <translation type="vanished">Eroare de unelță: &quot;query&quot; trebuie să fie un șir nevid.</translation>
+        <translation type="vanished">Eroare de unealtă: &quot;query&quot; trebuie să fie un șir nevid.</translation>
     </message>
     <message>
         <source>Search failed: %1</source>
@@ -4630,7 +4671,7 @@ Director de lucru: %2</translation>
     </message>
     <message>
         <source>Tool error: &quot;content&quot; is required.</source>
-        <translation type="vanished">Eroare de unelță: &quot;content&quot; este obligatoriu.</translation>
+        <translation type="vanished">Eroare de unealtă: &quot;content&quot; este obligatoriu.</translation>
     </message>
     <message>
         <source>Cannot write &quot;%1&quot;: a parent path is a file.</source>
@@ -4649,19 +4690,19 @@ Director de lucru: %2</translation>
         <translation type="vanished">S-au scris cu succes %1 octeți în %2.</translation>
     </message>
     <message>
-        <location filename="../src/modelintegrity.cpp" line="+270"/>
+        <location filename="../src/modelintegrity.cpp" line="+280"/>
         <source>No model files to verify (the files are not in the model cache).</source>
         <translation>Nu sunt fișiere de model de verificat (fișierele nu sunt în memoria tampon a modelelor).</translation>
     </message>
     <message>
         <location line="+12"/>
         <source>Verifying %1</source>
-        <translation>Se verifică %1</translation>
+        <translation>Se verifică %1</translation>
     </message>
     <message>
         <location line="+57"/>
         <source>No file could be verified by sha256 (%1 not verifiable: the cache does not record the published sha256 for them, e.g. when it stores plain files instead of symlinks to the blobs).</source>
-        <translation>Niciun fișier nu a putut fi verificat cu sha256 (%1 neverificabile: memoria tampon nu înregistrează sha256-urile publicate pentru ele, de exemplu când stochează fișiere obișnuite în loc de legături simbolice către blob-uri).</translation>
+        <translation>Niciun fișier nu a putut fi verificat cu sha256 (%1 neverificabile: cache-ul nu înregistrează sha256-urile publicate pentru ele, de exemplu când stochează fișiere obișnuite în loc de legături simbolice către blob-uri).</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -4915,17 +4956,17 @@ Director de lucru: %2</translation>
         <location line="+46"/>
         <location filename="../src/tools/write_tool.cpp" line="+148"/>
         <source>Tool error: &quot;path&quot; must be a non-empty string.</source>
-        <translation>Eroare de unelță: &quot;path&quot; trebuie să fie un șir nevid.</translation>
+        <translation>Eroare de unealtă: &quot;path&quot; trebuie să fie un șir nevid.</translation>
     </message>
     <message>
         <location line="+28"/>
         <source>Tool error: every edit needs an &quot;oldText&quot; and a &quot;newText&quot;.</source>
-        <translation>Eroare de unelță: fiecare modificare are nevoie de un &quot;oldText&quot; și un &quot;newText&quot;.</translation>
+        <translation>Eroare de unealtă: fiecare modificare are nevoie de un &quot;oldText&quot; și un &quot;newText&quot;.</translation>
     </message>
     <message>
         <location line="+6"/>
         <source>Tool error: &quot;edits&quot; must contain at least one replacement.</source>
-        <translation>Eroare de unelță: &quot;edits&quot; trebuie să conțină cel puțin o înlocuire.</translation>
+        <translation>Eroare de unealtă: &quot;edits&quot; trebuie să conțină cel puțin o înlocuire.</translation>
     </message>
     <message>
         <location line="+11"/>
@@ -4974,7 +5015,7 @@ Director de lucru: %2</translation>
     <message>
         <location line="+19"/>
         <source>Error: ripgrep (rg) was not found. It can be downloaded from the Llama.cpp Chat tools settings page, or installed manually from https://github.com/BurntSushi/ripgrep, to use the find tool.</source>
-        <translation>Eroare: ripgrep (rg) nu a fost găsit. Poate fi descărcat de pe pagina de setări a uneltelor Llama.cpp Chat sau instalat manual de pe https://github.com/BurntSushi/ripgrep, pentru a folosi unelta find.</translation>
+        <translation>Eroare: ripgrep (rg) nu a fost găsit. Poate fi descărcat de pe pagina de setări a uneltelor Llama.cpp Chat sau instalat manual de pe https://github.com/BurntSushi/ripgrep, pentru a folosi unealta find.</translation>
     </message>
     <message>
         <location line="+8"/>
@@ -5065,7 +5106,7 @@ Director de lucru: %2</translation>
     <message>
         <location filename="../src/tools/mcpbridge.cpp" line="+118"/>
         <source>The MCP tool &quot;%1&quot; is not available (no connected MCP server serves it).</source>
-        <translation>Unelta MCP &quot;%1&quot; nu este disponibilă (niciun server MCP conectat nu o servește).</translation>
+        <translation>Unealta MCP &quot;%1&quot; nu este disponibilă (niciun server MCP conectat nu o servește).</translation>
     </message>
     <message>
         <location filename="../src/tools/mcpclient.cpp" line="+87"/>
@@ -5096,12 +5137,12 @@ Director de lucru: %2</translation>
     <message>
         <location line="+19"/>
         <source>MCP tool &quot;%1&quot; failed: %2</source>
-        <translation>Unelta MCP &quot;%1&quot; a eșuat: %2</translation>
+        <translation>Unealta MCP &quot;%1&quot; a eșuat: %2</translation>
     </message>
     <message>
         <location line="+46"/>
         <source>MCP tool &quot;%1&quot; failed: the MCP server did not respond (connection error or timeout).</source>
-        <translation>Unelta MCP &quot;%1&quot; a eșuat: serverul MCP nu a răspuns (eroare de conexiune sau timeout).</translation>
+        <translation>Unealta MCP &quot;%1&quot; a eșuat: serverul MCP nu a răspuns (eroare de conexiune sau timeout).</translation>
     </message>
     <message>
         <location line="+15"/>
@@ -5111,7 +5152,7 @@ Director de lucru: %2</translation>
     <message>
         <location line="+11"/>
         <source>MCP server returned HTTP %1 for tool call.</source>
-        <translation>Serverul MCP a returnat HTTP %1 pentru apelul de unelță.</translation>
+        <translation>Serverul MCP a returnat HTTP %1 pentru apelul de unealtă.</translation>
     </message>
     <message>
         <location line="+10"/>
@@ -5121,7 +5162,7 @@ Director de lucru: %2</translation>
     <message>
         <location filename="../src/tools/mcptool.cpp" line="+132"/>
         <source>MCP tool &quot;%1&quot; was stopped by the user.</source>
-        <translation>Unelta MCP &quot;%1&quot; a fost oprită de utilizator.</translation>
+        <translation>Unealta MCP &quot;%1&quot; a fost oprită de utilizator.</translation>
     </message>
     <message>
         <location filename="../src/tools/mxc.cpp" line="+86"/>
@@ -5136,7 +5177,7 @@ Director de lucru: %2</translation>
     <message>
         <location line="+2"/>
         <source>The &apos;Sandbox commands&apos; setting confines the bash tool on Windows to a Microsoft MXC process container. The pinned wxc-exec.exe runtime is not installed on this system, so it can be downloaded here instead. MXC is published under the MIT license.</source>
-        <translation>Setarea &apos;Sandbox commands&apos; (Comenzi în sandbox) limitează unelta bash pe Windows la un container de procese Microsoft MXC. Runtimeul wxc-exec.exe fixat la versiune nu este instalat pe acest sistem, de aceea poate fi descărcat de aici în schimb. MXC este publicat sub licența MIT.</translation>
+        <translation>Setarea &apos;Sandbox commands&apos; (Comenzi în sandbox) limitează unealta bash pe Windows la un container de procese Microsoft MXC. Runtimeul wxc-exec.exe fixat la versiune nu este instalat pe acest sistem, de aceea poate fi descărcat de aici în schimb. MXC este publicat sub licența MIT.</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -5244,7 +5285,7 @@ Director de lucru: %2</translation>
     <message>
         <location line="+11"/>
         <source>Image &quot;%1&quot; is %2 MB large and exceeds the %3 MB read limit; resize it first (e.g. with the bash tool).</source>
-        <translation>Imaginea &quot;%1&quot; are %2 MB și depășește limita de citire de %3 MB; redimensionați-o mai întâi (de ex. cu unelta bash).</translation>
+        <translation>Imaginea &quot;%1&quot; are %2 MB și depășește limita de citire de %3 MB; redimensionați-o mai întâi (de ex. cu unealta bash).</translation>
     </message>
     <message>
         <location line="+9"/>
@@ -5269,7 +5310,7 @@ Director de lucru: %2</translation>
     <message>
         <location line="+30"/>
         <source>Line %1 of &quot;%2&quot; is larger than the %3 KB read limit; the file cannot be read with this tool.</source>
-        <translation>Linia %1 din &quot;%2&quot; este mai mare decât limita de citire de %3 KB; fișierul nu poate fi citit cu această unelță.</translation>
+        <translation>Linia %1 din &quot;%2&quot; este mai mare decât limita de citire de %3 KB; fișierul nu poate fi citit cu această unealtă.</translation>
     </message>
     <message>
         <location line="+18"/>
@@ -5340,7 +5381,7 @@ Director de lucru: %2</translation>
     <message>
         <location line="+22"/>
         <source>Error: ripgrep (rg) was not found. It can be downloaded from the Llama.cpp Chat tools settings page, or installed manually from https://github.com/BurntSushi/ripgrep, to use the search tool.</source>
-        <translation>Eroare: ripgrep (rg) nu a fost găsit. Poate fi descărcat de pe pagina de setări a uneltelor Llama.cpp Chat sau instalat manual de pe https://github.com/BurntSushi/ripgrep, pentru a folosi unelta search.</translation>
+        <translation>Eroare: ripgrep (rg) nu a fost găsit. Poate fi descărcat de pe pagina de setări a uneltelor Llama.cpp Chat sau instalat manual de pe https://github.com/BurntSushi/ripgrep, pentru a folosi unealta search.</translation>
     </message>
     <message>
         <source>Error: path does not exist: %1</source>
@@ -5419,12 +5460,12 @@ Director de lucru: %2</translation>
     <message>
         <location line="+26"/>
         <source>Tool error: both &quot;description&quot; and &quot;prompt&quot; are required.</source>
-        <translation>Eroare de unelță: &quot;description&quot; și &quot;prompt&quot; sunt obligatorii.</translation>
+        <translation>Eroare de unealtă: &quot;description&quot; și &quot;prompt&quot; sunt obligatorii.</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Tool error: unknown subagent_type &quot;%1&quot; (expected &quot;explore&quot; or &quot;general&quot;)</source>
-        <translation>Eroare de unelță: subagent_type necunoscut &quot;%1&quot; (așteptat &quot;explore&quot; sau &quot;general&quot;)</translation>
+        <translation>Eroare de unealtă: subagent_type necunoscut &quot;%1&quot; (așteptat &quot;explore&quot; sau &quot;general&quot;)</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -5459,22 +5500,22 @@ Director de lucru: %2</translation>
     <message>
         <location line="+46"/>
         <source>Tool error: &quot;todos&quot; must contain at least one task.</source>
-        <translation>Eroare de unelță: &quot;todos&quot; trebuie să conțină cel puțin un task.</translation>
+        <translation>Eroare de unealtă: &quot;todos&quot; trebuie să conțină cel puțin un task.</translation>
     </message>
     <message>
         <location line="+9"/>
         <source>Tool error: task %1 has an empty &quot;content&quot;.</source>
-        <translation>Eroare de unelță: taskul %1 are un &quot;content&quot; gol.</translation>
+        <translation>Eroare de unealtă: taskul %1 are un &quot;content&quot; gol.</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Tool error: task %1 has unknown status &quot;%2&quot; (expected &quot;pending&quot;, &quot;in_progress&quot; or &quot;completed&quot;).</source>
-        <translation>Eroare de unelță: taskul %1 are starea necunoscută &quot;%2&quot; (așteptat &quot;pending&quot;, &quot;in_progress&quot; sau &quot;completed&quot;).</translation>
+        <translation>Eroare de unealtă: taskul %1 are starea necunoscută &quot;%2&quot; (așteptat &quot;pending&quot;, &quot;in_progress&quot; sau &quot;completed&quot;).</translation>
     </message>
     <message>
         <location line="+12"/>
         <source>Tool error: only one task may be &quot;in_progress&quot; at a time (%1 given).</source>
-        <translation>Eroare de unelță: doar un singur task poate fi &quot;in_progress&quot; o dată (%1 dat).</translation>
+        <translation>Eroare de unealtă: doar un singur task poate fi &quot;in_progress&quot; o dată (%1 dat).</translation>
     </message>
     <message>
         <location line="+6"/>
@@ -5482,7 +5523,7 @@ Director de lucru: %2</translation>
         <translation>Lista de taskuri a fost actualizată: %1 din %2 completate.</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+486"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+487"/>
         <source>Reset to Project Directory</source>
         <translation>Resetează la directorul proiectului</translation>
     </message>
@@ -5509,7 +5550,7 @@ Director de lucru: %2</translation>
     <message>
         <location line="+1"/>
         <source>Clear the bash override: the bash tool uses the default bash, Git Bash (a recognized bash on the PATH, then the one shipped with Git for Windows).</source>
-        <translation>Șterge suprascrierea bash: unelta bash folosește bash-ul implicit, Git Bash (un bash recunoscut din PATH, apoi cel livrat cu Git for Windows).</translation>
+        <translation>Șterge suprascrierea bash: unealta bash folosește bash-ul implicit, Git Bash (un bash recunoscut din PATH, apoi cel livrat cu Git for Windows).</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -5617,7 +5658,7 @@ Director de lucru: %2</translation>
     <message>
         <location line="+15"/>
         <source>Tool error: &quot;query&quot; must be a non-empty string.</source>
-        <translation>Eroare de unelță: &quot;query&quot; trebuie să fie un șir nevid.</translation>
+        <translation>Eroare de unealtă: &quot;query&quot; trebuie să fie un șir nevid.</translation>
     </message>
     <message>
         <source>Search failed: DuckDuckGo is rate‑limiting requests right now; wait a minute and try again.</source>
@@ -5731,7 +5772,7 @@ Director de lucru: %2</translation>
         <translation>Backendul sandboxului Windows (wxc-exec) a raportat containerul MXC ca indisponibil (ieșire %1): %2 %3</translation>
     </message>
     <message>
-        <location line="+327"/>
+        <location line="+335"/>
         <source>The Windows sandbox could not set up its live isolation probe (temporary directory or home canary). %1</source>
         <translation>Sandboxul Windows nu și-a putut configura proba de izolare în timp real (director temporar sau canary în home). %1</translation>
     </message>
@@ -5746,12 +5787,12 @@ Director de lucru: %2</translation>
         <translation>Configurația sandboxului Windows este prea lungă (%1 din %2 caractere); mediul de proces este probabil prea mare. Debifați &apos;Sandbox commands&apos; în setările Llama pentru a rula comenzi fără sandbox.</translation>
     </message>
     <message>
-        <location line="+39"/>
+        <location line="+42"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Sandboxul Windows (Microsoft MXC) nu a trecut verificația sa de izolare în timp real: o comandă izolată nu a putut fi verificată ca fiind limitată. %1</translation>
     </message>
     <message>
-        <location line="+40"/>
+        <location line="+74"/>
         <source>The bash at &quot;%1&quot; is not part of a recognized niubash, Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or download niubash from the Llama.cpp Chat tools settings page, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation>bash-ul de la &quot;%1&quot; nu face parte dintr-o instalare recunoscută de niubash, Git for Windows sau MSYS2, de aceea sandboxul Windows nu îi poate acorda o locație îngustă doar pentru citire. Instalați Git for Windows (https://git-scm.com/download/win) și puneți bash-ul său primul în PATH, sau descărcați niubash de pe pagina de setări a uneltelor Llama.cpp Chat, sau debifați &apos;Sandbox commands&apos; în setările Llama.</translation>
     </message>
@@ -5770,12 +5811,12 @@ Director de lucru: %2</translation>
         <translation>wxc-exec.exe (runtimeul sandboxului Microsoft MXC Windows) nu a fost găsit. %1</translation>
     </message>
     <message>
-        <location line="+32"/>
+        <location line="+37"/>
         <source>The Windows sandbox (Microsoft MXC) is verifying its isolation for the first time; run the command again in a few seconds.</source>
         <translation>Sandboxul Windows (Microsoft MXC) își verifică izolarea pentru prima dată; rulați comanda din nou peste câteva secunde.</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+13"/>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Linia de comandă a sandboxului Windows este prea lungă (%1 din %2 caractere); mediul de proces este probabil prea mare. Debifați &apos;Sandbox commands&apos; în setările Llama pentru a rula comenzi fără sandbox.</translation>
     </message>
@@ -5793,7 +5834,7 @@ Director de lucru: %2</translation>
     <message>
         <location line="+51"/>
         <source>Tool error: &quot;content&quot; is required.</source>
-        <translation>Eroare de unelță: &quot;content&quot; este obligatoriu.</translation>
+        <translation>Eroare de unealtă: &quot;content&quot; este obligatoriu.</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -5828,7 +5869,7 @@ Director de lucru: %2</translation>
     <message>
         <location line="+2"/>
         <source>The bash tool on Windows normally runs Git Bash, but its MSYS2 runtime cannot initialize inside the Windows sandbox (microsoft/mxc#1061). niubash is a native, MSYS2-free Bash that can, so it can be downloaded here to run the bash tool in the sandbox. niubash is published under the MIT license.</source>
-        <translation>Unelța bash pe Windows rulează de obicei Git Bash, dar runtime-ul său MSYS2 nu se poate inițializa în sandboxul Windows (microsoft/mxc#1061). niubash este un Bash nativ, fără MSYS2, care se poate inițializa, de aceea poate fi descărcat aici pentru a rula unelța bash în sandbox. niubash este publicat sub licența MIT.</translation>
+        <translation>Unealta bash pe Windows rulează de obicei Git Bash, dar runtime-ul său MSYS2 nu se poate inițializa în sandboxul Windows (microsoft/mxc#1061). niubash este un Bash nativ, fără MSYS2, care se poate inițializa, de aceea poate fi descărcat aici pentru a rula unealta bash în sandbox. niubash este publicat sub licența MIT.</translation>
     </message>
     <message>
         <location line="+37"/>

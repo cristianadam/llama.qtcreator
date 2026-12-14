@@ -136,7 +136,7 @@
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/llamasettings.cpp" line="+61"/>
+        <location filename="../src/llamasettings.cpp" line="+70"/>
         <location line="+1"/>
         <source>Enable FIM</source>
         <translation>Aktivera FIM</translation>
@@ -179,7 +179,7 @@
         <translation>Väljer och laddar modellen. Klicka på den valda modellen igen för att avladda den och rensa valet.</translation>
     </message>
     <message>
-        <location line="+352"/>
+        <location line="+349"/>
         <source>[llama.cpp] Error fetching fim completion from %1: %2</source>
         <translation>[llama.cpp] Fel vid hämtning av FIM-komplettering från %1: %2</translation>
     </message>
@@ -226,7 +226,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+356"/>
+        <location filename="../src/llamasettingspages.cpp" line="+363"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -239,7 +239,7 @@
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1548"/>
+        <location filename="../src/llamaplugin.cpp" line="-1545"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-302"/>
         <location line="+7"/>
@@ -256,7 +256,7 @@
     <message>
         <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-188"/>
+        <location filename="../src/llamasettingspages.cpp" line="-195"/>
         <source>Default</source>
         <translation>Standard</translation>
     </message>
@@ -538,7 +538,7 @@
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+118"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+120"/>
         <source>Select Working Directory</source>
         <translation>Välj arbetskatalog</translation>
     </message>
@@ -589,7 +589,7 @@
     </message>
     <message>
         <location line="+42"/>
-        <location filename="../src/llamasettingspages.cpp" line="+52"/>
+        <location filename="../src/llamasettingspages.cpp" line="+51"/>
         <source>No model</source>
         <translation>Ingen modell</translation>
     </message>
@@ -1460,7 +1460,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Skapar en ny konversation för llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-206"/>
+        <location filename="../src/llamasettingspages.cpp" line="-205"/>
         <source>Tools</source>
         <translation>Verktyg</translation>
     </message>
@@ -1622,22 +1622,19 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Utlös FIM-komplettering (Fill-in-the-Middle) automatiskt när markören rör sig.</translation>
     </message>
     <message>
-        <location line="+6"/>
         <source>Max Line Suffix</source>
-        <translation>Maximalt radsuffix</translation>
+        <translation type="vanished">Maximalt radsuffix</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Max Line Suffix:</source>
-        <translation>Maximalt radsuffix:</translation>
+        <translation type="vanished">Maximalt radsuffix:</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Do not auto-trigger FIM completion if there are more than this number of characters to the right of the cursor.</source>
-        <translation>Automatisk utlösning av FIM-komplettering sker inte om det finns fler tecken än detta antal till höger om markören.</translation>
+        <translation type="vanished">Automatisk utlösning av FIM-komplettering sker inte om det finns fler tecken än detta antal till höger om markören.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Max Cache Keys</source>
         <translation>Maximalt antal cache-nycklar</translation>
     </message>
@@ -1651,7 +1648,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Maximalt antal cachade kompletteringar att behålla i result_cache.</translation>
     </message>
     <message>
-        <location line="-175"/>
+        <location line="-176"/>
         <source>Summarize the title of the conversation in a few words including one emoji. Use the language used in the conversation. Use plain text, no markdown.</source>
         <translation>Sammanfatta konversationens titel med några ord inklusive en emoji. Använd det språk som används i konversationen. Använd ren text, ingen markdown.</translation>
     </message>
@@ -1674,7 +1671,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Konversationen ovan är lång och kommer att fortsättas i en ny konversation med ett fräscht kontextfönster. Skriv ett överlämningsdokument som gör att den nya konversationen kan fortsätta arbetet sömlöst utan att se de tidigare meddelandena. Strukturera det som markdown med dessa avsnitt: ## Uppgift (vad användaren bad om och det övergripande målet), ## Nyckelbeslut (viktiga beslut, begränsningar och preferenser), ## Genomfört arbete (filer som ändrats, kommandon som körts, kodändringar och deras resultat), ## Nuvarande läge (vad som är klart, vad som pågår, fel som uppstått) och ## Nästa steg (vad som ska göras härnäst för att slutföra uppgiften). Var precis och konkret: behåll filvägar, funktionsnamn och exakta värden. Svara inte på användarens senaste meddelande; skriv bara överlämningsdokumentet.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+26"/>
         <source>Create a commit message for the uncommitted changes.
 
 {git_diff}</source>
@@ -1708,7 +1705,12 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Server</translation>
     </message>
     <message>
-        <location line="+265"/>
+        <location line="+192"/>
+        <source>Disabled</source>
+        <translation>Inaktiverad</translation>
+    </message>
+    <message>
+        <location line="+80"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>&quot;duckduckgo&quot; kräver ingen API-nyckel; &quot;searxng&quot; kräver endast URL:en till din instans</translation>
     </message>
@@ -1757,7 +1759,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Utlös FIM-komplettering (Fill-in-the-Middle) automatiskt så fort användaren slutar skriva (att navigera i koden med markören utlöser inte kompletteringen).</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+7"/>
         <source>Max number of cached context keys to keep in the result cache. Each key can hold up to &apos;Completions per Position&apos; individual completions.</source>
         <translation>Maximalt antal cachade kontextnycklar att behålla i resultatcachen. Varje nyckel kan innehålla upp till &apos;Kompletteringar per position&apos; enskilda kompletteringar.</translation>
     </message>
@@ -2192,7 +2194,32 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Tänk- (resonerings-)nivå för modeller som kan tänka. &quot;default&quot; använder modellens standardvärde och &quot;off&quot; inaktiverar tänkandet. De konkreta nivåerna är de som modellens chattmall respekterar (skickas som reasoning_effort) eller, om den inte respekterar någon, tokenbudgetar - låg 512, medel 2048, hög 8192, max obegränsad - som i llama.cpp:s webb-UI.</translation>
     </message>
     <message>
-        <location line="+311"/>
+        <location line="+43"/>
+        <source>Loop Judge Model</source>
+        <translation>Loopbedömningsmodell</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loop Judge Model:</source>
+        <translation>Loopbedömningsmodell:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Optional decision model used to judge whether the chat model is stuck repeating near-identical tool calls (the exact-repeat loop detector works without it). Needs a decision-model GGUF served by the chat server, e.g. ggml-org/Laya-GGUF:Q8_0 or ggml-org/Kev-0.8B-GGUF:Q8_0. The entries are the models served by the server; a name can also be typed. Empty disables the judgement.</source>
+        <translation>Valfri beslutsmodell som används för att bedöma om chattmodellen har fastnat i att upprepa nästan identiska verktygsanrop (loopdetektorn för exakta upprepningar fungerar utan den). Kräver en GGUF-fil med beslutsmodell som serveras av chattservern, t.ex. ggml-org/Laya-GGUF:Q8_0 eller ggml-org/Kev-0.8B-GGUF:Q8_0. Posterna är modellerna som serveras av servern; ett namn kan också skrivas in. Tomt inaktiverar bedömningen.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Loop Judge Prompt</source>
+        <translation>Loopbedömningsprompt</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Question asked to the loop judge model about the recent tool calls. The answer is a fixed progress/stuck choice, so only the wording is editable.</source>
+        <translation>Fråga som ställs till loopbedömningsmodellen om de senaste verktygsanropen. Svaret är ett fast val mellan framsteg/fastnad, så endast formuleringen kan redigeras.</translation>
+    </message>
+    <message>
+        <location line="+272"/>
         <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key), &quot;tavily&quot; (requires an API key) or &quot;searxng&quot; (self-hosted metasearch, requires the instance URL).</source>
         <translation>Backend som websearch-verktyget använder: &quot;duckduckgo&quot; (standard, kräver ingen API-nyckel), &quot;exa&quot; (Exa sök-API), &quot;google&quot; (Custom Search JSON API, kräver en API-nyckel och ett sökmotor-ID), &quot;brave&quot; (Brave sök-API, kräver en API-nyckel), &quot;tavily&quot; (kräver en API-nyckel) eller &quot;searxng&quot; (självhostad metasoökning, kräver instansens URL).</translation>
     </message>
@@ -2232,7 +2259,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Ett Hugging Face-token (skapa ett på %1) som skickas till servern som HF_TOKEN: det låser upp begränsade eller privata modellrepositoryn och lyfter hastighetsgränsen för anonyma hämtningar. Den hanterade servern startas om när det ändras.</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+50"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
         <translation>Överskrider den globala inställningen &apos;Sandboxkommandon&apos; för det här projektet. Se den globala inställningen på sidan Llama Sandbox för vad sandboxen begränsar.</translation>
     </message>
@@ -2241,12 +2268,12 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Senast valda modell</translation>
     </message>
     <message>
-        <location line="-497"/>
+        <location line="-517"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Modell som används för hjälpfrågor som konversationstitlar och uppföljningsförslag; använd en liten modell för att behålla den huvudsakliga chattmodellen ledig. Posterna är de modeller som serveras av servern; ett namn kan också skrivas in. Som standard används den aktiva chattmodellen.</translation>
     </message>
     <message>
-        <location line="+142"/>
+        <location line="+163"/>
         <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the working directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable in the Windows runtime section (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured below.</source>
         <translation>Om markerat är chattverktygen inneslutna i en sandbox: bash-kommandon körs i en plattformssandbox som blockerar skrivningar till systemplatser (bubblewrap/bwrap på Linux, sandbox-exec på macOS, en Microsoft MXC-processbehållare på Windows), och filverktygen kan endast skriva inom arbetskatalogen och tillfälliga platser. Autentiseringsuppgifters platser (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) kan inte läsas av något verktyg, och sandboxade kommandon har ingen nätverksåtkomst (verktygen webfetch och websearch påverkas inte). På Windows använder sandboxen den fastställda wxc-exec.exe-runtime, som kan hämtas i avsnittet för Windows-runtime (där kan man peka på en egen runtime), och kräver Windows 11 24H2 eller nyare. De extra katalogerna och nätverkspolicyn konfigureras nedan.</translation>
     </message>
@@ -2290,7 +2317,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Visa token per sekund i chattens gränssnitt.</translation>
     </message>
     <message>
-        <location line="-262"/>
+        <location line="-283"/>
         <source>Thinking Level</source>
         <translation>Tänknivå</translation>
     </message>
@@ -2299,7 +2326,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Tänk- (resonerings-)nivå för modeller som kan tänka. &quot;default&quot; använder modellens standardvärde, &quot;off&quot; inaktiverar tänkandet, och de konkreta nivåerna är de som servern rapporterar för modellens chattmall.</translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+273"/>
         <source>ripgrep:</source>
         <translation>ripgrep:</translation>
     </message>
@@ -2321,7 +2348,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Tänk- (resonerings-)nivå för modeller som kan tänka: &quot;standard&quot;, &quot;av&quot;, &quot;låg&quot;, &quot;medel&quot;, &quot;hög&quot; eller &quot;max&quot;.</translation>
     </message>
     <message>
-        <location line="-242"/>
+        <location line="-263"/>
         <source>Chat Font Zoom</source>
         <translation>Zoom för chatttypsnitt</translation>
     </message>
@@ -2356,7 +2383,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Hjälpmodell:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-79"/>
+        <location filename="../src/llamasettingspages.cpp" line="-87"/>
         <source>Default: chat model</source>
         <translation>Standard: chattmodell</translation>
     </message>
@@ -2365,7 +2392,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Modell som används för hjälpfrågor som konversationstitlar och uppföljningsförslag. Använd en liten modell för att behålla den huvudsakliga chattmodellen ledig. Lämna tomt för att använda den aktiva chattmodellen.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+23"/>
+        <location filename="../src/llamasettings.cpp" line="+44"/>
         <source>Handoff Prompt</source>
         <translation>Överlämningsprompt</translation>
     </message>
@@ -2625,7 +2652,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+353"/>
+        <location line="+352"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Sandboxkommandon</translation>
@@ -2639,15 +2666,15 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Om markerat är chattverktygen innesluta i en sandbox: bash-kommandon körs i en plattformssandbox som blockerar skrivingar till systemplatser (bubblewrap/bwrap på Linux, sandbox-exec på macOS, srt-win från @anthropic-ai/sandbox-runtime på Windows), och filverktygen kan endast skriva inom projektkatalogen och tillfälliga platser. Autentiseringsuppgifters platser (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) kan inte läsas av något verktyg, och sandboxade kommandon har ingen nätverksåtkomst (verktygen webfetch och websearch påverkas inte). På Windows kräver sandboxen en engångsinstallation: &apos;npx @anthropic-ai/sandbox-runtime windows-install&apos; (en UAC-fråga); srt-win-exekverbara filen måste finnas på PATH (LLAMA_SRT_WIN kan peka på den).</translation>
     </message>
     <message>
-        <location line="-265"/>
+        <location line="-264"/>
         <location line="+1"/>
-        <location line="+277"/>
+        <location line="+276"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Ladda projektinstruktioner</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-276"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Om markerat läggs det aktuella projektets projektinstruktionsfil till i chattens systemmeddelande. Filen är AGENTS.md, med CLAUDE.md som reserv, och söks i projektkatalogen och uppåt till git-repoets rot, så att en monorepo kan behålla en enda instruktionsfil för alla sina projekt. Filer större än 32 KB avklipps.</translation>
     </message>
@@ -2914,7 +2941,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Överskrider den globala inställningen &apos;Sandboxkommandon&apos; för det här projektet. Se den globala inställningen på sidan Llama-verktyg för vad sandboxen begränsar.</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+74"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>Överskrider den globala inställningen &apos;Ladda projektinstruktioner&apos; för det här projektet. Se den globala inställningen på sidan Llama-verktyg för vad som laddas.</translation>
     </message>
@@ -2923,7 +2950,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">&quot;duckduckgo&quot; kräver ingen API-nyckel</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+144"/>
+        <location filename="../src/llamasettingspages.cpp" line="+152"/>
         <source>Web Search</source>
         <translation>Webbsök</translation>
     </message>
@@ -2967,7 +2994,7 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <location line="+13"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+177"/>
         <location filename="../src/skillssettingswidget.cpp" line="+61"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+198"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+202"/>
         <source>Add...</source>
         <translation>Lägg till...</translation>
     </message>
@@ -3000,11 +3027,16 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation>Överlämning</translation>
     </message>
     <message>
+        <location line="+4"/>
+        <source>Loop Judge</source>
+        <translation>Loopbedömning</translation>
+    </message>
+    <message>
         <source>Only the first line of a prompt is shown in the locator menu; the full text is sent to the model. &quot;{selection}&quot; is replaced with the selected text.</source>
         <translation type="vanished">Endast den första raden av en prompt visas i locator-menyn; hela texten skickas till modellen. &quot;{selection}&quot; ersätts med den markerade texten.</translation>
     </message>
     <message>
-        <location line="-44"/>
+        <location line="-48"/>
         <source>Prompt</source>
         <translation>Prompt</translation>
     </message>
@@ -3024,12 +3056,12 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation>Titel</translation>
     </message>
     <message>
-        <location filename="../src/promptssettingswidget.cpp" line="+11"/>
+        <location filename="../src/promptssettingswidget.cpp" line="+15"/>
         <source>Locator (&quot;ll&quot;)</source>
         <translation>Locator (&quot;ll&quot;)</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="-239"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-243"/>
         <source>Select a tool to view its definition</source>
         <translation>Välj ett verktyg för att visa dess definition</translation>
     </message>
@@ -3051,12 +3083,12 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation type="vanished">Sandboxning (kommandon, kataloger, nätverk) konfigureras på inställningssidan för Sandbox.</translation>
     </message>
     <message>
-        <location line="+228"/>
+        <location line="+232"/>
         <source>Edit</source>
         <translation>Redigera</translation>
     </message>
     <message>
-        <location line="-164"/>
+        <location line="-168"/>
         <source>The search and find tools use ripgrep, which is not installed on this system.</source>
         <translation>Sök- och find-verktygen använder ripgrep, som inte är installerat på det här systemet.</translation>
     </message>
@@ -3074,7 +3106,7 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation type="vanished">Windows-sandbox-runtime: %1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+364"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+368"/>
         <location line="+11"/>
         <source>URL: %1</source>
         <translation>URL: %1</translation>
@@ -3116,7 +3148,7 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation type="vanished">Den inbyggda Qt Creator MCP-servern, hanterad av själva Qt Creator (Verktyg → MCP i Qt Creator-inställningarna).</translation>
     </message>
     <message>
-        <location line="-419"/>
+        <location line="-423"/>
         <source>Browse...</source>
         <translation>Bläddra...</translation>
     </message>
@@ -3174,7 +3206,7 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation>Denna bash kan initialiseras inuti Windows-sandboxen.</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+46"/>
         <source>bash (Windows)</source>
         <translation>bash (Windows)</translation>
     </message>
@@ -3245,7 +3277,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-930"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-934"/>
         <source>Description</source>
         <translation>Beskrivning</translation>
     </message>
@@ -3266,7 +3298,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+32"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+416"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+420"/>
         <source>Name: %1</source>
         <translation>Namn: %1</translation>
     </message>
@@ -3349,7 +3381,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">namnet &quot;%1&quot; krockar med %2 – behåller den första</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
         <source>Error:</source>
         <translation>Fel:</translation>
     </message>
@@ -3394,7 +3426,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Konversationen komprimerad – tidigare meddelanden sammanfattades för att passa i kontextfönstret.</translation>
     </message>
     <message>
-        <location line="+1237"/>
+        <location line="+1243"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Konversationen passar inte längre i modellens kontextfönster.</translation>
     </message>
@@ -3439,12 +3471,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Överlämningsbegäran returnerade ett tomt dokument.</translation>
     </message>
     <message>
-        <location line="-840"/>
+        <location line="-846"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Skapar en ny konversation för att fortsätta den här...</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+50"/>
         <source>Continuation of %1</source>
         <translation>Fortsättning på %1</translation>
     </message>
@@ -3458,7 +3490,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 </translation>
     </message>
     <message>
-        <location line="+782"/>
+        <location line="+787"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Konversationen är för lång för överlämnning: historiken plus överlämningsdokumentet får inte plats i modellens kontextfönster längre.</translation>
     </message>
@@ -3473,16 +3505,21 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Aktivera &quot;Fortsätt automatiskt i en ny konversation&quot; i Llama-inställningarna för att överlämna arbetet till en ny konversation innan kontextfönstret fylls.</translation>
     </message>
     <message>
-        <location line="+308"/>
+        <location line="+448"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Loop upptäckt: detta exakta verktygsanrop (%1) har nu utförts %2 gånger med identiska argument i denna konversation. Du verkar ha fastnat - att upprepa det kommer inte att ändra resultatet. Prova ett annat tillvägagångssätt, eller ge ditt slutliga svar.</translation>
+    </message>
+    <message>
+        <location line="+48"/>
+        <source>Loop detected: you keep re-issuing substantially the same tool call (%1) with only trivial differences, and a review of your recent calls confirmed you are stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
+        <translation>Loop upptäckt: du fortsätter att utfärda i stort sett samma verktygsanrop (%1) med endast obetydliga skillnader, och en genomgång av dina senaste anrop har bekräftat att du har fastnat - att upprepa det kommer inte att ändra resultatet. Prova ett annat tillvägagångssätt, eller ge ditt slutliga svar.</translation>
     </message>
     <message>
         <source>Continue in a new conversation to keep working.</source>
         <translation type="vanished">Fortsätt i en ny konversation för att kunna fortsätta arbeta.</translation>
     </message>
     <message>
-        <location line="-250"/>
+        <location line="-438"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Obs:** Svaret avklipptes: modellen nådde maximalt antal producerade token.</translation>
     </message>
@@ -3554,7 +3591,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Skrivskyddade kataloger:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-341"/>
+        <location filename="../src/llamasettings.cpp" line="-340"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Ytterligare kataloger som går att läsa inom sandboxen. Endast Windows processbehållare begränsar läsning (andra plattformar exponerar redan filsystemet skrivskyddat), så detta har effekt på Windows.</translation>
@@ -3577,7 +3614,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+14"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-334"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-338"/>
         <location line="+86"/>
         <source>Download...</source>
         <translation>Hämta…</translation>
@@ -3890,12 +3927,11 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Hämtningen är klar, men integritetskontrollen misslyckades: %1 Ta bort modellen på inställningssidan Server och hämta den igen.</translation>
     </message>
     <message>
-        <location line="+18"/>
         <source>Verifying integrity: %1%% (%2 of %3 files)</source>
-        <translation>Verifierar integritet: %1%% (%2 av %3 filer)</translation>
+        <translation type="vanished">Verifierar integritet: %1%% (%2 av %3 filer)</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+22"/>
         <source>Verifying integrity: %1%</source>
         <translation>Verifierar integritet: %1%</translation>
     </message>
@@ -3986,7 +4022,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Installerad</translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-312"/>
+        <source>Verifying integrity: %1% (%2 of %3 files)</source>
+        <translation>Verifierar integritet: %1% (%2 av %3 filer)</translation>
+    </message>
+    <message>
+        <location line="+238"/>
         <source>Model may not fit this machine</source>
         <translation>Modellen passar kanske inte på denna maskin</translation>
     </message>
@@ -5103,7 +5144,7 @@ Arbetskatalog: %2</translation>
         <translation type="vanished">Windows-sandboxens kommandorad är för lång (%1 av %2 tecken); processmiljön är troligen för stor. Avmarkera &apos;Sandboxkommandon&apos; i Llama-inställningarna för att köra kommandon utan sandbox.</translation>
     </message>
     <message>
-        <location filename="../src/modelintegrity.cpp" line="+270"/>
+        <location filename="../src/modelintegrity.cpp" line="+280"/>
         <source>No model files to verify (the files are not in the model cache).</source>
         <translation>Inga modellfiler att verifiera (filerna finns inte i modellcachen).</translation>
     </message>
@@ -6097,7 +6138,7 @@ Arbetskatalog: %2</translation>
         <translation>Uppgiftslistan uppdaterad: %1 av %2 slutförda.</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+553"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+554"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>Åtkomst av &quot;%1&quot; är inte tillåten: enhetssökvägar och administrativa delar är inte åtkomliga inom sandboxen.</translation>
     </message>
@@ -6235,7 +6276,7 @@ Arbetskatalog: %2</translation>
         <translation>Windows-sandboxbackenden (wxc-exec) rapporterade MXC-behållaren som otillgänglig (avslut %1): %2 %3</translation>
     </message>
     <message>
-        <location line="+327"/>
+        <location line="+335"/>
         <source>The Windows sandbox could not set up its live isolation probe (temporary directory or home canary). %1</source>
         <translation>Windows-sandboxen kunde inte upprätta sin live-isoleringsproben (tillfällig katalog eller home-canary). %1</translation>
     </message>
@@ -6254,7 +6295,7 @@ Arbetskatalog: %2</translation>
         <translation type="vanished">Bash på &quot;%1&quot; är inte en del av en identifierad Git for Windows- eller MSYS2-installation, så Windows-sandboxen kan inte bevilja den en smal skrivskyddad plats. Installera Git for Windows (https://git-scm.com/download/win) och placera dess bash först på PATH, eller avmarkera &apos;Sandboxkommandon&apos; i Llama-inställningarna.</translation>
     </message>
     <message>
-        <location line="+186"/>
+        <location line="+223"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Windows-sandboxen (Microsoft MXC) kräver Windows 11 24H2 (build %1) eller nyare; det här systemet har build %2. Avmarkera &apos;Sandboxkommandon&apos; i Llama-inställningarna för att köra kommandon utan sandbox.</translation>
     </message>
@@ -6264,27 +6305,27 @@ Arbetskatalog: %2</translation>
         <translation>wxc-exec.exe (Microsofts MXC Windows-sandbox-runtime) hittades inte. %1</translation>
     </message>
     <message>
-        <location line="-158"/>
+        <location line="-192"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Windows-sandboxen (Microsoft MXC) misslyckades med sin live-isoleringskontroll: ett sandboxat kommando kunde inte verifieras som inneslutet. %1</translation>
     </message>
     <message>
-        <location line="-457"/>
+        <location line="-468"/>
         <source>Download it from the Llama.cpp Chat Sandbox settings page (a pinned, checksum-verified Microsoft MXC release); a runtime of one&apos;s own can be pointed to there. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Hämta den från inställningssidan för Llama.cpp Chat Sandbox (en fastställd, kontrollsumma-verifierad Microsoft MXC-utgivning); där kan man peka på en egen runtime. Avmarkera i stället &apos;Sandboxkommandon&apos; i Llama-inställningarna för att köra kommandon utan sandbox.</translation>
     </message>
     <message>
-        <location line="+497"/>
+        <location line="+542"/>
         <source>The bash at &quot;%1&quot; is not part of a recognized niubash, Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or download niubash from the Llama.cpp Chat tools settings page, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation>Bash på &quot;%1&quot; är inte en del av en identifierad niubash-, Git for Windows- eller MSYS2-installation, så Windows-sandboxen kan inte bevilja den en smal skrivskyddad plats. Installera Git for Windows (https://git-scm.com/download/win) och placera dess bash först på PATH, eller hämta niubash från inställningssidan för Llama.cpp-chattverktyg, eller avmarkera &apos;Sandboxkommandon&apos; i Llama-inställningarna.</translation>
     </message>
     <message>
-        <location line="+150"/>
+        <location line="+155"/>
         <source>The Windows sandbox (Microsoft MXC) is verifying its isolation for the first time; run the command again in a few seconds.</source>
         <translation>Windows-sandboxen (Microsoft MXC) verifierar sin isolering för första gången; kör kommandot igen om några sekunder.</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+13"/>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Windows-sandboxens kommandorad är för lång (%1 av %2 tecken); processmiljön är troligen för stor. Avmarkera &apos;Sandboxkommandon&apos; i Llama-inställningarna för att köra kommandon utan sandbox.</translation>
     </message>

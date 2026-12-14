@@ -132,7 +132,7 @@
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/llamasettings.cpp" line="+61"/>
+        <location filename="../src/llamasettings.cpp" line="+70"/>
         <location line="+1"/>
         <source>Enable FIM</source>
         <translation>Omogući FIM</translation>
@@ -175,7 +175,7 @@
         <translation>Odabire i učitava model. Ponovno kliknite na odabrani model da biste ga odučili i vratili odabir.</translation>
     </message>
     <message>
-        <location line="+352"/>
+        <location line="+349"/>
         <source>[llama.cpp] Error fetching fim completion from %1: %2</source>
         <translation>[llama.cpp] Greška prilikom dohvaćanja FIM dovršenja iz %1: %2</translation>
     </message>
@@ -222,7 +222,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+356"/>
+        <location filename="../src/llamasettingspages.cpp" line="+363"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -235,7 +235,7 @@
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1548"/>
+        <location filename="../src/llamaplugin.cpp" line="-1545"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-302"/>
         <location line="+7"/>
@@ -245,7 +245,7 @@
         <translation>llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-342"/>
+        <location filename="../src/llamasettingspages.cpp" line="-349"/>
         <source>Tools</source>
         <translation>Alati</translation>
     </message>
@@ -407,22 +407,19 @@
         <translation type="vanished">Automatski pokreni generiranje FIM (Fill-in-the-Middle) pri pomicanju pokazivača.</translation>
     </message>
     <message>
-        <location line="+6"/>
         <source>Max Line Suffix</source>
-        <translation>Maksimalan broj znakova nakon pokazivača za automatsko FIM</translation>
+        <translation type="vanished">Maksimalan broj znakova nakon pokazivača za automatsko FIM</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Max Line Suffix:</source>
-        <translation>Maksimalan broj znakova nakon pokazivača za automatsko FIM:</translation>
+        <translation type="vanished">Maksimalan broj znakova nakon pokazivača za automatsko FIM:</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Do not auto-trigger FIM completion if there are more than this number of characters to the right of the cursor.</source>
-        <translation>Ne pokreni automatsko FIM generiranje ako ima više znakova od navedene vrijednosti desno od pokazivača.</translation>
+        <translation type="vanished">Ne pokreni automatsko FIM generiranje ako ima više znakova od navedene vrijednosti desno od pokazivača.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Max Cache Keys</source>
         <translation>Maksimalan broj ključeva u kešu</translation>
     </message>
@@ -436,7 +433,7 @@
         <translation type="vanished">Maksimalan broj generiranih odgovora koji se čuvaju u kešu rezultata.</translation>
     </message>
     <message>
-        <location line="-175"/>
+        <location line="-176"/>
         <source>Summarize the title of the conversation in a few words including one emoji. Use the language used in the conversation. Use plain text, no markdown.</source>
         <translation>Sažmi naslov razgovora u nekoliko riječi uključujući jedan emoji. Koristi jezik koji se koristi u razgovoru. Koristi običan tekst, bez markdowna.</translation>
     </message>
@@ -455,7 +452,7 @@
         <translation>Razgovor iznad je dugačak i bit će nastavljen u novom razgovoru s novim prozorom konteksta. Napišite prijenosni dokument koji omogućuje novom razgovoru da nesmetano nastavi rad bez da vidi ranije poruke. Strukturirajte ga kao markdown sa sljedećim odjeljcima: ## Zadatak (što je korisnik tražio i cjeloviti cilj), ## Ključne odluke (važne odluke, ograničenja i preferencije), ## Obavljeni rad (promijenjene datoteke, izvršene komande, izmjene koda i njihovi ishodi), ## Trenutačno stanje (što je dovršeno, što je u tijeku, nastale greške) i ## Sljedeći koraci (što učiniti dalje za dovršetak zadatka). Budite precizni i konkretni: zadržite putanje datoteka, imena funkcija i točne vrijednosti. Ne odgovarajte na zadnju poruku korisnika; samo napišite prijenosni dokument.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+26"/>
         <source>Create a commit message for the uncommitted changes.
 
 {git_diff}</source>
@@ -489,7 +486,12 @@
         <translation>Server</translation>
     </message>
     <message>
-        <location line="+265"/>
+        <location line="+192"/>
+        <source>Disabled</source>
+        <translation>Isključeno</translation>
+    </message>
+    <message>
+        <location line="+80"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>&quot;duckduckgo&quot; ne zahtijeva API ključ; &quot;searxng&quot; zahtijeva samo URL vaše instance</translation>
     </message>
@@ -538,7 +540,7 @@
         <translation>Automatski pokreni generiranje FIM (Fill-in-the-Middle) čim korisnik prestane tipkati (pomicanje pokazivačem kroz kod ne pokreće ga).</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+7"/>
         <source>Max number of cached context keys to keep in the result cache. Each key can hold up to &apos;Completions per Position&apos; individual completions.</source>
         <translation>Najveći broj keširanih kontekstnih ključeva koji se zadržavaju u kešu rezultata. Svaki ključ može sadržavati do &apos;Dovršenja po poziciji&apos; pojedinačnih dovršenja.</translation>
     </message>
@@ -973,7 +975,32 @@
         <translation>Razina razmišljanja za modele koji podržavaju razmišljanje. &quot;default&quot; koristi zadanu razinu modela i &quot;off&quot; onemogućuje razmišljanje. Konkrétne razine su one koje predložak razgovora modela poštuje (slano kao reasoning_effort) ili, ako nijednu ne poštuje, proračuni tokena - low 512, medium 2048, high 8192, max neograničeno - kao u web sučelju llama.cpp.</translation>
     </message>
     <message>
-        <location line="+311"/>
+        <location line="+43"/>
+        <source>Loop Judge Model</source>
+        <translation>Model za ocjenu petlje</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loop Judge Model:</source>
+        <translation>Model za ocjenu petlje:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Optional decision model used to judge whether the chat model is stuck repeating near-identical tool calls (the exact-repeat loop detector works without it). Needs a decision-model GGUF served by the chat server, e.g. ggml-org/Laya-GGUF:Q8_0 or ggml-org/Kev-0.8B-GGUF:Q8_0. The entries are the models served by the server; a name can also be typed. Empty disables the judgement.</source>
+        <translation>Neobavezan model za donošenje odluka koji ocjenjuje je li model razgovora zaglavio u ponavljanju skoro identičnih poziva alata (detektor petlji točnih ponavljanja radi i bez njega). Potrebna je GGUF datoteka modela za odlučivanje koju poslužuje poslužitelj razgovora, npr. ggml-org/Laya-GGUF:Q8_0 ili ggml-org/Kev-0.8B-GGUF:Q8_0. Unosi su modeli koje poslužuje poslužitelj; naziv se može i upisati. Prazno onemogućuje ocjenjivanje.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Loop Judge Prompt</source>
+        <translation>Prompt za ocjenu petlje</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Question asked to the loop judge model about the recent tool calls. The answer is a fixed progress/stuck choice, so only the wording is editable.</source>
+        <translation>Pitanje postavljeno modelu za ocjenu petlje o nedavnim pozivima alata. Odgovor je fiksni izbor napredak/zaglavljeno, pa se samo formulacija može uređivati.</translation>
+    </message>
+    <message>
+        <location line="+272"/>
         <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key), &quot;tavily&quot; (requires an API key) or &quot;searxng&quot; (self-hosted metasearch, requires the instance URL).</source>
         <translation>Backend koji koristi alat websearch: &quot;duckduckgo&quot; (zadano, ne zahtijeva API ključ), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, zahtijeva API ključ i ID pretraživačkog stroja), &quot;brave&quot; (Brave Search API, zahtijeva API ključ), &quot;tavily&quot; (zahtijeva API ključ) ili &quot;searxng&quot; (self-hosted metapretraga, zahtijeva URL instance).</translation>
     </message>
@@ -1013,7 +1040,7 @@
         <translation>Token Hugging Facea (kreirajte ga na %1), proslijeđivan serveru kao HF_TOKEN: otključava ograničene ili privatne repozitorije modela i podiže ograničenje brzine anonimnih preuzimanja. Upravljeni server se ponovno pokreće kada se promijeni.</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+50"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
         <translation>Prepisuje globalnu postavku &apos;Sandbox komande&apos; za ovaj projekt. Pogledajte globalnu postavku na stranici Llama Sandbox za ono što sandbox ograničava.</translation>
     </message>
@@ -1022,12 +1049,12 @@
         <translation type="vanished">Zadnji odabrani model</translation>
     </message>
     <message>
-        <location line="-497"/>
+        <location line="-517"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Model koji se koristi za pomoćne zahtjeve kao što su naslovi razgovora i prijedlozi dodatnih pitanja; koristite mali model kako biste glavni model za razgovor ostavili slobodnim. Unosi su modeli koje služi server; ime se može i upisati. Zadano koristi aktivni model za razgovor.</translation>
     </message>
     <message>
-        <location line="+142"/>
+        <location line="+163"/>
         <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the working directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable in the Windows runtime section (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured below.</source>
         <translation>Ako je označeno, alati razgovora ograničeni su u sandboxu: bash komande izvršavaju se u sandboxu platforme koji blokira upise u sustavske lokacije (bubblewrap/bwrap na Linuxu, sandbox-exec na macOS-u, Microsoftov MXC procesni kontejner na Windowsu), a alati za datoteke mogu pisati samo unutar radnog direktorija i privremenih lokacija. Lokacije vjerodajnica (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nisu čitljive niti jednom alatu, a sandbox komande nemaju pristup mreži (alati webfetch i websearch nisu pogođeni). Na Windowsu sandbox koristi fiksirani wxc-exec.exe runtime koji se može preuzeti u odjeljku Windows runtime (tamo se može ukazati i na vlastiti runtime) i zahtijeva Windows 11 24H2 ili noviji. Dodatni direktoriji i mrežna politika konfiguriraju se ispod.</translation>
     </message>
@@ -1071,7 +1098,7 @@
         <translation type="vanished">Prikaži broj tokena po sekundi u sučelju razgovora.</translation>
     </message>
     <message>
-        <location line="-262"/>
+        <location line="-283"/>
         <source>Thinking Level</source>
         <translation>Razina razmišljanja</translation>
     </message>
@@ -1080,7 +1107,7 @@
         <translation type="vanished">Razina razmišljanja za modele koji podržavaju razmišljanje. &quot;default&quot; koristi zadanu razinu modela, &quot;off&quot; onemogućuje razmišljanje, a konkretne razine su one koje server prijavljuje za predložak razgovora modela.</translation>
     </message>
     <message>
-        <location line="+252"/>
+        <location line="+273"/>
         <source>ripgrep:</source>
         <translation>ripgrep:</translation>
     </message>
@@ -1102,7 +1129,7 @@
         <translation type="vanished">Razina razmišljanja (razlaganja) za modele sposobne za razmišljanje: &quot;default&quot;, &quot;off&quot;, &quot;low&quot;, &quot;medium&quot;, &quot;high&quot; ili &quot;max&quot;.</translation>
     </message>
     <message>
-        <location line="-242"/>
+        <location line="-263"/>
         <source>Chat Font Zoom</source>
         <translation>Uvećanje fonta razgovora</translation>
     </message>
@@ -1137,7 +1164,7 @@
         <translation>Pomoćni model:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-79"/>
+        <location filename="../src/llamasettingspages.cpp" line="-87"/>
         <source>Default: chat model</source>
         <translation>Zadano: model za razgovor</translation>
     </message>
@@ -1146,7 +1173,7 @@
         <translation type="vanished">Model koji se koristi za pomoćne zahtjeve kao što su naslovi razgovora i prijedlozi dodatnih pitanja. Koristite mali model kako biste glavni model za razgovor ostavili slobodnim. Ostavite prazno za korištenje aktivnog modela za razgovor.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+23"/>
+        <location filename="../src/llamasettings.cpp" line="+44"/>
         <source>Handoff Prompt</source>
         <translation>Prijenosni prompt</translation>
     </message>
@@ -1406,7 +1433,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+353"/>
+        <location line="+352"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Sandbox komande</translation>
@@ -1420,15 +1447,15 @@
         <translation type="vanished">Ako je označeno, alati razgovora ograničeni su u sandboxu: bash komande izvršavaju se u sandboxu platforme koji blokira upise u sustavske lokacije (bubblewrap/bwrap na Linuxu, sandbox-exec na macOS-u, srt-win iz @anthropic-ai/sandbox-runtime na Windowsu), a alati za datoteke mogu pisati samo unutar direktorija projekta i privremenih lokacija. Lokacije vjerodajnica (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) nisu čitljive niti jednom alatu, a sandbox komande nemaju pristup mreži (alati webfetch i websearch nisu pogođeni). Na Windowsu sandbox zahtijeva jednokratnu instalaciju: &apos;npx @anthropic-ai/sandbox-runtime windows-install&apos; (jedan UAC upit); srt-win izvedbena datoteka mora biti na PATH-u (LLAMA_SRT_WIN može ukazivati na nju).</translation>
     </message>
     <message>
-        <location line="-265"/>
+        <location line="-264"/>
         <location line="+1"/>
-        <location line="+277"/>
+        <location line="+276"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Učitaj upute projekta</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-276"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Ako je označeno, datoteka s uputama projekta trenutnog projekta dodaje se na sustavnu poruku razgovora. Datoteka je AGENTS.md, s povlačenjem na CLAUDE.md, i traži se u direktoriju projekta uz penjanje prema korijenu git repozitorija, tako da monorepo može zadržati jednu datoteku s uputama za sve svoje projekte. Datoteke veće od 32 KB se skraćuju.</translation>
     </message>
@@ -1695,7 +1722,7 @@
         <translation type="vanished">Prepisuje globalnu postavku &apos;Sandbox komande&apos; za ovaj projekt. Pogledajte globalnu postavku na stranici Llama Alati za ono što sandbox ograničava.</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+74"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>Prepisuje globalnu postavku &apos;Učitaj upute projekta&apos; za ovaj projekt. Pogledajte globalnu postavku na stranici Llama Alati za ono što se učitava.</translation>
     </message>
@@ -1704,7 +1731,7 @@
         <translation type="vanished">&quot;duckduckgo&quot; ne zahtijeva API ključ</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+144"/>
+        <location filename="../src/llamasettingspages.cpp" line="+152"/>
         <source>Web Search</source>
         <translation>Web pretraga</translation>
     </message>
@@ -1716,7 +1743,7 @@
     <message>
         <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-218"/>
+        <location filename="../src/llamasettingspages.cpp" line="-225"/>
         <source>Default</source>
         <translation>Zadano</translation>
     </message>
@@ -1998,7 +2025,7 @@
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+118"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+120"/>
         <source>Select Working Directory</source>
         <translation>Odaberite radni direktorij</translation>
     </message>
@@ -2049,7 +2076,7 @@
     </message>
     <message>
         <location line="+42"/>
-        <location filename="../src/llamasettingspages.cpp" line="+52"/>
+        <location filename="../src/llamasettingspages.cpp" line="+51"/>
         <source>No model</source>
         <translation>Nema modela</translation>
     </message>
@@ -2422,7 +2449,7 @@ Do you want to overwrite it?</source>
         <translation>Razgovori s alatom llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-939"/>
+        <location filename="../src/llamasettings.cpp" line="-951"/>
         <source>Create a summary of {selection}</source>
         <translation>Stvori sažetak za izabrani dio {selection}</translation>
     </message>
@@ -2931,12 +2958,12 @@ Možete unijeti bilo koji drugi prompt - oni će biti zapamćeni za sljedeći pu
         <translation type="vanished">Sandbox (komande, direktoriji, mreža) konfigurira se na stranici postavaka Sandbox.</translation>
     </message>
     <message>
-        <location line="+228"/>
+        <location line="+232"/>
         <source>Edit</source>
         <translation>Uredi</translation>
     </message>
     <message>
-        <location line="-164"/>
+        <location line="-168"/>
         <source>The search and find tools use ripgrep, which is not installed on this system.</source>
         <translation>Alati za pretragu i pronalaženje koriste ripgrep koji nije instaliran na ovom sustavu.</translation>
     </message>
@@ -2954,7 +2981,7 @@ Možete unijeti bilo koji drugi prompt - oni će biti zapamćeni za sljedeći pu
         <translation type="vanished">Windows sandbox runtime: %1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+364"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+368"/>
         <location line="+11"/>
         <source>URL: %1</source>
         <translation>URL: %1</translation>
@@ -2996,7 +3023,7 @@ Možete unijeti bilo koji drugi prompt - oni će biti zapamćeni za sljedeći pu
         <translation type="vanished">Ugrađeni Qt Creator MCP server kojim upravlja sam Qt Creator (Alati → MCP u postavkama Qt Creatora).</translation>
     </message>
     <message>
-        <location line="-419"/>
+        <location line="-423"/>
         <source>Browse...</source>
         <translation>Pregledaj...</translation>
     </message>
@@ -3054,7 +3081,7 @@ Možete unijeti bilo koji drugi prompt - oni će biti zapamćeni za sljedeći pu
         <translation>Ovaj bash može se inicializirati unutar Windows sandboka.</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+46"/>
         <source>bash (Windows)</source>
         <translation>bash (Windows)</translation>
     </message>
@@ -3124,7 +3151,7 @@ Authorization: Bearer &lt;token&gt;</source>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-930"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-934"/>
         <source>Description</source>
         <translation>Opis</translation>
     </message>
@@ -3145,7 +3172,7 @@ Authorization: Bearer &lt;token&gt;</source>
     </message>
     <message>
         <location line="+32"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+416"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+420"/>
         <source>Name: %1</source>
         <translation>Ime: %1</translation>
     </message>
@@ -3225,11 +3252,16 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Prijenos</translation>
     </message>
     <message>
+        <location line="+4"/>
+        <source>Loop Judge</source>
+        <translation>Ocjena petlje</translation>
+    </message>
+    <message>
         <source>Only the first line of a prompt is shown in the locator menu; the full text is sent to the model. &quot;{selection}&quot; is replaced with the selected text.</source>
         <translation type="vanished">U izborniku lokatora prikazuje se samo prva linija prompta, a cijeli tekst se šalje modelu. &quot;{selection}&quot; se zamjenjuje izabranim tekstim.</translation>
     </message>
     <message>
-        <location line="-44"/>
+        <location line="-48"/>
         <source>Prompt</source>
         <translation>Prompt</translation>
     </message>
@@ -3249,7 +3281,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Naslov</translation>
     </message>
     <message>
-        <location filename="../src/promptssettingswidget.cpp" line="+11"/>
+        <location filename="../src/promptssettingswidget.cpp" line="+15"/>
         <source>Locator (&quot;ll&quot;)</source>
         <translation>Lokator (&quot;ll&quot;)</translation>
     </message>
@@ -3302,7 +3334,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation type="vanished">ime &quot;%1&quot; sukobljava se s %2 – zadržava se prvo</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
         <source>Error:</source>
         <translation>Greška:</translation>
     </message>
@@ -3347,7 +3379,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation type="vanished">Razgovor je sažet – ranije poruke su sažete kako bi se uklopile u prozor konteksta.</translation>
     </message>
     <message>
-        <location line="+1237"/>
+        <location line="+1243"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Razgovor se više ne uklapa u prozor konteksta modela.</translation>
     </message>
@@ -3392,12 +3424,12 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation type="vanished">Zahtjev za prijenos vratio je prazan dokument.</translation>
     </message>
     <message>
-        <location line="-840"/>
+        <location line="-846"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Stvaranje novog razgovora za nastavak ovog...</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+50"/>
         <source>Continuation of %1</source>
         <translation>Nastavak %1</translation>
     </message>
@@ -3411,7 +3443,7 @@ Authorization: Bearer &lt;token&gt;</source>
 </translation>
     </message>
     <message>
-        <location line="+782"/>
+        <location line="+787"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Razgovor je predugačak za prijenos: povijest i prijenosni dokument više ne stanu u prozor konteksta modela.</translation>
     </message>
@@ -3426,16 +3458,21 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Omogućite &quot;Automatski nastavi u novom razgovoru&quot; u postavkama Llama da se rad preda novom razgovoru prije nego što se prozor konteksta ispuni.</translation>
     </message>
     <message>
-        <location line="+308"/>
+        <location line="+448"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Otkrivena petlja: ovaj isti poziv alata (%1) sada je %2 puta izveden s identičnim argumentima u ovom razgovoru. Čini se da ste zaglavili - ponavljanje neće promijeniti rezultat. Pokušajte drugi pristup ili dajte svoj konačni odgovor.</translation>
+    </message>
+    <message>
+        <location line="+48"/>
+        <source>Loop detected: you keep re-issuing substantially the same tool call (%1) with only trivial differences, and a review of your recent calls confirmed you are stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
+        <translation>Otkrivena petlja: nastavljate izdavati suštinski isti poziv alata (%1) uz samo trivijalne razlike, a pregled vaših nedavnih poziva potvrdio je da ste zaglavili - ponavljanje neće promijeniti rezultat. Pokušajte drugi pristup ili dajte svoj konačni odgovor.</translation>
     </message>
     <message>
         <source>Continue in a new conversation to keep working.</source>
         <translation type="vanished">Nastavite u novom razgovoru kako biste mogli nastaviti s radom.</translation>
     </message>
     <message>
-        <location line="-250"/>
+        <location line="-438"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Napomena:** Odgovor je skraćen: model je postigao najveći broj izlaznih tokena.</translation>
     </message>
@@ -3507,7 +3544,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Direktoriji samo za čitanje:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+594"/>
+        <location filename="../src/llamasettings.cpp" line="+607"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Dodatni direktoriji čitljivi unutar sandboka. Samo Windows procesni kontejner ograničava čitanje (ostale platforme već izlažu datotečni sustav samo za čitanje), pa ovo stupa na snagu na Windowsu.</translation>
@@ -3530,7 +3567,7 @@ Authorization: Bearer &lt;token&gt;</source>
     </message>
     <message>
         <location line="+14"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-211"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-215"/>
         <location line="+86"/>
         <source>Download...</source>
         <translation>Preuzmi…</translation>
@@ -3843,12 +3880,11 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Preuzimanje je dovršeno, ali provjera cjelovitosti nije uspjela: %1 Uklonite model na stranici postavaka Server i preuzmite ga ponovno.</translation>
     </message>
     <message>
-        <location line="+18"/>
         <source>Verifying integrity: %1%% (%2 of %3 files)</source>
-        <translation>Provjeravanje cjelovitosti: %1%% (%2 od %3 datoteka)</translation>
+        <translation type="vanished">Provjeravanje cjelovitosti: %1%% (%2 od %3 datoteka)</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+22"/>
         <source>Verifying integrity: %1%</source>
         <translation>Provjeravanje cjelovitosti: %1%</translation>
     </message>
@@ -3939,7 +3975,12 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Instalirano</translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-312"/>
+        <source>Verifying integrity: %1% (%2 of %3 files)</source>
+        <translation>Provjeravanje cjelovitosti: %1% (%2 od %3 datoteka)</translation>
+    </message>
+    <message>
+        <location line="+238"/>
         <source>Model may not fit this machine</source>
         <translation>Model možda neće stati na ovaj stroj</translation>
     </message>
@@ -5052,7 +5093,7 @@ Radni direktorij: %2</translation>
         <translation type="vanished">Komandna linija Windows sandboka je preduga (%1 od %2 znaka); okruženje procesa je vjerojatno preveliko. Odznačite &apos;Sandbox komande&apos; u postavkama Llama za izvršavanje komandi bez sandboka.</translation>
     </message>
     <message>
-        <location filename="../src/modelintegrity.cpp" line="+270"/>
+        <location filename="../src/modelintegrity.cpp" line="+280"/>
         <source>No model files to verify (the files are not in the model cache).</source>
         <translation>Nema datoteka modela za provjeru (datoteke nisu u kešu modela).</translation>
     </message>
@@ -6036,7 +6077,7 @@ Radni direktorij: %2</translation>
         <translation>Popis zadataka ažuriran: %1 od %2 dovršeno.</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+553"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+554"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>Pristup &quot;%1&quot; nije dopušten: staze uređaja i administrativne mrežne podjele nisu dostupne unutar sandboka.</translation>
     </message>
@@ -6174,7 +6215,7 @@ Radni direktorij: %2</translation>
         <translation>Windows sandbox backend (wxc-exec) javio je da MXC kontejner nije dostupan (izlaz %1): %2 %3</translation>
     </message>
     <message>
-        <location line="+327"/>
+        <location line="+335"/>
         <source>The Windows sandbox could not set up its live isolation probe (temporary directory or home canary). %1</source>
         <translation>Windows sandbox nije mogao postaviti ispitivanje izolacije uživo (privremeni direktorij ili canary datoteka u domaćem direktoriju). %1</translation>
     </message>
@@ -6193,7 +6234,7 @@ Radni direktorij: %2</translation>
         <translation type="vanished">Bash na &quot;%1&quot; nije dio prepoznate instalacije Git for Windows ili MSYS2, pa Windows sandbox ne može mu dodijeliti usku lokaciju samo za čitanje. Instalirajte Git for Windows (https://git-scm.com/download/win) i stavite njegov bash na prvo mjesto na PATH-u, ili odznačite &apos;Sandbox komande&apos; u postavkama Llama.</translation>
     </message>
     <message>
-        <location line="+186"/>
+        <location line="+223"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Windows sandbox (Microsoft MXC) zahtijeva Windows 11 24H2 (izgradnja %1) ili noviji; ovaj sustav je izgradnja %2. Odznačite &apos;Sandbox komande&apos; u postavkama Llama za izvršavanje komandi bez sandboka.</translation>
     </message>
@@ -6203,27 +6244,27 @@ Radni direktorij: %2</translation>
         <translation>wxc-exec.exe (Microsoftov MXC Windows sandbox runtime) nije pronađen. %1</translation>
     </message>
     <message>
-        <location line="-158"/>
+        <location line="-192"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Windows sandbox (Microsoft MXC) nije prošao provjeru izolacije uživo: nije moguće potvrditi da je sandbox komanda ograničena. %1</translation>
     </message>
     <message>
-        <location line="-457"/>
+        <location line="-468"/>
         <source>Download it from the Llama.cpp Chat Sandbox settings page (a pinned, checksum-verified Microsoft MXC release); a runtime of one&apos;s own can be pointed to there. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Preuzmite ga s stranice postavaka Llama.cpp Chat Sandbox (fiksirano, kontrolnom zbrojom provjereno izdanje Microsoft MXC); tamo se može ukazati i na vlastiti runtime. Alternativno odznačite &apos;Sandbox komande&apos; u postavkama Llama za izvršavanje komandi bez sandboka.</translation>
     </message>
     <message>
-        <location line="+497"/>
+        <location line="+542"/>
         <source>The bash at &quot;%1&quot; is not part of a recognized niubash, Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or download niubash from the Llama.cpp Chat tools settings page, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation>Bash na &quot;%1&quot; nije dio prepoznate instalacije niubash, Git for Windows ili MSYS2, pa Windows sandbox ne može mu dati usku lokaciju samo za čitanje. Instalirajte Git for Windows (https://git-scm.com/download/win) i stavite njegov bash prvi na PATH, ili preuzmite niubash s stranice postavaka alata Llama.cpp Chat, ili odznačite &apos;Sandbox komande&apos; u postavkama Llama.</translation>
     </message>
     <message>
-        <location line="+150"/>
+        <location line="+155"/>
         <source>The Windows sandbox (Microsoft MXC) is verifying its isolation for the first time; run the command again in a few seconds.</source>
         <translation>Windows sandbox (Microsoft MXC) prvi put provjerava svoju izolaciju; ponovno izvršite komandu za nekoliko sekundi.</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+13"/>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Windows sandbox komandna linija je preduga (%1 od %2 znaka); okruženje procesa je vjerojatno preveliko. Odznačite &apos;Sandbox komande&apos; u postavkama Llama za izvršavanje komandi bez sandboka.</translation>
     </message>

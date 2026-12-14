@@ -147,7 +147,7 @@
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/llamasettings.cpp" line="+61"/>
+        <location filename="../src/llamasettings.cpp" line="+70"/>
         <location line="+1"/>
         <source>Enable FIM</source>
         <translation>FIM を有効にする</translation>
@@ -190,7 +190,7 @@
         <translation>モデルを選択して読み込みます。選択したモデルをもう一度クリックすると、読み込みが解除されて選択がリセットされます。</translation>
     </message>
     <message>
-        <location line="+352"/>
+        <location line="+349"/>
         <source>[llama.cpp] Error fetching fim completion from %1: %2</source>
         <translation>[llama.cpp] %1 からの FIM 完成の取得に失敗しました: %2</translation>
     </message>
@@ -237,7 +237,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+356"/>
+        <location filename="../src/llamasettingspages.cpp" line="+363"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -305,7 +305,7 @@
         <translation type="vanished">カーソル位置の後に含めるコード行数を指定します。</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-342"/>
+        <location filename="../src/llamasettingspages.cpp" line="-349"/>
         <source>Tools</source>
         <translation>ツール</translation>
     </message>
@@ -321,12 +321,12 @@
         <translation>最大トークン予測数</translation>
     </message>
     <message>
-        <location line="-93"/>
+        <location line="-102"/>
         <source>The conversation above is long and will be continued in a new conversation with a fresh context window. Write a handoff document that lets the new conversation continue the work seamlessly without seeing the earlier messages. Structure it as markdown with these sections: ## Task (what the user asked for and the overall goal), ## Key Decisions (important decisions, constraints and preferences), ## Work Done (files touched, commands run, code changes and their outcomes), ## Current State (what is completed, what is in progress, errors encountered) and ## Next Steps (what to do next to finish the task). Be precise and concrete: keep file paths, function names and exact values. Do not answer the user&apos;s last message; only write the handoff document.</source>
         <translation>上記の会話は長くなっており、新しいコンテキストウィンドウを持つ新しい会話を継続することになります。以前のメッセージを見ずに新しい会話がシームレスに作業を継続できるよう、引き継ぎドキュメントを作成してください。ドキュメントは Markdown で、以下のセクションで構成してください: ## Task (ユーザーが求めたことと全体的な目標)、## Key Decisions (重要な決定、制約、好み)、## Work Done (変更したファイル、実行したコマンド、コード変更とその結果)、## Current State (完了した内容、進行中の内容、発生したエラー)、## Next Steps (タスクを完了するために次にやるべきこと)。正確に具体的であり、ファイルパス、関数名、正確な値を保持してください。ユーザーの最後のメッセージに回答せず、引き継ぎドキュメントのみを作成してください。</translation>
     </message>
     <message>
-        <location line="+58"/>
+        <location line="+67"/>
         <source>API Key</source>
         <translation>API キー</translation>
     </message>
@@ -420,22 +420,19 @@
         <translation type="vanished">カーソルが移動した際に、自動的に FIM（Fill-in-the-Middle）完成をトリガーします。</translation>
     </message>
     <message>
-        <location line="+11"/>
         <source>Max Line Suffix</source>
-        <translation>最大行サフィックス</translation>
+        <translation type="vanished">最大行サフィックス</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Max Line Suffix:</source>
-        <translation>最大行サフィックス:</translation>
+        <translation type="vanished">最大行サフィックス:</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Do not auto-trigger FIM completion if there are more than this number of characters to the right of the cursor.</source>
-        <translation>カーソルの右側にこの指定数より多くの文字がある場合、自動的に FIM 完成をトリガーしません。</translation>
+        <translation type="vanished">カーソルの右側にこの指定数より多くの文字がある場合、自動的に FIM 完成をトリガーしません。</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+11"/>
         <source>Max Cache Keys</source>
         <translation>最大キャッシュキー数</translation>
     </message>
@@ -612,7 +609,7 @@
         <translation>ユーティリティモデル:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+213"/>
+        <location filename="../src/llamasettingspages.cpp" line="+212"/>
         <source>Default: chat model</source>
         <translation>デフォルト: チャットモデル</translation>
     </message>
@@ -621,7 +618,7 @@
         <translation type="vanished">会話タイトルやフォローアップ提案などの補助リクエストに使用するモデル。メインのチャットモデルを空けておくには、小さいモデルを使用してください。空欄の場合は、アクティブなチャットモデルを使用します。</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+9"/>
+        <location filename="../src/llamasettings.cpp" line="+30"/>
         <source>Conversation Title Prompt</source>
         <translation>会話タイトルプロンプト</translation>
     </message>
@@ -671,12 +668,12 @@
         <translation>このチェックボックスにチェックが入っている場合、チャットはツールボタンが有効な状態で開始されます。</translation>
     </message>
     <message>
-        <location line="-318"/>
+        <location line="-339"/>
         <source>Temperature</source>
         <translation>温度</translation>
     </message>
     <message>
-        <location line="-265"/>
+        <location line="-266"/>
         <source>Summarize the title of the conversation in a few words including one emoji. Use the language used in the conversation. Use plain text, no markdown.</source>
         <translation>会話のタイトルを絵文字1つを含む数語で要約してください。会話で使用されている言語を使用してください。プレーンテキストで、Markdown は使用しないでください。</translation>
     </message>
@@ -690,7 +687,7 @@
         <translation type="vanished">上記の会話は長くなっており、コンテキスト容量が不足しています。会話をシームレスに継続できる詳細な要約を作成してください。要約は Markdown で、以下のセクションで構成してください: ## Task (ユーザーが求めたことと全体的な目標)、## Key Decisions (重要な決定、制約、好み)、## Work Done (変更したファイル、実行したコマンド、コード変更とその結果)、## Current State (完了した内容、進行中の内容、発生したエラー)、## Next Steps (タスクを完了するために次にやるべきこと)。正確に具体的であり、ファイルパス、関数名、正確な値を保持してください。ユーザーの最後のメッセージに回答せず、要約のみを作成してください。</translation>
     </message>
     <message>
-        <location line="+26"/>
+        <location line="+35"/>
         <source>Create a commit message for the uncommitted changes.
 
 {git_diff}</source>
@@ -708,7 +705,7 @@
 {diagnostics}</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-204"/>
+        <location filename="../src/llamasettingspages.cpp" line="-203"/>
         <source>Skills</source>
         <translation>スキル</translation>
     </message>
@@ -724,7 +721,12 @@
         <translation>サーバー</translation>
     </message>
     <message>
-        <location line="+265"/>
+        <location line="+192"/>
+        <source>Disabled</source>
+        <translation>無効</translation>
+    </message>
+    <message>
+        <location line="+80"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>&quot;duckduckgo&quot; は API キーが不要です; &quot;searxng&quot; はインスタンスの URL だけが必要です</translation>
     </message>
@@ -773,7 +775,7 @@
         <translation>ユーザーが入力を停止した際に、自動的に FIM（Fill-in-the-Middle）完成をトリガーします（カーソルでコード内を移動してもトリガーされません）。</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+7"/>
         <source>Max number of cached context keys to keep in the result cache. Each key can hold up to &apos;Completions per Position&apos; individual completions.</source>
         <translation>結果キャッシュに保持するキャッシュ済みコンテキストキーの最大数。各キーは &apos;位置ごとの補完数&apos; 個の個別の補完を保持できます。</translation>
     </message>
@@ -1078,7 +1080,32 @@
         <translation>チャットで使用されるモデルです。エントリはサーバーが提供するモデルです。名前は直接入力することもできます。&quot;モデルなし&quot; を選択すると、チャットにアクティブなモデルがなくなります。ここでモデルを選択すると、チャットのモデルコンボボックスと同様にサーバーに読み込まれます。</translation>
     </message>
     <message>
-        <location line="+284"/>
+        <location line="+16"/>
+        <source>Loop Judge Model</source>
+        <translation>ループ判定モデル</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loop Judge Model:</source>
+        <translation>ループ判定モデル:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Optional decision model used to judge whether the chat model is stuck repeating near-identical tool calls (the exact-repeat loop detector works without it). Needs a decision-model GGUF served by the chat server, e.g. ggml-org/Laya-GGUF:Q8_0 or ggml-org/Kev-0.8B-GGUF:Q8_0. The entries are the models served by the server; a name can also be typed. Empty disables the judgement.</source>
+        <translation>チャットモデルがほぼ同一のツール呼び出しを繰り返して立ち往生しているかを判定するための任意の判断モデル（完全一致の繰り返しループ検出はこれなしでも動作します）。チャットサーバーが提供している判断モデルの GGUF が必要です（例: ggml-org/Laya-GGUF:Q8_0 または ggml-org/Kev-0.8B-GGUF:Q8_0）。項目はサーバーが提供するモデルです。名前を直接入力することもできます。空の場合、判定は無効になります。</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Loop Judge Prompt</source>
+        <translation>ループ判定プロンプト</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Question asked to the loop judge model about the recent tool calls. The answer is a fixed progress/stuck choice, so only the wording is editable.</source>
+        <translation>最近のツール呼び出しについてループ判定モデルに尋ねる質問。回答は「進捗あり/立ち往生」の固定選択肢なので、編集できるのは文言のみです。</translation>
+    </message>
+    <message>
+        <location line="+272"/>
         <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key), &quot;tavily&quot; (requires an API key) or &quot;searxng&quot; (self-hosted metasearch, requires the instance URL).</source>
         <translation>websearch ツールが使用するバックエンド: &quot;duckduckgo&quot;（デフォルト、API キー不要）、&quot;exa&quot;（Exa 検索 API）、&quot;google&quot;（Custom Search JSON API、API キーと検索エンジン ID が必要）、&quot;brave&quot;（Brave 検索 API、API キーが必要）、&quot;tavily&quot;（API キーが必要）、または &quot;searxng&quot;（セルフホストのメタ検索、インスタンス URL が必要）。</translation>
     </message>
@@ -1118,7 +1145,7 @@
         <translation>Hugging Face トークン（%1 で作成できます）。サーバーに HF_TOKEN として渡されます: 制限付きまたは非公開のモデルリポジトリへのアクセスを可能にし、匿名ダウンロードのレート制限を解除します。値を変更すると、管理サーバーが再起動されます。</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+50"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
         <translation>このプロジェクトに対して、グローバルの &apos;コマンドをサンドボックス化する&apos; 設定を上書きします。サンドボックスが何を制限するのかは、Llama Sandbox ページのグローバル設定を参照してください。</translation>
     </message>
@@ -1127,12 +1154,12 @@
         <translation type="vanished">最後に選択したモデル</translation>
     </message>
     <message>
-        <location line="-497"/>
+        <location line="-517"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>会話タイトルやフォローアップ提案などの補助リクエストに使用するモデルです。メインのチャットモデルを空けておくには、小さいモデルを使用してください。エントリはサーバーが提供するモデルです。名前は直接入力することもできます。既定ではアクティブなチャットモデルが使用されます。</translation>
     </message>
     <message>
-        <location line="+142"/>
+        <location line="+163"/>
         <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the working directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable in the Windows runtime section (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured below.</source>
         <translation>チェックされている場合、チャットツールはサンドボックス内に限定されます: bash コマンドはシステムへの書き込みをブロックするプラットフォームのサンドボックス（Linux では bubblewrap/bwrap、macOS では sandbox-exec、Windows では Microsoft MXC プロセスコンテナ）で実行され、ファイルツールは作業ディレクトリ内と一時場所への書き込みのみが許可されます。認証情報のある場所（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）はどのツールからも読み取れず、サンドボックス化されたコマンドにはネットワークアクセスがありません（webfetch と websearch ツールには影響しません）。Windows では、サンドボックスは固定された wxc-exec.exe 実行ファイルを使用します。Windows 実行ファイルセクションからダウンロードでき（そちらで自分の実行ファイルを指定できます）、Windows 11 24H2 以降が必要です。追加ディレクトリとネットワークポリシーは以下で設定します。</translation>
     </message>
@@ -1176,7 +1203,7 @@
         <translation type="vanished">推論対応モデルの思考（reasoning）レベル。&quot;default&quot; はモデルのデフォルトを使用し、&quot;off&quot; は思考を無効にします。具体的なレベルは、サーバーがモデルのチャットテンプレートについて報告するものです。</translation>
     </message>
     <message>
-        <location line="-250"/>
+        <location line="-271"/>
         <source>Chat Font Zoom</source>
         <translation>チャットフォントのズーム</translation>
     </message>
@@ -1194,7 +1221,7 @@
         <translation type="vanished">チェックされている場合、チャットツールはサンドボックス内に限定されます: bash コマンドはシステムへの書き込みをブロックするプラットフォームのサンドボックス（Linux では bubblewrap/bwrap、macOS では sandbox-exec、Windows では Microsoft MXC プロセスコンテナ）で実行され、ファイルツールはプロジェクトディレクトリ内と一時場所への書き込みのみが許可されます。認証情報のある場所（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）はどのツールからも読み取れず、サンドボックス化されたコマンドにはネットワークアクセスがありません（webfetch と websearch ツールには影響しません）。Windows では、サンドボックスは固定された wxc-exec.exe 実行ファイルを使用します。サンドボックス設定ページからダウンロードでき（そちらで自分の実行ファイルを指定できます）、Windows 11 24H2 以降が必要です。追加ディレクトリとネットワークポリシーは、サンドボックス設定ページで設定します。</translation>
     </message>
     <message>
-        <location line="+228"/>
+        <location line="+249"/>
         <source>MXC runtime:</source>
         <translation>MXC 実行ファイル:</translation>
     </message>
@@ -1332,7 +1359,7 @@
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+353"/>
+        <location line="+352"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>コマンドをサンドボックス化する</translation>
@@ -1342,7 +1369,7 @@
         <translation type="vanished">チェックされている場合、チャットツールはサンドボックス内に限定されます: bash コマンドはシステムへの書き込みをブロックするプラットフォームのサンドボックス（Linux では bubblewrap/bwrap、macOS では sandbox-exec、Windows では Microsoft MXC プロセスコンテナ）で実行され、ファイルツールはプロジェクトディレクトリ内と一時場所への書き込みのみが許可されます。認証情報のある場所（~/.ssh、~/.aws、~/.gnupg、~/.kube、~/.netrc）はどのツールからも読み取れず、サンドボックス化されたコマンドにはネットワークアクセスがありません（webfetch と websearch ツールには影響しません）。Windows では、サンドボックスは固定された wxc-exec.exe 実行ファイルを使用します。ツール設定ページからダウンロードでき（LLAMA_WXC_EXEC でその場所を指定できます）、Windows 11 24H2 以降が必要です。追加ディレクトリとネットワークポリシーは、サンドボックス設定ページで設定します。</translation>
     </message>
     <message>
-        <location line="-333"/>
+        <location line="-332"/>
         <source>Sandbox writable directories</source>
         <translation>サンドボックス書き込み可能ディレクトリ</translation>
     </message>
@@ -1388,13 +1415,13 @@
     <message>
         <location line="+45"/>
         <location line="+1"/>
-        <location line="+277"/>
+        <location line="+276"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>プロジェクト指示を読み込む</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-276"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>チェックされている場合、現在のプロジェクトのプロジェクト指示ファイルがチャットのシステムメッセージに追加されます。ファイルは AGENTS.md（見つからない場合は CLAUDE.md）で、プロジェクトディレクトリから git リポジトリのルートまで上層を探索するため、モノレポではすべてのプロジェクトで単一の指示ファイルを保持できます。32 KB を超えるファイルは切り詰められます。</translation>
     </message>
@@ -1661,7 +1688,7 @@
         <translation type="vanished">このプロジェクトに対して、グローバルの &apos;コマンドをサンドボックス化する&apos; 設定を上書きします。サンドボックスが何を制限するのかは、Llama Tools ページのグローバル設定を参照してください。</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+74"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>このプロジェクトに対して、グローバルの &apos;プロジェクト指示を読み込む&apos; 設定を上書きします。何が読み込まれるのかは、Llama Tools ページのグローバル設定を参照してください。</translation>
     </message>
@@ -1688,7 +1715,7 @@
         <translation type="vanished">チャット UI に秒あたりのトークン数を表示します。</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-492"/>
+        <location filename="../src/llamasettings.cpp" line="-491"/>
         <source>Handoff Prompt</source>
         <translation>引き継ぎプロンプト</translation>
     </message>
@@ -2012,7 +2039,7 @@ Do you want to overwrite it?</source>
         <translation>llama.cpp 会話</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-550"/>
+        <location filename="../src/llamasettings.cpp" line="-563"/>
         <source>Create a summary of {selection}</source>
         <translation>{selection} の要約を作成</translation>
     </message>
@@ -2115,7 +2142,7 @@ You can type any other prompt – they are remembered for next time.</source>
     <message>
         <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-218"/>
+        <location filename="../src/llamasettingspages.cpp" line="-225"/>
         <source>Default</source>
         <translation>デフォルト</translation>
     </message>
@@ -2397,7 +2424,7 @@ You can type any other prompt – they are remembered for next time.</source>
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+118"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+120"/>
         <source>Select Working Directory</source>
         <translation>作業ディレクトリを選択</translation>
     </message>
@@ -2448,7 +2475,7 @@ You can type any other prompt – they are remembered for next time.</source>
     </message>
     <message>
         <location line="+42"/>
-        <location filename="../src/llamasettingspages.cpp" line="+52"/>
+        <location filename="../src/llamasettingspages.cpp" line="+51"/>
         <source>No model</source>
         <translation>モデルなし</translation>
     </message>
@@ -2576,7 +2603,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <location line="+13"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+177"/>
         <location filename="../src/skillssettingswidget.cpp" line="+61"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+198"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+202"/>
         <source>Add...</source>
         <translation>追加...</translation>
     </message>
@@ -2609,11 +2636,16 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>引き継ぎ</translation>
     </message>
     <message>
+        <location line="+4"/>
+        <source>Loop Judge</source>
+        <translation>ループ判定</translation>
+    </message>
+    <message>
         <source>Only the first line of a prompt is shown in the locator menu; the full text is sent to the model. &quot;{selection}&quot; is replaced with the selected text.</source>
         <translation type="vanished">ロケーターメニューにはプロンプトの1行目のみが表示されますが、モデルには全文が送信されます。&quot;{selection}&quot; は選択されたテキストに置き換えられます。</translation>
     </message>
     <message>
-        <location line="-44"/>
+        <location line="-48"/>
         <source>Prompt</source>
         <translation>プロンプト</translation>
     </message>
@@ -2633,12 +2665,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>タイトル</translation>
     </message>
     <message>
-        <location filename="../src/promptssettingswidget.cpp" line="+11"/>
+        <location filename="../src/promptssettingswidget.cpp" line="+15"/>
         <source>Locator (&quot;ll&quot;)</source>
         <translation>ロケーター（&quot;ll&quot;）</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="-239"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-243"/>
         <source>Select a tool to view its definition</source>
         <translation>定義を表示するツールを選択してください</translation>
     </message>
@@ -2660,12 +2692,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">サンドボックス化（コマンド、ディレクトリ、ネットワーク）は、サンドボックス設定ページで設定します。</translation>
     </message>
     <message>
-        <location line="+228"/>
+        <location line="+232"/>
         <source>Edit</source>
         <translation>編集</translation>
     </message>
     <message>
-        <location line="-164"/>
+        <location line="-168"/>
         <source>The search and find tools use ripgrep, which is not installed on this system.</source>
         <translation>search ツールと find ツールは ripgrep を使用しますが、このシステムにインストールされていません。</translation>
     </message>
@@ -2683,7 +2715,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Windows サンドボックス実行ファイル: %1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+364"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+368"/>
         <location line="+11"/>
         <source>URL: %1</source>
         <translation>URL: %1</translation>
@@ -2725,7 +2757,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Qt Creator 本体が管理する組み込みの Qt Creator MCP サーバー（Qt Creator 設定の Tools → MCP）。</translation>
     </message>
     <message>
-        <location line="-419"/>
+        <location line="-423"/>
         <source>Browse...</source>
         <translation>参照...</translation>
     </message>
@@ -2783,7 +2815,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>この bash は Windows サンドボックス内で初期化できます。</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+46"/>
         <source>bash (Windows)</source>
         <translation>bash（Windows）</translation>
     </message>
@@ -2854,7 +2886,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-930"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-934"/>
         <source>Description</source>
         <translation>説明</translation>
     </message>
@@ -2875,7 +2907,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+32"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+416"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+420"/>
         <source>Name: %1</source>
         <translation>名前: %1</translation>
     </message>
@@ -2958,7 +2990,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">名前 &quot;%1&quot; が %2 と競合します – 最初に指定された方を保持します</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
         <source>Error:</source>
         <translation>エラー:</translation>
     </message>
@@ -3003,7 +3035,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">会話が圧縮されました – 以前のメッセージはコンテキストウィンドウに収まるよう要約されました。</translation>
     </message>
     <message>
-        <location line="+1237"/>
+        <location line="+1243"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>会話はもはやモデルのコンテキストウィンドウに収まりません。</translation>
     </message>
@@ -3048,12 +3080,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">引き継ぎリクエストは空のドキュメントを返しました。</translation>
     </message>
     <message>
-        <location line="-840"/>
+        <location line="-846"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>この会話を継続するために新しい会話を作成しています...</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+50"/>
         <source>Continuation of %1</source>
         <translation>%1 の続き</translation>
     </message>
@@ -3067,7 +3099,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 </translation>
     </message>
     <message>
-        <location line="+782"/>
+        <location line="+787"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>会話が引き継ぎに長すぎます: 履歴と引き継ぎドキュメントでモデルのコンテキストウィンドウに収まらなくなりました。</translation>
     </message>
@@ -3082,16 +3114,21 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>コンテキストウィンドウがいっぱいになる前に作業を新しい会話に引き継ぐには、Llama 設定で &quot;自動的に新しい会話で継続する&quot; を有効にしてください。</translation>
     </message>
     <message>
-        <location line="+308"/>
+        <location line="+448"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>ループを検出しました: このツール呼び出し（%1）がこの会話で同じ引数により %2 回実行されています。立ち往生しているようです - 繰り返しても結果は変わりません。別の方法を試すか、最終的な回答を提示してください。</translation>
+    </message>
+    <message>
+        <location line="+48"/>
+        <source>Loop detected: you keep re-issuing substantially the same tool call (%1) with only trivial differences, and a review of your recent calls confirmed you are stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
+        <translation>ループを検出しました: ほぼ同一のツール呼び出し（%1）を些細な相違のみで繰り返し発行し続けており、最近の呼び出しの検討により立ち往生していることが確認されました - 繰り返しても結果は変わりません。別の方法を試すか、最終的な回答を提示してください。</translation>
     </message>
     <message>
         <source>Continue in a new conversation to keep working.</source>
         <translation type="vanished">作業を続けるために、新しい会話で継続してください。</translation>
     </message>
     <message>
-        <location line="-250"/>
+        <location line="-438"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**注意:** 返信は切り詰められました: モデルが出力トークンの最大数に達しました。</translation>
     </message>
@@ -3163,7 +3200,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>読み取り専用ディレクトリ:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+594"/>
+        <location filename="../src/llamasettings.cpp" line="+607"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>サンドボックス内で読み取り可能な追加ディレクトリ。読み取りを制限するのは Windows のプロセスコンテナのみ（他のプラットフォームはすでにファイルシステムを読み取り専用として公開している）ため、これは Windows で有効になります。</translation>
@@ -3186,7 +3223,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+14"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-334"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-338"/>
         <location line="+86"/>
         <source>Download...</source>
         <translation>ダウンロード...</translation>
@@ -3499,12 +3536,11 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>ダウンロードは完了しましたが、整合性チェックに失敗しました: %1 サーバー設定ページでモデルを削除して、再度ダウンロードしてください。</translation>
     </message>
     <message>
-        <location line="+18"/>
         <source>Verifying integrity: %1%% (%2 of %3 files)</source>
-        <translation>整合性検証中: %1%%（%3 ファイル中 %2）</translation>
+        <translation type="vanished">整合性検証中: %1%%（%3 ファイル中 %2）</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+22"/>
         <source>Verifying integrity: %1%</source>
         <translation>整合性検証中: %1%</translation>
     </message>
@@ -3595,7 +3631,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>インストール済み</translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-312"/>
+        <source>Verifying integrity: %1% (%2 of %3 files)</source>
+        <translation>整合性検証中: %1% (%3 ファイル中 %2)</translation>
+    </message>
+    <message>
+        <location line="+238"/>
         <source>Model may not fit this machine</source>
         <translation>モデルがこのマシンに収まらない可能性あり</translation>
     </message>
@@ -4812,7 +4853,7 @@ Working directory: %2</source>
         <translation type="vanished">%2 に %1 バイトを正常に書き込みました。</translation>
     </message>
     <message>
-        <location filename="../src/modelintegrity.cpp" line="+270"/>
+        <location filename="../src/modelintegrity.cpp" line="+280"/>
         <source>No model files to verify (the files are not in the model cache).</source>
         <translation>検証するモデルファイルがありません（ファイルがモデルキャッシュにありません）。</translation>
     </message>
@@ -5806,7 +5847,7 @@ Working directory: %2</source>
         <translation>タスクリストを更新しました: %2 件中 %1 件完了。</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+553"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+554"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>&quot;%1&quot; へのアクセスは許可されていません: デバイスパスと管理用共有はサンドボックス内でアクセスできません。</translation>
     </message>
@@ -5944,7 +5985,7 @@ Working directory: %2</source>
         <translation>Windows サンドバックエンド（wxc-exec）が MXC コンテナを利用不可と報告しました（終了コード %1）: %2 %3</translation>
     </message>
     <message>
-        <location line="+327"/>
+        <location line="+335"/>
         <source>The Windows sandbox could not set up its live isolation probe (temporary directory or home canary). %1</source>
         <translation>Windows サンドボックスのライブ分離プローブ（一時ディレクトリまたはホームのキャナリー）を設定できませんでした。%1</translation>
     </message>
@@ -5963,7 +6004,7 @@ Working directory: %2</source>
         <translation type="vanished">&quot;%1&quot; の bash は認識された Git for Windows または MSYS2 のインストールの一部ではないため、Windows サンドボックスはそれに狭い読み取り専用領域を与えることができません。Git for Windows（https://git-scm.com/download/win）をインストールしてその bash を PATH の先頭に追加するか、Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを外してください。</translation>
     </message>
     <message>
-        <location line="+186"/>
+        <location line="+223"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Windows サンドボックス（Microsoft MXC）には Windows 11 24H2（ビルド %1）以降が必要です。このシステムはビルド %2 です。Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを外して、サンドボックスなしでコマンドを実行できます。</translation>
     </message>
@@ -5973,27 +6014,27 @@ Working directory: %2</source>
         <translation>wxc-exec.exe（Microsoft MXC Windows サンドボックス実行ファイル）が見つかりませんでした。%1</translation>
     </message>
     <message>
-        <location line="-158"/>
+        <location line="-192"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Windows サンドボックス（Microsoft MXC）のライブ分離チェックに失敗しました: サンドボックス化されたコマンドが隔離されていることを確認できませんでした。%1</translation>
     </message>
     <message>
-        <location line="-457"/>
+        <location line="-468"/>
         <source>Download it from the Llama.cpp Chat Sandbox settings page (a pinned, checksum-verified Microsoft MXC release); a runtime of one&apos;s own can be pointed to there. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Llama.cpp チャットサンドボックス設定ページからダウンロードしてください（固定された、チェックサム検証済みの Microsoft MXC リリースです）。そちらで自分の実行ファイルを指定することもできます。また、Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを解除すると、サンドボックスなしでコマンドを実行できます。</translation>
     </message>
     <message>
-        <location line="+497"/>
+        <location line="+542"/>
         <source>The bash at &quot;%1&quot; is not part of a recognized niubash, Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or download niubash from the Llama.cpp Chat tools settings page, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation>&quot;%1&quot; の bash は、認識された niubash、Git for Windows または MSYS2 のインストールの一部ではないため、Windows サンドボックスはこの bash に限定された読み取り専用場所を許可できません。Git for Windows（https://git-scm.com/download/win）をインストールしてその bash を PATH の先頭に置くか、Llama.cpp チャットツール設定ページから niubash をダウンロードするか、Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを外してください。</translation>
     </message>
     <message>
-        <location line="+150"/>
+        <location line="+155"/>
         <source>The Windows sandbox (Microsoft MXC) is verifying its isolation for the first time; run the command again in a few seconds.</source>
         <translation>Windows サンドボックス（Microsoft MXC）がはじめて分離を検証しています。数秒後にコマンドを再実行してください。</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+13"/>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Windows サンドボックスのコマンドラインが長すぎます（%2 文字中 %1 文字）。プロセス環境が大きすぎる可能性があります。Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを外して、サンドボックスなしでコマンドを実行できます。</translation>
     </message>

@@ -334,7 +334,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
     </message>
     <message>
         <location line="+0"/>
-        <location filename="../src/llamasettings.cpp" line="+61"/>
+        <location filename="../src/llamasettings.cpp" line="+70"/>
         <location line="+1"/>
         <source>Enable FIM</source>
         <translation>Activer la complétion FIM</translation>
@@ -377,7 +377,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation>Sélectionne et charge le modèle. Cliquez à nouveau sur le modèle sélectionné pour le décharger et réinitialiser la sélection.</translation>
     </message>
     <message>
-        <location line="+352"/>
+        <location line="+349"/>
         <source>[llama.cpp] Error fetching fim completion from %1: %2</source>
         <translation>[llama.cpp] Erreur lors de la récupération de la complétion FIM depuis %1 : %2</translation>
     </message>
@@ -424,7 +424,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+356"/>
+        <location filename="../src/llamasettingspages.cpp" line="+363"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -437,7 +437,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
     </message>
     <message>
         <location filename="../src/llamaoutputpane.cpp" line="+17"/>
-        <location filename="../src/llamaplugin.cpp" line="-1548"/>
+        <location filename="../src/llamaplugin.cpp" line="-1545"/>
         <location filename="../src/llamaprojectpanel.cpp" line="+69"/>
         <location filename="../src/serversettingswidget.cpp" line="-302"/>
         <location line="+7"/>
@@ -499,7 +499,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation type="vanished">Nombre de lignes de code après la position du curseur à inclure dans le suffixe local.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-342"/>
+        <location filename="../src/llamasettingspages.cpp" line="-349"/>
         <source>Tools</source>
         <translation>Outils</translation>
     </message>
@@ -609,22 +609,19 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation type="vanished">Déclencher la complétion FIM (Fill-in-the-Middle) automatiquement lors du déplacement du curseur.</translation>
     </message>
     <message>
-        <location line="+6"/>
         <source>Max Line Suffix</source>
-        <translation>Nombre maximal de caractères en suffixe par ligne</translation>
+        <translation type="vanished">Nombre maximal de caractères en suffixe par ligne</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Max Line Suffix:</source>
-        <translation>Nombre maximal de caractères en suffixe par ligne :</translation>
+        <translation type="vanished">Nombre maximal de caractères en suffixe par ligne :</translation>
     </message>
     <message>
-        <location line="+2"/>
         <source>Do not auto-trigger FIM completion if there are more than this number of characters to the right of the cursor.</source>
-        <translation>Ne déclencher automatiquement la complétion FIM que s&apos;il y a moins de ce nombre de caractères à droite du curseur.</translation>
+        <translation type="vanished">Ne déclencher automatiquement la complétion FIM que s&apos;il y a moins de ce nombre de caractères à droite du curseur.</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+6"/>
         <source>Max Cache Keys</source>
         <translation>Nombre maximal de clés en cache</translation>
     </message>
@@ -638,7 +635,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation type="vanished">Nombre maximal de complétions mises en cache à conserver dans le cache des résultats.</translation>
     </message>
     <message>
-        <location line="-175"/>
+        <location line="-176"/>
         <source>Summarize the title of the conversation in a few words including one emoji. Use the language used in the conversation. Use plain text, no markdown.</source>
         <translation>Résumez le titre de la conversation en quelques mots, en incluant un emoji. Utilisez la langue utilisée dans la conversation. Utilisez du texte brut, sans Markdown.</translation>
     </message>
@@ -652,7 +649,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation type="vanished">La conversation ci-dessus est longue et l&apos;espace de contexte s&apos;épuise. Rédigez un résumé détaillé permettant de la reprendre sans rupture. Structurez le résumé en Markdown avec les sections suivantes : ## Task (ce que l&apos;utilisateur a demandé et l&apos;objectif général), ## Key Decisions (décisions importantes, contraintes et préférences), ## Work Done (fichiers modifiés, commandes exécutées, modifications de code et leurs résultats), ## Current State (ce qui est terminé, ce qui est en cours, erreurs rencontrées) et ## Next Steps (les étapes à venir pour terminer la tâche). Soyez précis et concret : conservez les chemins de fichiers, les noms de fonctions et les valeurs exactes. Ne répondez pas au dernier message de l&apos;utilisateur ; résumez uniquement.</translation>
     </message>
     <message>
-        <location line="+25"/>
+        <location line="+34"/>
         <source>Create a summary of {selection}</source>
         <translation>Créer un résumé de {sélection}</translation>
     </message>
@@ -679,12 +676,12 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation type="vanished">Mettre à jour la traduction dans {sélection}. Fournir le fichier de traduction complet en sortie.</translation>
     </message>
     <message>
-        <location line="-20"/>
+        <location line="-29"/>
         <source>The conversation above is long and will be continued in a new conversation with a fresh context window. Write a handoff document that lets the new conversation continue the work seamlessly without seeing the earlier messages. Structure it as markdown with these sections: ## Task (what the user asked for and the overall goal), ## Key Decisions (important decisions, constraints and preferences), ## Work Done (files touched, commands run, code changes and their outcomes), ## Current State (what is completed, what is in progress, errors encountered) and ## Next Steps (what to do next to finish the task). Be precise and concrete: keep file paths, function names and exact values. Do not answer the user&apos;s last message; only write the handoff document.</source>
         <translation>La conversation ci-dessus est longue et sera poursuivie dans une nouvelle conversation avec une fenêtre de contexte fraîche. Rédigez un document de reprise permettant à la nouvelle conversation de poursuivre le travail sans accroc, sans voir les messages antérieurs. Structurez-le en markdown avec ces sections : ## Tâche (ce que l&apos;utilisateur a demandé et l&apos;objectif général), ## Décisions clés (décisions importantes, contraintes et préférences), ## Travail effectué (fichiers modifiés, commandes exécutées, modifications de code et leurs résultats), ## État actuel (ce qui est terminé, ce qui est en cours, erreurs rencontrées) et ## Prochaines étapes (ce qu&apos;il faut faire ensuite pour terminer la tâche). Soyez précis et concret : conservez les chemins de fichiers, les noms de fonctions et les valeurs exactes. Ne répondez pas au dernier message de l&apos;utilisateur ; rédigez uniquement le document de reprise.</translation>
     </message>
     <message>
-        <location line="+17"/>
+        <location line="+26"/>
         <source>Create a commit message for the uncommitted changes.
 
 {git_diff}</source>
@@ -718,7 +715,12 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation>Serveur</translation>
     </message>
     <message>
-        <location line="+265"/>
+        <location line="+192"/>
+        <source>Disabled</source>
+        <translation>Désactivé</translation>
+    </message>
+    <message>
+        <location line="+80"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>« duckduckgo » ne nécessite aucune clé API ; « searxng » ne nécessite que l&apos;URL de votre instance</translation>
     </message>
@@ -767,7 +769,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation>Déclencher la complétion FIM (Fill-in-the-Middle) automatiquement dès que l&apos;utilisateur arrête de taper (la navigation dans le code avec le curseur ne la déclenche pas).</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+7"/>
         <source>Max number of cached context keys to keep in the result cache. Each key can hold up to &apos;Completions per Position&apos; individual completions.</source>
         <translation>Nombre maximal de clés de contexte en cache à conserver dans le cache des résultats. Chaque clé peut contenir jusqu&apos;à « Complétions par position » complétions distinctes.</translation>
     </message>
@@ -1217,7 +1219,32 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation>Le modèle utilisé par le chat. Les entrées sont les modèles fournis par le serveur ; un nom peut aussi être saisi. « Aucun modèle » laisse le chat sans modèle actif. Sélectionner un modèle ici le charge sur le serveur, comme la liste déroulante des modèles du chat.</translation>
     </message>
     <message>
-        <location line="+284"/>
+        <location line="+16"/>
+        <source>Loop Judge Model</source>
+        <translation>Modèle évaluateur de boucle</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Loop Judge Model:</source>
+        <translation>Modèle évaluateur de boucle :</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Optional decision model used to judge whether the chat model is stuck repeating near-identical tool calls (the exact-repeat loop detector works without it). Needs a decision-model GGUF served by the chat server, e.g. ggml-org/Laya-GGUF:Q8_0 or ggml-org/Kev-0.8B-GGUF:Q8_0. The entries are the models served by the server; a name can also be typed. Empty disables the judgement.</source>
+        <translation>Modèle de décision facultatif utilisé pour évaluer si le modèle de discussion est bloqué en répétant des appels d&apos;outil quasi identiques (le détecteur de boucle à répétition exacte fonctionne sans lui). Nécessite un GGUF de modèle de décision servi par le serveur de discussion, par ex. ggml-org/Laya-GGUF:Q8_0 ou ggml-org/Kev-0.8B-GGUF:Q8_0. Les entrées sont les modèles servis par le serveur ; un nom peut aussi être saisi. Vide désactive l&apos;évaluation.</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Loop Judge Prompt</source>
+        <translation>Invitation d&apos;évaluation de boucle</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Question asked to the loop judge model about the recent tool calls. The answer is a fixed progress/stuck choice, so only the wording is editable.</source>
+        <translation>Question posée au modèle évaluateur de boucle au sujet des appels d&apos;outil récents. La réponse est un choix fixe progression/bloqué, seule la formulation est modifiable.</translation>
+    </message>
+    <message>
+        <location line="+272"/>
         <source>Backend used by the websearch tool: &quot;duckduckgo&quot; (default, no API key required), &quot;exa&quot; (Exa search API), &quot;google&quot; (Custom Search JSON API, requires an API key and a search engine ID), &quot;brave&quot; (Brave Search API, requires an API key), &quot;tavily&quot; (requires an API key) or &quot;searxng&quot; (self-hosted metasearch, requires the instance URL).</source>
         <translation>Backend utilisé par l&apos;outil websearch : « duckduckgo » (par défaut, aucune clé API requise), « exa » (API de recherche Exa), « google » (Custom Search JSON API, nécessite une clé API et un identifiant de moteur de recherche), « brave » (API de recherche Brave, nécessite une clé API), « tavily » (nécessite une clé API) ou « searxng » (métarecherche auto-hébergée, nécessite l&apos;URL de l&apos;instance).</translation>
     </message>
@@ -1257,7 +1284,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation>Un jeton Hugging Face (à créer sur %1), transmis au serveur en tant que HF_TOKEN : il déverrouille les dépôts de modèles à accès restreint ou privés et lève la limitation de débit des téléchargements anonymes. Le serveur géré redémarre lorsqu&apos;il change.</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+50"/>
         <source>Overrides the global &apos;Sandbox commands&apos; setting for this project. See the global setting on the Llama Sandbox page for what the sandbox restricts.</source>
         <translation>Remplace le paramètre global « Commandes dans un bac à sable » pour ce projet. Consultez le paramètre global sur la page Bac à sable Llama pour savoir ce que le bac à sable restreint.</translation>
     </message>
@@ -1266,12 +1293,12 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation type="vanished">Dernier modèle sélectionné</translation>
     </message>
     <message>
-        <location line="-497"/>
+        <location line="-517"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Modèle utilisé pour les requêtes secondaires telles que les titres de conversation et les suggestions complémentaires ; utilisez un petit modèle pour garder le modèle de chat principal disponible. Les entrées sont les modèles fournis par le serveur ; un nom peut aussi être saisi. Par défaut, le modèle de chat actif est utilisé.</translation>
     </message>
     <message>
-        <location line="+142"/>
+        <location line="+163"/>
         <source>If checked, the chat tools are confined to a sandbox: bash commands run in a platform sandbox that blocks writes to system locations (bubblewrap/bwrap on Linux, sandbox-exec on macOS, a Microsoft MXC process container on Windows), and the file tools may only write inside the working directory and temporary locations. Credential locations (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) are not readable by any tool, and sandboxed commands have no network access (the webfetch and websearch tools are not affected). On Windows the sandbox uses the pinned wxc-exec.exe runtime, downloadable in the Windows runtime section (a runtime of one&apos;s own can be pointed to there), and needs Windows 11 24H2 or newer. The additional directories and the network policy are configured below.</source>
         <translation>Si cette option est cochée, les outils du chat sont confinés dans un bac à sable : les commandes bash s&apos;exécutent dans un bac à sable de la plateforme qui bloque les écritures vers les emplacements système (bubblewrap/bwrap sous Linux, sandbox-exec sous macOS, un conteneur de processus Microsoft MXC sous Windows), et les outils de fichiers ne peuvent écrire que dans le dossier de travail et les emplacements temporaires. Les emplacements de jetons d&apos;authentification (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) ne sont lisibles par aucun outil, et les commandes en bac à sable n&apos;ont pas d&apos;accès au réseau (les outils webfetch et websearch ne sont pas affectés). Sous Windows, le bac à sable utilise le runtime wxc-exec.exe épinglé, téléchargeable dans la section Runtime Windows (un runtime de votre choix peut y être indiqué), et nécessite Windows 11 24H2 ou une version ultérieure. Les dossiers supplémentaires et la politique réseau sont configurés ci-dessous.</translation>
     </message>
@@ -1315,7 +1342,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation type="vanished">Niveau de réflexion (raisonnement) pour les modèles capables de réflexion. « default » utilise la valeur par défaut du modèle, « off » désactive la réflexion, et les niveaux concrets sont ceux que le serveur signale pour le gabarit de chat du modèle.</translation>
     </message>
     <message>
-        <location line="-250"/>
+        <location line="-271"/>
         <source>Chat Font Zoom</source>
         <translation>Zoom de la police du chat</translation>
     </message>
@@ -1329,7 +1356,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation type="vanished">Modèle utilisé pour les requêtes secondaires telles que les titres de conversation et les suggestions complémentaires. Utilisez un petit modèle pour garder le modèle de chat principal disponible. Laissez vide pour utiliser le modèle de chat actif.</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+64"/>
         <source>Handoff Prompt</source>
         <translation>Invitation de reprise</translation>
     </message>
@@ -1507,7 +1534,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
     <message>
         <location line="+8"/>
         <location line="+1"/>
-        <location line="+353"/>
+        <location line="+352"/>
         <location line="+1"/>
         <source>Sandbox commands</source>
         <translation>Commandes dans un bac à sable</translation>
@@ -1517,7 +1544,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation type="vanished">Si cette option est cochée, les outils du chat sont confinés dans un bac à sable : les commandes bash s&apos;exécutent dans un bac à sable de la plateforme qui bloque les écritures vers les emplacements système (bubblewrap/bwrap sur Linux, sandbox-exec sur macOS, un conteneur de processus Microsoft MXC sur Windows), et les outils de fichiers ne peuvent écrire que dans le dossier du projet et les emplacements temporaires. Les emplacements de jetons d&apos;authentification (~/.ssh, ~/.aws, ~/.gnupg, ~/.kube, ~/.netrc) ne sont lisibles par aucun outil, et les commandes en bac à sable n&apos;ont pas d&apos;accès au réseau (les outils webfetch et websearch ne sont pas affectés). Sur Windows, le bac à sable utilise le runtime wxc-exec.exe épinglé, téléchargeable depuis la page des paramètres des outils (LLAMA_WXC_EXEC peut pointer vers lui), et nécessite Windows 11 24H2 ou une version plus récente. Les dossiers supplémentaires et la politique réseau sont configurés sur la page des paramètres Bac à sable.</translation>
     </message>
     <message>
-        <location line="-333"/>
+        <location line="-332"/>
         <source>Sandbox writable directories</source>
         <translation>Dossiers en écriture du bac à sable</translation>
     </message>
@@ -1563,13 +1590,13 @@ Souhaitez-vous l&apos;écraser ?</translation>
     <message>
         <location line="+45"/>
         <location line="+1"/>
-        <location line="+277"/>
+        <location line="+276"/>
         <location line="+1"/>
         <source>Load project instructions</source>
         <translation>Charger les instructions du projet</translation>
     </message>
     <message>
-        <location line="-277"/>
+        <location line="-276"/>
         <source>If checked, the project instructions file of the current project is appended to the chat system message. The file is AGENTS.md, falling back to CLAUDE.md, and is looked up in the project directory and walked up to the git repository root, so a monorepo can keep a single instructions file for all of its projects. Files larger than 32 KB are truncated.</source>
         <translation>Si cette option est cochée, le fichier d&apos;instructions du projet actuel est ajouté au message du système du chat. Le fichier est AGENTS.md, avec CLAUDE.md en secours, et est recherché dans le dossier du projet puis en remontant jusqu&apos;à la racine du dépôt git, afin qu&apos;un monorepo puisse conserver un seul fichier d&apos;instructions pour tous ses projets. Les fichiers de plus de 32 Ko sont tronqués.</translation>
     </message>
@@ -1836,7 +1863,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation type="vanished">Remplace le paramètre global « Commandes dans un bac à sable » pour ce projet. Consultez le paramètre global sur la page Outils Llama pour savoir ce que le bac à sable restreint.</translation>
     </message>
     <message>
-        <location line="+75"/>
+        <location line="+74"/>
         <source>Overrides the global &apos;Load project instructions&apos; setting for this project. See the global setting on the Llama Tools page for what is loaded.</source>
         <translation>Remplace le paramètre global « Charger les instructions du projet » pour ce projet. Consultez le paramètre global sur la page Outils Llama pour savoir ce qui est chargé.</translation>
     </message>
@@ -1863,7 +1890,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation type="vanished">Afficher le nombre de jetons générés par seconde dans l&apos;interface utilisateur du chat.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-552"/>
+        <location filename="../src/llamasettings.cpp" line="-572"/>
         <source>Thinking Level</source>
         <translation>Niveau de réflexion</translation>
     </message>
@@ -1882,7 +1909,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation>Modèle utilitaire :</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-159"/>
+        <location filename="../src/llamasettingspages.cpp" line="-167"/>
         <source>Default: chat model</source>
         <translation>Par défaut : modèle de chat</translation>
     </message>
@@ -1891,7 +1918,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation type="vanished">Modèle utilisé pour les requêtes secondaires telles que les titres de conversation et les suggestions complémentaires. Utilisez un petit modèle pour garder le modèle de chat principal disponible. Laissez vide pour utiliser le modèle de chat actif.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+9"/>
+        <location filename="../src/llamasettings.cpp" line="+30"/>
         <source>Conversation Title Prompt</source>
         <translation>Invitation pour le titre de conversation</translation>
     </message>
@@ -1949,7 +1976,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
     <message>
         <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-59"/>
+        <location filename="../src/llamasettingspages.cpp" line="-58"/>
         <source>Default</source>
         <translation>Par défaut</translation>
     </message>
@@ -2231,7 +2258,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+118"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+120"/>
         <source>Select Working Directory</source>
         <translation>Sélectionner le dossier de travail</translation>
     </message>
@@ -2282,7 +2309,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
     </message>
     <message>
         <location line="+42"/>
-        <location filename="../src/llamasettingspages.cpp" line="+52"/>
+        <location filename="../src/llamasettingspages.cpp" line="+51"/>
         <source>No model</source>
         <translation>Aucun modèle</translation>
     </message>
@@ -2734,7 +2761,7 @@ Vous pouvez saisir n&apos;importe quelle autre invitation - elles sont mémoris�
         <location line="+13"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+177"/>
         <location filename="../src/skillssettingswidget.cpp" line="+61"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+198"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+202"/>
         <source>Add...</source>
         <translation>Ajouter...</translation>
     </message>
@@ -2767,11 +2794,16 @@ Vous pouvez saisir n&apos;importe quelle autre invitation - elles sont mémoris�
         <translation>Reprise</translation>
     </message>
     <message>
+        <location line="+4"/>
+        <source>Loop Judge</source>
+        <translation>Évaluation de boucle</translation>
+    </message>
+    <message>
         <source>Only the first line of a prompt is shown in the locator menu; the full text is sent to the model. &quot;{selection}&quot; is replaced with the selected text.</source>
         <translation type="vanished">Seule la première ligne d&apos;une invitation est affichée dans le menu du localisateur ; le texte complet est envoyé au modèle. « {selection} » est remplacé par le texte sélectionné.</translation>
     </message>
     <message>
-        <location line="-44"/>
+        <location line="-48"/>
         <source>Prompt</source>
         <translation>Invitation</translation>
     </message>
@@ -2791,12 +2823,12 @@ Vous pouvez saisir n&apos;importe quelle autre invitation - elles sont mémoris�
         <translation>Titre</translation>
     </message>
     <message>
-        <location filename="../src/promptssettingswidget.cpp" line="+11"/>
+        <location filename="../src/promptssettingswidget.cpp" line="+15"/>
         <source>Locator (&quot;ll&quot;)</source>
         <translation>Localisateur (« ll »)</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="-239"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-243"/>
         <source>Select a tool to view its definition</source>
         <translation>Sélectionnez un outil pour afficher sa définition</translation>
     </message>
@@ -2818,12 +2850,12 @@ Vous pouvez saisir n&apos;importe quelle autre invitation - elles sont mémoris�
         <translation type="vanished">Le bac à sable (commandes, dossiers, réseau) est configuré sur la page des paramètres Bac à sable.</translation>
     </message>
     <message>
-        <location line="+228"/>
+        <location line="+232"/>
         <source>Edit</source>
         <translation>Modifier</translation>
     </message>
     <message>
-        <location line="-164"/>
+        <location line="-168"/>
         <source>The search and find tools use ripgrep, which is not installed on this system.</source>
         <translation>Les outils de recherche et de localisation utilisent ripgrep, qui n&apos;est pas installé sur ce système.</translation>
     </message>
@@ -2841,7 +2873,7 @@ Vous pouvez saisir n&apos;importe quelle autre invitation - elles sont mémoris�
         <translation type="vanished">Runtime du bac à sable Windows : %1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+364"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+368"/>
         <location line="+11"/>
         <source>URL: %1</source>
         <translation>URL : %1</translation>
@@ -2883,7 +2915,7 @@ Vous pouvez saisir n&apos;importe quelle autre invitation - elles sont mémoris�
         <translation type="vanished">Le serveur MCP intégré de Qt Creator, géré par Qt Creator lui-même (Outils → MCP dans les paramètres de Qt Creator).</translation>
     </message>
     <message>
-        <location line="-419"/>
+        <location line="-423"/>
         <source>Browse...</source>
         <translation>Parcourir...</translation>
     </message>
@@ -2941,7 +2973,7 @@ Vous pouvez saisir n&apos;importe quelle autre invitation - elles sont mémoris�
         <translation>Ce bash peut s&apos;initialiser dans le bac à sable Windows.</translation>
     </message>
     <message>
-        <location line="+42"/>
+        <location line="+46"/>
         <source>bash (Windows)</source>
         <translation>Bash (Windows)</translation>
     </message>
@@ -3012,7 +3044,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-930"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-934"/>
         <source>Description</source>
         <translation>Description</translation>
     </message>
@@ -3033,7 +3065,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+32"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+416"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+420"/>
         <source>Name: %1</source>
         <translation>Nom : %1</translation>
     </message>
@@ -3116,7 +3148,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">le nom « %1 » entre en conflit avec %2 – le premier est conservé</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
         <source>Error:</source>
         <translation>Erreur :</translation>
     </message>
@@ -3161,7 +3193,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Conversation compactée – les messages antérieurs ont été résumés pour tenir dans la fenêtre de contexte.</translation>
     </message>
     <message>
-        <location line="+1237"/>
+        <location line="+1243"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>La conversation ne tient plus dans la fenêtre de contexte du modèle.</translation>
     </message>
@@ -3206,12 +3238,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">La requête de reprise a renvoyé un document vide.</translation>
     </message>
     <message>
-        <location line="-840"/>
+        <location line="-846"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Création d&apos;une nouvelle conversation pour poursuivre celle-ci...</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+50"/>
         <source>Continuation of %1</source>
         <translation>Continuation de %1</translation>
     </message>
@@ -3225,7 +3257,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 </translation>
     </message>
     <message>
-        <location line="+782"/>
+        <location line="+787"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>La conversation est trop longue pour la transmettre : l&apos;historique et le document de reprise ne tiennent plus dans la fenêtre de contexte du modèle.</translation>
     </message>
@@ -3240,16 +3272,21 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Activez « Continuer automatiquement dans une nouvelle conversation » dans les paramètres Llama pour transmettre le travail à une nouvelle conversation avant que la fenêtre de contexte ne soit remplie.</translation>
     </message>
     <message>
-        <location line="+308"/>
+        <location line="+448"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Boucle détectée : cet appel d&apos;outil exact (%1) a été émis %2 fois avec des arguments identiques dans cette conversation. Vous semblez bloqué - le répéter ne changera pas le résultat. Essayez une autre approche, ou donnez votre réponse finale.</translation>
+    </message>
+    <message>
+        <location line="+48"/>
+        <source>Loop detected: you keep re-issuing substantially the same tool call (%1) with only trivial differences, and a review of your recent calls confirmed you are stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
+        <translation>Boucle détectée : vous émettez encore et toujours essentiellement le même appel d&apos;outil (%1) avec seulement des différences triviales, et un examen de vos appels récents a confirmé que vous êtes bloqué - le répéter ne changera pas le résultat. Essayez une autre approche, ou donnez votre réponse finale.</translation>
     </message>
     <message>
         <source>Continue in a new conversation to keep working.</source>
         <translation type="vanished">Poursuivez dans une nouvelle conversation pour continuer à travailler.</translation>
     </message>
     <message>
-        <location line="-250"/>
+        <location line="-438"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Remarque :** la réponse a été tronquée : le modèle a atteint le nombre maximal de jetons de sortie.</translation>
     </message>
@@ -3344,7 +3381,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+14"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-334"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-338"/>
         <location line="+86"/>
         <source>Download...</source>
         <translation>Télécharger...</translation>
@@ -3657,12 +3694,11 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Le téléchargement est terminé, mais la vérification d&apos;intégrité a échoué : %1 Supprimez le modèle sur la page des paramètres Serveur et téléchargez-le à nouveau.</translation>
     </message>
     <message>
-        <location line="+18"/>
         <source>Verifying integrity: %1%% (%2 of %3 files)</source>
-        <translation>Vérification de l&apos;intégrité : %1%% (%2 sur %3 fichiers)</translation>
+        <translation type="vanished">Vérification de l&apos;intégrité : %1%% (%2 sur %3 fichiers)</translation>
     </message>
     <message>
-        <location line="+4"/>
+        <location line="+22"/>
         <source>Verifying integrity: %1%</source>
         <translation>Vérification de l&apos;intégrité : %1%</translation>
     </message>
@@ -3753,7 +3789,12 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Installé</translation>
     </message>
     <message>
-        <location line="-74"/>
+        <location line="-312"/>
+        <source>Verifying integrity: %1% (%2 of %3 files)</source>
+        <translation>Vérification de l&apos;intégrité : %1% (%2 sur %3 fichiers)</translation>
+    </message>
+    <message>
+        <location line="+238"/>
         <source>Model may not fit this machine</source>
         <translation>Le modèle risque de ne pas tenir sur cette machine</translation>
     </message>
@@ -4970,7 +5011,7 @@ Dossier de travail : %2</translation>
         <translation type="vanished">%1 octets écrits avec succès dans %2.</translation>
     </message>
     <message>
-        <location filename="../src/modelintegrity.cpp" line="+270"/>
+        <location filename="../src/modelintegrity.cpp" line="+280"/>
         <source>No model files to verify (the files are not in the model cache).</source>
         <translation>Aucun fichier de modèle à vérifier (les fichiers ne sont pas dans le cache de modèles).</translation>
     </message>
@@ -6328,7 +6369,7 @@ Vous pouvez saisir n&apos;importe quelle autre invite – elles sont mémorisée
         <translation>Liste des tâches mise à jour : %1 sur %2 terminées.</translation>
     </message>
     <message>
-        <location filename="../src/tools/tool_utils.cpp" line="+553"/>
+        <location filename="../src/tools/tool_utils.cpp" line="+554"/>
         <source>Accessing &quot;%1&quot; is not allowed: device paths and administrative shares are not accessible inside the sandbox.</source>
         <translation>L&apos;accès à « %1 » n&apos;est pas autorisé : les chemins de périphérique et les partages administratifs ne sont pas accessibles dans le bac à sable.</translation>
     </message>
@@ -6466,7 +6507,7 @@ Vous pouvez saisir n&apos;importe quelle autre invite – elles sont mémorisée
         <translation>Le backend bac à sable Windows (wxc-exec) a signalé que le conteneur MXC n&apos;est pas disponible (sortie %1) : %2 %3</translation>
     </message>
     <message>
-        <location line="+327"/>
+        <location line="+335"/>
         <source>The Windows sandbox could not set up its live isolation probe (temporary directory or home canary). %1</source>
         <translation>Le bac à sable Windows n&apos;a pas pu mettre en place sa sonde d&apos;isolation en direct (dossier temporaire ou canary du dossier personnel). %1</translation>
     </message>
@@ -6485,7 +6526,7 @@ Vous pouvez saisir n&apos;importe quelle autre invite – elles sont mémorisée
         <translation type="vanished">Le bash situé dans « %1 » ne fait pas partie d&apos;une installation Git for Windows ou MSYS2 reconnue, le bac à sable Windows ne peut donc pas lui accorder un emplacement restreint en lecture seule. Installez Git for Windows (https://git-scm.com/download/win) et placez son bash en premier dans le PATH, ou décochez « Commandes dans un bac à sable » dans les paramètres Llama.</translation>
     </message>
     <message>
-        <location line="+186"/>
+        <location line="+223"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Le bac à sable Windows (Microsoft MXC) nécessite Windows 11 24H2 (version %1) ou plus récent ; ce système est en version %2. Décochez « Commandes dans un bac à sable » dans les paramètres Llama pour exécuter des commandes sans bac à sable.</translation>
     </message>
@@ -6495,27 +6536,27 @@ Vous pouvez saisir n&apos;importe quelle autre invite – elles sont mémorisée
         <translation>wxc-exec.exe (le runtime du bac à sable Windows Microsoft MXC) n&apos;a pas été trouvé. %1</translation>
     </message>
     <message>
-        <location line="-158"/>
+        <location line="-192"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Le bac à sable Windows (Microsoft MXC) a échoué à son test d&apos;isolation en direct : une commande en bac à sable n&apos;a pas pu être vérifiée comme étant confinée. %1</translation>
     </message>
     <message>
-        <location line="-457"/>
+        <location line="-468"/>
         <source>Download it from the Llama.cpp Chat Sandbox settings page (a pinned, checksum-verified Microsoft MXC release); a runtime of one&apos;s own can be pointed to there. Alternatively uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Téléchargez-le depuis la page des paramètres Bac à sable du chat Llama.cpp (une version Microsoft MXC épinglée, vérifiée par somme de contrôle) ; un runtime de votre choix peut y être indiqué. Sinon, décochez « Commandes dans un bac à sable » dans les paramètres Llama pour exécuter les commandes sans bac à sable.</translation>
     </message>
     <message>
-        <location line="+497"/>
+        <location line="+542"/>
         <source>The bash at &quot;%1&quot; is not part of a recognized niubash, Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or download niubash from the Llama.cpp Chat tools settings page, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation>Le bash situé dans « %1 » ne fait pas partie d&apos;une installation niubash, Git for Windows ou MSYS2 reconnue, le bac à sable Windows ne peut donc pas lui accorder un emplacement restreint en lecture seule. Installez Git for Windows (https://git-scm.com/download/win) et placez son bash en premier dans le PATH, téléchargez niubash depuis la page des paramètres des outils du chat Llama.cpp, ou décochez « Commandes dans un bac à sable » dans les paramètres Llama.</translation>
     </message>
     <message>
-        <location line="+150"/>
+        <location line="+155"/>
         <source>The Windows sandbox (Microsoft MXC) is verifying its isolation for the first time; run the command again in a few seconds.</source>
         <translation>Le bac à sable Windows (Microsoft MXC) vérifie son isolation pour la première fois ; relancez la commande dans quelques secondes.</translation>
     </message>
     <message>
-        <location line="+16"/>
+        <location line="+13"/>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>La ligne de commande du bac à sable Windows est trop longue (%1 sur %2 caractères) ; l&apos;environnement du processus est probablement surdimensionné. Décochez « Commandes dans un bac à sable » dans les paramètres Llama pour exécuter des commandes sans bac à sable.</translation>
     </message>
