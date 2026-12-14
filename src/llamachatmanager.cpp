@@ -2397,6 +2397,9 @@ QJsonArray ChatManager::normalizeMsgsForAPI(const QVector<Message> &msgs, bool i
                         res.append(toolOut);
                     }
                 }
+                // Content is always empty (the result lives in the tool_result extra, already emitted);
+                // appending `out` too would add an empty tool message without a tool_call_id.
+                continue;
             }
 
             res.append(out);
@@ -2416,12 +2419,8 @@ QJsonArray ChatManager::normalizeMsgsForAPI(const QVector<Message> &msgs, bool i
                                 res.append(toolOut);
                             }
                         }
-                        // Mirror what the loop appends for a regular tool message, so the stream
-                        // shape matches the one the model saw while the results streamed in.
-                        QJsonObject sibOut;
-                        sibOut["role"] = QStringLiteral("tool");
-                        sibOut["content"] = sib.content;
-                        res.append(sibOut);
+                        // No empty mirror: the result above is the one and only tool message
+                        // for this call (an empty duplicate would be a protocol deviation).
                         emittedToolMsgIds.insert(sib.id);
                     };
                     for (const Message *sib : orderedToolResults(
