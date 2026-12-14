@@ -36,11 +36,11 @@
 #include <llamachatmanager.h>
 #include <llamahtmlexporter.h>
 #include <llamasettings.h>
+#include <llamathinkingsectionparser.h>
 #include <llamastorage.h>
 #include <memindex.h>
 #include <projectinstructions.h>
 #include <skills.h>
-#include <llamathinkingsectionparser.h>
 #include <markdownrenderer.h>
 #include <modellogos.h>
 #include <tools/apply_patch_tool.h>
@@ -546,6 +546,9 @@ private slots:
     void task_toolsFor();
     void task_systemPrompt();
     void task_finalReport();
+
+    // ThinkingSectionParser
+    void thinkingSectionParser_legacySplit();
 
     // SearchTool
     void search_toolDefinition();
@@ -5519,15 +5522,64 @@ void LlamaToolsTest::task_systemPrompt()
 
 void LlamaToolsTest::task_finalReport()
 {
-    const QString start = ThinkingSectionParser::startToken();
-    const QString end = ThinkingSectionParser::endToken();
-
+    // The subagent's report is its visible answer; the thinking is stored
+    // separately, so content carries no thinking section to strip.
     QCOMPARE(Tools::taskFinalReport(QStringLiteral("plain report")),
              QString("plain report"));
-    QCOMPARE(Tools::taskFinalReport(start + "thinking here" + end + " final answer"),
-             QString("final answer"));
-    QCOMPARE(Tools::taskFinalReport(start + "only thinking"), QString());
+    QCOMPARE(Tools::taskFinalReport(QStringLiteral("  padded  ")), QString("padded"));
     QCOMPARE(Tools::taskFinalReport(QString()), QString());
+}
+
+void LlamaToolsTest::thinkingSectionParser_legacySplit()
+{
+    // Split literals: the tag pair must survive pipelines that strip it.
+    const QString start = QStringLiteral("<" "think" ">");
+    const QString end = QStringLiteral("</" "think" ">");
+    QCOMPARE(ThinkingSectionParser::legacyThinkingStartToken(), start);
+
+    auto split = [&](const QString &content) {
+        return ThinkingSectionParser::splitLegacyThinkingSections(content);
+    };
+
+    // No tags: everything is the visible reply.
+    auto res = split(QStringLiteral("just a reply"));
+    QVERIFY(res.reasoning.isEmpty());
+    QCOMPARE(res.visible, QStringLiteral("just a reply"));
+
+    // Empty content.
+    res = split(QString());
+    QVERIFY(res.reasoning.isEmpty());
+    QVERIFY(res.visible.isEmpty());
+
+    // One terminated block with text before and after.
+    res = split(QString("before") + start + "the thought" + end + "after");
+    QCOMPARE(res.reasoning, QStringLiteral("the thought"));
+    QCOMPARE(res.visible, QStringLiteral("beforeafter"));
+
+    // Multiple blocks; the thinking accumulates.
+    res = split(start + "one" + end + " mid " + start + "two" + end);
+    QCOMPARE(res.reasoning, QStringLiteral("onetwo"));
+    QCOMPARE(res.visible, QStringLiteral(" mid "));
+
+    // Adjacent blocks.
+    res = split(start + "a" + end + start + "b" + end);
+    QCOMPARE(res.reasoning, QStringLiteral("ab"));
+    QVERIFY(res.visible.isEmpty());
+
+    // Unterminated block: the rest is thinking, nothing visible after it.
+    res = split(QString("pre") + start + "open ended");
+    QCOMPARE(res.reasoning, QStringLiteral("open ended"));
+    QCOMPARE(res.visible, QStringLiteral("pre"));
+
+    // A stray end tag is not a thinking section; it stays visible.
+    res = split(QString("reply") + end);
+    QVERIFY(res.reasoning.isEmpty());
+    QCOMPARE(res.visible, QString("reply") + end);
+
+    // A start tag without an end tag consumes the rest as thinking.
+    res = split(QString("only") + start);
+    QCOMPARE(res.reasoning, QString());
+    QCOMPARE(res.visible, QStringLiteral("only"));
 }
 
 // ============================================================================
@@ -6528,8 +6580,8 @@ void LlamaToolsTest::messageToMarkdown_thinkingSection()
 {
     Message assistant;
     assistant.role = "assistant";
-    assistant.content = ThinkingSectionParser::startToken() + "\nlet me think\n"
-                        + ThinkingSectionParser::endToken() + "\n4";
+    assistant.reasoning = QStringLiteral("let me think");
+    assistant.content = QStringLiteral("4");
 
     const QString md = ChatManager::messageToMarkdown(assistant);
     QVERIFY2(md.contains(QStringLiteral("<details><summary>Thought</summary>\n")),
@@ -7176,13 +7228,12 @@ void LlamaToolsTest::htmlExport_thinkingSection()
 {
     Message assistant;
     assistant.role = "assistant";
-    assistant.content
-        = ThinkingSectionParser::startToken() + QStringLiteral("let me think")
-        + ThinkingSectionParser::endToken() + QStringLiteral("The answer is 42.");
+    assistant.reasoning = QStringLiteral("let me think");
+    assistant.content = QStringLiteral("The answer is 42.");
 
     const QString html = HtmlExporter::messageToHtml(assistant);
-    // The thinking section becomes a collapsible <details> section whose
-    // summary is not wrapped in a <p> (not valid phrasing content).
+    // The thinking becomes a collapsible <details> section whose summary is
+    // not wrapped in a <p> (not valid phrasing content).
     QVERIFY2(html.contains(QStringLiteral("<summary>Thought</summary>")), qPrintable(html));
     QVERIFY(html.contains(QStringLiteral("let me think")));
     QVERIFY(html.contains(QStringLiteral("The answer is 42.")));
@@ -8460,17 +8511,13 @@ void LlamaToolsTest::memoryIndex_search()
         QCOMPARE(index.search("banana", 5, "/proj/b", "conv-b").size(), 0);
         QCOMPARE(index.search("banana", 5, "/proj/b", "conv-a").size(), 1);
 
-        // Thinking sections are not indexed: the words of the thinking block
-        // are not searchable, and the hit carries no tags.
-        const QString think = ThinkingSectionParser::startToken();
-        const QString endThink = ThinkingSectionParser::endToken();
+        // Only the visible reply is indexed: the thinking lives in its own field
+        // (Message::reasoning) and never reaches the index.
         index.indexMessage(10, "conv-b", "assistant", now,
-                           think + QStringLiteral("I should fetch the mango price from the market")
-                           + endThink + QStringLiteral("\nThe mango deal is settled at 3 euros."));
+                           QStringLiteral("The mango deal is settled at 3 euros."));
         QCOMPARE(index.search("market", 5, "/proj/b").size(), 0);
         const QVector<MemoryHit> mangoHits = index.search("mango settled", 5, "/proj/b");
         QCOMPARE(mangoHits.size(), 1);
-        QVERIFY(!mangoHits.first().content.contains(think));
         QVERIFY(mangoHits.first().content.contains(QStringLiteral("3 euros")));
 
         QCOMPARE(index.search("top secret tool", 5, "/proj/b").size(), 0);

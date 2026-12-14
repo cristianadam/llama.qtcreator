@@ -1,6 +1,5 @@
 #include "memindex.h"
 
-#include "llamathinkingsectionparser.h"
 
 #include <QLoggingCategory>
 #include <QSet>
@@ -138,10 +137,9 @@ void MemoryIndex::indexMessage(qint64 msgId, const QString &convId, const QStrin
 bool MemoryIndex::insertMessage(qint64 msgId, const QString &convId, const QString &role,
                                 qint64 timestamp, const QString &content)
 {
-    // Only the visible reply is indexed: the thinking text is a rephrasing of
-    // the question and would drown the answer in the ranking.
-    const QString visible = ThinkingSectionParser::stripThinkingSections(content);
-    const QStringList chunks = chunkContent(visible);
+    // Only the visible reply is indexed (the thinking is stored separately and
+    // never reaches here); it would otherwise drown the answer in the ranking.
+    const QStringList chunks = chunkContent(content);
     if (chunks.isEmpty())
         return true;
 

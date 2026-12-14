@@ -63,6 +63,10 @@ signals:
     void messageContentUpdated(const LlamaCpp::Message &msg);
 
 private:
+    //! One-time (idempotent) move of the legacy inline thinking sections into
+    //! the reasoning column; a no-op once none are left.
+    void migrateInlineThinking();
+
     QSqlDatabase db;
     MemoryIndex m_memory;
 };

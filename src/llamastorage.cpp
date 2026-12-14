@@ -11,6 +11,7 @@
 
 #include "llamastorage.h"
 #include "llamatypes.h"
+#include "llamathinkingsectionparser.h"
 
 Q_LOGGING_CATEGORY(llamaStorage, "llama.cpp.storage", QtWarningMsg)
 
@@ -145,6 +146,27 @@ Storage::Storage()
                 "FOREIGN KEY(convId) REFERENCES conversations(id))"))
         qCCritical(llamaStorage) << "Failed to create table \"messages\"" << q.lastError();
 
+    // Add the reasoning column to older databases (the thinking is stored
+    // separately from the reply, like the web UI); check via PRAGMA.
+    QSet<QString> messageColumns;
+    if (q.exec("PRAGMA table_info(messages)")) {
+        while (q.next())
+            messageColumns.insert(q.value(1).toString());
+    }
+    bool hasReasoningColumn = messageColumns.contains("reasoning");
+    if (!hasReasoningColumn) {
+        hasReasoningColumn
+            = q.exec("ALTER TABLE messages ADD COLUMN reasoning TEXT");
+        if (hasReasoningColumn)
+            qCDebug(llamaStorage) << "Added \"reasoning\" column to messages table";
+        else
+            qCWarning(llamaStorage) << "Failed to add \"reasoning\" column" << q.lastError();
+    }
+    // Data-driven and idempotent (like the memory index): a no-op once no inline
+    // thinking is left, so it also heals an interrupted earlier migration.
+    if (hasReasoningColumn)
+        migrateInlineThinking();
+
     // create indexes for quick lookups
     if (!q.exec("CREATE INDEX IF NOT EXISTS idx_messages_convId ON messages(convId)"))
         qCCritical(llamaStorage) << "Failed to create table \"idx_messages_convId\""
@@ -156,6 +178,67 @@ Storage::Storage()
 
     // The memory-search index over past messages (no-op when FTS5 is missing).
     m_memory.init();
+}
+
+void Storage::migrateInlineThinking()
+{
+    // The memory index is not re-synced: it was built with the thinking
+    // sections already stripped, so it matches the migrated content.
+    QSqlQuery q(db);
+    q.prepare("SELECT id, content FROM messages "
+              "WHERE role = 'assistant' AND content LIKE ?");
+    // LIKE is case-insensitive; the case-sensitive parse skips false hits.
+    QString likePattern = ThinkingSectionParser::legacyThinkingStartToken();
+    likePattern.prepend(QLatin1Char('%'));
+    likePattern.append(QLatin1Char('%'));
+    q.addBindValue(likePattern);
+    if (!q.exec()) {
+        qCWarning(llamaStorage) << "migrateInlineThinking: select failed" << q.lastError();
+        return;
+    }
+
+    struct Row
+    {
+        qint64 id;
+        QString reasoning;
+        QString visible;
+    };
+    QVector<Row> rows;
+    while (q.next()) {
+        const QString content = q.value(1).toString();
+        const auto split = ThinkingSectionParser::splitLegacyThinkingSections(content);
+        if (split.reasoning.isEmpty())
+            continue; // nothing to move (e.g. a stray tag only)
+        rows.append({q.value(0).toLongLong(), split.reasoning, split.visible});
+    }
+    if (rows.isEmpty())
+        return;
+
+    if (!db.transaction()) {
+        qCWarning(llamaStorage)
+            << "migrateInlineThinking: cannot start transaction" << db.lastError();
+        return;
+    }
+    q.prepare("UPDATE messages SET content = :content, reasoning = :reasoning WHERE id = :id");
+    bool ok = true;
+    for (const Row &row : std::as_const(rows)) {
+        q.bindValue(":content", row.visible);
+        q.bindValue(":reasoning", row.reasoning);
+        q.bindValue(":id", row.id);
+        if (!q.exec()) {
+            qCWarning(llamaStorage)
+                << "migrateInlineThinking: update failed for" << row.id << q.lastError();
+            ok = false;
+            break;
+        }
+    }
+    if (ok) {
+        db.commit();
+        qCInfo(llamaStorage) << "migrateInlineThinking: moved the inline thinking of"
+                             << rows.size() << "messages into the reasoning column";
+    } else {
+        db.rollback();
+    }
 }
 
 QList<Conversation> Storage::getAllConversations()
@@ -315,6 +398,7 @@ QVector<Message> Storage::getMessages(const QString &convId)
         m.timestamp = q.value("timestamp").toLongLong();
         m.role = q.value("role").toString();
         m.content = q.value("content").toString();
+        m.reasoning = q.value("reasoning").toString();
         m.timings = deserializeTimingsReport(q.value("timings").toString());
         m.extra = deserializeExtra(q.value("extra").toString());
         m.parent = q.value("parent").toLongLong();
@@ -358,13 +442,14 @@ void Storage::appendMsg(Message &msg, qint64 parentNodeId)
 
     // Insert new message using the (potentially updated) parentNodeId
     q.prepare("INSERT INTO messages "
-              "(convId,type,timestamp,role,content,timings,extra,parent,children) "
-              "VALUES (:conv,:type,:ts,:role,:content,:timings,:extra,:parent,:children)");
+              "(convId,type,timestamp,role,content,reasoning,timings,extra,parent,children) "
+              "VALUES (:conv,:type,:ts,:role,:content,:reasoning,:timings,:extra,:parent,:children)");
     q.bindValue(":conv", msg.convId);
     q.bindValue(":type", msg.type);
     q.bindValue(":ts", msg.timestamp);
     q.bindValue(":role", msg.role);
     q.bindValue(":content", msg.content);
+    q.bindValue(":reasoning", msg.reasoning);
     q.bindValue(":timings", serialize(msg.timings));
     q.bindValue(":extra", serialize(msg.extra));
     q.bindValue(":parent", parentNodeId);
@@ -497,9 +582,10 @@ bool Storage::updateMessageContent(const Message &msg)
     }
 
     q.prepare("UPDATE messages "
-              "SET content = :content, timings = :timings "
+              "SET content = :content, reasoning = :reasoning, timings = :timings "
               "WHERE id = :id");
     q.bindValue(":content", msg.content);
+    q.bindValue(":reasoning", msg.reasoning);
     q.bindValue(":timings", timingsJson);
     q.bindValue(":id", msg.id);
 

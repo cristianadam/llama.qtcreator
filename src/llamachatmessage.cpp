@@ -342,9 +342,18 @@ void ChatMessage::renderMarkdown(const QString &text, bool forceUpdate)
     if (forceUpdate)
         m_markdownLabel->invalidate();
 
-    QString markdown = m_isTool ? getToolUsageAndResult() : text;
-
-    markdown = ThinkingSectionParser::replaceThinkingSections(markdown, forceUpdate);
+    QString markdown;
+    if (m_isTool) {
+        markdown = getToolUsageAndResult();
+    } else if (!m_isUser && !m_msg.reasoning.trimmed().isEmpty()) {
+        // Collapsible thinking block in front of the reply; the spinner stops
+        // as soon as visible content (text or a tool call) arrives.
+        const bool thinkingFinished = forceUpdate || !text.isEmpty();
+        markdown = ThinkingSectionParser::formatThinkingHtml(m_msg.reasoning, thinkingFinished)
+                   + QLatin1String("\n\n") + text;
+    } else {
+        markdown = text;
+    }
     m_markdownLabel->setMarkdown(markdown, forceUpdate);
 }
 
@@ -387,9 +396,10 @@ bool ChatMessage::shouldCollapse() const
         }
     }
 
-    // Hide a tool-call-only assistant bubble (no text of its own) so the tool
-    // bubble replaces the streamed line in place; it never collapses while pending.
-    return hasToolCalls && m_msg.content.trimmed().isEmpty();
+    // Hide a tool-call-only assistant bubble (no text and no thinking of its own)
+    // so the tool bubble replaces it; never collapses while pending.
+    return hasToolCalls && m_msg.content.trimmed().isEmpty()
+           && m_msg.reasoning.trimmed().isEmpty();
 }
 
 bool ChatMessage::isUser() const

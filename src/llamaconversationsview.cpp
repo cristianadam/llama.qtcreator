@@ -30,7 +30,6 @@
 #include "llamaconversationsmodel.h"
 #include "llamaconversationsview.h"
 #include "llamahtmlexporter.h"
-#include "llamathinkingsectionparser.h"
 #include "llamatr.h"
 
 using namespace Core;
@@ -435,10 +434,11 @@ bool ConversationsView::summarizeConversation()
         return false;
 
     ChatManager::instance()
-        .summarizeConversationTitle(convId, chat.messages.last().id, [convId](const QString &title) {
-            auto [thinking, shortTitle] = ThinkingSectionParser::parseThinkingSection(title);
-            ChatManager::instance().renameConversation(convId, shortTitle);
-        });
+        .summarizeConversationTitle(convId, chat.messages.last().id,
+                                    [convId](const QString &title) {
+                                        ChatManager::instance().renameConversation(convId,
+                                                                                    title.trimmed());
+                                    });
 
     return true;
 }

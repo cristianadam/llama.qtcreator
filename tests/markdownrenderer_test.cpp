@@ -382,9 +382,8 @@ void MarkdownRendererTest::thinkingSection()
     MarkdownRenderer renderer;
     renderer.document()->setTextWidth(500);
 
-    // Simulate a streamed reply with an open thinking section (as produced by
-    // ThinkingSectionParser::replaceThinkingSections while streaming), then the
-    // final form once completed.
+    // Simulate a streamed reply with an open thinking block (as produced by
+    // ThinkingSectionParser::formatThinkingHtml), then the final form.
     const QString thinking = "Let me think...";
     const QString answer = "The answer is 42.";
     const QString open = QStringLiteral("<details><summary>Thinking</summary>\n\n%1\n</details>\n")

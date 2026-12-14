@@ -4,23 +4,23 @@
 
 namespace LlamaCpp {
 
-struct LlamaCppServerProps;
-
+// Renders an assistant message's thinking (Message::reasoning) as a collapsible
+// block, and splits the legacy inline format for the storage migration.
 class ThinkingSectionParser
 {
-private:
-    static QString m_startToken;
-    static QString m_endToken;
-
 public:
-    static QPair<QString, QString> parseThinkingSection(const QString &text);
-    static bool hasThinkingSection(const QString &text);
-    static QString replaceThinkingSections(const QString &src, bool completed);
-    //! \a src without any thinking blocks (an unterminated block consumes the
-    //! rest); plain text, for content that is stored or indexed, not shown.
-    static QString stripThinkingSections(const QString &src);
     static QString formatThinkingHtml(const QString &content, bool isFinished);
-    static QString startToken();
-    static QString endToken();
+
+    struct LegacyThinkingSplit
+    {
+        QString reasoning;
+        QString visible;
+    };
+    //! Splits \a content into the legacy inline thinking sections and the
+    //! visible reply; an unterminated block consumes the rest.
+    static LegacyThinkingSplit splitLegacyThinkingSections(const QString &content);
+    //! The legacy inline thinking start tag (the migration's LIKE query uses
+    //! it; the parse itself is case-sensitive).
+    static QString legacyThinkingStartToken();
 };
 } // namespace LlamaCpp

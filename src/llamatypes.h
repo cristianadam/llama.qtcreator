@@ -39,6 +39,9 @@ struct Message
     qint64 timestamp; // from QDateTime::currentMSecsSinceEpoch()
     QString role;     // "user" | "assistant" | "system" | "tool"
     QString content;
+    // The assistant's thinking, kept separate from the visible reply (like the web
+    // UI's reasoningContent) and sent as reasoning_content; never part of content.
+    QString reasoning;
     TimingReport timings;
     PromptProgress promptProgress;
     QList<QVariantMap> extra; // array of MessageExtra
@@ -46,7 +49,6 @@ struct Message
     // Node relations - stored in the DB, not serialised directly
     qint64 parent;
     QList<qint64> children;
-    bool haveContent = false;
     QString toolCallInProgress; // name of the tool call currently being streamed in
     QString toolCallPreview;    // optional summary of the partial arguments, e.g. "Add src/main.cpp"
 

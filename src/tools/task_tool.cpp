@@ -2,7 +2,6 @@
 
 #include "factory.h"
 #include "llamachatmanager.h"
-#include "llamathinkingsectionparser.h"
 #include "llamatr.h"
 
 #include <QMetaObject>
@@ -72,11 +71,11 @@ QStringList taskToolsFor(const QString &type, const QStringList &availableTools)
     return res;
 }
 
-// The stored assistant content may carry a thinking section in front of the
-// actual answer; only the text after it is the subagent's report.
+// The subagent's report is its visible answer (the thinking is stored
+// separately, so content carries no thinking section).
 QString taskFinalReport(const QString &content)
 {
-    return LlamaCpp::ThinkingSectionParser::parseThinkingSection(content).second.trimmed();
+    return content.trimmed();
 }
 
 const bool registered = [] {

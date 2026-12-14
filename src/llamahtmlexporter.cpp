@@ -388,12 +388,13 @@ QString HtmlExporter::messageToHtml(const Message &msg)
         return QStringLiteral("<div class=\"msg user\">\n")
                + markdownToHtml(msg.content, diagrams) + QStringLiteral("\n</div>\n");
 
-    // Assistant (or anything else).
-    QString processedContent = msg.content;
-    processedContent.replace(ThinkingSectionParser::startToken(),
-                             "<details>\n<summary>Thought</summary>\n\n");
-    processedContent.replace(ThinkingSectionParser::endToken(),
-                             "\n</details>\n\n");
+    // Assistant (or anything else). The thinking is stored separately and
+    // rendered as a collapsible block in front of the visible reply.
+    QString processedContent;
+    if (!msg.reasoning.trimmed().isEmpty())
+        processedContent += QStringLiteral("<details>\n<summary>Thought</summary>\n\n")
+                            + msg.reasoning + QStringLiteral("\n</details>\n\n");
+    processedContent += msg.content;
 
     // A tool-call-only assistant message renders through its tool bubble,
     // whose call + result are exported with the tool message instead.

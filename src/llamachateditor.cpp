@@ -1826,9 +1826,10 @@ void ChatEditor::onPendingMessageChanged(const Message &pm)
     auto it = std::find_if(m_messageWidgets.begin(),
                            m_messageWidgets.end(),
                            [this, pm](ChatMessage *cm) { return cm->message().id == pm.id; });
-    if (it == m_messageWidgets.end() && content.trimmed().isEmpty()) {
-        // The first SSE events (progress, timings) arrive before any content:
-        // skip the empty bubble, it would push the pinned viewport up twice.
+    if (it == m_messageWidgets.end() && content.trimmed().isEmpty()
+        && pm.reasoning.trimmed().isEmpty()) {
+        // The first SSE events (progress, timings) arrive before any content or
+        // thinking: skip the empty bubble, it would push the viewport up twice.
         m_input->setIsGenerating(true);
         updateSpeedLabel(pm);
         updateContextLabel(pm);
@@ -1841,6 +1842,7 @@ void ChatEditor::onPendingMessageChanged(const Message &pm)
         msg.id = pm.id;
         msg.role = "assistant";
         msg.content = content;
+        msg.reasoning = pm.reasoning;
         msg.children.clear();
 
         // completed=false: the bubble is still streaming; the ctor must not
@@ -1856,6 +1858,7 @@ void ChatEditor::onPendingMessageChanged(const Message &pm)
         connect(w, &ChatMessage::deleteRequested, this, &ChatEditor::onDeleteMessageRequested);
     } else {
         w = *it;
+        w->message().reasoning = pm.reasoning;
         w->renderMarkdown(content);
         w->message().content = content;
     }
@@ -2450,7 +2453,9 @@ void ChatEditor::updateSpeedLabel(const Message &msg)
     QString tooltip;
     bool hasData = false;
 
-    if (msg.content.isEmpty() && msg.promptProgress.total > 0) {
+    // The thinking is separate, so "the model is generating" means content or
+    // reasoning is present; only a wholly empty message is still processing.
+    if (msg.content.isEmpty() && msg.reasoning.isEmpty() && msg.promptProgress.total > 0) {
         // processed includes the cached prefix, so exclude it on both sides
         // (like the llama.cpp web UI), or a cached prompt shows ~100% early.
         const int actualTotal = msg.promptProgress.total - msg.promptProgress.cache;
@@ -2474,7 +2479,7 @@ void ChatEditor::updateSpeedLabel(const Message &msg)
                       .arg(msg.promptProgress.cache)
                       .arg(msg.promptProgress.time_ms);
         hasData = true;
-    } else if (!msg.content.isEmpty()) {
+    } else if (!msg.content.isEmpty() || !msg.reasoning.isEmpty()) {
         const auto &t = msg.timings;
         if (t.predicted_n >= kMinTokensForSpeed && t.predicted_ms > 0 && t.prompt_ms > 0) {
             const qreal genTokensPerSec = t.predicted_n * 1000.0 / t.predicted_ms;

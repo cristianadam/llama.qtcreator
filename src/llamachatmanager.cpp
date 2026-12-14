@@ -25,7 +25,6 @@
 #include "skills.h"
 #include "llamastorage.h"
 #include "markdownrenderer.h"
-#include "llamathinkingsectionparser.h"
 #include "llamatr.h"
 #include "tools/factory.h"
 #include "tools/mcpbridge.h"
@@ -1163,12 +1162,13 @@ QString ChatManager::messageToMarkdown(const Message &msg)
                + MarkdownRenderer::embedDiagramSvgs(msg.content, diagrams)
                + QStringLiteral("\n\n");
 
-    // Assistant (or anything else).
-    QString processedContent = msg.content;
-    processedContent.replace(ThinkingSectionParser::startToken(),
-                             "<details><summary>Thought</summary>\n");
-    processedContent.replace(ThinkingSectionParser::endToken(),
-                             "\n</details>\n\n");
+    // Assistant (or anything else). The thinking is stored separately and
+    // rendered as a collapsible block in front of the visible reply.
+    QString processedContent;
+    if (!msg.reasoning.trimmed().isEmpty())
+        processedContent += QStringLiteral("<details><summary>Thought</summary>\n\n")
+                            + msg.reasoning + QStringLiteral("\n</details>\n\n");
+    processedContent += msg.content;
 
     // A tool-call-only assistant message renders through its tool bubble,
     // whose call + result are exported with the tool message instead.
@@ -1559,14 +1559,9 @@ static void readSSEStream(QNetworkReply *reply,
 }
 
 // Appends a visible note (a Markdown block quote) to the assistant message
-// \a pm, closing a still-open thinking section first so the note is not
-// folded into the "Thought" block.
+// \a pm.
 static void appendNoteToMessage(Message &pm, const QString &note)
 {
-    if (!pm.haveContent && pm.content.startsWith(ThinkingSectionParser::startToken())) {
-        pm.content += ThinkingSectionParser::endToken();
-        pm.haveContent = true;
-    }
     QString quoted = note.trimmed();
     quoted.replace(QLatin1Char('\n'), QLatin1String("\n> "));
     if (!pm.content.trimmed().isEmpty())
@@ -2388,15 +2383,10 @@ QJsonArray ChatManager::normalizeMsgsForAPI(const QVector<Message> &msgs, bool i
                             out["tool_calls"] = e["tool_calls"].toJsonArray();
                     }
                 }
-                // Send the inline thinking via reasoning_content like the web UI (stripped when
-                // the setting asks); a thinking-only message keeps its content as-is.
-                const auto [thinking, rest] =
-                        ThinkingSectionParser::parseThinkingSection(msg.content);
-                if (!thinking.isEmpty() && !rest.trimmed().isEmpty()) {
-                    out["content"] = rest;
-                    if (!settings().excludeReasoningFromContext.value())
-                        out["reasoning_content"] = thinking;
-                }
+                // The thinking is stored separately (Message::reasoning); send it via
+                // reasoning_content like the web UI, or drop it when asked.
+                if (!msg.reasoning.isEmpty() && !settings().excludeReasoningFromContext.value())
+                    out["reasoning_content"] = msg.reasoning;
             } else if (msg.role == "tool") {
                 for (const QVariantMap &e : msg.extra) {
                     if (e.contains("tool_result")) {
@@ -2689,10 +2679,9 @@ void ChatManager::sendChatRequest(const QString &convId,
                         finalizeToolCallBatch(m_streamingToolCalls[convId]);
                         Message &pm = m_pendingMessages[convId];
 
-                        if (pm.content.isEmpty())
-                            pm.content = ThinkingSectionParser::startToken();
-
-                        pm.content += reasoningAdded;
+                        // The thinking is kept separate from the visible reply
+                        // (Message::reasoning), like the web UI's reasoningContent.
+                        pm.reasoning += reasoningAdded;
                         emit pendingMessageChanged(pm);
                     }
                 }
@@ -2702,11 +2691,6 @@ void ChatManager::sendChatRequest(const QString &convId,
                     if (!added.isEmpty()) {
                         finalizeToolCallBatch(m_streamingToolCalls[convId]);
                         Message &pm = m_pendingMessages[convId];
-                        if (!pm.haveContent
-                            && pm.content.startsWith(ThinkingSectionParser::startToken())) {
-                            pm.content += ThinkingSectionParser::endToken();
-                            pm.haveContent = true;
-                        }
                         pm.content += added;
                         emit pendingMessageChanged(pm);
                     }
@@ -2719,11 +2703,6 @@ void ChatManager::sendChatRequest(const QString &convId,
                         continue;
 
                     Message &pm = m_pendingMessages[convId];
-                    if (!pm.haveContent
-                        && pm.content.startsWith(ThinkingSectionParser::startToken())) {
-                        pm.content += ThinkingSectionParser::endToken();
-                        pm.haveContent = true;
-                    }
 
                     mergeToolCallDeltas(m_streamingToolCalls[convId],
                                         delta["tool_calls"].toArray(),
@@ -2838,7 +2817,7 @@ void ChatManager::sendChatRequest(const QString &convId,
                     << "Context overflow in" << convId << "- dropping the partial "
                     << "reply (" << pm.content.size() << " chars).";
             pm.content.clear();
-            pm.haveContent = false;
+            pm.reasoning.clear();
 
             if (!status.error.isEmpty())
                 overflowText += QStringLiteral(" (%1)").arg(status.error);
@@ -2868,14 +2847,9 @@ void ChatManager::sendChatRequest(const QString &convId,
             }
         }
 
-        // The model's answer without the thinking section (before any
-        // note is added).
-        QString answer = pm.content;
-        if (answer.startsWith(ThinkingSectionParser::startToken())) {
-            const int end = answer.indexOf(ThinkingSectionParser::endToken());
-            answer = end < 0 ? QString()
-                             : answer.mid(end + ThinkingSectionParser::endToken().size());
-        }
+        // The model's answer (the thinking is stored separately, so content is
+        // the visible reply; before any note is added).
+        const QString answer = pm.content;
         const bool hasToolCalls = std::any_of(pm.extra.cbegin(),
                                               pm.extra.cend(),
                                               [](const QVariantMap &e) {
@@ -2963,8 +2937,7 @@ void ChatManager::sendChatRequest(const QString &convId,
 
             if (doSummarization && settings().autoTitle.value()) { // first assistant reply
                 summarizeConversationTitle(convId, pm.id, [this, convId](const QString &title) {
-                    auto [thinking, shortTitle] = ThinkingSectionParser::parseThinkingSection(title);
-                    renameConversation(convId, shortTitle);
+                    renameConversation(convId, title.trimmed());
                 });
             }
 
