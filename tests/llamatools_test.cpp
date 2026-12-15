@@ -8377,6 +8377,13 @@ void LlamaToolsTest::applypatch_multiSectionUpdateDiff()
 
 void LlamaToolsTest::applypatch_caseVariantPathsMergeDiff()
 {
+    // Case-variant paths name the same file only on case-insensitive filesystems.
+    writeTextFile(gTempDir->filePath("CaseProbe.txt"), "x\n");
+    const bool caseInsensitive = QFile::exists(gTempDir->filePath("caseprobe.txt"));
+    QFile::remove(gTempDir->filePath("CaseProbe.txt"));
+    if (!caseInsensitive)
+        QSKIP("The filesystem is case-sensitive; case-variant paths are distinct files.");
+
     // Paths differing only in case name the same file, so the sections
     // accumulate into one change and get a single diff.
     writeTextFile(gTempDir->filePath("case.txt"), "a\nb\n");

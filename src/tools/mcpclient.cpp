@@ -49,6 +49,9 @@ constexpr int kErrTailMax = 4 * 1024;
 // A single NDJSON line larger than this is dropped, so a child that never
 // emits a newline cannot grow the buffer without bound.
 constexpr int kMaxStdioLine = 8 * 1024 * 1024;
+// Cap on the bytes queued for the child's stdin: a server that stops reading
+// must not grow the write buffer without bound.
+constexpr qint64 kMaxStdioWrite = 8 * 1024 * 1024;
 // A bound on the pages of a paginated tools/list, so a buggy server that
 // always hands out a nextCursor cannot keep the client fetching forever.
 constexpr int kMaxToolListPages = 100;
@@ -378,6 +381,10 @@ QString McpClient::diagnostics() const
             out += QStringLiteral("; ");
         out += Tr::tr("last stderr: ") + m_errTail.trimmed();
     }
+    if (m_sandboxed && !out.isEmpty())
+        out += Tr::tr("Hint: the sandbox gives the server a read-only system and no network;"
+                      " a server needing a writable package cache (npx, uvx) or the network"
+                      " fails until its sandbox override is turned off.");
     return out;
 }
 
@@ -731,6 +738,10 @@ void McpClient::startStdioProcess()
         return;
     }
 
+    // Defensive: a leftover child would leak and keep running; killed quietly
+    // since we are about to replace it.
+    killStdioProcess(/*quiet=*/true);
+
     const bool sandboxed = mcpServerSandboxRequested(m_config);
     QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
     for (auto it = m_config.env.constBegin(); it != m_config.env.constEnd(); ++it)
@@ -760,6 +771,7 @@ void McpClient::startStdioProcess()
 
     m_errTail.clear();
     m_stdioBuffer.clear();
+    m_sandboxed = sandboxed;
 
     m_process = new QProcess(this);
     m_process->setProgram(program);
@@ -837,9 +849,11 @@ void McpClient::killStdioProcess(bool quiet)
     process->kill();
     // Wait the (short) death out: destroying the process while it is still
     // running would warn (the deleteLater() may not be processed in time).
-    process->waitForFinished(500);
+    // On a timeout the finished handler deletes the process once it dies.
+    const bool died = process->waitForFinished(500);
     m_quietKill = false;
-    process->deleteLater();
+    if (died)
+        process->deleteLater();
     m_stdioBuffer.clear();
 }
 
@@ -847,6 +861,10 @@ bool McpClient::writeStdio(const QJsonObject &message)
 {
     if (!m_process || m_process->state() != QProcess::Running)
         return false;
+    if (m_process->bytesToWrite() > kMaxStdioWrite) {
+        qCWarning(lmcp) << "MCP: the server stopped reading its stdin; dropping the message";
+        return false;
+    }
     m_process->write(QJsonDocument(message).toJson(QJsonDocument::Compact) + '\n');
     return true;
 }

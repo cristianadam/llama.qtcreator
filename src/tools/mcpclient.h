@@ -147,6 +147,8 @@ private:
     // Set while killStdioProcess() waits for the child's death, so the
     // finished handler does not report a deliberate kill as a failure.
     bool m_quietKill = false;
+    // Set while the child runs sandboxed (for the diagnostics hint).
+    bool m_sandboxed = false;
     // Bumped on every fresh tools/list run; a page response from an older
     // run is dropped (a refresh may restart pagination mid-flight).
     int m_toolListGeneration = 0;

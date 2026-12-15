@@ -7,6 +7,8 @@
 #include <QSqlQuery>
 #include <QSqlRecord>
 
+#include <atomic>
+
 #include <coreplugin/icore.h>
 
 #include "llamastorage.h"
@@ -289,10 +291,14 @@ Conversation Storage::createConversation(const QString &name, const QString &par
 {
     qint64 now = QDateTime::currentMSecsSinceEpoch() - 1;
 
+    // The timestamp alone collides within the same millisecond (the task tool
+    // spawns several in a row); a process-local counter keeps ids unique.
+    static std::atomic<qulonglong> convSeq{0};
+
     QSqlQuery q(db);
     q.prepare("INSERT INTO conversations (id,lastModified,currNode,name,parent,workdir) "
               "VALUES (:id,:lm,:curr,:name,:parent,:workdir)");
-    QString convId = QString("conv-%1").arg(now);
+    QString convId = QStringLiteral("conv-%1-%2").arg(now).arg(++convSeq, 0);
     q.bindValue(":id", convId);
     q.bindValue(":lm", now);
     q.bindValue(":curr", -1); // Will be updated after root message is created

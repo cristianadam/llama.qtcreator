@@ -96,7 +96,7 @@ struct APIMessage
 
 struct Conversation
 {
-    QString id; // e.g. "conv-1234567890"
+    QString id; // e.g. "conv-1234567890-1" (opaque; never parsed)
     qint64 lastModified{-1};
     qint64 currNode{-1}; // id of the node currently shown
     QString name;
