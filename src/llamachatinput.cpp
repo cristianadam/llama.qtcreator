@@ -4,6 +4,7 @@
 #include <QDragEnterEvent>
 #include <QFileDialog>
 #include <QFontMetrics>
+#include <functional>
 #include <QHBoxLayout>
 #include <QMenu>
 #include <QMessageBox>
@@ -29,6 +30,30 @@ using namespace ProjectExplorer;
 using namespace Utils;
 
 namespace LlamaCpp {
+
+namespace {
+
+// QTextEdit routing every paste (all funnel through the virtual
+// insertFromMimeData()) through a handler, for paste-long-text-as-file.
+class PasteAwareTextEdit : public QTextEdit
+{
+public:
+    using PasteHandler = std::function<bool(const QMimeData *)>;
+
+    explicit PasteAwareTextEdit(QWidget *parent = nullptr) : QTextEdit(parent) {}
+
+    PasteHandler pasteHandler;
+
+protected:
+    void insertFromMimeData(const QMimeData *source) override
+    {
+        if (pasteHandler && pasteHandler(source))
+            return;
+        QTextEdit::insertFromMimeData(source);
+    }
+};
+
+} // namespace
 
 static bool isImageFile(const QString &fileName)
 {
@@ -76,7 +101,11 @@ void ChatInput::buildUI()
     auto textAndButtonLayout = new QHBoxLayout;
     textAndButtonLayout->setContentsMargins(10, 10, 10, 10);
 
-    m_txt = new QTextEdit(this);
+    auto *textEdit = new PasteAwareTextEdit(this);
+    textEdit->pasteHandler = [this](const QMimeData *mimeData) {
+        return handleLongPaste(mimeData);
+    };
+    m_txt = textEdit;
     m_txt->setPlaceholderText(Tr::tr("Type a message (Shift+Enter for new line)"));
     m_txt->setAcceptRichText(false);
     m_txt->setAcceptDrops(false);
@@ -440,6 +469,34 @@ void ChatInput::addFilesFromLocalPaths(const QStringList &filePaths)
         m_attachedFilesBar->setVisible(true);
         updateMaximumHeight();
     }
+}
+
+bool ChatInput::handleLongPaste(const QMimeData *mimeData)
+{
+    const int maxLength = settings().pasteLongTextToFileLen.value();
+    if (maxLength <= 0 || !mimeData->hasText())
+        return false;
+
+    const QString text = mimeData->text();
+    if (text.length() <= maxLength)
+        return false;
+
+    // Attach the pasted text as a file instead of inserting it into the
+    // message (same as the llama.cpp web UI's "paste long text as file").
+    QString fileName = QStringLiteral("Pasted.txt");
+    int suffix = 2;
+    while (std::ranges::find_if(m_attachedFiles, [&fileName](const auto &pair) {
+               return pair.first == fileName;
+           }) != m_attachedFiles.end()) {
+        fileName = QStringLiteral("Pasted %1.txt").arg(suffix++);
+    }
+
+    const QIcon icon = FileIconProvider::icon(FilePath::fromString(fileName));
+    m_attachedFilesBar->addTab(icon, fileName);
+    m_attachedFiles.append({fileName, text.toUtf8()});
+    m_attachedFilesBar->setVisible(true);
+    updateMaximumHeight();
+    return true;
 }
 
 void ChatInput::dragEnterEvent(QDragEnterEvent *e)

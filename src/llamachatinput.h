@@ -38,7 +38,6 @@ signals:
     //! the stop button being clicked); the receiver may ask for
     //! confirmation before actually stopping.
     void stopKeyPressed();
-    void pasteLongText(const QString &text);
     void pasteFiles(const QStringList &filePaths);
 
 private:
@@ -51,6 +50,9 @@ private:
     void updateToolsButtonColor();
     void cleanUp();
     void addFilesFromLocalPaths(const QStringList &filePaths);
+    //! Attaches pasted text as a "Pasted.txt" attachment when it exceeds
+    //! pasteLongTextToFileLen; false means insert it normally.
+    bool handleLongPaste(const QMimeData *mimeData);
 
     void addToHistory(const QString &text);
     void navigateHistory(int direction);
