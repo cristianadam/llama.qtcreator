@@ -47,6 +47,8 @@
 #include <tools/factory.h>
 #include <tools/linux_sandbox.h>
 #include <tools/mcptool.h>
+#include <tools/mcpclient.h>
+#include <tools/macos_sandbox.h>
 #include <tools/windows_sandbox.h>
 #include <tools/mcpserverconfig.h>
 #include <tools/patch.h>
@@ -593,6 +595,14 @@ private slots:
     // McpServerConfig (configured MCP servers, settings JSON)
     void mcpserverconfig_jsonRoundTrip();
     void mcpserverconfig_invalidEntriesSkipped();
+    void mcpserverconfig_stdioRoundTrip();
+    void mcpserverconfig_cursorFormatImport();
+    // McpClient over stdio (the fake MCP server fixture)
+    void mcpstdio_client();
+    void mcpstdio_sandboxedClient();
+    void mcpstdio_permanentFailureRetry();
+    // macOS Seatbelt profile (shared by the bash tool and stdio MCP servers)
+    void macossandbox_profile();
 
     // McpTool (MCP server tools)
     void mcptool_toolDefinition();
@@ -6361,6 +6371,300 @@ void LlamaToolsTest::mcpserverconfig_invalidEntriesSkipped()
     // The first entry with a name wins over a later duplicate.
     QCOMPARE(servers.first().url, QUrl(QStringLiteral("http://fine.example/mcp")));
     QCOMPARE(servers.first().headers, QStringList{QStringLiteral("Authorization: Bearer x")});
+}
+
+void LlamaToolsTest::mcpserverconfig_stdioRoundTrip()
+{
+    Tools::McpServerConfig a;
+    a.name = QStringLiteral("fs");
+    a.command = QStringLiteral("npx");
+    // An empty argument is positional and must survive the round-trip.
+    a.args = {QStringLiteral("-y"), QString(), QStringLiteral("@modelcontextprotocol/server-filesystem"),
+              QStringLiteral("/tmp")};
+    a.env = {{QStringLiteral("FOO"), QStringLiteral("bar")}};
+    a.cwd = QStringLiteral("/tmp");
+    a.timeoutMs = 30000;
+    a.sandbox = true;
+
+    Tools::McpServerConfig b;
+    b.name = QStringLiteral("plain");
+    b.command = QStringLiteral("my-server");
+
+    const QVector<Tools::McpServerConfig> servers = {a, b};
+    const QVector<Tools::McpServerConfig> restored =
+            Tools::McpServerConfig::fromJson(Tools::McpServerConfig::toJson(servers));
+
+    QCOMPARE(restored.size(), 2);
+    QVERIFY(restored[0].isStdio());
+    QCOMPARE(restored[0].name, a.name);
+    QCOMPARE(restored[0].command, a.command);
+    QCOMPARE(restored[0].args, a.args);
+    QCOMPARE(restored[0].env, a.env);
+    QCOMPARE(restored[0].cwd, a.cwd);
+    QCOMPARE(restored[0].timeoutMs, 30000);
+    QVERIFY(restored[0].sandbox.has_value());
+    QVERIFY(*restored[0].sandbox);
+    QVERIFY(restored[0].isValid());
+
+    // The defaults are not stored: a plain stdio server round-trips without
+    // a timeout or a sandbox override.
+    QVERIFY(restored[1].isStdio());
+    QCOMPARE(restored[1].timeoutMs, 600000);
+    QVERIFY(!restored[1].sandbox.has_value());
+}
+
+void LlamaToolsTest::mcpserverconfig_cursorFormatImport()
+{
+    // The Cursor-style "mcpServers" object imports: stdio entries
+    // (command/args/env/cwd/timeout_ms) and remote ones (url).
+    const QString json = QStringLiteral(
+        "{\"mcpServers\": {"
+        "\"fs\": {\"command\": \"npx\", \"args\": [\"-y\", \"server-fs\"], "
+        "\"env\": {\"HOME\": \"/tmp\"}, \"cwd\": \"/work\", \"timeout_ms\": 15000},"
+        "\"remote\": {\"url\": \"https://example.com/mcp\", "
+        "\"headers\": {\"Authorization\": \"Bearer x\"}},"
+        "\"broken\": {\"args\": [\"x\"]}}}");
+    const QVector<Tools::McpServerConfig> servers = Tools::McpServerConfig::fromJson(json);
+    QCOMPARE(servers.size(), 2);
+
+    QCOMPARE(servers[0].name, QString("fs"));
+    QVERIFY(servers[0].isStdio());
+    QCOMPARE(servers[0].args, (QStringList{QStringLiteral("-y"), QStringLiteral("server-fs")}));
+    QCOMPARE(servers[0].env.value(QStringLiteral("HOME")), QString("/tmp"));
+    QCOMPARE(servers[0].cwd, QString("/work"));
+    QCOMPARE(servers[0].timeoutMs, 15000);
+
+    QCOMPARE(servers[1].name, QString("remote"));
+    QVERIFY(!servers[1].isStdio());
+    QCOMPARE(servers[1].url, QUrl(QStringLiteral("https://example.com/mcp")));
+    // Cursor's object-form headers import as raw "Name: value" strings.
+    QCOMPARE(servers[1].headers, QStringList{QStringLiteral("Authorization: Bearer x")});
+}
+
+// McpClient over stdio against the fake server fixture: handshake,
+// pagination, result shapes, cancellation and the list_changed refresh.
+void LlamaToolsTest::mcpstdio_client()
+{
+    const QString script = QFINDTESTDATA("fixtures/fake_mcp_server.py");
+    QVERIFY2(QFileInfo(script).exists(), qPrintable(script));
+
+    QString python = QStandardPaths::findExecutable("python3");
+    if (python.isEmpty())
+        python = QStringLiteral("/usr/bin/python3");
+    if (!QFileInfo(python).isExecutable())
+        QSKIP("python3 not found; the stdio MCP client test needs it");
+
+    Tools::McpServerConfig config;
+    config.name = QStringLiteral("fake");
+    config.command = python;
+    config.args = {script};
+    config.sandbox = false; // no sandbox in the test environment
+    config.timeoutMs = 10000;
+
+    Tools::McpClient client;
+    client.connectTo(config);
+    QTRY_VERIFY_WITH_TIMEOUT(client.isConnected(), 15000);
+
+    // The handshake discovered both tools, across two tools/list pages.
+    QTRY_VERIFY_WITH_TIMEOUT(client.tools().size() == 2, 5000);
+    QVERIFY(client.isToolKnown("echo"));
+    QVERIFY(client.isToolKnown("screenshot"));
+
+    auto callAndWait = [&client](const QString &name, const QJsonObject &args,
+                                 QString &output, bool &ok) {
+        bool done = false;
+        ok = false;
+        output.clear();
+        client.callTool(name, args, [&done, &output, &ok](const QString &out, bool success) {
+            output = out;
+            ok = success;
+            done = true;
+        });
+        QTRY_VERIFY_WITH_TIMEOUT(done, 5000);
+    };
+
+    // A text result.
+    QString output;
+    bool ok = false;
+    callAndWait(QStringLiteral("echo"), QJsonObject{{"msg", "hello"}}, output, ok);
+    QVERIFY(ok);
+    QCOMPARE(output, QString("echo: hello"));
+
+    // An image result rides along as a tool-result image attachment.
+    callAndWait(QStringLiteral("screenshot"), QJsonObject(), output, ok);
+    QVERIFY(ok);
+    QString text;
+    QString dataUrl;
+    QVERIFY(splitToolResultImage(output, text, dataUrl));
+    QVERIFY(dataUrl.startsWith(QLatin1String("data:image/png;base64,")));
+
+    // An isError result is reported as a failure.
+    callAndWait(QStringLiteral("boom"), QJsonObject(), output, ok);
+    QVERIFY(!ok);
+    QCOMPARE(output, QString("kaboom"));
+
+    // Cancelling a call tells the server to abandon the work (verified via
+    // the server's last_cancelled tool) and fails the call.
+    bool done = false;
+    ok = false;
+    output.clear();
+    const quint32 callId =
+            client.callTool(QStringLiteral("slow"), QJsonObject(),
+                            [&done, &output, &ok](const QString &out, bool success) {
+                                output = out;
+                                ok = success;
+                                done = true;
+                            });
+    QVERIFY(callId != 0);
+    QTest::qWait(200);
+    client.cancelToolCall(callId, QStringLiteral("user stopped"));
+    QVERIFY(done);
+    QVERIFY(!ok);
+    QVERIFY(output.contains(QStringLiteral("user stopped")));
+
+    callAndWait(QStringLiteral("last_cancelled"), QJsonObject(), output, ok);
+    QVERIFY(ok);
+    QVERIFY(output.contains(QStringLiteral("user stopped")));
+
+    // A tools/list_changed notification refreshes the tool list (the fake
+    // server grows an "extra" tool after a reload).
+    callAndWait(QStringLiteral("reload"), QJsonObject(), output, ok);
+    QVERIFY(ok);
+    QTRY_VERIFY_WITH_TIMEOUT(client.isToolKnown("extra"), 5000);
+
+    // Disconnecting cleans everything up.
+    client.disconnectFromServer();
+    QVERIFY(!client.isConnected());
+    QVERIFY(client.tools().isEmpty());
+}
+
+// A sandboxed stdio server is launched through the shared platform wrapper;
+// the wrapper's arguments must carry the profile *and* the server command.
+void LlamaToolsTest::mcpstdio_sandboxedClient()
+{
+#if defined(Q_OS_MACOS)
+    if (QStandardPaths::findExecutable(QStringLiteral("sandbox-exec")).isEmpty())
+        QSKIP("sandbox-exec not found; the sandboxed stdio MCP test needs it");
+
+    // Nested sandboxing (running the tests inside an already-sandboxed
+    // process) is not permitted by Seatbelt; skip when sandbox_apply fails.
+    {
+        QProcess probe;
+        probe.start(QStringLiteral("sandbox-exec"),
+                    {QStringLiteral("-p"), QStringLiteral("(version 1)(allow default)"),
+                     QStringLiteral("/usr/bin/true")});
+        probe.waitForFinished(5000);
+        if (probe.exitStatus() != QProcess::NormalExit || probe.exitCode() != 0)
+            QSKIP("nested sandbox-exec is not permitted in this environment");
+    }
+
+    const QString script = QFINDTESTDATA("fixtures/fake_mcp_server.py");
+    QVERIFY2(QFileInfo(script).exists(), qPrintable(script));
+
+    QString python = QStandardPaths::findExecutable("python3");
+    if (python.isEmpty())
+        python = QStringLiteral("/usr/bin/python3");
+    if (!QFileInfo(python).isExecutable())
+        QSKIP("python3 not found; the stdio MCP client test needs it");
+
+    // Pin the global sandbox settings the Seatbelt profile is built from.
+    const SandboxTestEnv env;
+
+    QTemporaryDir dir;
+    QVERIFY(dir.isValid());
+
+    Tools::McpServerConfig config;
+    config.name = QStringLiteral("fake-sandboxed");
+    config.command = python;
+    config.args = {script};
+    config.cwd = dir.path(); // the sandbox grants this read-write
+    config.sandbox = true;   // per-server override: always sandboxed
+    config.timeoutMs = 10000;
+
+    Tools::McpClient client;
+    client.connectTo(config);
+    QTRY_VERIFY_WITH_TIMEOUT(client.isConnected(), 15000);
+
+    // The handshake worked through the sandbox wrapper.
+    QVERIFY(client.isToolKnown("echo"));
+
+    bool done = false;
+    bool ok = false;
+    QString output;
+    client.callTool(QStringLiteral("echo"), QJsonObject{{"msg", "sandboxed"}},
+                    [&done, &output, &ok](const QString &out, bool success) {
+                        output = out;
+                        ok = success;
+                        done = true;
+                    });
+    QTRY_VERIFY_WITH_TIMEOUT(done, 5000);
+    QVERIFY(ok);
+    QCOMPARE(output, QString("echo: sandboxed"));
+
+    client.disconnectFromServer();
+#else
+    QSKIP("the sandboxed stdio MCP test covers the macOS Seatbelt backend");
+#endif
+}
+
+// A permanent failure (a command that cannot start) schedules no reconnect,
+// but an identical connectTo() re-handshakes, so a fixed environment recovers.
+void LlamaToolsTest::mcpstdio_permanentFailureRetry()
+{
+    Tools::McpServerConfig config;
+    config.name = QStringLiteral("broken");
+    config.command = QStringLiteral("/nonexistent/mcp-server-binary");
+    config.sandbox = false;
+
+    Tools::McpClient client;
+    int connectedChanges = 0;
+    QObject::connect(&client, &Tools::McpClient::connectedChanged,
+                     [&connectedChanges] { ++connectedChanges; });
+    client.connectTo(config);
+    QTRY_VERIFY_WITH_TIMEOUT(client.diagnostics().contains(QStringLiteral("failed to start")),
+                             5000);
+
+    // The permanent failure does not schedule a reconnect: nothing happens on its own.
+    QTest::qWait(500);
+    const int changesAfterFailure = connectedChanges;
+
+    // An identical connectTo() re-handshakes (the recovery path).
+    client.connectTo(config);
+    QTRY_VERIFY_WITH_TIMEOUT(connectedChanges > changesAfterFailure, 5000);
+    QTRY_VERIFY_WITH_TIMEOUT(client.diagnostics().contains(QStringLiteral("failed to start")),
+                             5000);
+    client.disconnectFromServer();
+}
+
+// The Seatbelt profile is shared by the bash tool and the sandboxed stdio
+// MCP servers; check its load-bearing pieces.
+void LlamaToolsTest::macossandbox_profile()
+{
+#if defined(Q_OS_MACOS)
+    // The profile is built from the global sandbox settings; pin the ones the
+    // assertions depend on so the test does not follow the user's settings.
+    const SandboxTestEnv env;
+    const bool oldNetwork = settings().sandboxAllowNetwork();
+    struct Guard
+    {
+        bool net;
+        ~Guard() { settings().sandboxAllowNetwork.setValue(net); }
+    } guard{ oldNetwork };
+    settings().sandboxAllowNetwork.setValue(false);
+    const QString profile =
+            Tools::macSandboxProfile(QStringLiteral("/tmp/llama-mcp-test-project"));
+    QVERIFY(profile.contains(QStringLiteral("(version 1)")));
+    QVERIFY(profile.contains(QStringLiteral("(allow default)")));
+    QVERIFY(profile.contains(QStringLiteral("(deny file-write*)")));
+    // The working directory is writable (its canonical spelling, /tmp being
+    // a symlink to /private/tmp, still contains the literal path).
+    QVERIFY(profile.contains(QStringLiteral("/tmp/llama-mcp-test-project")));
+    // .qtcreator stays write-protected inside the writable locations.
+    QVERIFY(profile.contains(QStringLiteral("[Qq][Tt][Cc][Rr][Ee][Aa][Tt][Oo][Rr]")));
+    // The network is blocked (pinned to blocked above, whatever the settings
+    // say).
+    QVERIFY(profile.contains(QStringLiteral("(deny network*)")));
+#endif
 }
 
 // McpTool / remote tool provider (MCP servers)

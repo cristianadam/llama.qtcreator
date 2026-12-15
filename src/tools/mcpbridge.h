@@ -26,6 +26,8 @@ public:
         QString name;
         QUrl url;
         bool connected = false;
+        //! Human-readable reason of the last failure (empty when healthy).
+        QString diagnostics;
     };
 
     static McpBridge &instance();

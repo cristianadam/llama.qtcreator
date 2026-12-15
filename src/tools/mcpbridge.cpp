@@ -147,7 +147,8 @@ QList<McpBridge::ServerStatus> McpBridge::serverStatuses() const
         status.name = server.name;
         status.connected = server.client->isConnected();
         status.url = server.name == QLatin1String(kBuiltInServerName) ? m_builtInUrl
-                                                                      : server.client->url();
+                                                                      : server.client->config().url;
+        status.diagnostics = server.client->diagnostics();
         result.append(status);
     }
     return result;
@@ -178,22 +179,26 @@ void McpBridge::onBuiltInServersChanged()
 }
 
 // Reconciles m_servers with the desired set (builtin first, then the user's in stored order);
-// existing clients are kept (re-handshaking only on URL/header change), removed ones are dropped.
+// existing clients are kept (re-handshaking only on a config change), removed ones are dropped.
 void McpBridge::syncServers()
 {
-    QVector<QPair<QString, QPair<QUrl, QStringList>>> desired;
-    if (m_builtInActive)
-        desired.append(
-            {QString::fromUtf8(kBuiltInServerName), QPair{m_builtInUrl, m_builtInHeaders}});
+    QVector<Tools::McpServerConfig> desired;
+    if (m_builtInActive) {
+        Tools::McpServerConfig builtIn;
+        builtIn.name = QString::fromUtf8(kBuiltInServerName);
+        builtIn.url = m_builtInUrl;
+        builtIn.headers = m_builtInHeaders;
+        desired.append(builtIn);
+    }
     for (const Tools::McpServerConfig &config :
              Tools::McpServerConfig::fromJson(settings().mcpServersJson()))
-        desired.append({config.name, {config.url, config.headers}});
+        desired.append(config);
 
     // Drop clients for servers that are gone.
     for (auto it = m_servers.begin(); it != m_servers.end();) {
         const bool wanted = std::any_of(desired.begin(),
                                         desired.end(),
-                                        [&it](const auto &d) { return d.first == it->name; });
+                                        [&it](const auto &d) { return d.name == it->name; });
         if (!wanted) {
             it->client->disconnectFromServer();
             it->client->deleteLater();
@@ -204,16 +209,16 @@ void McpBridge::syncServers()
     }
 
     // Create the remaining clients (if new) and (re)connect them.
-    for (const auto &entry : desired) {
+    for (const auto &config : std::as_const(desired)) {
         Server *existing = nullptr;
         for (Server &server : m_servers)
-            if (server.name == entry.first)
+            if (server.name == config.name)
                 existing = &server;
 
         if (!existing) {
             m_servers.append(Server{});
             existing = &m_servers.last();
-            existing->name = entry.first;
+            existing->name = config.name;
             existing->client = new Tools::McpClient(this);
             connect(existing->client,
                     &Tools::McpClient::toolsChanged,
@@ -225,8 +230,8 @@ void McpBridge::syncServers()
                     &McpBridge::connectionChanged);
         }
 
-        // connectTo() is a no-op when URL and headers are unchanged.
-        existing->client->connectTo(entry.second.first, entry.second.second);
+        // connectTo() is a no-op when the config is unchanged.
+        existing->client->connectTo(config);
     }
 }
 

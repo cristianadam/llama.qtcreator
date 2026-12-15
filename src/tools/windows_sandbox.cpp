@@ -786,4 +786,132 @@ WindowsSandboxSpec windowsSandboxSpec(const QString &cwd,
     return spec;
 }
 
+namespace {
+
+// The container backstop lifetime for a long-running MCP server process (the
+// bash command timeout does not apply: the server lives for the session).
+constexpr int kMcpContainerTimeoutMs = 24 * 60 * 60 * 1000;
+
+// The installation root granted read-only to an MCP server command: the
+// directory of its executable, with the shell root's fail-closed rules.
+QString windowsRuntimeRoot(const QString &program)
+{
+    QString resolved = program;
+    resolved.replace(QLatin1Char('/'), QLatin1Char('\\'));
+
+#if defined(Q_OS_WIN)
+    // A bare command name: resolve it on PATH the way the shell would
+    // (PATHEXT included), so npx/python land in their real install dirs.
+    if (!resolved.contains(QLatin1Char('\\')) && !resolved.contains(QLatin1Char(':'))) {
+        const QString found = QStandardPaths::findExecutable(resolved);
+        if (found.isEmpty())
+            return {};
+        resolved = found;
+        resolved.replace(QLatin1Char('/'), QLatin1Char('\\'));
+    }
+#endif
+
+    const QString root = windowsDirectoryOf(resolved);
+    if (root.isEmpty() || root == resolved)
+        return {};
+
+#if defined(Q_OS_WIN)
+    const QString systemRoot = qEnvironmentVariable("SystemRoot",
+                                                    qEnvironmentVariable("WINDIR"));
+    const QString home = QDir::homePath();
+    if (isFileSystemRoot(root)
+        || (!systemRoot.isEmpty()
+            && (pathCoversInsensitive(systemRoot, root)
+                || pathCoversInsensitive(root, systemRoot)))
+        || (!home.isEmpty() && pathCoversInsensitive(root, home)))
+        return {};
+#endif
+    return root;
+}
+
+} // namespace
+
+WindowsSandboxSpec windowsMcpSandboxSpec(const QString &cwd,
+                                         const QProcessEnvironment &env,
+                                         const QString &program,
+                                         const QStringList &args)
+{
+    WindowsSandboxSpec spec;
+
+    if (!windowsBuildOk()) {
+        spec.error = Tr::tr("The Windows sandbox (Microsoft MXC) needs Windows 11 "
+                            "24H2 (build %1) or newer; this system is build %2. Uncheck "
+                            "'Sandbox commands' in the Llama settings to run commands "
+                            "without a sandbox.")
+                          .arg(kMinWindowsBuild)
+                          .arg(windowsBuildNumber());
+        return spec;
+    }
+
+    const Utils::FilePath exe = findWxcExec();
+    if (exe.isEmpty()) {
+        spec.error = Tr::tr("wxc-exec.exe (the Microsoft MXC Windows sandbox runtime) was "
+                            "not found. %1")
+                          .arg(installHint());
+        return spec;
+    }
+
+    const WxcStatus status = probeWxc(exe);
+    if (!status.available) {
+        spec.error = status.error;
+        return spec;
+    }
+
+    if (program.trimmed().isEmpty()) {
+        spec.error = Tr::tr("The MCP server has no command to run.");
+        return spec;
+    }
+
+    const QString runtimeRoot = windowsRuntimeRoot(program);
+    if (runtimeRoot.isEmpty()) {
+        spec.error = Tr::tr("The Windows sandbox cannot grant a narrow read-only "
+                            "location for the MCP server command \"%1\"; it is not part "
+                            "of a recognizable installation (or its directory covers the "
+                            "user profile or a drive root). Point the server's command "
+                            "at an executable inside its installation directory, or turn "
+                            "off the server's sandbox setting.")
+                          .arg(program);
+        return spec;
+    }
+
+    // The embedded command line, MSVCRT-quoted; a batch shim (.cmd/.bat, e.g.
+    // npx) runs through cmd.exe (SystemRoot is granted read-only anyway).
+    QString commandLine = quoteWindowsArgument(program);
+    for (const QString &arg : args)
+        commandLine += QLatin1Char(' ') + quoteWindowsArgument(arg);
+    const QString folded = program.toLower();
+    if (folded.endsWith(QLatin1String(".cmd")) || folded.endsWith(QLatin1String(".bat"))) {
+        QString cmdExe = qEnvironmentVariable("SystemRoot");
+        cmdExe = cmdExe.isEmpty() ? QStringLiteral("cmd.exe")
+                                  : cmdExe + QStringLiteral("\\System32\\cmd.exe");
+        commandLine = quoteWindowsArgument(cmdExe) + QStringLiteral(" /c ") + commandLine;
+    }
+
+    // The live isolation probe is shell-specific; an MCP server has no shell
+    // to verify through (the capability probe above still gates).
+    const QString encoded
+        = encodedConfig(buildConfig(cwd, env, commandLine, kMcpContainerTimeoutMs,
+                                    runtimeRoot));
+    if (encoded.size() > kMaxConfigBase64Chars) {
+        spec.error = Tr::tr("The Windows sandbox command line is too long (%1 of %2 "
+                            "characters); the process environment is probably oversized. "
+                            "Uncheck 'Sandbox commands' in the Llama settings to run "
+                            "commands without a sandbox.")
+                          .arg(encoded.size())
+                          .arg(kMaxConfigBase64Chars);
+        return spec;
+    }
+
+    spec.program = exe.toFSPathString();
+    spec.arguments = { QStringLiteral("--config-base64"), encoded };
+    qCDebug(windowsSandboxLog) << "sandboxing an MCP server command in" << cwd
+                               << "(configuration" << encoded.size() << "base64 characters)";
+    return spec;
+}
+
 } // namespace LlamaCpp::Tools

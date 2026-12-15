@@ -74,6 +74,7 @@ add_qtc_test(llamatools_test
     ../src/tools/niubash.cpp
     ../src/tools/mxc.cpp
     ../src/tools/linux_sandbox.cpp
+    ../src/tools/macos_sandbox.cpp
     ../src/tools/windows_sandbox.cpp
 )
 
@@ -118,6 +119,7 @@ add_qtc_test(sandboxwidget_test
     ../src/ansitext.cpp
     ../src/tools/mxc.cpp
     ../src/tools/linux_sandbox.cpp
+    ../src/tools/macos_sandbox.cpp
     ../src/tools/windows_sandbox.cpp
     ../src/tools/bash_tool.cpp
     ../src/tools/tool_utils.cpp
@@ -163,6 +165,7 @@ add_qtc_test(llamaserver_test
     ../src/toolsettingswidget.cpp
     ../src/tools/mxc.cpp
     ../src/tools/linux_sandbox.cpp
+    ../src/tools/macos_sandbox.cpp
     ../src/tools/windows_sandbox.cpp
     ../src/tools/bash_tool.cpp
     ../src/tools/tool_utils.cpp

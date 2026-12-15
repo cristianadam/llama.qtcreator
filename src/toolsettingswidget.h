@@ -8,6 +8,7 @@
 #include <utils/treemodel.h>
 
 #include <QCheckBox>
+#include <QComboBox>
 #include <QDialog>
 #include <QDialogButtonBox>
 #include <QLabel>
@@ -42,8 +43,8 @@ private:
     QTextCharFormat m_defaultFormat;
 };
 
-//! Dialog to add / edit a configured MCP server: name, streamable-HTTP URL and
-//! request headers (one "Name: value" per line). OK is disabled until valid.
+//! Dialog to add / edit a configured MCP server: a streamable-HTTP URL +
+//! headers, or a stdio command (+ args, env, cwd, timeout, sandbox).
 class McpServerDialog : public QDialog
 {
     Q_OBJECT
@@ -53,10 +54,22 @@ public:
 
 private:
     void updateValidation();
+    void updateTransportVisibility();
 
     QLineEdit *m_nameEdit = nullptr;
+    QComboBox *m_transportCombo = nullptr;
+    // streamable-HTTP fields
+    QWidget *m_httpFields = nullptr;
     QLineEdit *m_urlEdit = nullptr;
     QPlainTextEdit *m_headersEdit = nullptr;
+    // stdio fields
+    QWidget *m_stdioFields = nullptr;
+    QLineEdit *m_commandEdit = nullptr;
+    QPlainTextEdit *m_argsEdit = nullptr;
+    QPlainTextEdit *m_envEdit = nullptr;
+    QLineEdit *m_cwdEdit = nullptr;
+    QSpinBox *m_timeoutSpin = nullptr;
+    QCheckBox *m_sandboxCheck = nullptr;
     QDialogButtonBox *m_buttons = nullptr;
 };
 

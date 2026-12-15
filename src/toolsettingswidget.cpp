@@ -26,6 +26,7 @@
 #include <QHeaderView>
 
 #include <algorithm>
+#include <limits>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QJsonParseError>
@@ -520,10 +521,28 @@ void ToolsSettingsWidget::showToolDefinition(const QModelIndex &current,
             }
 
         if (config) {
-            parts << Tr::tr("URL: %1").arg(config->url.toString());
-            parts << Tr::tr("Headers: %1")
-                       .arg(config->headers.isEmpty() ? Tr::tr("(none)")
-                                                      : config->headers.join(", "));
+            parts << Tr::tr("Endpoint: %1").arg(config->endpointDescription());
+            parts << Tr::tr("Timeout: %1 s").arg(config->timeoutMs / 1000);
+            if (config->isStdio()) {
+                parts << (config->sandbox.has_value()
+                              ? Tr::tr("Sandbox: %1")
+                                        .arg(*config->sandbox ? Tr::tr("on") : Tr::tr("off"))
+                              : Tr::tr("Sandbox: follow the global setting"));
+            } else {
+                parts << Tr::tr("Headers: %1")
+                              .arg(config->headers.isEmpty() ? Tr::tr("(none)")
+                                                             : config->headers.join(", "));
+            }
+            // The last failure (plus the child's stderr tail for a stdio
+            // server), when there is one.
+            for (const McpBridge::ServerStatus &status :
+                     McpBridge::instance().serverStatuses()) {
+                if (status.name == serverName && !status.diagnostics.isEmpty()) {
+                    parts << QString();
+                    parts << Tr::tr("Last error: %1").arg(status.diagnostics);
+                    break;
+                }
+            }
             parts << QString();
             parts << Tr::tr("The tools served by this server are listed below; check a "
                             "tool to enable it for the chat.");
@@ -1003,6 +1022,11 @@ McpServerDialog::McpServerDialog(const Tools::McpServerConfig &server, QWidget *
     m_nameEdit = new QLineEdit(server.name, this);
     m_nameEdit->setPlaceholderText(Tr::tr("Display name, e.g. My MCP server"));
 
+    m_transportCombo = new QComboBox(this);
+    m_transportCombo->addItem(Tr::tr("Streamable HTTP (remote server)"));
+    m_transportCombo->addItem(Tr::tr("stdio (local command)"));
+
+    // streamable-HTTP fields
     m_urlEdit = new QLineEdit(server.url.toString(), this);
     m_urlEdit->setPlaceholderText(Tr::tr("https://host:port/mcp"));
 
@@ -1012,35 +1036,140 @@ McpServerDialog::McpServerDialog(const Tools::McpServerConfig &server, QWidget *
                                              "Authorization: Bearer <token>"));
     m_headersEdit->setMaximumHeight(80);
 
+    using namespace Layouting;
+    m_httpFields = new QWidget(this);
+    Form httpForm;
+    httpForm.addRow({new QLabel(Tr::tr("URL:")), m_urlEdit});
+    httpForm.addRow({new QLabel(Tr::tr("Headers:")), m_headersEdit});
+    httpForm.attachTo(m_httpFields);
+
+    // stdio fields
+    m_commandEdit = new QLineEdit(server.command, this);
+    m_commandEdit->setPlaceholderText(Tr::tr("Command, e.g. npx, uvx, python3, /path/to/server"));
+
+    m_argsEdit = new QPlainTextEdit(this);
+    m_argsEdit->setPlainText(server.args.join(QLatin1Char('\n')));
+    m_argsEdit->setPlaceholderText(Tr::tr("One argument per line, e.g.\n"
+                                          "-y\n@modelcontextprotocol/server-filesystem"));
+    m_argsEdit->setMaximumHeight(80);
+
+    QStringList envLines;
+    for (auto it = server.env.constBegin(); it != server.env.constEnd(); ++it)
+        envLines << it.key() + QLatin1Char('=') + it.value();
+    m_envEdit = new QPlainTextEdit(this);
+    m_envEdit->setPlainText(envLines.join(QLatin1Char('\n')));
+    m_envEdit->setPlaceholderText(Tr::tr("Environment overrides, one NAME=value per line"));
+    m_envEdit->setMaximumHeight(80);
+
+    m_cwdEdit = new QLineEdit(server.cwd, this);
+    m_cwdEdit->setPlaceholderText(Tr::tr("Working directory, \"~\" is expanded (empty: the tools' working directory)"));
+
+    m_timeoutSpin = new QSpinBox(this);
+    // Wide enough for any realistic timeout; a stored timeoutMs that is not a
+    // multiple of 1000 is rounded when the dialog is applied.
+    m_timeoutSpin->setRange(1, std::numeric_limits<int>::max() / 1000);
+    m_timeoutSpin->setSuffix(Tr::tr(" s"));
+    m_timeoutSpin->setValue(qMax(1, server.timeoutMs / 1000));
+    m_timeoutSpin->setToolTip(Tr::tr("Per-tool-call timeout"));
+
+    m_sandboxCheck = new QCheckBox(Tr::tr("Run in sandbox"), this);
+    m_sandboxCheck->setTristate(true);
+    m_sandboxCheck->setToolTip(Tr::tr("Confine the server process like the sandboxed bash "
+                                      "tool (working directory and temp writable, credential "
+                                      "locations unreadable, no network unless the Sandbox "
+                                      "settings lift it). Half-checked: follow the global "
+                                      "'Sandbox commands' setting."));
+    if (!server.sandbox.has_value())
+        m_sandboxCheck->setCheckState(Qt::PartiallyChecked);
+    else
+        m_sandboxCheck->setCheckState(*server.sandbox ? Qt::Checked : Qt::Unchecked);
+
+    m_stdioFields = new QWidget(this);
+    Form stdioForm;
+    stdioForm.addRow({new QLabel(Tr::tr("Command:")), m_commandEdit});
+    stdioForm.addRow({new QLabel(Tr::tr("Arguments:")), m_argsEdit});
+    stdioForm.addRow({new QLabel(Tr::tr("Environment:")), m_envEdit});
+    stdioForm.addRow({new QLabel(Tr::tr("Directory:")), m_cwdEdit});
+    stdioForm.addRow({new QLabel(), m_sandboxCheck});
+    stdioForm.attachTo(m_stdioFields);
+
     m_buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel, this);
     connect(m_buttons, &QDialogButtonBox::accepted, this, &QDialog::accept);
     connect(m_buttons, &QDialogButtonBox::rejected, this, &QDialog::reject);
 
     // A Form initializer list is flushed as a *single* row (first item =
     // label, the rest in an HBox), so each field gets its own addRow().
-    using namespace Layouting;
     Form form;
     form.addRow({new QLabel(Tr::tr("Name:")), m_nameEdit});
-    form.addRow({new QLabel(Tr::tr("URL:")), m_urlEdit});
-    form.addRow({new QLabel(Tr::tr("Headers:")), m_headersEdit});
+    form.addRow({new QLabel(Tr::tr("Transport:")), m_transportCombo});
+    form.addRow({m_httpFields});
+    form.addRow({m_stdioFields});
+    // The per-call timeout applies to both transports.
+    form.addRow({new QLabel(Tr::tr("Timeout:")), m_timeoutSpin});
 
     Column{form, m_buttons}.attachTo(this);
 
+    // Preselect the transport the stored config uses.
+    m_transportCombo->setCurrentIndex(server.isStdio() ? 1 : 0);
+
     connect(m_nameEdit, &QLineEdit::textChanged, this, &McpServerDialog::updateValidation);
     connect(m_urlEdit, &QLineEdit::textChanged, this, &McpServerDialog::updateValidation);
+    connect(m_commandEdit, &QLineEdit::textChanged, this, &McpServerDialog::updateValidation);
+    connect(m_transportCombo, QOverload<int>::of(&QComboBox::currentIndexChanged),
+            this, [this] { updateTransportVisibility(); updateValidation(); });
+    updateTransportVisibility();
     updateValidation();
+}
+
+void McpServerDialog::updateTransportVisibility()
+{
+    const bool stdio = m_transportCombo->currentIndex() == 1;
+    m_httpFields->setVisible(!stdio);
+    m_stdioFields->setVisible(stdio);
 }
 
 Tools::McpServerConfig McpServerDialog::server() const
 {
     Tools::McpServerConfig config;
     config.name = m_nameEdit->text().trimmed();
-    config.url = QUrl(m_urlEdit->text().trimmed());
-    const QStringList lines =
-            m_headersEdit->toPlainText().split(QLatin1Char('\n'), Qt::SkipEmptyParts);
-    for (const QString &line : lines)
-        if (!line.trimmed().isEmpty())
-            config.headers << line.trimmed();
+    if (m_transportCombo->currentIndex() == 1) {
+        config.command = m_commandEdit->text().trimmed();
+        // One argument per line; args are positional, so empty lines in the
+        // middle are kept (only trailing ones - a stray Enter - are dropped).
+        QStringList args = m_argsEdit->toPlainText().split(QLatin1Char('\n'));
+        while (!args.isEmpty() && args.last().trimmed().isEmpty())
+            args.removeLast();
+        for (const QString &line : args)
+            config.args << line.trimmed();
+        const QStringList envLines =
+                m_envEdit->toPlainText().split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+        for (const QString &line : envLines) {
+            const int equals = line.indexOf(QLatin1Char('='));
+            if (equals <= 0)
+                continue;
+            config.env.insert(line.left(equals).trimmed(), line.mid(equals + 1));
+        }
+        config.cwd = m_cwdEdit->text().trimmed();
+        switch (m_sandboxCheck->checkState()) {
+        case Qt::Checked:
+            config.sandbox = true;
+            break;
+        case Qt::Unchecked:
+            config.sandbox = false;
+            break;
+        case Qt::PartiallyChecked:
+            config.sandbox = std::nullopt;
+            break;
+        }
+    } else {
+        config.url = QUrl(m_urlEdit->text().trimmed());
+        const QStringList lines =
+                m_headersEdit->toPlainText().split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+        for (const QString &line : lines)
+            if (!line.trimmed().isEmpty())
+                config.headers << line.trimmed();
+    }
+    config.timeoutMs = m_timeoutSpin->value() * 1000;
     return config;
 }
 

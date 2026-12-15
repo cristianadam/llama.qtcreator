@@ -1,6 +1,7 @@
 #pragma once
 
-#include <QJsonObject>
+#include "mcpserverconfig.h"
+
 #include <QNetworkAccessManager>
 #include <QNetworkReply>
 #include <QPointer>
@@ -8,6 +9,8 @@
 #include <QUrl>
 
 #include <QHash>
+#include <QJsonArray>
+#include <QJsonObject>
 #include <QList>
 #include <QMap>
 #include <QMultiMap>
@@ -15,6 +18,8 @@
 #include <QString>
 #include <QStringList>
 #include <functional>
+
+class QProcess;
 
 namespace LlamaCpp::Tools {
 
@@ -26,8 +31,8 @@ struct McpToolInfo
     QJsonObject inputSchema;
 };
 
-/*! Minimal MCP streamable-HTTP client (enough to discover and invoke tools);
-    handles plain JSON and SSE response bodies. All methods run on the main thread. */
+/*! Minimal MCP client speaking streamable-HTTP or stdio (a child process
+    exchanging NDJSON JSON-RPC); reconnects a dead server with backoff. */
 class McpClient : public QObject
 {
     Q_OBJECT
@@ -37,13 +42,18 @@ public:
     explicit McpClient(QObject *parent = nullptr);
     ~McpClient() override;
 
-    /*! Connects to the server endpoint; \a httpHeaders are raw "Name: value"
-        request headers sent with every request (e.g. Authorization). */
-    void connectTo(const QUrl &url, const QStringList &httpHeaders = {});
+    /*! Connects to (or reconfigures) the server; an identical config is a
+        no-op, a changed one tears the connection down and re-handshakes. */
+    void connectTo(const McpServerConfig &config);
     void disconnectFromServer();
 
     bool isConnected() const { return m_state == State::Ready; }
-    const QUrl &url() const { return m_url; }
+    const McpServerConfig &config() const { return m_config; }
+    //! Display of the endpoint: the URL, or the command line (stdio).
+    QString endpointDescription() const { return m_config.endpointDescription(); }
+    /*! Human-readable reason of the last failure: the HTTP error (or the
+        connection state) plus, for a stdio server, the child's stderr tail. */
+    QString diagnostics() const;
 
     const QList<McpToolInfo> &tools() const { return m_tools; }
     bool isToolKnown(const QString &name) const { return m_toolNames.contains(name); }
@@ -53,9 +63,8 @@ public:
         id for cancelToolCall(), or 0 if \a callback was already invoked (server unavailable). */
     quint32 callTool(const QString &name, const QJsonObject &arguments, ToolCallback callback);
 
-    /*! Aborts the in-flight tool call \a requestId and invokes its callback
-        with \a reason and ok=false. A no-op when the call already finished
-        (its callback is never invoked twice). */
+    /*! Aborts the in-flight tool call \a requestId (callback gets ok=false)
+        and sends MCP "notifications/cancelled"; a no-op once it finished. */
     void cancelToolCall(quint32 requestId, const QString &reason);
 
 signals:
@@ -70,6 +79,8 @@ private:
         const QJsonObject &params,
         const std::function<void(const QJsonObject &response)> &onResponse);
     void sendNotification(const QString &method, const QJsonObject &params);
+    // MCP "notifications/cancelled" for an abandoned request (best effort).
+    void sendCancelled(quint32 requestId, const QString &reason);
     // A \a transferTimeoutMs without any data exchanged aborts the request;
     // \a handler then sees HTTP status 0 and an empty body.
     QNetworkReply *post(const QJsonObject &rpcMessage,
@@ -79,31 +90,66 @@ private:
                         int transferTimeoutMs);
 
     void startHandshake();
-    void requestToolList();
+    void sendInitialize();
+    void requestToolList(const QString &cursor = {});
     void setTools(const QList<McpToolInfo> &newTools);
-    void fail(const QString &reason);
+    void fail(const QString &reason, bool retry = true);
     void failPending(const QString &reason);
+    void scheduleReconnect();
+
+    // stdio transport
+    void startStdioProcess();
+    void killStdioProcess(bool quiet = false);
+    bool writeStdio(const QJsonObject &message);
+    void handleStdioLine(const QByteArray &line);
+    void handleStdioNotification(const QString &method, const QJsonObject &params);
 
     static QJsonObject extractJsonRpcResponse(const QByteArray &body,
                                               const QByteArray &contentType,
                                               quint32 expectedId);
 
     State m_state = State::Disconnected;
-    QUrl m_url;
-    QStringList m_requestHeaders; // raw "Name: value" strings
-    QString m_sessionId;
-    QNetworkAccessManager m_network;
+    McpServerConfig m_config;
     QList<McpToolInfo> m_tools;
     QSet<QString> m_toolNames;
     quint32 m_nextRequestId = 1;
     QMap<quint32, std::function<void(const QJsonObject &)>> m_pending;
     // Tool calls in flight (kept so they can be failed on disconnect)
     QMultiMap<quint32, ToolCallback> m_pendingToolCalls;
-    // Their network replies (so cancelToolCall() can abort them)
-    QHash<quint32, QPointer<QNetworkReply>> m_toolCallReplies;
+    QString m_lastError;
     // Set once tools/list returned an empty list (a retry is in flight or
     // done); reset on each handshake.
     bool m_toolListRetried = false;
+
+    // HTTP transport
+    QNetworkAccessManager m_network;
+    QString m_sessionId;
+    // The replies of the tool calls in flight (so cancelToolCall() can abort
+    // them)
+    QHash<quint32, QPointer<QNetworkReply>> m_toolCallReplies;
+    // Tools accumulated across the pages of a paginated tools/list
+    QList<McpToolInfo> m_toolListPage;
+    // Pages fetched in the current tools/list pagination run (bounded).
+    int m_toolListPages = 0;
+
+    // stdio transport
+    QProcess *m_process = nullptr;
+    QByteArray m_stdioBuffer; // partial NDJSON lines read so far (bytes: the
+                              // buffer must not split UTF-8 sequences)
+    QString m_errTail; // bounded tail of the child's stderr, for diagnostics
+    QTimer m_reconnectTimer;
+    // Consecutive reconnect failures (the backoff's exponent); reset on a
+    // successful handshake or a config change.
+    int m_reconnectAttempts = 0;
+    // Set when fail() declined to schedule a reconnect (a permanent problem);
+    // an identical connectTo() re-handshakes from this state.
+    bool m_permanentFailure = false;
+    // Set while killStdioProcess() waits for the child's death, so the
+    // finished handler does not report a deliberate kill as a failure.
+    bool m_quietKill = false;
+    // Bumped on every fresh tools/list run; a page response from an older
+    // run is dropped (a refresh may restart pagination mid-flight).
+    int m_toolListGeneration = 0;
 };
 
 } // namespace LlamaCpp::Tools

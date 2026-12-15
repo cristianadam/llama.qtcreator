@@ -43,4 +43,11 @@ WindowsSandboxSpec windowsSandboxSpec(const QString &cwd,
                                       int timeoutMs,
                                       const QString &shellPath);
 
+/// Like windowsSandboxSpec(), but for an MCP server command: the command's
+/// own installation root is granted read-only; the shell live probe is skipped.
+WindowsSandboxSpec windowsMcpSandboxSpec(const QString &cwd,
+                                         const QProcessEnvironment &env,
+                                         const QString &program,
+                                         const QStringList &args);
+
 } // namespace LlamaCpp::Tools
