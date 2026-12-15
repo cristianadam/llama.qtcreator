@@ -396,14 +396,10 @@ QString HtmlExporter::messageToHtml(const Message &msg)
                             + msg.reasoning + QStringLiteral("\n</details>\n\n");
     processedContent += msg.content;
 
-    // A tool-call-only assistant message renders through its tool bubble,
-    // whose call + result are exported with the tool message instead.
-    if (processedContent.trimmed().isEmpty()) {
-        for (const QVariantMap &e : msg.extra) {
-            if (e.contains("tool_calls"))
-                return {};
-        }
-    }
+    // Nothing renderable (system messages, empty turns, tool-call-only):
+    // skip the bubble, an empty <div> would show as an ugly empty bubble.
+    if (processedContent.trimmed().isEmpty())
+        return {};
 
     return QStringLiteral("<div class=\"msg assistant\">\n")
            + markdownToHtml(processedContent, diagrams) + QStringLiteral("\n</div>\n");
