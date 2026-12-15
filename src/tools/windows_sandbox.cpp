@@ -15,6 +15,7 @@
 #include <QLoggingCategory>
 #include <QOperatingSystemVersion>
 #include <QProcess>
+#include <QStandardPaths>
 #include <QTemporaryDir>
 #include <QTimer>
 #include <QUuid>
