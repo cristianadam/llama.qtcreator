@@ -1216,7 +1216,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
     <message>
         <location line="+2"/>
         <source>Strip thinking from previous messages before sending. When off, thinking is sent back via the reasoning_content field so the model sees its own chain-of-thought across turns (the llama.cpp web UI&apos;s default).</source>
-        <translation>Supprimer la réflexion des messages précédents avant l'envoi. Lorsque l'option est désactivée, la réflexion est renvoyée via le champ reasoning_content, afin que le modèle voie sa propre chaîne de raisonnement d'un tour à l'autre (la valeur par défaut de l'interface web de llama.cpp).</translation>
+        <translation>Supprimer la réflexion des messages précédents avant l&apos;envoi. Lorsque l&apos;option est désactivée, la réflexion est renvoyée via le champ reasoning_content, afin que le modèle voie sa propre chaîne de raisonnement d&apos;un tour à l&apos;autre (la valeur par défaut de l&apos;interface web de llama.cpp).</translation>
     </message>
     <message>
         <location line="+19"/>
@@ -2273,7 +2273,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+120"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+121"/>
         <source>Select Working Directory</source>
         <translation>Sélectionner le dossier de travail</translation>
     </message>
@@ -2418,7 +2418,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation>Éditeur de chat pour Llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamachatinput.cpp" line="+80"/>
+        <location filename="../src/llamachatinput.cpp" line="+109"/>
         <source>Type a message (Shift+Enter for new line)</source>
         <translation>Saisir un message (Appuyez sur Maj+Entrée pour commencer une nouvelle ligne)</translation>
     </message>
@@ -2888,13 +2888,12 @@ Vous pouvez saisir n&apos;importe quelle autre invitation - elles sont mémoris�
         <translation type="vanished">Runtime du bac à sable Windows : %1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+368"/>
-        <location line="+11"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+397"/>
         <source>URL: %1</source>
         <translation>URL : %1</translation>
     </message>
     <message>
-        <location line="-10"/>
+        <location line="-21"/>
         <source>Headers: %1</source>
         <translation>En-têtes : %1</translation>
     </message>
@@ -2916,7 +2915,7 @@ Vous pouvez saisir n&apos;importe quelle autre invitation - elles sont mémoris�
         <translation>(aucun)</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+14"/>
         <source>The tools served by this server are listed below; check a tool to enable it for the chat.</source>
         <translation>Les outils fournis par ce serveur sont listés ci-dessous ; cochez un outil pour l&apos;activer pour le chat.</translation>
     </message>
@@ -2930,7 +2929,7 @@ Vous pouvez saisir n&apos;importe quelle autre invitation - elles sont mémoris�
         <translation type="vanished">Le serveur MCP intégré de Qt Creator, géré par Qt Creator lui-même (Outils → MCP dans les paramètres de Qt Creator).</translation>
     </message>
     <message>
-        <location line="-423"/>
+        <location line="-441"/>
         <source>Browse...</source>
         <translation>Parcourir...</translation>
     </message>
@@ -2993,7 +2992,42 @@ Vous pouvez saisir n&apos;importe quelle autre invitation - elles sont mémoris�
         <translation>Bash (Windows)</translation>
     </message>
     <message>
-        <location line="+431"/>
+        <location line="+258"/>
+        <source>Endpoint: %1</source>
+        <translation>Point d&apos;accès (Endpoint) : %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Timeout: %1 s</source>
+        <translation>Délai d&apos;attente : %1 s</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Sandbox: %1</source>
+        <translation>Bac à sable : %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>on</source>
+        <translation>activé</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>off</source>
+        <translation>désactivé</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sandbox: follow the global setting</source>
+        <translation>Bac à sable : suit le paramètre global</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Last error: %1</source>
+        <translation>Dernière erreur : %1</translation>
+    </message>
+    <message>
+        <location line="+173"/>
         <location line="+51"/>
         <location line="+254"/>
         <source>MCP Server</source>
@@ -3022,6 +3056,16 @@ Vous pouvez saisir n&apos;importe quelle autre invitation - elles sont mémoris�
     </message>
     <message>
         <location line="+3"/>
+        <source>Streamable HTTP (remote server)</source>
+        <translation>Streamable HTTP (serveur distant)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>stdio (local command)</source>
+        <translation>stdio (commande locale)</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>https://host:port/mcp</source>
         <translation>https://host:port/mcp</translation>
     </message>
@@ -3033,12 +3077,86 @@ Authorization: Bearer &lt;token&gt;</source>
 Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
+        <location line="+13"/>
+        <source>Command, e.g. npx, uvx, python3, /path/to/server</source>
+        <translation>Commande, par exemple npx, uvx, python3, /path/to/server</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>One argument per line, e.g.
+-y
+@modelcontextprotocol/server-filesystem</source>
+        <translation>Un argument par ligne, par exemple :
+-y
+@modelcontextprotocol/server-filesystem</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Environment overrides, one NAME=value per line</source>
+        <translation>Remplacements d&apos;environnement, un NAME=value par ligne</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Working directory, &quot;~&quot; is expanded (empty: the tools&apos; working directory)</source>
+        <translation>Dossier de travail, « ~ » est étendu (vide : le dossier de travail des outils)</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Per-tool-call timeout</source>
+        <translation>Délai d&apos;attente par appel d&apos;outil</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Run in sandbox</source>
+        <translation>Exécuter dans un bac à sable</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Confine the server process like the sandboxed bash tool (working directory and temp writable, credential locations unreadable, no network unless the Sandbox settings lift it). Half-checked: follow the global &apos;Sandbox commands&apos; setting.</source>
+        <translation>Confine le processus du serveur comme l&apos;outil bash en bac à sable (dossier de travail et temporaire en écriture, emplacements de jetons d&apos;authentification illisibles, pas d&apos;accès au réseau sauf si les paramètres Bac à sable lèvent cette restriction). Mi-coché : suit le paramètre global « Commandes dans un bac à sable ».</translation>
+    </message>
+    <message>
         <location line="+12"/>
+        <source>Command:</source>
+        <translation>Commande :</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Arguments:</source>
+        <translation>Arguments :</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Environment:</source>
+        <translation>Environnement :</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Directory:</source>
+        <translation>Dossier :</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>Name:</source>
         <translation>Nom :</translation>
     </message>
     <message>
         <location line="+1"/>
+        <source>Transport:</source>
+        <translation>Transport :</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Timeout:</source>
+        <translation>Délai d&apos;attente :</translation>
+    </message>
+    <message>
+        <location line="-66"/>
         <source>URL:</source>
         <translation>URL :</translation>
     </message>
@@ -3059,7 +3177,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-934"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-951"/>
         <source>Description</source>
         <translation>Description</translation>
     </message>
@@ -5505,12 +5623,13 @@ Vous pouvez saisir n&apos;importe quelle autre invite – elles sont mémorisée
         <translation type="vanished">Aucun shell bash trouvé. Installez Git for Windows (https://git-scm.com/download/win) ou ajoutez un bash au PATH.</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+150"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+151"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash from the Llama.cpp Chat tools settings page.</source>
         <translation>Aucun shell bash trouvé. Installez Git for Windows (https://git-scm.com/download/win), ajoutez un bash au PATH ou téléchargez niubash depuis la page des paramètres des outils du chat Llama.cpp.</translation>
     </message>
     <message>
-        <location line="+135"/>
+        <location line="+45"/>
+        <location filename="../src/tools/mcpclient.cpp" line="+125"/>
         <source>The sandbox-exec executable was not found; sandboxing is unavailable on this system.</source>
         <translation>L&apos;exécutable sandbox-exec n&apos;a pas été trouvé ; le bac à sable n&apos;est pas disponible sur ce système.</translation>
     </message>
@@ -5695,48 +5814,93 @@ Vous pouvez saisir n&apos;importe quelle autre invite – elles sont mémorisée
         <translation>%1 bloc(s) remplacé(s) avec succès dans %2.</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpclient.cpp" line="+87"/>
-        <location line="+27"/>
+        <location filename="../src/tools/mcpclient.cpp" line="+101"/>
+        <location line="+49"/>
         <source>Cannot reach the MCP server.</source>
         <translation>Impossible de joindre le serveur MCP.</translation>
     </message>
     <message>
-        <location line="-22"/>
+        <location line="-44"/>
         <source>MCP initialize failed: %1</source>
         <translation>Initialisation MCP échouée : %1</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+49"/>
         <source>MCP tools/list failed: %1</source>
         <translation>tools/list MCP a échoué : %1</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+74"/>
         <source>Connection to the MCP server was closed.</source>
         <translation>La connexion au serveur MCP a été fermée.</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+28"/>
+        <source>last stderr: </source>
+        <translation>dernier stderr : </translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Hint: the sandbox gives the server a read-only system and no network; a server needing a writable package cache (npx, uvx) or the network fails until its sandbox override is turned off.</source>
+        <translation>Indication : le bac à sable donne au serveur un système en lecture seule et aucun réseau ; un serveur ayant besoin d&apos;un cache de paquets en écriture (npx, uvx) ou du réseau échoue tant que son remplacement du bac à sable n&apos;est pas désactivé.</translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>The MCP server is not available. Check that the server is running and reachable, then try again.</source>
         <translation>Le serveur MCP n&apos;est pas disponible. Vérifiez que le serveur est en cours d&apos;exécution et joignable, puis réessayez.</translation>
     </message>
     <message>
-        <location line="+65"/>
+        <location line="+55"/>
+        <source>(The server returned %1 more media part(s); only the first image is attached.)</source>
+        <translation>(Le serveur a renvoyé %1 partie(s) multimédia supplémentaire(s) ; seule la première image est jointe.)</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>MCP tool &quot;%1&quot; timed out after %2 seconds.</source>
+        <translation>L&apos;outil MCP « %1 » a expiré après %2 secondes.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>MCP tool &quot;%1&quot; failed: the connection to the server was closed.</source>
+        <translation>L&apos;outil MCP « %1 » a échoué : la connexion au serveur a été fermée.</translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <source>MCP tool &quot;%1&quot; failed: the MCP server did not respond (connection error or timeout).</source>
         <translation>L&apos;outil MCP « %1 » a échoué : le serveur MCP n&apos;a pas répondu (erreur de connexion ou délai d&apos;attente dépassé).</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+16"/>
         <source>The MCP server restarted; the call was not executed. Please try again.</source>
         <translation>Le serveur MCP a redémarré ; l&apos;appel n&apos;a pas été exécuté. Veuillez réessayer.</translation>
     </message>
     <message>
-        <location line="-61"/>
+        <location line="+208"/>
+        <source>The MCP server&apos;s working directory does not exist: %1</source>
+        <translation>Le dossier de travail du serveur MCP n&apos;existe pas : %1</translation>
+    </message>
+    <message>
+        <location line="+90"/>
+        <source>The MCP server process failed to start: %1</source>
+        <translation>Échec du démarrage du processus du serveur MCP : %1</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>The MCP server process exited with code %1.</source>
+        <translation>Le processus du serveur MCP s&apos;est terminé avec le code %1.</translation>
+    </message>
+    <message>
+        <location line="-422"/>
         <source>MCP tool &quot;%1&quot; failed: %2</source>
         <translation>L&apos;outil MCP « %1 » a échoué : %2</translation>
     </message>
     <message>
-        <location line="+72"/>
+        <location line="-232"/>
+        <source>The MCP server configuration changed.</source>
+        <translation>La configuration du serveur MCP a changé.</translation>
+    </message>
+    <message>
+        <location line="+358"/>
         <source>MCP server returned HTTP %1 for tool call.</source>
         <translation>Le serveur MCP a renvoyé HTTP %1 pour l&apos;appel d&apos;outil.</translation>
     </message>
@@ -6537,21 +6701,33 @@ Vous pouvez saisir n&apos;importe quelle autre invite – elles sont mémorisée
         <translation>La configuration du bac à sable Windows est trop longue (%1 sur %2 caractères) ; l&apos;environnement du processus est probablement surdimensionné. Décochez « Commandes dans un bac à sable » dans les paramètres Llama pour exécuter des commandes sans bac à sable.</translation>
     </message>
     <message>
+        <location line="+377"/>
+        <source>The MCP server has no command to run.</source>
+        <translation>Le serveur MCP n&apos;a aucune commande à exécuter.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>The Windows sandbox cannot grant a narrow read-only location for the MCP server command &quot;%1&quot;; it is not part of a recognizable installation (or its directory covers the user profile or a drive root). Point the server&apos;s command at an executable inside its installation directory, or turn off the server&apos;s sandbox setting.</source>
+        <translation>Le bac à sable Windows ne peut pas accorder d&apos;emplacement restreint en lecture seule pour la commande du serveur MCP « %1 » ; elle ne fait pas partie d&apos;une installation reconnue (ou son dossier couvre le profil utilisateur ou la racine d&apos;un lecteur). Pointez la commande du serveur vers un exécutable situé dans son dossier d&apos;installation, ou désactivez le paramètre de bac à sable du serveur.</translation>
+    </message>
+    <message>
         <source>The bash at &quot;%1&quot; is not part of a recognized Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation type="vanished">Le bash situé dans « %1 » ne fait pas partie d&apos;une installation Git for Windows ou MSYS2 reconnue, le bac à sable Windows ne peut donc pas lui accorder un emplacement restreint en lecture seule. Installez Git for Windows (https://git-scm.com/download/win) et placez son bash en premier dans le PATH, ou décochez « Commandes dans un bac à sable » dans les paramètres Llama.</translation>
     </message>
     <message>
-        <location line="+223"/>
+        <location line="-160"/>
+        <location line="+130"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Le bac à sable Windows (Microsoft MXC) nécessite Windows 11 24H2 (version %1) ou plus récent ; ce système est en version %2. Décochez « Commandes dans un bac à sable » dans les paramètres Llama pour exécuter des commandes sans bac à sable.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="-119"/>
+        <location line="+130"/>
         <source>wxc-exec.exe (the Microsoft MXC Windows sandbox runtime) was not found. %1</source>
         <translation>wxc-exec.exe (le runtime du bac à sable Windows Microsoft MXC) n&apos;a pas été trouvé. %1</translation>
     </message>
     <message>
-        <location line="-192"/>
+        <location line="-322"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Le bac à sable Windows (Microsoft MXC) a échoué à son test d&apos;isolation en direct : une commande en bac à sable n&apos;a pas pu être vérifiée comme étant confinée. %1</translation>
     </message>
@@ -6572,6 +6748,7 @@ Vous pouvez saisir n&apos;importe quelle autre invite – elles sont mémorisée
     </message>
     <message>
         <location line="+13"/>
+        <location line="+128"/>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>La ligne de commande du bac à sable Windows est trop longue (%1 sur %2 caractères) ; l&apos;environnement du processus est probablement surdimensionné. Décochez « Commandes dans un bac à sable » dans les paramètres Llama pour exécuter des commandes sans bac à sable.</translation>
     </message>

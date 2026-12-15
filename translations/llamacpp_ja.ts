@@ -1772,7 +1772,7 @@
         <translation>チャットでツールを使用可能にする</translation>
     </message>
     <message>
-        <location filename="../src/llamachatinput.cpp" line="+80"/>
+        <location filename="../src/llamachatinput.cpp" line="+109"/>
         <source>Type a message (Shift+Enter for new line)</source>
         <translation>メッセージを入力してください（新しい行に移動するには Shift+Enter を押してください）</translation>
     </message>
@@ -2439,7 +2439,7 @@ You can type any other prompt – they are remembered for next time.</source>
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+120"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+121"/>
         <source>Select Working Directory</source>
         <translation>作業ディレクトリを選択</translation>
     </message>
@@ -2730,13 +2730,12 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Windows サンドボックス実行ファイル: %1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+368"/>
-        <location line="+11"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+397"/>
         <source>URL: %1</source>
         <translation>URL: %1</translation>
     </message>
     <message>
-        <location line="-10"/>
+        <location line="-21"/>
         <source>Headers: %1</source>
         <translation>ヘッダー: %1</translation>
     </message>
@@ -2758,7 +2757,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>（なし）</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+14"/>
         <source>The tools served by this server are listed below; check a tool to enable it for the chat.</source>
         <translation>このサーバーが提供するツールを以下にリストします。チャットでツールを有効にするには、ツールにチェックを入れてください。</translation>
     </message>
@@ -2772,7 +2771,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Qt Creator 本体が管理する組み込みの Qt Creator MCP サーバー（Qt Creator 設定の Tools → MCP）。</translation>
     </message>
     <message>
-        <location line="-423"/>
+        <location line="-441"/>
         <source>Browse...</source>
         <translation>参照...</translation>
     </message>
@@ -2835,7 +2834,42 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>bash（Windows）</translation>
     </message>
     <message>
-        <location line="+431"/>
+        <location line="+258"/>
+        <source>Endpoint: %1</source>
+        <translation>エンドポイント: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Timeout: %1 s</source>
+        <translation>タイムアウト: %1 秒</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Sandbox: %1</source>
+        <translation>サンドボックス: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>on</source>
+        <translation>オン</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>off</source>
+        <translation>オフ</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sandbox: follow the global setting</source>
+        <translation>サンドボックス: グローバル設定に従う</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Last error: %1</source>
+        <translation>最終エラー: %1</translation>
+    </message>
+    <message>
+        <location line="+173"/>
         <location line="+51"/>
         <location line="+254"/>
         <source>MCP Server</source>
@@ -2864,6 +2898,16 @@ You can type any other prompt - they are remembered for next time.</source>
     </message>
     <message>
         <location line="+3"/>
+        <source>Streamable HTTP (remote server)</source>
+        <translation>Streamable HTTP（リモートサーバー）</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>stdio (local command)</source>
+        <translation>stdio（ローカルコマンド）</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>https://host:port/mcp</source>
         <translation>https://host:port/mcp</translation>
     </message>
@@ -2875,12 +2919,86 @@ Authorization: Bearer &lt;token&gt;</source>
 Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
+        <location line="+13"/>
+        <source>Command, e.g. npx, uvx, python3, /path/to/server</source>
+        <translation>コマンド、例: npx、uvx、python3、/path/to/server</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>One argument per line, e.g.
+-y
+@modelcontextprotocol/server-filesystem</source>
+        <translation>1行に1つの引数、例:
+-y
+@modelcontextprotocol/server-filesystem</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Environment overrides, one NAME=value per line</source>
+        <translation>環境変数の上書き、1行に1つの NAME=value</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Working directory, &quot;~&quot; is expanded (empty: the tools&apos; working directory)</source>
+        <translation>作業ディレクトリ。&quot;~&quot; は展開されます（空欄: ツールの作業ディレクトリ）</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source> s</source>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Per-tool-call timeout</source>
+        <translation>ツール呼び出しごとのタイムアウト</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Run in sandbox</source>
+        <translation>サンドボックスで実行</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Confine the server process like the sandboxed bash tool (working directory and temp writable, credential locations unreadable, no network unless the Sandbox settings lift it). Half-checked: follow the global &apos;Sandbox commands&apos; setting.</source>
+        <translation>サンドボックス化された bash ツールのようにサーバープロセスを限定します（作業ディレクトリと一時場所は書き込み可能、認証情報の場所は読み取り不可、サンドボックス設定で解除しない限りネットワークなし）。半チェック: グローバルの &apos;コマンドをサンドボックス化する&apos; 設定に従います。</translation>
+    </message>
+    <message>
         <location line="+12"/>
+        <source>Command:</source>
+        <translation>コマンド:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Arguments:</source>
+        <translation>引数:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Environment:</source>
+        <translation>環境:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Directory:</source>
+        <translation>ディレクトリ:</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>Name:</source>
         <translation>名前:</translation>
     </message>
     <message>
         <location line="+1"/>
+        <source>Transport:</source>
+        <translation>トランスポート:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Timeout:</source>
+        <translation>タイムアウト:</translation>
+    </message>
+    <message>
+        <location line="-66"/>
         <source>URL:</source>
         <translation>URL:</translation>
     </message>
@@ -2901,7 +3019,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-934"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-951"/>
         <source>Description</source>
         <translation>説明</translation>
     </message>
@@ -4983,12 +5101,13 @@ Working directory: %2</source>
         <translation type="vanished">bash シェルが見つかりません。Git for Windows（https://git-scm.com/download/win）をインストールするか、bash を PATH に追加してください。</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+150"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+151"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash from the Llama.cpp Chat tools settings page.</source>
         <translation>bash シェルが見つかりません。Git for Windows（https://git-scm.com/download/win）をインストールするか、bash を PATH に追加するか、Llama.cpp チャットツール設定ページから niubash をダウンロードしてください。</translation>
     </message>
     <message>
-        <location line="+135"/>
+        <location line="+45"/>
+        <location filename="../src/tools/mcpclient.cpp" line="+125"/>
         <source>The sandbox-exec executable was not found; sandboxing is unavailable on this system.</source>
         <translation>sandbox-exec 実行ファイルが見つかりませんでした。このシステムではサンドボックス化が使用できません。</translation>
     </message>
@@ -5173,48 +5292,93 @@ Working directory: %2</source>
         <translation>%2 の %1 ブロックを正常に置換しました。</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpclient.cpp" line="+87"/>
-        <location line="+27"/>
+        <location filename="../src/tools/mcpclient.cpp" line="+101"/>
+        <location line="+49"/>
         <source>Cannot reach the MCP server.</source>
         <translation>MCP サーバーに到達できません。</translation>
     </message>
     <message>
-        <location line="-22"/>
+        <location line="-44"/>
         <source>MCP initialize failed: %1</source>
         <translation>MCP の初期化に失敗しました: %1</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+49"/>
         <source>MCP tools/list failed: %1</source>
         <translation>MCP の tools/list が失敗しました: %1</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+74"/>
         <source>Connection to the MCP server was closed.</source>
         <translation>MCP サーバーへの接続が切断されました。</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+28"/>
+        <source>last stderr: </source>
+        <translation>最終 stderr: </translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Hint: the sandbox gives the server a read-only system and no network; a server needing a writable package cache (npx, uvx) or the network fails until its sandbox override is turned off.</source>
+        <translation>ヒント: サンドボックスはサーバーに読み取り専用のシステムとネットワークなしを与えます。書き込み可能なパッケージキャッシュ (npx, uvx) やネットワークが必要なサーバーは、サンドボックスの上書きが無効になるまで失敗します。</translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>The MCP server is not available. Check that the server is running and reachable, then try again.</source>
         <translation>MCP サーバーが利用できません。サーバーが実行されていて到達可能であることを確認してから、再試行してください。</translation>
     </message>
     <message>
-        <location line="+65"/>
+        <location line="+55"/>
+        <source>(The server returned %1 more media part(s); only the first image is attached.)</source>
+        <translation>（サーバーがさらに %1 件のメディアパートを返しました。最初のイメージのみが添付されます。）</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>MCP tool &quot;%1&quot; timed out after %2 seconds.</source>
+        <translation>MCP ツール &quot;%1&quot; が %2 秒後にタイムアウトしました。</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>MCP tool &quot;%1&quot; failed: the connection to the server was closed.</source>
+        <translation>MCP ツール &quot;%1&quot; が失敗しました: サーバーへの接続が切断されました。</translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <source>MCP tool &quot;%1&quot; failed: the MCP server did not respond (connection error or timeout).</source>
         <translation>MCP ツール &quot;%1&quot; が失敗しました: MCP サーバーが応答しませんでした（接続エラーまたはタイムアウト）。</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+16"/>
         <source>The MCP server restarted; the call was not executed. Please try again.</source>
         <translation>MCP サーバーが再起動されたため、呼び出しは実行されませんでした。再試行してください。</translation>
     </message>
     <message>
-        <location line="-61"/>
+        <location line="+208"/>
+        <source>The MCP server&apos;s working directory does not exist: %1</source>
+        <translation>MCP サーバーの作業ディレクトリが存在しません: %1</translation>
+    </message>
+    <message>
+        <location line="+90"/>
+        <source>The MCP server process failed to start: %1</source>
+        <translation>MCP サーバープロセスの起動に失敗しました: %1</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>The MCP server process exited with code %1.</source>
+        <translation>MCP サーバープロセスは終了コード %1 で終了しました。</translation>
+    </message>
+    <message>
+        <location line="-422"/>
         <source>MCP tool &quot;%1&quot; failed: %2</source>
         <translation>MCP ツール &quot;%1&quot; が失敗しました: %2</translation>
     </message>
     <message>
-        <location line="+72"/>
+        <location line="-232"/>
+        <source>The MCP server configuration changed.</source>
+        <translation>MCP サーバーの設定が変更されました。</translation>
+    </message>
+    <message>
+        <location line="+358"/>
         <source>MCP server returned HTTP %1 for tool call.</source>
         <translation>MCP サーバーがツール呼び出しに対して HTTP %1 を返しました。</translation>
     </message>
@@ -6015,21 +6179,33 @@ Working directory: %2</source>
         <translation>Windows サンドボックスの設定が長すぎます（%2 文字中 %1 文字）。プロセス環境が大きすぎる可能性があります。Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを外して、サンドボックスなしでコマンドを実行できます。</translation>
     </message>
     <message>
+        <location line="+377"/>
+        <source>The MCP server has no command to run.</source>
+        <translation>MCP サーバーに実行するコマンドがありません。</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>The Windows sandbox cannot grant a narrow read-only location for the MCP server command &quot;%1&quot;; it is not part of a recognizable installation (or its directory covers the user profile or a drive root). Point the server&apos;s command at an executable inside its installation directory, or turn off the server&apos;s sandbox setting.</source>
+        <translation>Windows サンドボックスは MCP サーバーコマンド &quot;%1&quot; に狭い読み取り専用領域を与えることができません。このコマンドは認識可能なインストールの一部ではないか、そのディレクトリがユーザープロファイルやドライブのルートをカバーしています。サーバーのコマンドをインストールディレクトリ内の実行可能ファイルを指すようにするか、サーバーのサンドボックス設定をオフにしてください。</translation>
+    </message>
+    <message>
         <source>The bash at &quot;%1&quot; is not part of a recognized Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation type="vanished">&quot;%1&quot; の bash は認識された Git for Windows または MSYS2 のインストールの一部ではないため、Windows サンドボックスはそれに狭い読み取り専用領域を与えることができません。Git for Windows（https://git-scm.com/download/win）をインストールしてその bash を PATH の先頭に追加するか、Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを外してください。</translation>
     </message>
     <message>
-        <location line="+223"/>
+        <location line="-160"/>
+        <location line="+130"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Windows サンドボックス（Microsoft MXC）には Windows 11 24H2（ビルド %1）以降が必要です。このシステムはビルド %2 です。Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを外して、サンドボックスなしでコマンドを実行できます。</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="-119"/>
+        <location line="+130"/>
         <source>wxc-exec.exe (the Microsoft MXC Windows sandbox runtime) was not found. %1</source>
         <translation>wxc-exec.exe（Microsoft MXC Windows サンドボックス実行ファイル）が見つかりませんでした。%1</translation>
     </message>
     <message>
-        <location line="-192"/>
+        <location line="-322"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Windows サンドボックス（Microsoft MXC）のライブ分離チェックに失敗しました: サンドボックス化されたコマンドが隔離されていることを確認できませんでした。%1</translation>
     </message>
@@ -6050,6 +6226,7 @@ Working directory: %2</source>
     </message>
     <message>
         <location line="+13"/>
+        <location line="+128"/>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Windows サンドボックスのコマンドラインが長すぎます（%2 文字中 %1 文字）。プロセス環境が大きすぎる可能性があります。Llama 設定で &apos;コマンドをサンドボックス化する&apos; のチェックを外して、サンドボックスなしでコマンドを実行できます。</translation>
     </message>

@@ -286,7 +286,7 @@
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+120"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+121"/>
         <source>Select Working Directory</source>
         <translation>Selectați directorul de lucru</translation>
     </message>
@@ -427,7 +427,7 @@
         <translation>Editor de chat LlamaCpp</translation>
     </message>
     <message>
-        <location filename="../src/llamachatinput.cpp" line="+80"/>
+        <location filename="../src/llamachatinput.cpp" line="+109"/>
         <source>Type a message (Shift+Enter for new line)</source>
         <translation>Scrieți un mesaj (Shift+Enter pentru linie nouă)</translation>
     </message>
@@ -2975,12 +2975,46 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="+258"/>
+        <source>Endpoint: %1</source>
+        <translation>Punct de intrare: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Timeout: %1 s</source>
+        <translation>Timeout: %1 s</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Sandbox: %1</source>
+        <translation>Sandbox: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>on</source>
+        <translation>activat</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>off</source>
+        <translation>dezactivat</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sandbox: follow the global setting</source>
+        <translation>Sandbox: urmează setarea globală</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Last error: %1</source>
+        <translation>Ultima eroare: %1</translation>
+    </message>
+    <message>
         <location line="+11"/>
         <source>URL: %1</source>
         <translation>URL: %1</translation>
     </message>
     <message>
-        <location line="-10"/>
+        <location line="-21"/>
         <source>Headers: %1</source>
         <translation>Ante-urme: %1</translation>
     </message>
@@ -3002,7 +3036,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>(niciunul)</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+14"/>
         <source>The tools served by this server are listed below; check a tool to enable it for the chat.</source>
         <translation>Uneltele servite de acest server sunt listate mai jos; bifați o unealtă pentru a o activa în chat.</translation>
     </message>
@@ -3041,6 +3075,16 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="+3"/>
+        <source>Streamable HTTP (remote server)</source>
+        <translation>Streamable HTTP (server la distanță)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>stdio (local command)</source>
+        <translation>stdio (comandă locală)</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>https://host:port/mcp</source>
         <translation>https://host:port/mcp</translation>
     </message>
@@ -3052,12 +3096,86 @@ Authorization: Bearer &lt;token&gt;</source>
 Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
+        <location line="+13"/>
+        <source>Command, e.g. npx, uvx, python3, /path/to/server</source>
+        <translation>Comandă, de ex. npx, uvx, python3, /path/to/server</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>One argument per line, e.g.
+-y
+@modelcontextprotocol/server-filesystem</source>
+        <translation>Un argument pe linie, de ex.
+-y
+@modelcontextprotocol/server-filesystem</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Environment overrides, one NAME=value per line</source>
+        <translation>Suprascrieri de mediu, câte un NAME=value pe linie</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Working directory, &quot;~&quot; is expanded (empty: the tools&apos; working directory)</source>
+        <translation>Director de lucru, &quot;~&quot; este extins (gol: directorul de lucru al uneltelor)</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Per-tool-call timeout</source>
+        <translation>Timeout per apel de unealtă</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Run in sandbox</source>
+        <translation>Rulare în sandbox</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Confine the server process like the sandboxed bash tool (working directory and temp writable, credential locations unreadable, no network unless the Sandbox settings lift it). Half-checked: follow the global &apos;Sandbox commands&apos; setting.</source>
+        <translation>Limitează procesul server ca și unealta bash din sandbox (directorul de lucru și locațiile temporare pot fi scrise, locațiile de credențiale nu pot fi citite, fără acces la rețea decât dacă setările Sandbox ridică restricția). Bifat parțial: urmează setarea globală &apos;Sandbox commands&apos;.</translation>
+    </message>
+    <message>
         <location line="+12"/>
+        <source>Command:</source>
+        <translation>Comandă:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Arguments:</source>
+        <translation>Argumente:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Environment:</source>
+        <translation>Mediu:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Directory:</source>
+        <translation>Director:</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>Name:</source>
         <translation>Nume:</translation>
     </message>
     <message>
         <location line="+1"/>
+        <source>Transport:</source>
+        <translation>Transport:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Timeout:</source>
+        <translation>Timeout:</translation>
+    </message>
+    <message>
+        <location line="-66"/>
         <source>URL:</source>
         <translation>URL:</translation>
     </message>
@@ -4820,12 +4938,13 @@ Director de lucru: %2</translation>
         <translation type="vanished">Nu a fost găsit niciun shell bash. Instalați Git for Windows (https://git-scm.com/download/win) sau adăugați un bash în PATH.</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+150"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+151"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash from the Llama.cpp Chat tools settings page.</source>
         <translation>Nu a fost găsit niciun shell bash. Instalați Git for Windows (https://git-scm.com/download/win) sau adăugați un bash în PATH, sau descărcați niubash de pe pagina de setări a uneltelor Llama.cpp Chat.</translation>
     </message>
     <message>
-        <location line="+135"/>
+        <location line="+45"/>
+        <location filename="../src/tools/mcpclient.cpp" line="+125"/>
         <source>The sandbox-exec executable was not found; sandboxing is unavailable on this system.</source>
         <translation>Executabilul sandbox-exec nu a fost găsit; izolarea nu este disponibilă pe acest sistem.</translation>
     </message>
@@ -5124,28 +5243,43 @@ Director de lucru: %2</translation>
         <translation>Unealta MCP &quot;%1&quot; nu este disponibilă (niciun server MCP conectat nu o servește).</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpclient.cpp" line="+87"/>
-        <location line="+27"/>
+        <location filename="../src/tools/mcpclient.cpp" line="+56"/>
+        <source>The MCP server configuration changed.</source>
+        <translation>Configurația serverului MCP s-a schimbat.</translation>
+    </message>
+    <message>
+        <location line="+45"/>
+        <location line="+49"/>
         <source>Cannot reach the MCP server.</source>
         <translation>Nu se poate ajunge la serverul MCP.</translation>
     </message>
     <message>
-        <location line="-22"/>
+        <location line="-44"/>
         <source>MCP initialize failed: %1</source>
         <translation>Inițializarea MCP a eșuat: %1</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+49"/>
         <source>MCP tools/list failed: %1</source>
         <translation>MCP tools/list a eșuat: %1</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+74"/>
         <source>Connection to the MCP server was closed.</source>
         <translation>Conexiunea la serverul MCP a fost închisă.</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+28"/>
+        <source>last stderr: </source>
+        <translation>ultimul stderr: </translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Hint: the sandbox gives the server a read-only system and no network; a server needing a writable package cache (npx, uvx) or the network fails until its sandbox override is turned off.</source>
+        <translation>Sugestie: sandbox-ul oferă serverului un sistem doar pentru citire și niciun acces la rețea; un server care are nevoie de o cache de pachete scriabilă sau de rețea eșuează până când suprascrierea sandbox-ului pentru el este dezactivată.</translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>The MCP server is not available. Check that the server is running and reachable, then try again.</source>
         <translation>Serverul MCP nu este disponibil. Verificați că serverul rulează și poate fi atins, apoi încercați din nou.</translation>
     </message>
@@ -5155,12 +5289,27 @@ Director de lucru: %2</translation>
         <translation>Unealta MCP &quot;%1&quot; a eșuat: %2</translation>
     </message>
     <message>
-        <location line="+46"/>
+        <location line="+36"/>
+        <source>(The server returned %1 more media part(s); only the first image is attached.)</source>
+        <translation>(Serverul a returnat încă %1 părți media; doar prima imagine este atașată.)</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>MCP tool &quot;%1&quot; timed out after %2 seconds.</source>
+        <translation>Unealta MCP &quot;%1&quot; a expirat după %2 secunde.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>MCP tool &quot;%1&quot; failed: the connection to the server was closed.</source>
+        <translation>Unealta MCP &quot;%1&quot; a eșuat: conexiunea la server a fost închisă.</translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <source>MCP tool &quot;%1&quot; failed: the MCP server did not respond (connection error or timeout).</source>
         <translation>Unealta MCP &quot;%1&quot; a eșuat: serverul MCP nu a răspuns (eroare de conexiune sau timeout).</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+16"/>
         <source>The MCP server restarted; the call was not executed. Please try again.</source>
         <translation>Serverul MCP s-a repornit; apelul nu a fost executat. Încercați din nou.</translation>
     </message>
@@ -5173,6 +5322,21 @@ Director de lucru: %2</translation>
         <location line="+10"/>
         <source>MCP server returned an empty or malformed response.</source>
         <translation>Serverul MCP a returnat un răspuns gol sau defect.</translation>
+    </message>
+    <message>
+        <location line="+187"/>
+        <source>The MCP server&apos;s working directory does not exist: %1</source>
+        <translation>Directorul de lucru al serverului MCP nu există: %1</translation>
+    </message>
+    <message>
+        <location line="+90"/>
+        <source>The MCP server process failed to start: %1</source>
+        <translation>Procesul serverului MCP nu a putut porni: %1</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>The MCP server process exited with code %1.</source>
+        <translation>Procesul serverului MCP a ieșit cu codul %1.</translation>
     </message>
     <message>
         <location filename="../src/tools/mcptool.cpp" line="+132"/>
@@ -5812,26 +5976,39 @@ Director de lucru: %2</translation>
         <translation>bash-ul de la &quot;%1&quot; nu face parte dintr-o instalare recunoscută de niubash, Git for Windows sau MSYS2, de aceea sandboxul Windows nu îi poate acorda o locație îngustă doar pentru citire. Instalați Git for Windows (https://git-scm.com/download/win) și puneți bash-ul său primul în PATH, sau descărcați niubash de pe pagina de setări a uneltelor Llama.cpp Chat, sau debifați &apos;Sandbox commands&apos; în setările Llama.</translation>
     </message>
     <message>
+        <location line="+261"/>
+        <source>The MCP server has no command to run.</source>
+        <translation>Serverul MCP nu are nicio comandă de rulat.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>The Windows sandbox cannot grant a narrow read-only location for the MCP server command &quot;%1&quot;; it is not part of a recognizable installation (or its directory covers the user profile or a drive root). Point the server&apos;s command at an executable inside its installation directory, or turn off the server&apos;s sandbox setting.</source>
+        <translation>Sandboxul Windows nu poate acorda o locație îngustă doar pentru citire pentru comanda serverului MCP &quot;%1&quot;; aceasta nu face parte dintr-o instalare recognoscibilă (sau directorul acesteia acoperă profilul utilizatorului sau rădăcina unei unități). Indicați comanda serverului către un executabil din directorul său de instalare, sau dezactivați setarea de sandbox a serverului.</translation>
+    </message>
+    <message>
         <source>The bash at &quot;%1&quot; is not part of a recognized Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation type="vanished">bash-ul de la &quot;%1&quot; nu face parte dintr-o instalare recunoscută de Git for Windows sau MSYS2, de aceea sandboxul Windows nu îi poate acorda o locație îngustă doar pentru citire. Instalați Git for Windows (https://git-scm.com/download/win) și puneți bash-ul său primul în PATH sau debifați &apos;Sandbox commands&apos; în setările Llama.</translation>
     </message>
     <message>
-        <location line="+107"/>
+        <location line="-160"/>
+        <location line="+130"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Sandboxul Windows (Microsoft MXC) are nevoie de Windows 11 24H2 (build %1) sau mai nou; acest sistem este build %2. Debifați &apos;Sandbox commands&apos; în setările Llama pentru a rula comenzi fără sandbox.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="-119"/>
+        <location line="+130"/>
         <source>wxc-exec.exe (the Microsoft MXC Windows sandbox runtime) was not found. %1</source>
         <translation>wxc-exec.exe (runtimeul sandboxului Microsoft MXC Windows) nu a fost găsit. %1</translation>
     </message>
     <message>
-        <location line="+37"/>
+        <location line="-93"/>
         <source>The Windows sandbox (Microsoft MXC) is verifying its isolation for the first time; run the command again in a few seconds.</source>
         <translation>Sandboxul Windows (Microsoft MXC) își verifică izolarea pentru prima dată; rulați comanda din nou peste câteva secunde.</translation>
     </message>
     <message>
         <location line="+13"/>
+        <location line="+128"/>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Linia de comandă a sandboxului Windows este prea lungă (%1 din %2 caractere); mediul de proces este probabil prea mare. Debifați &apos;Sandbox commands&apos; în setările Llama pentru a rula comenzi fără sandbox.</translation>
     </message>

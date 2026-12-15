@@ -986,7 +986,7 @@
     <message>
         <location line="+2"/>
         <source>Strip thinking from previous messages before sending. When off, thinking is sent back via the reasoning_content field so the model sees its own chain-of-thought across turns (the llama.cpp web UI&apos;s default).</source>
-        <translation>Fjern tænkning fra tidligere beskeder før afsendelse. Når den er fravalgt, sendes tænkningen tilbage via reasoning_content-feltet, så modellen ser sin egen resoneringskæde på tværs af runder (web-UI'ets standardindstilling).</translation>
+        <translation>Fjern tænkning fra tidligere beskeder før afsendelse. Når den er fravalgt, sendes tænkningen tilbage via reasoning_content-feltet, så modellen ser sin egen resoneringskæde på tværs af runder (web-UI&apos;ets standardindstilling).</translation>
     </message>
     <message>
         <location line="+41"/>
@@ -2044,7 +2044,7 @@
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+120"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+121"/>
         <source>Select Working Directory</source>
         <translation>Vælg arbejdsmappe</translation>
     </message>
@@ -2189,7 +2189,7 @@
         <translation>LlamaCpp Chattediter</translation>
     </message>
     <message>
-        <location filename="../src/llamachatinput.cpp" line="+80"/>
+        <location filename="../src/llamachatinput.cpp" line="+109"/>
         <source>Type a message (Shift+Enter for new line)</source>
         <translation>Skriv en meddelelse (Shift+Enter for ny linje)</translation>
     </message>
@@ -3001,13 +3001,12 @@ Du kan indtaste en anden prompt – de huskes til næste gang.</translation>
         <translation type="vanished">Windows-sandbox-runtime: %1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+368"/>
-        <location line="+11"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+397"/>
         <source>URL: %1</source>
         <translation>URL: %1</translation>
     </message>
     <message>
-        <location line="-10"/>
+        <location line="-21"/>
         <source>Headers: %1</source>
         <translation>Headers: %1</translation>
     </message>
@@ -3029,7 +3028,7 @@ Du kan indtaste en anden prompt – de huskes til næste gang.</translation>
         <translation>(ingen)</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+14"/>
         <source>The tools served by this server are listed below; check a tool to enable it for the chat.</source>
         <translation>De værktøjer, som denne server tilbyder, er vist nedenfor; marker et værktøj for at aktivere det til chatten.</translation>
     </message>
@@ -3043,7 +3042,7 @@ Du kan indtaste en anden prompt – de huskes til næste gang.</translation>
         <translation type="vanished">Den indbyggede Qt Creator MCP-server, der håndteres af selve Qt Creator (Værktøjer → MCP i Qt Creator-indstillingerne).</translation>
     </message>
     <message>
-        <location line="-423"/>
+        <location line="-441"/>
         <source>Browse...</source>
         <translation>Gennemse...</translation>
     </message>
@@ -3106,7 +3105,42 @@ Du kan indtaste en anden prompt – de huskes til næste gang.</translation>
         <translation>Bash (Windows)</translation>
     </message>
     <message>
-        <location line="+431"/>
+        <location line="+258"/>
+        <source>Endpoint: %1</source>
+        <translation>Endpoint: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Timeout: %1 s</source>
+        <translation>Timeout: %1 s</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Sandbox: %1</source>
+        <translation>Sandbox: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>on</source>
+        <translation>til</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>off</source>
+        <translation>fra</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sandbox: follow the global setting</source>
+        <translation>Sandbox: følg den globale indstilling</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Last error: %1</source>
+        <translation>Sidste fejl: %1</translation>
+    </message>
+    <message>
+        <location line="+173"/>
         <location line="+51"/>
         <location line="+254"/>
         <source>MCP Server</source>
@@ -3135,6 +3169,16 @@ Du kan indtaste en anden prompt – de huskes til næste gang.</translation>
     </message>
     <message>
         <location line="+3"/>
+        <source>Streamable HTTP (remote server)</source>
+        <translation>Streamable HTTP (fjernserver)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>stdio (local command)</source>
+        <translation>stdio (lokal kommando)</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>https://host:port/mcp</source>
         <translation>https://host:port/mcp</translation>
     </message>
@@ -3146,12 +3190,86 @@ Authorization: Bearer &lt;token&gt;</source>
 Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
+        <location line="+13"/>
+        <source>Command, e.g. npx, uvx, python3, /path/to/server</source>
+        <translation>Kommando, f.eks. npx, uvx, python3, /sti/til/server</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>One argument per line, e.g.
+-y
+@modelcontextprotocol/server-filesystem</source>
+        <translation>Ét argument pr. linje, f.eks.
+-y
+@modelcontextprotocol/server-filesystem</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Environment overrides, one NAME=value per line</source>
+        <translation>Environment-overrides, ét NAME=value pr. linje</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Working directory, &quot;~&quot; is expanded (empty: the tools&apos; working directory)</source>
+        <translation>Arbejdsmappe, &quot;~&quot; udvides (tom: værktøjernes arbejdsmappe)</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Per-tool-call timeout</source>
+        <translation>Timeout pr. værktøjskald</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Run in sandbox</source>
+        <translation>Kør i sandbox</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Confine the server process like the sandboxed bash tool (working directory and temp writable, credential locations unreadable, no network unless the Sandbox settings lift it). Half-checked: follow the global &apos;Sandbox commands&apos; setting.</source>
+        <translation>Indeslut serverprocessen som det sandboxede bash-værktøj (arbejdsmappe og midlertidige placeringer skrivbare, placeringer med legitimationsoplysninger ulæselige, ingen netværksadgang medmindre indstillingerne for sandboxen ophæver det). Halvafmarkeret: følg den globale indstilling &apos;Sandbox-kommandoer&apos;.</translation>
+    </message>
+    <message>
         <location line="+12"/>
+        <source>Command:</source>
+        <translation>Kommando:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Arguments:</source>
+        <translation>Argumenter:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Environment:</source>
+        <translation>Miljø:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Directory:</source>
+        <translation>Mappe:</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>Name:</source>
         <translation>Navn:</translation>
     </message>
     <message>
         <location line="+1"/>
+        <source>Transport:</source>
+        <translation>Transport:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Timeout:</source>
+        <translation>Timeout:</translation>
+    </message>
+    <message>
+        <location line="-66"/>
         <source>URL:</source>
         <translation>URL:</translation>
     </message>
@@ -3172,7 +3290,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-934"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-951"/>
         <source>Description</source>
         <translation>Beskrivelse</translation>
     </message>
@@ -5255,12 +5373,13 @@ Arbejdsmappe: %2</translation>
         <translation type="vanished">Der blev ikke fundet en bash-shell. Installer Git for Windows (https://git-scm.com/download/win) eller tilføj en bash til PATH.</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+150"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+151"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash from the Llama.cpp Chat tools settings page.</source>
         <translation>Der blev ikke fundet en bash-shell. Installer Git for Windows (https://git-scm.com/download/win) eller tilføj en bash til PATH, eller download niubash fra indstillingssiden for Llama.cpp Chat-værktøjer.</translation>
     </message>
     <message>
-        <location line="+135"/>
+        <location line="+45"/>
+        <location filename="../src/tools/mcpclient.cpp" line="+125"/>
         <source>The sandbox-exec executable was not found; sandboxing is unavailable on this system.</source>
         <translation>sandbox-exec-eksekverbaren blev ikke fundet; sandboxing er ikke tilgængelig på dette system.</translation>
     </message>
@@ -5445,48 +5564,93 @@ Arbejdsmappe: %2</translation>
         <translation>%1 blok/blev erstatte(t) i %2.</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpclient.cpp" line="+87"/>
-        <location line="+27"/>
+        <location filename="../src/tools/mcpclient.cpp" line="+101"/>
+        <location line="+49"/>
         <source>Cannot reach the MCP server.</source>
         <translation>Kan ikke nå MCP-serveren.</translation>
     </message>
     <message>
-        <location line="-22"/>
+        <location line="-44"/>
         <source>MCP initialize failed: %1</source>
         <translation>MCP-initialisering fejlede: %1</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+49"/>
         <source>MCP tools/list failed: %1</source>
         <translation>MCP tools/list fejlede: %1</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+74"/>
         <source>Connection to the MCP server was closed.</source>
         <translation>Forbindelsen til MCP-serveren blev lukket.</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+28"/>
+        <source>last stderr: </source>
+        <translation>sidste stderr: </translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Hint: the sandbox gives the server a read-only system and no network; a server needing a writable package cache (npx, uvx) or the network fails until its sandbox override is turned off.</source>
+        <translation>Hint: sandboxen giver serveren et kun-læs-system og intet netværk; en server, der har brug for en skrivbar pakkecache (npx, uvx) eller netværket, fejler, indtil dens sandbox-tilsidesættelse slås fra.</translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>The MCP server is not available. Check that the server is running and reachable, then try again.</source>
         <translation>MCP-serveren er ikke tilgængelig. Tjek, at serveren kører og kan nås, og prøv derefter igen.</translation>
     </message>
     <message>
-        <location line="+65"/>
+        <location line="+55"/>
+        <source>(The server returned %1 more media part(s); only the first image is attached.)</source>
+        <translation>(Serveren returnerede %1 yderligere mediedel(e); kun det første billede er vedhæftet.)</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>MCP tool &quot;%1&quot; timed out after %2 seconds.</source>
+        <translation>MCP-værktøjet &quot;%1&quot; timed ud efter %2 sekunder.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>MCP tool &quot;%1&quot; failed: the connection to the server was closed.</source>
+        <translation>MCP-værktøjet &quot;%1&quot; fejlede: forbindelsen til serveren blev lukket.</translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <source>MCP tool &quot;%1&quot; failed: the MCP server did not respond (connection error or timeout).</source>
         <translation>MCP-værktøjet &quot;%1&quot; fejlede: MCP-serveren svarede ikke (forbindelsesfejl eller timeout).</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+16"/>
         <source>The MCP server restarted; the call was not executed. Please try again.</source>
         <translation>MCP-serveren genstartede; opkaldet blev ikke udført. Prøv venligst igen.</translation>
     </message>
     <message>
-        <location line="-61"/>
+        <location line="+208"/>
+        <source>The MCP server&apos;s working directory does not exist: %1</source>
+        <translation>MCP-serverens arbejdsmappe findes ikke: %1</translation>
+    </message>
+    <message>
+        <location line="+90"/>
+        <source>The MCP server process failed to start: %1</source>
+        <translation>MCP-serverprocessen kunne ikke starte: %1</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>The MCP server process exited with code %1.</source>
+        <translation>MCP-serverprocessen afsluttede med kode %1.</translation>
+    </message>
+    <message>
+        <location line="-422"/>
         <source>MCP tool &quot;%1&quot; failed: %2</source>
         <translation>MCP-værktøjet &quot;%1&quot; fejlede: %2</translation>
     </message>
     <message>
-        <location line="+72"/>
+        <location line="-232"/>
+        <source>The MCP server configuration changed.</source>
+        <translation>MCP-serverens konfiguration ændredes.</translation>
+    </message>
+    <message>
+        <location line="+358"/>
         <source>MCP server returned HTTP %1 for tool call.</source>
         <translation>MCP-serveren returnerede HTTP %1 for værktøjsopkaldet.</translation>
     </message>
@@ -6287,21 +6451,33 @@ Arbejdsmappe: %2</translation>
         <translation>Windows-sandboxens konfiguration er for lang (%1 af %2 tegn); procesmiljøet er sandsynligvis for stort. Afmarker &apos;Sandbox-kommandoer&apos; i Llama-indstillingerne for at køre kommandoer uden en sandbox.</translation>
     </message>
     <message>
+        <location line="+377"/>
+        <source>The MCP server has no command to run.</source>
+        <translation>MCP-serveren har ingen kommando at køre.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>The Windows sandbox cannot grant a narrow read-only location for the MCP server command &quot;%1&quot;; it is not part of a recognizable installation (or its directory covers the user profile or a drive root). Point the server&apos;s command at an executable inside its installation directory, or turn off the server&apos;s sandbox setting.</source>
+        <translation>Windows-sandboxen kan ikke give MCP-serverkommandoen &quot;%1&quot; en snæver kun-læs-placering; den er ikke en del af en genkendelig installation (eller dens mappe dækker brugerprofilen eller et drevs rod). Peg serverens kommando på en eksekverbar fil inde i dens installationsmappe, eller slå serverens sandbox-indstilling fra.</translation>
+    </message>
+    <message>
         <source>The bash at &quot;%1&quot; is not part of a recognized Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation type="vanished">Bash på &quot;%1&quot; er ikke en del af en genkendt installation af Git for Windows eller MSYS2, så Windows-sandboxen kan ikke give den en snæver kun-læs-placering. Installer Git for Windows (https://git-scm.com/download/win) og sæt dens bash som første på PATH, eller afmarker &apos;Sandbox-kommandoer&apos; i Llama-indstillingerne.</translation>
     </message>
     <message>
-        <location line="+223"/>
+        <location line="-160"/>
+        <location line="+130"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Windows-sandboxen (Microsoft MXC) kræver Windows 11 24H2 (build %1) eller nyere; dette system er build %2. Afmarker &apos;Sandbox-kommandoer&apos; i Llama-indstillingerne for at køre kommandoer uden en sandbox.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="-119"/>
+        <location line="+130"/>
         <source>wxc-exec.exe (the Microsoft MXC Windows sandbox runtime) was not found. %1</source>
         <translation>wxc-exec.exe (Microsoft MXC Windows-sandbox-runtime) blev ikke fundet. %1</translation>
     </message>
     <message>
-        <location line="-192"/>
+        <location line="-322"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Windows-sandboxen (Microsoft MXC) bestod ikke sit live isolationstjek: en sandboxet kommando kunne ikke verificeres som indesluttet. %1</translation>
     </message>
@@ -6322,6 +6498,7 @@ Arbejdsmappe: %2</translation>
     </message>
     <message>
         <location line="+13"/>
+        <location line="+128"/>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Windows-sandboxens kommandolinje er for lang (%1 af %2 tegn); procesmiljøet er sandsynligvis for stort. Afmarker &apos;Sandbox-kommandoer&apos; i Llama-indstillingerne for at køre kommandoer uden en sandbox.</translation>
     </message>

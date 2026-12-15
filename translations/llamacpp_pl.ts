@@ -2044,7 +2044,7 @@
     </message>
     <message>
         <location line="+12"/>
-        <location filename="../src/toolsettingswidget.cpp" line="+120"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+121"/>
         <source>Select Working Directory</source>
         <translation>Wybierz katalog roboczy</translation>
     </message>
@@ -2189,7 +2189,7 @@
         <translation>Edytor czatu LlamaCpp</translation>
     </message>
     <message>
-        <location filename="../src/llamachatinput.cpp" line="+80"/>
+        <location filename="../src/llamachatinput.cpp" line="+109"/>
         <source>Type a message (Shift+Enter for new line)</source>
         <translation>Wpisz wiadomość (Shift+Enter dla nowej linii)</translation>
     </message>
@@ -3008,13 +3008,12 @@ Możesz wpisać inne polecenie – zostaną zapamiętane na kolejny raz.</transl
         <translation type="vanished">Środowisko uruchomieniowe piaskownicy Windows: %1</translation>
     </message>
     <message>
-        <location filename="../src/toolsettingswidget.cpp" line="+368"/>
-        <location line="+11"/>
+        <location filename="../src/toolsettingswidget.cpp" line="+397"/>
         <source>URL: %1</source>
         <translation>URL: %1</translation>
     </message>
     <message>
-        <location line="-10"/>
+        <location line="-21"/>
         <source>Headers: %1</source>
         <translation>Nagłówki: %1</translation>
     </message>
@@ -3036,7 +3035,7 @@ Możesz wpisać inne polecenie – zostaną zapamiętane na kolejny raz.</transl
         <translation>(brak)</translation>
     </message>
     <message>
-        <location line="+3"/>
+        <location line="+14"/>
         <source>The tools served by this server are listed below; check a tool to enable it for the chat.</source>
         <translation>Narzędzia udostępniane przez ten serwer są wymienione poniżej; zaznacz narzędzie, aby je włączyć dla czatu.</translation>
     </message>
@@ -3050,7 +3049,7 @@ Możesz wpisać inne polecenie – zostaną zapamiętane na kolejny raz.</transl
         <translation type="vanished">Wbudowany serwer MCP Qt Creator, zarządzany przez samego Qt Creator (Narzędzia → MCP w ustawieniach Qt Creator).</translation>
     </message>
     <message>
-        <location line="-423"/>
+        <location line="-441"/>
         <source>Browse...</source>
         <translation>Przeglądaj...</translation>
     </message>
@@ -3113,7 +3112,42 @@ Możesz wpisać inne polecenie – zostaną zapamiętane na kolejny raz.</transl
         <translation>bash (Windows)</translation>
     </message>
     <message>
-        <location line="+431"/>
+        <location line="+258"/>
+        <source>Endpoint: %1</source>
+        <translation>Punkt końcowy: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Timeout: %1 s</source>
+        <translation>Limit czasu: %1 s</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Sandbox: %1</source>
+        <translation>Piaskownica: %1</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>on</source>
+        <translation>włączone</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>off</source>
+        <translation>wyłączone</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Sandbox: follow the global setting</source>
+        <translation>Piaskownica: zgodnie z ustawieniem globalnym</translation>
+    </message>
+    <message>
+        <location line="+12"/>
+        <source>Last error: %1</source>
+        <translation>Ostatni błąd: %1</translation>
+    </message>
+    <message>
+        <location line="+173"/>
         <location line="+51"/>
         <location line="+254"/>
         <source>MCP Server</source>
@@ -3142,6 +3176,16 @@ Możesz wpisać inne polecenie – zostaną zapamiętane na kolejny raz.</transl
     </message>
     <message>
         <location line="+3"/>
+        <source>Streamable HTTP (remote server)</source>
+        <translation>Streamable HTTP (zdalniony serwer)</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>stdio (local command)</source>
+        <translation>stdio (lokalne polecenie)</translation>
+    </message>
+    <message>
+        <location line="+4"/>
         <source>https://host:port/mcp</source>
         <translation>https://host:port/mcp</translation>
     </message>
@@ -3153,12 +3197,86 @@ Authorization: Bearer &lt;token&gt;</source>
 Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
+        <location line="+13"/>
+        <source>Command, e.g. npx, uvx, python3, /path/to/server</source>
+        <translation>Polecenie, np. npx, uvx, python3, /path/to/server</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>One argument per line, e.g.
+-y
+@modelcontextprotocol/server-filesystem</source>
+        <translation>Jeden argument na linię, np.
+-y
+@modelcontextprotocol/server-filesystem</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>Environment overrides, one NAME=value per line</source>
+        <translation>Nadpisania środowiska, jedno NAME=value na linię</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Working directory, &quot;~&quot; is expanded (empty: the tools&apos; working directory)</source>
+        <translation>Katalog roboczy, &quot;~&quot; jest rozwijany (puste: katalog roboczy narzędzi)</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Per-tool-call timeout</source>
+        <translation>Limit czasu pojedynczego wywołania narzędzia</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Run in sandbox</source>
+        <translation>Uruchamiaj w piaskownicy</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Confine the server process like the sandboxed bash tool (working directory and temp writable, credential locations unreadable, no network unless the Sandbox settings lift it). Half-checked: follow the global &apos;Sandbox commands&apos; setting.</source>
+        <translation>Ogranicza proces serwera tak jak narzędzie bash w piaskownicy (katalog roboczy i lokalizacje tymczasowe do zapisu, lokalizacje poświadczeń nieczytelne, brak dostępu do sieci, dopóki ustawienia Piaskownicy tego nie zezwolą). Zaznaczone w połowie: zgodnie z globalnym ustawieniem &apos;Piaskownica poleceń&apos;.</translation>
+    </message>
+    <message>
         <location line="+12"/>
+        <source>Command:</source>
+        <translation>Polecenie:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Arguments:</source>
+        <translation>Argumenty:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Environment:</source>
+        <translation>Środowisko:</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Directory:</source>
+        <translation>Katalog:</translation>
+    </message>
+    <message>
+        <location line="+11"/>
         <source>Name:</source>
         <translation>Nazwa:</translation>
     </message>
     <message>
         <location line="+1"/>
+        <source>Transport:</source>
+        <translation>Transport:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Timeout:</source>
+        <translation>Limit czasu:</translation>
+    </message>
+    <message>
+        <location line="-66"/>
         <source>URL:</source>
         <translation>URL:</translation>
     </message>
@@ -3179,7 +3297,7 @@ Authorization: Bearer &lt;token&gt;</translation>
     </message>
     <message>
         <location line="+13"/>
-        <location filename="../src/toolsettingswidget.cpp" line="-934"/>
+        <location filename="../src/toolsettingswidget.cpp" line="-951"/>
         <source>Description</source>
         <translation>Opis</translation>
     </message>
@@ -5262,12 +5380,13 @@ Katalog roboczy: %2</translation>
         <translation type="vanished">Nie znaleziono powłoki bash. Zainstaluj Git for Windows (https://git-scm.com/download/win) lub dodaj bash do PATH.</translation>
     </message>
     <message>
-        <location filename="../src/tools/bash_tool.cpp" line="+150"/>
+        <location filename="../src/tools/bash_tool.cpp" line="+151"/>
         <source>No bash shell found. Install Git for Windows (https://git-scm.com/download/win) or add a bash to PATH, or download niubash from the Llama.cpp Chat tools settings page.</source>
         <translation>Nie znaleziono powłoki bash. Zainstaluj Git for Windows (https://git-scm.com/download/win) lub dodaj bash do PATH, albo pobierz niubash ze strony ustawień narzędzi czatu Llama.cpp.</translation>
     </message>
     <message>
-        <location line="+135"/>
+        <location line="+45"/>
+        <location filename="../src/tools/mcpclient.cpp" line="+125"/>
         <source>The sandbox-exec executable was not found; sandboxing is unavailable on this system.</source>
         <translation>Nie znaleziono pliku wykonywalnego sandbox-exec; piaskownica jest niedostępna na tym systemie.</translation>
     </message>
@@ -5452,48 +5571,93 @@ Katalog roboczy: %2</translation>
         <translation>Pomyślnie zastąpiono %1 bloki w %2.</translation>
     </message>
     <message>
-        <location filename="../src/tools/mcpclient.cpp" line="+87"/>
-        <location line="+27"/>
+        <location filename="../src/tools/mcpclient.cpp" line="+101"/>
+        <location line="+49"/>
         <source>Cannot reach the MCP server.</source>
         <translation>Nie można połączyć się z serwerem MCP.</translation>
     </message>
     <message>
-        <location line="-22"/>
+        <location line="-44"/>
         <source>MCP initialize failed: %1</source>
         <translation>Inicjalizacja MCP nie powiodła się: %1</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+49"/>
         <source>MCP tools/list failed: %1</source>
         <translation>MCP tools/list nie powiodło się: %1</translation>
     </message>
     <message>
-        <location line="+51"/>
+        <location line="+74"/>
         <source>Connection to the MCP server was closed.</source>
         <translation>Połączenie z serwerem MCP zostało zamknięte.</translation>
     </message>
     <message>
-        <location line="+27"/>
+        <location line="+28"/>
+        <source>last stderr: </source>
+        <translation>ostatni stderr: </translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Hint: the sandbox gives the server a read-only system and no network; a server needing a writable package cache (npx, uvx) or the network fails until its sandbox override is turned off.</source>
+        <translation>Wskazówka: piaskownica daje serwerowi system tylko do odczytu i brak dostępu do sieci; serwer potrzebujący zapisywalnej pamięci podręcznej pakietów (npx, uvx) lub sieci zawiedzie, dopóki jego nadpisanie piaskownicy nie zostanie wyłączone.</translation>
+    </message>
+    <message>
+        <location line="+9"/>
         <source>The MCP server is not available. Check that the server is running and reachable, then try again.</source>
         <translation>Serwer MCP jest niedostępny. Sprawdź, czy serwer działa i jest osiągalny, a następnie spróbuj ponownie.</translation>
     </message>
     <message>
-        <location line="+65"/>
+        <location line="+55"/>
+        <source>(The server returned %1 more media part(s); only the first image is attached.)</source>
+        <translation>(Serwer zwrócił %1 kolejnych części multimediów; dołączony jest tylko pierwszy obraz.)</translation>
+    </message>
+    <message>
+        <location line="+27"/>
+        <source>MCP tool &quot;%1&quot; timed out after %2 seconds.</source>
+        <translation>Narzędzie MCP &quot;%1&quot; przekroczyło limit czasu po %2 sekundach.</translation>
+    </message>
+    <message>
+        <location line="+11"/>
+        <source>MCP tool &quot;%1&quot; failed: the connection to the server was closed.</source>
+        <translation>Narzędzie MCP &quot;%1&quot; nie powiodło się: połączenie z serwerem zostało zamknięte.</translation>
+    </message>
+    <message>
+        <location line="+25"/>
         <source>MCP tool &quot;%1&quot; failed: the MCP server did not respond (connection error or timeout).</source>
         <translation>Narzędzie MCP &quot;%1&quot; nie powiodło się: serwer MCP nie odpowiedział (błąd połączenia lub przekroczenie limitu czasu).</translation>
     </message>
     <message>
-        <location line="+15"/>
+        <location line="+16"/>
         <source>The MCP server restarted; the call was not executed. Please try again.</source>
         <translation>Serwer MCP został ponownie uruchomiony; wywołanie nie zostało wykonane. Spróbuj ponownie.</translation>
     </message>
     <message>
-        <location line="-61"/>
+        <location line="+208"/>
+        <source>The MCP server&apos;s working directory does not exist: %1</source>
+        <translation>Katalog roboczy serwera MCP nie istnieje: %1</translation>
+    </message>
+    <message>
+        <location line="+90"/>
+        <source>The MCP server process failed to start: %1</source>
+        <translation>Proces serwera MCP nie mógł się uruchomić: %1</translation>
+    </message>
+    <message>
+        <location line="+9"/>
+        <source>The MCP server process exited with code %1.</source>
+        <translation>Proces serwera MCP zakończył się z kodem %1.</translation>
+    </message>
+    <message>
+        <location line="-422"/>
         <source>MCP tool &quot;%1&quot; failed: %2</source>
         <translation>Narzędzie MCP &quot;%1&quot; nie powiodło się: %2</translation>
     </message>
     <message>
-        <location line="+72"/>
+        <location line="-232"/>
+        <source>The MCP server configuration changed.</source>
+        <translation>Konfiguracja serwera MCP zmieniła się.</translation>
+    </message>
+    <message>
+        <location line="+358"/>
         <source>MCP server returned HTTP %1 for tool call.</source>
         <translation>Serwer MCP zwrócił HTTP %1 dla wywołania narzędzia.</translation>
     </message>
@@ -6294,21 +6458,33 @@ Katalog roboczy: %2</translation>
         <translation>Konfiguracja piaskownicy Windows jest za długa (%1 z %2 znaków); środowisko procesu jest prawdopodobnie zbyt duże. Odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama, aby uruchamiać polecenia bez piaskownicy.</translation>
     </message>
     <message>
+        <location line="+377"/>
+        <source>The MCP server has no command to run.</source>
+        <translation>Serwer MCP nie ma polecenia do uruchomienia.</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>The Windows sandbox cannot grant a narrow read-only location for the MCP server command &quot;%1&quot;; it is not part of a recognizable installation (or its directory covers the user profile or a drive root). Point the server&apos;s command at an executable inside its installation directory, or turn off the server&apos;s sandbox setting.</source>
+        <translation>Piaskownica Windows nie może przyznać wąskiej lokalizacji tylko do odczytu poleceniu serwera MCP &quot;%1&quot;; nie należy ono do rozpoznanej instalacji (albo jego katalog obejmuje profil użytkownika lub katalog główny dysku). Wskaż polecenie serwera na plik wykonywalny wewnątrz jego katalogu instalacyjnego albo wyłącz ustawienie piaskownicy serwera.</translation>
+    </message>
+    <message>
         <source>The bash at &quot;%1&quot; is not part of a recognized Git for Windows or MSYS2 installation, so the Windows sandbox cannot grant it a narrow read-only location. Install Git for Windows (https://git-scm.com/download/win) and put its bash first on PATH, or uncheck &apos;Sandbox commands&apos; in the Llama settings.</source>
         <translation type="vanished">Bash w &quot;%1&quot; nie należy do rozpoznanej instalacji Git for Windows ani MSYS2, więc piaskownica Windows nie może przyznać mu wąskiej lokalizacji tylko do odczytu. Zainstaluj Git for Windows (https://git-scm.com/download/win) i umieść jego bash na początku PATH, albo odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama.</translation>
     </message>
     <message>
-        <location line="+223"/>
+        <location line="-160"/>
+        <location line="+130"/>
         <source>The Windows sandbox (Microsoft MXC) needs Windows 11 24H2 (build %1) or newer; this system is build %2. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Piaskownica Windows (Microsoft MXC) wymaga Windows 11 24H2 (build %1) lub nowszego; ten system ma build %2. Odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama, aby uruchamiać polecenia bez piaskownicy.</translation>
     </message>
     <message>
-        <location line="+11"/>
+        <location line="-119"/>
+        <location line="+130"/>
         <source>wxc-exec.exe (the Microsoft MXC Windows sandbox runtime) was not found. %1</source>
         <translation>Nie znaleziono wxc-exec.exe (środowiska uruchomieniowego piaskownicy Windows Microsoft MXC). %1</translation>
     </message>
     <message>
-        <location line="-192"/>
+        <location line="-322"/>
         <source>The Windows sandbox (Microsoft MXC) failed its live isolation check: a sandboxed command could not be verified to be confined. %1</source>
         <translation>Piaskownica Windows (Microsoft MXC) nie przeszła testu izolacji na żywo: nie udało się zweryfikować, że polecenie w piaskownicy jest ograniczone. %1</translation>
     </message>
@@ -6329,6 +6505,7 @@ Katalog roboczy: %2</translation>
     </message>
     <message>
         <location line="+13"/>
+        <location line="+128"/>
         <source>The Windows sandbox command line is too long (%1 of %2 characters); the process environment is probably oversized. Uncheck &apos;Sandbox commands&apos; in the Llama settings to run commands without a sandbox.</source>
         <translation>Wiersz polecenia piaskownicy Windows jest za długi (%1 z %2 znaków); środowisko procesu jest prawdopodobnie zbyt duże. Odznacz &apos;Piaskownica poleceń&apos; w ustawieniach Llama, aby uruchamiać polecenia bez piaskownicy.</translation>
     </message>
