@@ -226,7 +226,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+363"/>
+        <location filename="../src/llamasettingspages.cpp" line="+364"/>
         <source>FIM</source>
         <translation>FIM 补全</translation>
     </message>
@@ -253,7 +253,7 @@
         <translation>llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-349"/>
+        <location filename="../src/llamasettingspages.cpp" line="-350"/>
         <source>Tools</source>
         <translation>工具</translation>
     </message>
@@ -499,7 +499,7 @@
         <translation>已禁用</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+81"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>&quot;duckduckgo&quot; 无需 API 密钥；&quot;searxng&quot; 只需要你的实例 URL</translation>
     </message>
@@ -983,7 +983,22 @@
         <translation>支持思考的模型的思考（推理）级别。&quot;default&quot; 使用模型的默认值，&quot;off&quot; 禁用思考。具体级别为该模型的聊天模板所支持的级别（以 reasoning_effort 发送），若其不支持任何级别，则为令牌预算 - low 512、medium 2048、high 8192、max 无限制 - 与 llama.cpp 的 Web UI 相同。</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+7"/>
+        <source>Exclude Reasoning from Context</source>
+        <translation>从上下文中排除推理</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Exclude reasoning from context</source>
+        <translation>从上下文中排除推理</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Strip thinking from previous messages before sending. When off, thinking is sent back via the reasoning_content field so the model sees its own chain-of-thought across turns (the llama.cpp web UI&apos;s default).</source>
+        <translation>发送前从之前的消息中去除思考。关闭时，思考会通过 reasoning_content 字段发回，以便模型在各轮次中看到自己的思维链（llama.cpp Web UI 的默认设置）。</translation>
+    </message>
+    <message>
+        <location line="+41"/>
         <source>Loop Judge Model</source>
         <translation>循环判定模型</translation>
     </message>
@@ -1106,7 +1121,7 @@
         <translation type="vanished">在聊天界面中显示每秒的令牌数量。</translation>
     </message>
     <message>
-        <location line="-283"/>
+        <location line="-293"/>
         <source>Thinking Level</source>
         <translation>思考级别</translation>
     </message>
@@ -1115,7 +1130,7 @@
         <translation type="vanished">支持思考的模型的思考（推理）级别。“default” 使用模型的默认值，“off” 禁用思考，具体级别以服务器为该模型的聊天模板报告的级别为准。</translation>
     </message>
     <message>
-        <location line="+273"/>
+        <location line="+283"/>
         <source>ripgrep:</source>
         <translation>ripgrep：</translation>
     </message>
@@ -1172,7 +1187,7 @@
         <translation>辅助模型：</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-87"/>
+        <location filename="../src/llamasettingspages.cpp" line="-88"/>
         <source>Default: chat model</source>
         <translation>默认：聊天模型</translation>
     </message>
@@ -1739,7 +1754,7 @@
         <translation type="vanished">“duckduckgo” 无需 API 密钥</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+152"/>
+        <location filename="../src/llamasettingspages.cpp" line="+153"/>
         <source>Web Search</source>
         <translation>网络搜索</translation>
     </message>
@@ -1751,7 +1766,7 @@
     <message>
         <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-225"/>
+        <location filename="../src/llamasettingspages.cpp" line="-226"/>
         <source>Default</source>
         <translation>默认</translation>
     </message>
@@ -1866,7 +1881,7 @@
         <translation>否</translation>
     </message>
     <message>
-        <location line="+1180"/>
+        <location line="+1185"/>
         <source>Time: %1</source>
         <translation>时间：%1</translation>
     </message>
@@ -1880,19 +1895,19 @@
         <translation type="vanished">后续问题：</translation>
     </message>
     <message>
-        <location line="-473"/>
+        <location line="-475"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>思考级别：%1（适用于新消息）</translation>
     </message>
     <message>
-        <location line="-866"/>
-        <location line="+1008"/>
+        <location line="-869"/>
+        <location line="+1011"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>人工编辑器</translation>
     </message>
     <message>
-        <location line="-2013"/>
+        <location line="-2016"/>
         <source>model</source>
         <translation>模型</translation>
     </message>
@@ -2043,7 +2058,7 @@
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location line="+243"/>
+        <location line="+246"/>
         <source>Stop Task</source>
         <translation>停止任务</translation>
     </message>
@@ -2118,7 +2133,7 @@
         <translation type="vanished">处理中：%1%</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+51"/>
         <source>&lt;b&gt;Prompt Processing:&lt;/b&gt;&lt;br&gt;Total Tokens: %1&lt;br&gt;Processed: %2&lt;br&gt;Cached: %3&lt;br&gt;Time: %4 ms</source>
         <translation>&lt;b&gt;提示词处理：&lt;/b&gt;&lt;br&gt;总令牌数：%1&lt;br&gt;已处理：%2&lt;br&gt;已缓存：%3&lt;br&gt;时间：%4 毫秒</translation>
     </message>
@@ -2127,7 +2142,7 @@
         <translation type="vanished">正在创建新对话以继续此对话 – 正在总结对话...</translation>
     </message>
     <message>
-        <location line="-1009"/>
+        <location line="-1014"/>
         <source>Follow-up questions:</source>
         <translation>后续问题：</translation>
     </message>
@@ -2141,7 +2156,7 @@
         <translation type="vanished">速度：%1 令牌/秒</translation>
     </message>
     <message>
-        <location line="+1606"/>
+        <location line="+1611"/>
         <source>&lt;b&gt;Prompt:&lt;/b&gt;&lt;br&gt;Tokens: %1&lt;br&gt;Time: %2 ms&lt;br&gt;Speed: %3 t/s&lt;br&gt;&lt;br&gt;&lt;b&gt;Generation:&lt;/b&gt;&lt;br&gt;Tokens: %4&lt;br&gt;Time: %5 ms&lt;br&gt;Speed: %6 t/s</source>
         <translation>&lt;b&gt;提示：&lt;/b&gt;&lt;br&gt;令牌数：%1&lt;br&gt;时间：%2 毫秒&lt;br&gt;速度：%3 令牌/秒&lt;br&gt;&lt;br&gt;&lt;b&gt;生成：&lt;/b&gt;&lt;br&gt;令牌数：%4&lt;br&gt;时间：%5 毫秒&lt;br&gt;速度：%6 令牌/秒</translation>
     </message>
@@ -2241,7 +2256,7 @@
         <translation>删除所有 %1 条已保存的输入历史条目？</translation>
     </message>
     <message>
-        <location filename="../src/llamathinkingsectionparser.cpp" line="+73"/>
+        <location filename="../src/llamathinkingsectionparser.cpp" line="+21"/>
         <source>Thought Process</source>
         <translation>思考过程</translation>
     </message>
@@ -2317,7 +2332,7 @@
         <translation>在新分栏中转至源代码</translation>
     </message>
     <message>
-        <location line="+297"/>
+        <location line="+307"/>
         <source>Image</source>
         <translation>图像</translation>
     </message>
@@ -2358,7 +2373,7 @@ Do you want to overwrite it?</source>
         <translation type="vanished">会话 ID</translation>
     </message>
     <message>
-        <location filename="../src/llamaconversationsview.cpp" line="+136"/>
+        <location filename="../src/llamaconversationsview.cpp" line="+135"/>
         <source>Creates a new llama.cpp conversation</source>
         <translation>创建新的 llama.cpp 会话</translation>
     </message>
@@ -2432,7 +2447,7 @@ Do you want to overwrite it?</source>
         <translation>删除会话</translation>
     </message>
     <message>
-        <location line="+72"/>
+        <location line="+73"/>
         <source>Save Conversation as Markdown</source>
         <translation>将会话保存为 Markdown</translation>
     </message>
@@ -2461,7 +2476,7 @@ Do you want to overwrite it?</source>
         <translation>llama.cpp 会话</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-951"/>
+        <location filename="../src/llamasettings.cpp" line="-961"/>
         <source>Create a summary of {selection}</source>
         <translation>为所选内容创建摘要</translation>
     </message>
@@ -3328,7 +3343,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">压缩</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1703"/>
+        <location filename="../src/llamachateditor.cpp" line="-1708"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>标题</translation>
@@ -3387,7 +3402,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">名称“%1”与 %2 冲突——保留第一个</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
         <source>Error:</source>
         <translation>错误：</translation>
     </message>
@@ -3432,7 +3447,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">对话已压缩 – 较早的消息已被总结以适配上下文窗口。</translation>
     </message>
     <message>
-        <location line="+1243"/>
+        <location line="+1235"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>对话已超出模型的上下文窗口。</translation>
     </message>
@@ -3477,7 +3492,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">交接请求返回了一个空文档。</translation>
     </message>
     <message>
-        <location line="-846"/>
+        <location line="-838"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>正在创建新对话以继续此对话...</translation>
     </message>
@@ -3496,7 +3511,7 @@ You can type any other prompt - they are remembered for next time.</source>
 </translation>
     </message>
     <message>
-        <location line="+787"/>
+        <location line="+779"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>对话过长，无法交接：历史加上交接文档已超出模型的上下文窗口。</translation>
     </message>
@@ -3511,7 +3526,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>在 Llama 设置中启用“自动在新对话中继续”，以便在上下文窗口填满之前将工作移交给新对话。</translation>
     </message>
     <message>
-        <location line="+448"/>
+        <location line="+442"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>检测到循环：在此对话中，完全相同的工具调用（%1）已使用相同的参数发出 %2 次。你似乎卡住了——重复它不会改变结果。请尝试其他方法，或给出你的最终答案。</translation>
     </message>
@@ -3525,7 +3540,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">在新对话中继续以推进工作。</translation>
     </message>
     <message>
-        <location line="-438"/>
+        <location line="-437"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**注意：** 回复被截断：模型已达到最大输出令牌数。</translation>
     </message>
@@ -3597,7 +3612,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>只读目录：</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+607"/>
+        <location filename="../src/llamasettings.cpp" line="+617"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>沙箱内可读的附加目录。只有 Windows 进程容器会限制读取（其他平台已经以只读方式暴露文件系统），因此这仅在 Windows 上生效。</translation>
@@ -5578,7 +5593,7 @@ Working directory: %2</source>
         <translation type="vanished">你是 “explore” 子代理，运行在一个与主对话隔离的独立对话中。探索代码库，并使用可用的只读工具回答任务：使用 “find” 按名称定位文件，使用 “search” 搜索文件内容，使用 “read_file” 读取相关部分。不要修改任何文件，也不要运行会更改任何内容的命令。自主工作；你不能向用户提问。完成后，回复一份简洁的报告，包含关键发现、带行号的相关文件路径，以及主对话继续工作所需的一切。</translation>
     </message>
     <message>
-        <location filename="../src/tools/task_tool.cpp" line="+38"/>
+        <location filename="../src/tools/task_tool.cpp" line="+37"/>
         <source>You are the &quot;explore&quot; subagent, running in a separate conversation that is isolated from the main one. Explore the codebase and answer the task with the read-only tools available to you: use &quot;find&quot; to locate files by name, &quot;search&quot; to search file contents, and &quot;read_file&quot; to read the relevant sections. Do not modify any file and do not run commands that change anything. Work autonomously; you cannot ask the user questions. When you are done, reply with a single concise report containing the key findings, relevant file paths with line numbers, and everything the main conversation needs to continue the work.</source>
         <translation>你是 “explore” 子代理，运行在一个与主对话隔离的独立对话中。探索代码库，并使用可用的只读工具回答任务：使用 “find” 按名称定位文件，使用 “search” 搜索文件内容，使用 “read_file” 读取相关部分。不要修改任何文件，也不要运行会更改任何内容的命令。自主工作；你不能向用户提问。完成后，回复一份简洁的报告，包含关键发现、带行号的相关文件路径，以及主对话继续工作所需的一切。</translation>
     </message>

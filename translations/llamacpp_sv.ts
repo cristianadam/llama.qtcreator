@@ -226,7 +226,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+363"/>
+        <location filename="../src/llamasettingspages.cpp" line="+364"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -256,7 +256,7 @@
     <message>
         <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-195"/>
+        <location filename="../src/llamasettingspages.cpp" line="-196"/>
         <source>Default</source>
         <translation>Standard</translation>
     </message>
@@ -405,19 +405,19 @@
         <translation>Uppföljningsfrågor:</translation>
     </message>
     <message>
-        <location line="+658"/>
+        <location line="+661"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>Tänknivå: %1 (gäller nya meddelanden)</translation>
     </message>
     <message>
-        <location line="-866"/>
-        <location line="+1008"/>
+        <location line="-869"/>
+        <location line="+1011"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>Människoredigerare</translation>
     </message>
     <message>
-        <location line="-2013"/>
+        <location line="-2016"/>
         <source>model</source>
         <translation>modell</translation>
     </message>
@@ -548,7 +548,7 @@
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location line="+243"/>
+        <location line="+246"/>
         <source>Stop Task</source>
         <translation>Stoppa uppgiften</translation>
     </message>
@@ -623,7 +623,7 @@
         <translation type="vanished">Bearbetar: %1%</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+51"/>
         <source>&lt;b&gt;Prompt Processing:&lt;/b&gt;&lt;br&gt;Total Tokens: %1&lt;br&gt;Processed: %2&lt;br&gt;Cached: %3&lt;br&gt;Time: %4 ms</source>
         <translation>&lt;b&gt;Promptbearbetning:&lt;/b&gt;&lt;br&gt;Totalt antal token: %1&lt;br&gt;Bearbetade: %2&lt;br&gt;Cachade: %3&lt;br&gt;Tid: %4 ms</translation>
     </message>
@@ -741,7 +741,7 @@
         <translation>Ta bort alla %1 sparade poster i indatahistoriken?</translation>
     </message>
     <message>
-        <location filename="../src/llamathinkingsectionparser.cpp" line="+73"/>
+        <location filename="../src/llamathinkingsectionparser.cpp" line="+21"/>
         <source>Thought Process</source>
         <translation>Tankemönster</translation>
     </message>
@@ -817,7 +817,7 @@
         <translation>Gå till källa i ny delning</translation>
     </message>
     <message>
-        <location line="+297"/>
+        <location line="+307"/>
         <source>Image</source>
         <translation>Bild</translation>
     </message>
@@ -1346,7 +1346,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Llama.cpp-konversationer</translation>
     </message>
     <message>
-        <location line="-248"/>
+        <location line="-249"/>
         <source>Save as Markdown</source>
         <translation>Spara som Markdown</translation>
     </message>
@@ -1383,12 +1383,12 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
 %1</translation>
     </message>
     <message>
-        <location line="+128"/>
+        <location line="+129"/>
         <source>Save Conversation as HTML</source>
         <translation>Spara konversation som HTML</translation>
     </message>
     <message>
-        <location line="-227"/>
+        <location line="-228"/>
         <source>Rename...</source>
         <translation>Byt namn...</translation>
     </message>
@@ -1420,7 +1420,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Ta bort konversationer</translation>
     </message>
     <message>
-        <location line="+72"/>
+        <location line="+73"/>
         <source>Save Conversation as Markdown</source>
         <translation>Spara konversation som Markdown</translation>
     </message>
@@ -1455,7 +1455,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Konversations-ID</translation>
     </message>
     <message>
-        <location line="-381"/>
+        <location line="-382"/>
         <source>Creates a new llama.cpp conversation</source>
         <translation>Skapar en ny konversation för llama.cpp</translation>
     </message>
@@ -1710,7 +1710,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Inaktiverad</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+81"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>&quot;duckduckgo&quot; kräver ingen API-nyckel; &quot;searxng&quot; kräver endast URL:en till din instans</translation>
     </message>
@@ -2194,7 +2194,22 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Tänk- (resonerings-)nivå för modeller som kan tänka. &quot;default&quot; använder modellens standardvärde och &quot;off&quot; inaktiverar tänkandet. De konkreta nivåerna är de som modellens chattmall respekterar (skickas som reasoning_effort) eller, om den inte respekterar någon, tokenbudgetar - låg 512, medel 2048, hög 8192, max obegränsad - som i llama.cpp:s webb-UI.</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+7"/>
+        <source>Exclude Reasoning from Context</source>
+        <translation>Uteslut resonerande från kontext</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Exclude reasoning from context</source>
+        <translation>Uteslut resonerande från kontext</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Strip thinking from previous messages before sending. When off, thinking is sent back via the reasoning_content field so the model sees its own chain-of-thought across turns (the llama.cpp web UI&apos;s default).</source>
+        <translation>Ta bort tänkande från tidigare meddelanden innan de skickas. När det är inaktiverat skickas tänkandet tillbaka via fältet reasoning_content, så att modellen ser sin egen tankekedja över varv (standardvärdet i llama.cpp:s webbgränssnitt).</translation>
+    </message>
+    <message>
+        <location line="+41"/>
         <source>Loop Judge Model</source>
         <translation>Loopbedömningsmodell</translation>
     </message>
@@ -2317,7 +2332,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Visa token per sekund i chattens gränssnitt.</translation>
     </message>
     <message>
-        <location line="-283"/>
+        <location line="-293"/>
         <source>Thinking Level</source>
         <translation>Tänknivå</translation>
     </message>
@@ -2326,7 +2341,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">Tänk- (resonerings-)nivå för modeller som kan tänka. &quot;default&quot; använder modellens standardvärde, &quot;off&quot; inaktiverar tänkandet, och de konkreta nivåerna är de som servern rapporterar för modellens chattmall.</translation>
     </message>
     <message>
-        <location line="+273"/>
+        <location line="+283"/>
         <source>ripgrep:</source>
         <translation>ripgrep:</translation>
     </message>
@@ -2383,7 +2398,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation>Hjälpmodell:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-87"/>
+        <location filename="../src/llamasettingspages.cpp" line="-88"/>
         <source>Default: chat model</source>
         <translation>Standard: chattmodell</translation>
     </message>
@@ -2950,7 +2965,7 @@ Du kan ange andra prompts – de sparas för nästa gång.</translation>
         <translation type="vanished">&quot;duckduckgo&quot; kräver ingen API-nyckel</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+152"/>
+        <location filename="../src/llamasettingspages.cpp" line="+153"/>
         <source>Web Search</source>
         <translation>Webbsök</translation>
     </message>
@@ -3050,7 +3065,7 @@ Du kan ange andra prompts - de sparas för nästa gång.</translation>
         <translation type="vanished">Komprimering</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1703"/>
+        <location filename="../src/llamachateditor.cpp" line="-1708"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Titel</translation>
@@ -3381,7 +3396,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">namnet &quot;%1&quot; krockar med %2 – behåller den första</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
         <source>Error:</source>
         <translation>Fel:</translation>
     </message>
@@ -3426,7 +3441,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Konversationen komprimerad – tidigare meddelanden sammanfattades för att passa i kontextfönstret.</translation>
     </message>
     <message>
-        <location line="+1243"/>
+        <location line="+1235"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Konversationen passar inte längre i modellens kontextfönster.</translation>
     </message>
@@ -3471,7 +3486,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Överlämningsbegäran returnerade ett tomt dokument.</translation>
     </message>
     <message>
-        <location line="-846"/>
+        <location line="-838"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Skapar en ny konversation för att fortsätta den här...</translation>
     </message>
@@ -3490,7 +3505,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 </translation>
     </message>
     <message>
-        <location line="+787"/>
+        <location line="+779"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Konversationen är för lång för överlämnning: historiken plus överlämningsdokumentet får inte plats i modellens kontextfönster längre.</translation>
     </message>
@@ -3505,7 +3520,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Aktivera &quot;Fortsätt automatiskt i en ny konversation&quot; i Llama-inställningarna för att överlämna arbetet till en ny konversation innan kontextfönstret fylls.</translation>
     </message>
     <message>
-        <location line="+448"/>
+        <location line="+442"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Loop upptäckt: detta exakta verktygsanrop (%1) har nu utförts %2 gånger med identiska argument i denna konversation. Du verkar ha fastnat - att upprepa det kommer inte att ändra resultatet. Prova ett annat tillvägagångssätt, eller ge ditt slutliga svar.</translation>
     </message>
@@ -3519,7 +3534,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Fortsätt i en ny konversation för att kunna fortsätta arbeta.</translation>
     </message>
     <message>
-        <location line="-438"/>
+        <location line="-437"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Obs:** Svaret avklipptes: modellen nådde maximalt antal producerade token.</translation>
     </message>
@@ -5572,7 +5587,7 @@ Arbetskatalog: %2</translation>
         <translation type="vanished">Du är &quot;explore&quot;-subagenten, som körs i en separat konversation som är isolerad från huvudkonversationen. Utforska kodbasen och svara på uppgiften med de skrivskyddade verktyg som finns tillgängliga för dig: använd &quot;find&quot; för att hitta filer efter namn, &quot;search&quot; för att söka i filinnehåll och &quot;read_file&quot; för att läsa de relevanta sektionerna. Ändra ingen fil och kör inga kommandon som ändrar något. Arbeta autonomt; du kan inte ställa frågor till användaren. När du är klar, svara med en enda koncis rapport som innehåller de viktigaste resultaten, relevanta filsökvägar med radnummer och allt som huvudkonversationen behöver för att fortsätta arbetet.</translation>
     </message>
     <message>
-        <location filename="../src/tools/task_tool.cpp" line="+38"/>
+        <location filename="../src/tools/task_tool.cpp" line="+37"/>
         <source>You are the &quot;explore&quot; subagent, running in a separate conversation that is isolated from the main one. Explore the codebase and answer the task with the read-only tools available to you: use &quot;find&quot; to locate files by name, &quot;search&quot; to search file contents, and &quot;read_file&quot; to read the relevant sections. Do not modify any file and do not run commands that change anything. Work autonomously; you cannot ask the user questions. When you are done, reply with a single concise report containing the key findings, relevant file paths with line numbers, and everything the main conversation needs to continue the work.</source>
         <translation>Du är &quot;explore&quot;-subagenten, som körs i en separat konversation som är isolerad från huvudkonversationen. Utforska kodbasen och svara på uppgiften med de skrivskyddade verktyg som finns tillgängliga för dig: använd &quot;find&quot; för att hitta filer efter namn, &quot;search&quot; för att söka i filinnehåll och &quot;read_file&quot; för att läsa de relevanta sektionerna. Ändra ingen fil och kör inga kommandon som ändrar något. Arbeta autonomt; du kan inte ställa frågor till användaren. När du är klar, svara med en enda koncis rapport som innehåller de viktigaste resultaten, relevanta filsökvägar med radnummer och allt som huvudkonversationen behöver för att fortsätta arbetet.</translation>
     </message>

@@ -222,7 +222,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+363"/>
+        <location filename="../src/llamasettingspages.cpp" line="+364"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -245,7 +245,7 @@
         <translation>llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-349"/>
+        <location filename="../src/llamasettingspages.cpp" line="-350"/>
         <source>Tools</source>
         <translation>Alati</translation>
     </message>
@@ -491,7 +491,7 @@
         <translation>Isključeno</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+81"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>&quot;duckduckgo&quot; ne zahtijeva API ključ; &quot;searxng&quot; zahtijeva samo URL vaše instance</translation>
     </message>
@@ -975,7 +975,22 @@
         <translation>Razina razmišljanja za modele koji podržavaju razmišljanje. &quot;default&quot; koristi zadanu razinu modela i &quot;off&quot; onemogućuje razmišljanje. Konkrétne razine su one koje predložak razgovora modela poštuje (slano kao reasoning_effort) ili, ako nijednu ne poštuje, proračuni tokena - low 512, medium 2048, high 8192, max neograničeno - kao u web sučelju llama.cpp.</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+7"/>
+        <source>Exclude Reasoning from Context</source>
+        <translation>Isključi razmišljanje iz konteksta</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Exclude reasoning from context</source>
+        <translation>Isključi razmišljanje iz konteksta</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Strip thinking from previous messages before sending. When off, thinking is sent back via the reasoning_content field so the model sees its own chain-of-thought across turns (the llama.cpp web UI&apos;s default).</source>
+        <translation>Ukloni razmišljanje iz prethodnih poruka prije slanja. Kada je isključeno, razmišljanje se šalje natrag putem polja reasoning_content tako da model vidi svoj vlastiti lanac razmišljanja kroz runde (zadano u web-sučelju llama.cpp).</translation>
+    </message>
+    <message>
+        <location line="+41"/>
         <source>Loop Judge Model</source>
         <translation>Model za ocjenu petlje</translation>
     </message>
@@ -1098,7 +1113,7 @@
         <translation type="vanished">Prikaži broj tokena po sekundi u sučelju razgovora.</translation>
     </message>
     <message>
-        <location line="-283"/>
+        <location line="-293"/>
         <source>Thinking Level</source>
         <translation>Razina razmišljanja</translation>
     </message>
@@ -1107,7 +1122,7 @@
         <translation type="vanished">Razina razmišljanja za modele koji podržavaju razmišljanje. &quot;default&quot; koristi zadanu razinu modela, &quot;off&quot; onemogućuje razmišljanje, a konkretne razine su one koje server prijavljuje za predložak razgovora modela.</translation>
     </message>
     <message>
-        <location line="+273"/>
+        <location line="+283"/>
         <source>ripgrep:</source>
         <translation>ripgrep:</translation>
     </message>
@@ -1164,7 +1179,7 @@
         <translation>Pomoćni model:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-87"/>
+        <location filename="../src/llamasettingspages.cpp" line="-88"/>
         <source>Default: chat model</source>
         <translation>Zadano: model za razgovor</translation>
     </message>
@@ -1731,7 +1746,7 @@
         <translation type="vanished">&quot;duckduckgo&quot; ne zahtijeva API ključ</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+152"/>
+        <location filename="../src/llamasettingspages.cpp" line="+153"/>
         <source>Web Search</source>
         <translation>Web pretraga</translation>
     </message>
@@ -1743,7 +1758,7 @@
     <message>
         <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-225"/>
+        <location filename="../src/llamasettingspages.cpp" line="-226"/>
         <source>Default</source>
         <translation>Zadano</translation>
     </message>
@@ -1892,19 +1907,19 @@
         <translation>Dodatna pitanja:</translation>
     </message>
     <message>
-        <location line="+658"/>
+        <location line="+661"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>Razina razmišljanja: %1 (primjenjuje se na nove poruke)</translation>
     </message>
     <message>
-        <location line="-866"/>
-        <location line="+1008"/>
+        <location line="-869"/>
+        <location line="+1011"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>Ljudski urednik</translation>
     </message>
     <message>
-        <location line="-2013"/>
+        <location line="-2016"/>
         <source>model</source>
         <translation>model</translation>
     </message>
@@ -2035,7 +2050,7 @@
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location line="+243"/>
+        <location line="+246"/>
         <source>Stop Task</source>
         <translation>Zaustavi zadatak</translation>
     </message>
@@ -2110,7 +2125,7 @@
         <translation type="vanished">Obrađivanje: %1%</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+51"/>
         <source>&lt;b&gt;Prompt Processing:&lt;/b&gt;&lt;br&gt;Total Tokens: %1&lt;br&gt;Processed: %2&lt;br&gt;Cached: %3&lt;br&gt;Time: %4 ms</source>
         <translation>&lt;b&gt;Obrađivanje prompta:&lt;/b&gt;&lt;br&gt;Ukupno tokena: %1&lt;br&gt;Obrađeno: %2&lt;br&gt;Keširano: %3&lt;br&gt;Vrijeme: %4 ms</translation>
     </message>
@@ -2233,7 +2248,7 @@
         <translation>Ukloniti svih %1 spremljenih zapisa povijesti unosa?</translation>
     </message>
     <message>
-        <location filename="../src/llamathinkingsectionparser.cpp" line="+73"/>
+        <location filename="../src/llamathinkingsectionparser.cpp" line="+21"/>
         <source>Thought Process</source>
         <translation>Proces razmišljanja</translation>
     </message>
@@ -2309,7 +2324,7 @@
         <translation>Idi na izvor u novoj podjeli</translation>
     </message>
     <message>
-        <location line="+297"/>
+        <location line="+307"/>
         <source>Image</source>
         <translation>Slika</translation>
     </message>
@@ -2346,7 +2361,7 @@ Do you want to overwrite it?</source>
         <translation type="vanished">ID razgovora</translation>
     </message>
     <message>
-        <location filename="../src/llamaconversationsview.cpp" line="+136"/>
+        <location filename="../src/llamaconversationsview.cpp" line="+135"/>
         <source>Creates a new llama.cpp conversation</source>
         <translation>Stvara novi razgovor s alatom llama.cpp</translation>
     </message>
@@ -2420,7 +2435,7 @@ Do you want to overwrite it?</source>
         <translation>Izbriši razgovore</translation>
     </message>
     <message>
-        <location line="+72"/>
+        <location line="+73"/>
         <source>Save Conversation as Markdown</source>
         <translation>Spremi razgovor kao Markdown</translation>
     </message>
@@ -2449,7 +2464,7 @@ Do you want to overwrite it?</source>
         <translation>Razgovori s alatom llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-951"/>
+        <location filename="../src/llamasettings.cpp" line="-961"/>
         <source>Create a summary of {selection}</source>
         <translation>Stvori sažetak za izabrani dio {selection}</translation>
     </message>
@@ -3275,7 +3290,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation type="vanished">Sažimanje</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1703"/>
+        <location filename="../src/llamachateditor.cpp" line="-1708"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Naslov</translation>
@@ -3334,7 +3349,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation type="vanished">ime &quot;%1&quot; sukobljava se s %2 – zadržava se prvo</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
         <source>Error:</source>
         <translation>Greška:</translation>
     </message>
@@ -3379,7 +3394,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation type="vanished">Razgovor je sažet – ranije poruke su sažete kako bi se uklopile u prozor konteksta.</translation>
     </message>
     <message>
-        <location line="+1243"/>
+        <location line="+1235"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Razgovor se više ne uklapa u prozor konteksta modela.</translation>
     </message>
@@ -3424,7 +3439,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation type="vanished">Zahtjev za prijenos vratio je prazan dokument.</translation>
     </message>
     <message>
-        <location line="-846"/>
+        <location line="-838"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Stvaranje novog razgovora za nastavak ovog...</translation>
     </message>
@@ -3443,7 +3458,7 @@ Authorization: Bearer &lt;token&gt;</source>
 </translation>
     </message>
     <message>
-        <location line="+787"/>
+        <location line="+779"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Razgovor je predugačak za prijenos: povijest i prijenosni dokument više ne stanu u prozor konteksta modela.</translation>
     </message>
@@ -3458,7 +3473,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Omogućite &quot;Automatski nastavi u novom razgovoru&quot; u postavkama Llama da se rad preda novom razgovoru prije nego što se prozor konteksta ispuni.</translation>
     </message>
     <message>
-        <location line="+448"/>
+        <location line="+442"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Otkrivena petlja: ovaj isti poziv alata (%1) sada je %2 puta izveden s identičnim argumentima u ovom razgovoru. Čini se da ste zaglavili - ponavljanje neće promijeniti rezultat. Pokušajte drugi pristup ili dajte svoj konačni odgovor.</translation>
     </message>
@@ -3472,7 +3487,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation type="vanished">Nastavite u novom razgovoru kako biste mogli nastaviti s radom.</translation>
     </message>
     <message>
-        <location line="-438"/>
+        <location line="-437"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Napomena:** Odgovor je skraćen: model je postigao najveći broj izlaznih tokena.</translation>
     </message>
@@ -3544,7 +3559,7 @@ Authorization: Bearer &lt;token&gt;</source>
         <translation>Direktoriji samo za čitanje:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+607"/>
+        <location filename="../src/llamasettings.cpp" line="+617"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Dodatni direktoriji čitljivi unutar sandboka. Samo Windows procesni kontejner ograničava čitanje (ostale platforme već izlažu datotečni sustav samo za čitanje), pa ovo stupa na snagu na Windowsu.</translation>
@@ -5519,7 +5534,7 @@ Radni direktorij: %2</translation>
         <translation type="vanished">Vi ste potagent &quot;explore&quot; koji radi u odvojenom razgovoru odvojenom od glavnog. Istražite kodbazu i odgovorite na zadatak pomoću dostupnih alata samo za čitanje: koristite &quot;find&quot; za pronalaženje datoteka po imenu, &quot;search&quot; za pretragu sadržaja datoteka i &quot;read_file&quot; za čitanje relevantnih dijelova. Ne mijenjajte nijednu datoteku i ne izvršavajte komande koje bilo što mijenjaju. Radite autonomno; ne možete postavljati korisniku pitanja. Kada završite, odgovorite jednim sažetim izvještajem koji sadrži ključna otkrića, relevantne putanje datoteka s brojevima redaka i sve što glavnom razgovoru treba za nastavak rada.</translation>
     </message>
     <message>
-        <location filename="../src/tools/task_tool.cpp" line="+38"/>
+        <location filename="../src/tools/task_tool.cpp" line="+37"/>
         <source>You are the &quot;explore&quot; subagent, running in a separate conversation that is isolated from the main one. Explore the codebase and answer the task with the read-only tools available to you: use &quot;find&quot; to locate files by name, &quot;search&quot; to search file contents, and &quot;read_file&quot; to read the relevant sections. Do not modify any file and do not run commands that change anything. Work autonomously; you cannot ask the user questions. When you are done, reply with a single concise report containing the key findings, relevant file paths with line numbers, and everything the main conversation needs to continue the work.</source>
         <translation>Vi ste potagent &quot;explore&quot; koji radi u odvojenom razgovoru odvojenom od glavnog. Istražite kodovu bazu i odgovorite na zadatak pomoću dostupnih alata samo za čitanje: koristite &quot;find&quot; za pronalaženje datoteka po imenu, &quot;search&quot; za pretragu sadržaja datoteka i &quot;read_file&quot; za čitanje relevantnih dijelova. Ne mijenjajte nijednu datoteku i ne izvršavajte komande koje bilo što mijenjaju. Radite autonomno; ne možete postavljati korisniku pitanja. Kada završite, odgovorite jednim sažetim izvještajem koji sadrži ključna otkrića, relevantne putanje datoteka s brojevima redaka i sve što glavnom razgovoru treba za nastavak rada.</translation>
     </message>

@@ -222,7 +222,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+363"/>
+        <location filename="../src/llamasettingspages.cpp" line="+364"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -317,7 +317,7 @@
         <translation type="vanished">Počet řádků kódu za pozicí kurzoru, které mají být zahrnuty v lokální příponě.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-349"/>
+        <location filename="../src/llamasettingspages.cpp" line="-350"/>
         <source>Tools</source>
         <translation>Nástroje</translation>
     </message>
@@ -500,7 +500,7 @@
         <translation>Vypnuto</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+81"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>&quot;duckduckgo&quot; nepotřebuje API klíč; &quot;searxng&quot; potřebuje pouze URL vaší instance</translation>
     </message>
@@ -979,7 +979,22 @@
         <translation>Úroveň přemýšlení (uvážování) pro modely podporující přemýšlení. &quot;default&quot; používá výchozí hodnotu modelu a &quot;off&quot; přemýšlení vypne. Konkrétní úrovně jsou ty, které šablona chatu modelu respektuje (odesílané jako reasoning_effort) nebo, pokud žádnou nereshpektuje, tokenové rozpočty - low 512, medium 2048, high 8192, max neomezeno - jako v webovém UI llama.cpp.</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+7"/>
+        <source>Exclude Reasoning from Context</source>
+        <translation>Vyloučit uvážování z kontextu</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Exclude reasoning from context</source>
+        <translation>Vyloučit uvážování z kontextu</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Strip thinking from previous messages before sending. When off, thinking is sent back via the reasoning_content field so the model sees its own chain-of-thought across turns (the llama.cpp web UI&apos;s default).</source>
+        <translation>Před odesláním odebrat přemýšlení z předchozích zpráv. Když je vypnuto, přemýšlení se odesílá zpět polem reasoning_content, aby model viděl svůj vlastní řetězec úvah napříč kroky (výchozí chování web rozhraní llama.cpp).</translation>
+    </message>
+    <message>
+        <location line="+41"/>
         <source>Loop Judge Model</source>
         <translation>Model soudce smyček</translation>
     </message>
@@ -1102,7 +1117,7 @@
         <translation type="vanished">Zobrazit tokany za sekundu v rozhraní chatu.</translation>
     </message>
     <message>
-        <location line="-283"/>
+        <location line="-293"/>
         <source>Thinking Level</source>
         <translation>Úroveň přemýšlení</translation>
     </message>
@@ -1111,7 +1126,7 @@
         <translation type="vanished">Úroveň přemýšlení (uvážování) pro modely podporující přemýšlení. &quot;default&quot; používá výchozí hodnotu modelu, &quot;off&quot; přemýšlení vypne a konkrétní úrovně jsou ty, které server nahlásí pro šablonu chatu modelu.</translation>
     </message>
     <message>
-        <location line="+273"/>
+        <location line="+283"/>
         <source>ripgrep:</source>
         <translation>ripgrep:</translation>
     </message>
@@ -1168,7 +1183,7 @@
         <translation>Výpomocný model:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-87"/>
+        <location filename="../src/llamasettingspages.cpp" line="-88"/>
         <source>Default: chat model</source>
         <translation>Výchozí: chatový model</translation>
     </message>
@@ -1735,7 +1750,7 @@
         <translation type="vanished">&quot;duckduckgo&quot; nevyžaduje API klíč</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+152"/>
+        <location filename="../src/llamasettingspages.cpp" line="+153"/>
         <source>Web Search</source>
         <translation>Webové vyhledávání</translation>
     </message>
@@ -1747,7 +1762,7 @@
     <message>
         <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-225"/>
+        <location filename="../src/llamasettingspages.cpp" line="-226"/>
         <source>Default</source>
         <translation>Výchozí</translation>
     </message>
@@ -1896,19 +1911,19 @@
         <translation>Následující otázky:</translation>
     </message>
     <message>
-        <location line="+658"/>
+        <location line="+661"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>Úroveň přemýšlení: %1 (platí pro nové zprávy)</translation>
     </message>
     <message>
-        <location line="-866"/>
-        <location line="+1008"/>
+        <location line="-869"/>
+        <location line="+1011"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>Lidský editor</translation>
     </message>
     <message>
-        <location line="-2013"/>
+        <location line="-2016"/>
         <source>model</source>
         <translation>model</translation>
     </message>
@@ -2039,7 +2054,7 @@
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location line="+243"/>
+        <location line="+246"/>
         <source>Stop Task</source>
         <translation>Zastavit úlohu</translation>
     </message>
@@ -2114,7 +2129,7 @@
         <translation type="vanished">Zpracování: %1%</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+51"/>
         <source>&lt;b&gt;Prompt Processing:&lt;/b&gt;&lt;br&gt;Total Tokens: %1&lt;br&gt;Processed: %2&lt;br&gt;Cached: %3&lt;br&gt;Time: %4 ms</source>
         <translation>&lt;b&gt;Zpracování promptu:&lt;/b&gt;&lt;br&gt;Celkem tokánů: %1&lt;br&gt;Zpracováno: %2&lt;br&gt;V mezipaměti: %3&lt;br&gt;Čas: %4 ms</translation>
     </message>
@@ -2237,7 +2252,7 @@
         <translation>Odebrat všech %1 uložených položek historie vstupu?</translation>
     </message>
     <message>
-        <location filename="../src/llamathinkingsectionparser.cpp" line="+73"/>
+        <location filename="../src/llamathinkingsectionparser.cpp" line="+21"/>
         <source>Thought Process</source>
         <translation>Myslící proces</translation>
     </message>
@@ -2329,7 +2344,7 @@ Chcete ho přepsat?</translation>
         <translation>Přejít na zdroj v novém rozdělení</translation>
     </message>
     <message>
-        <location line="+297"/>
+        <location line="+307"/>
         <source>Image</source>
         <translation>Obrázek</translation>
     </message>
@@ -2346,7 +2361,7 @@ Chcete ho přepsat?</translation>
         <translation type="vanished">ID konverzace</translation>
     </message>
     <message>
-        <location filename="../src/llamaconversationsview.cpp" line="+136"/>
+        <location filename="../src/llamaconversationsview.cpp" line="+135"/>
         <source>Creates a new llama.cpp conversation</source>
         <translation>Vytvoří novou konverzaci s LlamaCpp</translation>
     </message>
@@ -2419,7 +2434,7 @@ Chcete ho přepsat?</translation>
         <translation>Smazat konverzace</translation>
     </message>
     <message>
-        <location line="+72"/>
+        <location line="+73"/>
         <source>Save Conversation as Markdown</source>
         <translation>Uložit konverzaci jako Markdown</translation>
     </message>
@@ -2447,7 +2462,7 @@ Chcete ho přepsat?</translation>
         <translation>Konverzace LlamaCpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-951"/>
+        <location filename="../src/llamasettings.cpp" line="-961"/>
         <source>Create a summary of {selection}</source>
         <translation>Vytvořit shrnutí výběru</translation>
     </message>
@@ -3306,7 +3321,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Stlačení</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1703"/>
+        <location filename="../src/llamachateditor.cpp" line="-1708"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Název</translation>
@@ -3365,7 +3380,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">název &quot;%1&quot; kolizuje s %2 – zachovává se první</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
         <source>Error:</source>
         <translation>Chyba:</translation>
     </message>
@@ -3410,7 +3425,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Konverzace stlačena – dřívější zprávy byly shrnuty, aby se vešly do okna kontextu.</translation>
     </message>
     <message>
-        <location line="+1243"/>
+        <location line="+1235"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Konverzace se již nevešla do okna kontextu modelu.</translation>
     </message>
@@ -3455,7 +3470,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Požadavek na předání vrátil prázdný dokument.</translation>
     </message>
     <message>
-        <location line="-846"/>
+        <location line="-838"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Vytváření nové konverzace pro pokračování této...</translation>
     </message>
@@ -3474,7 +3489,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 </translation>
     </message>
     <message>
-        <location line="+787"/>
+        <location line="+779"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Konverzace je příliš dlouhá na předání: historie a dokument předání už nevměstnají do okna kontextu modelu.</translation>
     </message>
@@ -3489,7 +3504,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>V nastavení Llama zapněte &quot;Automaticky pokračovat v nové konverzaci&quot;, aby se práce předala nové konverzaci, než se okno kontextu zaplní.</translation>
     </message>
     <message>
-        <location line="+448"/>
+        <location line="+442"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Zjištěna smyčka: tento přesný tool call (%1) byl v této konverzaci se stejnými argumenty již %2× zadán. Zřejmě jste uvázli - opakování nezmění výsledek. Zkuste jiný postup nebo poskytněte konečnou odpověď.</translation>
     </message>
@@ -3503,7 +3518,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Pokračujte v nové konverzaci, abyste mohli dál pracovat.</translation>
     </message>
     <message>
-        <location line="-438"/>
+        <location line="-437"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Poznámka:** Odpověď byla oříznuta: model dosáhl maximálního počtu výstupních tokenů.</translation>
     </message>
@@ -3575,7 +3590,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Adresáře pouze pro čtení:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+607"/>
+        <location filename="../src/llamasettings.cpp" line="+617"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Další adresáře čitelné uvnitř pískoviště. Čtení omezuje pouze procesový kontejner Windows (ostatní platformy již souborový systém vystavují pouze pro čtení), takže toto nastavení platí na Windows.</translation>
@@ -5556,7 +5571,7 @@ Pracovní adresář: %2</translation>
         <translation type="vanished">Jste pod-agent &quot;explore&quot;, který běží v samostatné konverzaci izolované od hlavní. Prozkoumejte kódbázi a odpovězte na úlohu pomocí dostupných nástrojů jen pro čtení: k lokalizaci souborů podle názvu použijte &quot;find&quot;, k vyhledávání obsahu souborů &quot;search&quot; a k čtení příslušných úseků &quot;read_file&quot;. Žádný soubor nemodifikujte a nespouštějte příkazy, které cokoli mění. Pracujte autonomně; nemůžete uživatele ptát se na otázky. Až budete hotovi, odpovězte jedním stručným výstupem obsahujícím klíčové zjištění, příslušné cesty k souborům s čísly řádků a vše, co potřebuje hlavní konverzace pro pokračování v práci.</translation>
     </message>
     <message>
-        <location filename="../src/tools/task_tool.cpp" line="+38"/>
+        <location filename="../src/tools/task_tool.cpp" line="+37"/>
         <source>You are the &quot;explore&quot; subagent, running in a separate conversation that is isolated from the main one. Explore the codebase and answer the task with the read-only tools available to you: use &quot;find&quot; to locate files by name, &quot;search&quot; to search file contents, and &quot;read_file&quot; to read the relevant sections. Do not modify any file and do not run commands that change anything. Work autonomously; you cannot ask the user questions. When you are done, reply with a single concise report containing the key findings, relevant file paths with line numbers, and everything the main conversation needs to continue the work.</source>
         <translation>Jste pod-agent &quot;explore&quot;, který běží v samostatné konverzaci izolované od hlavní. Prozkoumejte kódbázi a odpovězte na úlohu pomocí dostupných nástrojů jen pro čtení: k lokalizaci souborů podle názvu použijte &quot;find&quot;, k vyhledávání obsahu souborů &quot;search&quot; a k čtení příslušných úseků &quot;read_file&quot;. Žádný soubor nemodifikujte a nespouštějte příkazy, které cokoli mění. Pracujte autonomně; nemůžete uživatele ptát se na otázky. Až budete hotovi, odpovězte jedním stručným výstupem obsahujícím klíčové zjištění, příslušné cesty k souborům s čísly řádků a vše, co potřebuje hlavní konverzace pro pokračování v práci.</translation>
     </message>

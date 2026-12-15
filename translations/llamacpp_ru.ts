@@ -226,7 +226,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+363"/>
+        <location filename="../src/llamasettingspages.cpp" line="+364"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -253,7 +253,7 @@
         <translation>llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-349"/>
+        <location filename="../src/llamasettingspages.cpp" line="-350"/>
         <source>Tools</source>
         <translation>Инструменты</translation>
     </message>
@@ -499,7 +499,7 @@
         <translation>Отключено</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+81"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>&quot;duckduckgo&quot; не требует ключа API; для &quot;searxng&quot; нужен только URL вашего экземпляра</translation>
     </message>
@@ -983,7 +983,22 @@
         <translation>Уровень мышления (рассуждения) для моделей, поддерживающих мышление. &quot;default&quot; использует значение по умолчанию модели, а &quot;off&quot; отключает мышление. Конкретные уровни — это те, которые шаблон чата модели поддерживает (отправляется как reasoning_effort) или, если он не поддерживает ни одного, бюджеты токенов - low 512, medium 2048, high 8192, max без ограничений - как в веб-интерфейсе llama.cpp.</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+7"/>
+        <source>Exclude Reasoning from Context</source>
+        <translation>Исключить рассуждения из контекста</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Exclude reasoning from context</source>
+        <translation>Исключить рассуждения из контекста</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Strip thinking from previous messages before sending. When off, thinking is sent back via the reasoning_content field so the model sees its own chain-of-thought across turns (the llama.cpp web UI&apos;s default).</source>
+        <translation>Удалять рассуждения из предыдущих сообщений перед отправкой. Если параметр отключён, рассуждения отправляются обратно через поле reasoning_content, чтобы модель видела свою собственную цепочку рассуждений в рамках диалога (поведение по умолчанию в веб-интерфейсе llama.cpp).</translation>
+    </message>
+    <message>
+        <location line="+41"/>
         <source>Loop Judge Model</source>
         <translation>Модель оценки цикла</translation>
     </message>
@@ -1106,7 +1121,7 @@
         <translation type="vanished">Отображать количество токенов в секунду в интерфейсе чата.</translation>
     </message>
     <message>
-        <location line="-283"/>
+        <location line="-293"/>
         <source>Thinking Level</source>
         <translation>Уровень мышления</translation>
     </message>
@@ -1115,7 +1130,7 @@
         <translation type="vanished">Уровень мышления (рассуждения) для моделей, поддерживающих мышление. &quot;default&quot; использует значение по умолчанию модели, &quot;off&quot; отключает мышление, а конкретные уровни — это те, которые сервер сообщает для шаблона чата модели.</translation>
     </message>
     <message>
-        <location line="+273"/>
+        <location line="+283"/>
         <source>ripgrep:</source>
         <translation>ripgrep:</translation>
     </message>
@@ -1172,7 +1187,7 @@
         <translation>Вспомогательная модель:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-87"/>
+        <location filename="../src/llamasettingspages.cpp" line="-88"/>
         <source>Default: chat model</source>
         <translation>По умолчанию: чат-модель</translation>
     </message>
@@ -1739,7 +1754,7 @@
         <translation type="vanished">Для &quot;duckduckgo&quot; не требуется ключ API</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+152"/>
+        <location filename="../src/llamasettingspages.cpp" line="+153"/>
         <source>Web Search</source>
         <translation>Веб-поиск</translation>
     </message>
@@ -1751,7 +1766,7 @@
     <message>
         <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-225"/>
+        <location filename="../src/llamasettingspages.cpp" line="-226"/>
         <source>Default</source>
         <translation>По умолчанию</translation>
     </message>
@@ -1866,7 +1881,7 @@
         <translation>нет</translation>
     </message>
     <message>
-        <location line="+1180"/>
+        <location line="+1185"/>
         <source>Time: %1</source>
         <translation>Время: %1</translation>
     </message>
@@ -1880,19 +1895,19 @@
         <translation type="vanished">Дополнительные вопросы:</translation>
     </message>
     <message>
-        <location line="-473"/>
+        <location line="-475"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>Уровень мышления: %1 (применяется к новым сообщениям)</translation>
     </message>
     <message>
-        <location line="-866"/>
-        <location line="+1008"/>
+        <location line="-869"/>
+        <location line="+1011"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>Человек-редактор</translation>
     </message>
     <message>
-        <location line="-2013"/>
+        <location line="-2016"/>
         <source>model</source>
         <translation>модель</translation>
     </message>
@@ -2043,7 +2058,7 @@
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location line="+243"/>
+        <location line="+246"/>
         <source>Stop Task</source>
         <translation>Остановить задачу</translation>
     </message>
@@ -2118,7 +2133,7 @@
         <translation type="vanished">Обработка: %1%</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+51"/>
         <source>&lt;b&gt;Prompt Processing:&lt;/b&gt;&lt;br&gt;Total Tokens: %1&lt;br&gt;Processed: %2&lt;br&gt;Cached: %3&lt;br&gt;Time: %4 ms</source>
         <translation>&lt;b&gt;Обработка запроса:&lt;/b&gt;&lt;br&gt;Всего токенов: %1&lt;br&gt;Обработано: %2&lt;br&gt;В кэше: %3&lt;br&gt;Время: %4 мс</translation>
     </message>
@@ -2127,7 +2142,7 @@
         <translation type="vanished">Создание нового разговора, чтобы продолжить этот – суммирование разговора...</translation>
     </message>
     <message>
-        <location line="-1009"/>
+        <location line="-1014"/>
         <source>Follow-up questions:</source>
         <translation>Продолжение разговора:</translation>
     </message>
@@ -2141,7 +2156,7 @@
         <translation type="vanished">Скорость генерации: %1 токенов/с</translation>
     </message>
     <message>
-        <location line="+1606"/>
+        <location line="+1611"/>
         <source>&lt;b&gt;Prompt:&lt;/b&gt;&lt;br&gt;Tokens: %1&lt;br&gt;Time: %2 ms&lt;br&gt;Speed: %3 t/s&lt;br&gt;&lt;br&gt;&lt;b&gt;Generation:&lt;/b&gt;&lt;br&gt;Tokens: %4&lt;br&gt;Time: %5 ms&lt;br&gt;Speed: %6 t/s</source>
         <translation>&lt;b&gt;Запрос:&lt;/b&gt;&lt;br&gt;Токенов: %1&lt;br&gt;Время: %2 мс&lt;br&gt;Скорость: %3 токенов/с&lt;br&gt;&lt;br&gt;&lt;b&gt;Генерация:&lt;/b&gt;&lt;br&gt;Токенов: %4&lt;br&gt;Время: %5 мс&lt;br&gt;Скорость: %6 токенов/с</translation>
     </message>
@@ -2241,7 +2256,7 @@
         <translation>Удалить все %1 сохранённых записей истории ввода?</translation>
     </message>
     <message>
-        <location filename="../src/llamathinkingsectionparser.cpp" line="+73"/>
+        <location filename="../src/llamathinkingsectionparser.cpp" line="+21"/>
         <source>Thought Process</source>
         <translation>Процесс мышления</translation>
     </message>
@@ -2313,7 +2328,7 @@
         <translation>Перейти к исходному коду в новой панели</translation>
     </message>
     <message>
-        <location line="+297"/>
+        <location line="+307"/>
         <source>Image</source>
         <translation>Изображение</translation>
     </message>
@@ -2349,7 +2364,7 @@ Do you want to overwrite it?</source>
         <translation type="vanished">Идентификатор разговора</translation>
     </message>
     <message>
-        <location filename="../src/llamaconversationsview.cpp" line="+136"/>
+        <location filename="../src/llamaconversationsview.cpp" line="+135"/>
         <source>Creates a new llama.cpp conversation</source>
         <translation>Создает новый разговор с llama.cpp</translation>
     </message>
@@ -2423,7 +2438,7 @@ Do you want to overwrite it?</source>
         <translation>Удалить разговоры</translation>
     </message>
     <message>
-        <location line="+72"/>
+        <location line="+73"/>
         <source>Save Conversation as Markdown</source>
         <translation>Сохранить разговор как Markdown</translation>
     </message>
@@ -2452,7 +2467,7 @@ Do you want to overwrite it?</source>
         <translation>Разговоры llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-951"/>
+        <location filename="../src/llamasettings.cpp" line="-961"/>
         <source>Create a summary of {selection}</source>
         <translation>Создать сводку для выделенного</translation>
     </message>
@@ -3319,7 +3334,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Свёртка</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1703"/>
+        <location filename="../src/llamachateditor.cpp" line="-1708"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Заголовок</translation>
@@ -3378,7 +3393,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">имя &quot;%1&quot; конфликтует с %2 – сохраняется первое</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
         <source>Error:</source>
         <translation>Ошибка:</translation>
     </message>
@@ -3423,7 +3438,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Разговор свёрнут – предыдущие сообщения были суммированы для размещения в окне контекста.</translation>
     </message>
     <message>
-        <location line="+1243"/>
+        <location line="+1235"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Разговор больше не помещается в окно контекста модели.</translation>
     </message>
@@ -3468,7 +3483,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Запрос передачи вернул пустой документ.</translation>
     </message>
     <message>
-        <location line="-846"/>
+        <location line="-838"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Создаётся новый разговор для продолжения этого...</translation>
     </message>
@@ -3487,7 +3502,7 @@ You can type any other prompt - they are remembered for next time.</source>
 </translation>
     </message>
     <message>
-        <location line="+787"/>
+        <location line="+779"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Разговор слишком длинный для передачи: история плюс документ передачи больше не помещаются в окно контекста модели.</translation>
     </message>
@@ -3502,7 +3517,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Включите &quot;Автоматически продолжать в новом разговоре&quot; в настройках Llama, чтобы передать работу новому разговору до заполнения окна контекста.</translation>
     </message>
     <message>
-        <location line="+448"/>
+        <location line="+442"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Обнаружен цикл: этот вызов инструмента (%1) был выполнен уже %2 раз(а) с одинаковыми аргументами в этом разговоре. Похоже, вы застряли - повторение не изменит результат. Попробуйте другой подход или дайте итоговый ответ.</translation>
     </message>
@@ -3516,7 +3531,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">Продолжите в новом разговоре, чтобы работать дальше.</translation>
     </message>
     <message>
-        <location line="-438"/>
+        <location line="-437"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Примечание:** Ответ был обрезан: модель достигла максимального количества выходных токенов.</translation>
     </message>
@@ -3588,7 +3603,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation>Каталоги только для чтения:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+607"/>
+        <location filename="../src/llamasettings.cpp" line="+617"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Дополнительные каталоги, доступные для чтения в песочнице. Ограничение на чтение действует только в контейнере процессов Windows (на других платформах файловая система и так доступна только для чтения), поэтому это вступает в силу на Windows.</translation>
@@ -5569,7 +5584,7 @@ Working directory: %2</source>
         <translation type="vanished">Вы — субагент &quot;explore&quot;, работающий в отдельном разговоре, изолированном от основного. Изучите кодовую базу и ответьте на задание с помощью доступных вам инструментов только для чтения: используйте &quot;find&quot; для поиска файлов по имени, &quot;search&quot; для поиска содержимого файлов и &quot;read_file&quot; для чтения соответствующих разделов. Не изменяйте ни один файл и не выполняйте команды, что-либо изменяющие. Работайте автономно; вы не можете задавать пользователю вопросы. По завершении ответьте одним кратким отчётом, содержащим ключевые результаты, пути к соответствующим файлам с номерами строк и всё, что нужно основному разговору, чтобы продолжить работу.</translation>
     </message>
     <message>
-        <location filename="../src/tools/task_tool.cpp" line="+38"/>
+        <location filename="../src/tools/task_tool.cpp" line="+37"/>
         <source>You are the &quot;explore&quot; subagent, running in a separate conversation that is isolated from the main one. Explore the codebase and answer the task with the read-only tools available to you: use &quot;find&quot; to locate files by name, &quot;search&quot; to search file contents, and &quot;read_file&quot; to read the relevant sections. Do not modify any file and do not run commands that change anything. Work autonomously; you cannot ask the user questions. When you are done, reply with a single concise report containing the key findings, relevant file paths with line numbers, and everything the main conversation needs to continue the work.</source>
         <translation>Вы — субагент &quot;explore&quot;, работающий в отдельном разговоре, изолированном от основного. Изучите кодовую базу и ответьте на задание с помощью доступных вам инструментов только для чтения: используйте &quot;find&quot; для поиска файлов по имени, &quot;search&quot; для поиска содержимого файлов и &quot;read_file&quot; для чтения соответствующих разделов. Не изменяйте ни один файл и не выполняйте команды, что-либо изменяющие. Работайте автономно; вы не можете задавать пользователю вопросы. По завершении ответьте одним кратким отчётом, содержащим ключевые результаты, пути к соответствующим файлам с номерами строк и всё, что нужно основному разговору, чтобы продолжить работу.</translation>
     </message>

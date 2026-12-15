@@ -424,7 +424,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+363"/>
+        <location filename="../src/llamasettingspages.cpp" line="+364"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -499,7 +499,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation type="vanished">Nombre de lignes de code après la position du curseur à inclure dans le suffixe local.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-349"/>
+        <location filename="../src/llamasettingspages.cpp" line="-350"/>
         <source>Tools</source>
         <translation>Outils</translation>
     </message>
@@ -720,7 +720,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation>Désactivé</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+81"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>« duckduckgo » ne nécessite aucune clé API ; « searxng » ne nécessite que l&apos;URL de votre instance</translation>
     </message>
@@ -1204,7 +1204,22 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation>Niveau de réflexion (raisonnement) pour les modèles capables de réflexion. « default » utilise la valeur par défaut du modèle et « off » désactive la réflexion. Les niveaux concrets sont ceux que le gabarit de chat du modèle honore (envoyé comme reasoning_effort) ou, s&apos;il n&apos;en honore aucun, des budgets de jetons - low 512, medium 2048, high 8192, max illimité - comme dans l&apos;interface web de llama.cpp.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+7"/>
+        <source>Exclude Reasoning from Context</source>
+        <translation>Exclure le raisonnement du contexte</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Exclude reasoning from context</source>
+        <translation>Exclure le raisonnement du contexte</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Strip thinking from previous messages before sending. When off, thinking is sent back via the reasoning_content field so the model sees its own chain-of-thought across turns (the llama.cpp web UI&apos;s default).</source>
+        <translation>Supprimer la réflexion des messages précédents avant l'envoi. Lorsque l'option est désactivée, la réflexion est renvoyée via le champ reasoning_content, afin que le modèle voie sa propre chaîne de raisonnement d'un tour à l'autre (la valeur par défaut de l'interface web de llama.cpp).</translation>
+    </message>
+    <message>
+        <location line="+19"/>
         <source>Chat Model</source>
         <translation>Modèle de chat</translation>
     </message>
@@ -1890,7 +1905,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation type="vanished">Afficher le nombre de jetons générés par seconde dans l&apos;interface utilisateur du chat.</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-572"/>
+        <location filename="../src/llamasettings.cpp" line="-582"/>
         <source>Thinking Level</source>
         <translation>Niveau de réflexion</translation>
     </message>
@@ -1899,7 +1914,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation type="vanished">Niveau de réflexion (raisonnement) pour les modèles capables de réflexion : « default », « off », « low », « medium », « high » ou « max ».</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+45"/>
         <source>Utility Model</source>
         <translation>Modèle utilitaire</translation>
     </message>
@@ -1909,7 +1924,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation>Modèle utilitaire :</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-167"/>
+        <location filename="../src/llamasettingspages.cpp" line="-168"/>
         <source>Default: chat model</source>
         <translation>Par défaut : modèle de chat</translation>
     </message>
@@ -2125,19 +2140,19 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation>Questions complémentaires :</translation>
     </message>
     <message>
-        <location line="+658"/>
+        <location line="+661"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>Niveau de réflexion : %1 (s&apos;applique aux nouveaux messages)</translation>
     </message>
     <message>
-        <location line="-866"/>
-        <location line="+1008"/>
+        <location line="-869"/>
+        <location line="+1011"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>Éditeur humain</translation>
     </message>
     <message>
-        <location line="-2013"/>
+        <location line="-2016"/>
         <source>model</source>
         <translation>modèle</translation>
     </message>
@@ -2268,7 +2283,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location line="+243"/>
+        <location line="+246"/>
         <source>Stop Task</source>
         <translation>Arrêter la tâche</translation>
     </message>
@@ -2343,7 +2358,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation type="vanished">Traitement : %1%</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+51"/>
         <source>&lt;b&gt;Prompt Processing:&lt;/b&gt;&lt;br&gt;Total Tokens: %1&lt;br&gt;Processed: %2&lt;br&gt;Cached: %3&lt;br&gt;Time: %4 ms</source>
         <translation>&lt;b&gt;Traitement de l&apos;invitation :&lt;/b&gt;&lt;br&gt;Jetons au total : %1&lt;br&gt;Traités : %2&lt;br&gt;En cache : %3&lt;br&gt;Durée : %4 ms</translation>
     </message>
@@ -2533,7 +2548,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation>Aller à la source dans une nouvelle séparation</translation>
     </message>
     <message>
-        <location line="+297"/>
+        <location line="+307"/>
         <source>Image</source>
         <translation>Image</translation>
     </message>
@@ -2562,7 +2577,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation type="vanished">Identifiant de la conversation</translation>
     </message>
     <message>
-        <location filename="../src/llamaconversationsview.cpp" line="+136"/>
+        <location filename="../src/llamaconversationsview.cpp" line="+135"/>
         <source>Creates a new llama.cpp conversation</source>
         <translation>Créer une nouvelle conversation avec Llama.cpp</translation>
     </message>
@@ -2636,7 +2651,7 @@ Souhaitez-vous l&apos;écraser ?</translation>
         <translation>Supprimer les conversations</translation>
     </message>
     <message>
-        <location line="+72"/>
+        <location line="+73"/>
         <source>Save Conversation as Markdown</source>
         <translation>Exporter la conversation sous forme de Markdown</translation>
     </message>
@@ -2707,7 +2722,7 @@ Vous pouvez saisir n&apos;importe quelle autre invitation - elles sont mémoris�
         <translation type="vanished">Résultat suivant</translation>
     </message>
     <message>
-        <location filename="../src/llamathinkingsectionparser.cpp" line="+73"/>
+        <location filename="../src/llamathinkingsectionparser.cpp" line="+21"/>
         <source>Thought Process</source>
         <translation>Processus de réflexion</translation>
     </message>
@@ -2817,7 +2832,7 @@ Vous pouvez saisir n&apos;importe quelle autre invitation - elles sont mémoris�
         <translation type="vanished">Compaction</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1703"/>
+        <location filename="../src/llamachateditor.cpp" line="-1708"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Titre</translation>
@@ -3148,7 +3163,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">le nom « %1 » entre en conflit avec %2 – le premier est conservé</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
         <source>Error:</source>
         <translation>Erreur :</translation>
     </message>
@@ -3193,7 +3208,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Conversation compactée – les messages antérieurs ont été résumés pour tenir dans la fenêtre de contexte.</translation>
     </message>
     <message>
-        <location line="+1243"/>
+        <location line="+1235"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>La conversation ne tient plus dans la fenêtre de contexte du modèle.</translation>
     </message>
@@ -3238,7 +3253,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">La requête de reprise a renvoyé un document vide.</translation>
     </message>
     <message>
-        <location line="-846"/>
+        <location line="-838"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Création d&apos;une nouvelle conversation pour poursuivre celle-ci...</translation>
     </message>
@@ -3257,7 +3272,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 </translation>
     </message>
     <message>
-        <location line="+787"/>
+        <location line="+779"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>La conversation est trop longue pour la transmettre : l&apos;historique et le document de reprise ne tiennent plus dans la fenêtre de contexte du modèle.</translation>
     </message>
@@ -3272,7 +3287,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Activez « Continuer automatiquement dans une nouvelle conversation » dans les paramètres Llama pour transmettre le travail à une nouvelle conversation avant que la fenêtre de contexte ne soit remplie.</translation>
     </message>
     <message>
-        <location line="+448"/>
+        <location line="+442"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Boucle détectée : cet appel d&apos;outil exact (%1) a été émis %2 fois avec des arguments identiques dans cette conversation. Vous semblez bloqué - le répéter ne changera pas le résultat. Essayez une autre approche, ou donnez votre réponse finale.</translation>
     </message>
@@ -3286,7 +3301,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Poursuivez dans une nouvelle conversation pour continuer à travailler.</translation>
     </message>
     <message>
-        <location line="-438"/>
+        <location line="-437"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Remarque :** la réponse a été tronquée : le modèle a atteint le nombre maximal de jetons de sortie.</translation>
     </message>
@@ -5803,7 +5818,7 @@ Vous pouvez saisir n&apos;importe quelle autre invite – elles sont mémorisée
         <translation type="vanished">Vous êtes le sous-agent « explore », exécuté dans une conversation séparée, isolée de la conversation principale. Explorez la base de code et répondez à la tâche avec les outils en lecture seule qui vous sont disponibles : utilisez « find » pour localiser des fichiers par nom, « search » pour rechercher dans le contenu des fichiers, et « read_file » pour lire les sections pertinentes. Ne modifiez aucun fichier et n&apos;exécutez aucune commande qui modifie quoi que ce soit. Travaillez de manière autonome ; vous ne pouvez pas poser de questions à l&apos;utilisateur. Lorsque vous avez terminé, répondez avec un rapport unique et concis contenant les conclusions clés, les chemins de fichiers pertinents avec les numéros de ligne, et tout ce dont la conversation principale a besoin pour continuer le travail.</translation>
     </message>
     <message>
-        <location filename="../src/tools/task_tool.cpp" line="+38"/>
+        <location filename="../src/tools/task_tool.cpp" line="+37"/>
         <source>You are the &quot;explore&quot; subagent, running in a separate conversation that is isolated from the main one. Explore the codebase and answer the task with the read-only tools available to you: use &quot;find&quot; to locate files by name, &quot;search&quot; to search file contents, and &quot;read_file&quot; to read the relevant sections. Do not modify any file and do not run commands that change anything. Work autonomously; you cannot ask the user questions. When you are done, reply with a single concise report containing the key findings, relevant file paths with line numbers, and everything the main conversation needs to continue the work.</source>
         <translation>Vous êtes le sous-agent « explore », exécuté dans une conversation séparée, isolée de la conversation principale. Explorez la base de code et répondez à la tâche avec les outils en lecture seule qui vous sont disponibles : utilisez « find » pour localiser des fichiers par nom, « search » pour rechercher dans le contenu des fichiers, et « read_file » pour lire les sections pertinentes. Ne modifiez aucun fichier et n&apos;exécutez aucune commande qui modifie quoi que ce soit. Travaillez de manière autonome ; vous ne pouvez pas poser de questions à l&apos;utilisateur. Lorsque vous avez terminé, répondez avec un rapport unique et concis contenant les conclusions clés, les chemins de fichiers pertinents avec les numéros de ligne, et tout ce dont la conversation principale a besoin pour continuer le travail.</translation>
     </message>

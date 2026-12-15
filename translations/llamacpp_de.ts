@@ -222,7 +222,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+363"/>
+        <location filename="../src/llamasettingspages.cpp" line="+364"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -245,7 +245,7 @@
         <translation>llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-349"/>
+        <location filename="../src/llamasettingspages.cpp" line="-350"/>
         <source>Tools</source>
         <translation>Werkzeuge</translation>
     </message>
@@ -492,7 +492,7 @@
         <translation>Deaktiviert</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+81"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>&quot;duckduckgo&quot; benötigt keinen API-Schlüssel; für &quot;searxng&quot; genügt die URL Ihrer Instanz</translation>
     </message>
@@ -971,7 +971,22 @@
         <translation>Denkstufe (Reasoning-Stufe) für Modelle mit Denkfähigkeit. &quot;default&quot; verwendet die Voreinstellung des Modells und &quot;off&quot; deaktiviert das Nachdenken. Die konkreten Stufen sind die, die das Chat-Template des Modells respektiert (gesendet als reasoning_effort) oder, wenn es keine respektiert, Token-Budgets - low 512, medium 2048, high 8192, max unbegrenzt - wie im Web-UI von llama.cpp.</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+7"/>
+        <source>Exclude Reasoning from Context</source>
+        <translation>Reasoning aus dem Kontext ausschließen</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Exclude reasoning from context</source>
+        <translation>Reasoning aus dem Kontext ausschließen</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Strip thinking from previous messages before sending. When off, thinking is sent back via the reasoning_content field so the model sees its own chain-of-thought across turns (the llama.cpp web UI&apos;s default).</source>
+        <translation>Das Denken aus vorherigen Nachrichten entfernen, bevor sie gesendet werden. Wenn die Option deaktiviert ist, wird das Denken über das Feld reasoning_content zurückgesendet, damit das Modell seine eigene Denkkette über die Runden hinweg sieht (die Voreinstellung des Web-UI von llama.cpp).</translation>
+    </message>
+    <message>
+        <location line="+41"/>
         <source>Loop Judge Model</source>
         <translation>Schleifen-Judge-Modell</translation>
     </message>
@@ -1094,7 +1109,7 @@
         <translation type="vanished">Zeigt die Token-Geschwindigkeit pro Sekunde in der Chat-Benutzeroberfläche an.</translation>
     </message>
     <message>
-        <location line="-283"/>
+        <location line="-293"/>
         <source>Thinking Level</source>
         <translation>Denkstufe</translation>
     </message>
@@ -1103,7 +1118,7 @@
         <translation type="vanished">Denkstufe (Reasoning-Stufe) für Modelle mit Denkfähigkeit. &quot;default&quot; verwendet die Voreinstellung des Modells, &quot;off&quot; deaktiviert das Nachdenken, und die konkreten Stufen sind die, die der Server für das Chat-Template des Modells meldet.</translation>
     </message>
     <message>
-        <location line="+273"/>
+        <location line="+283"/>
         <source>ripgrep:</source>
         <translation>ripgrep:</translation>
     </message>
@@ -1160,7 +1175,7 @@
         <translation>Hilfsmodell:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-87"/>
+        <location filename="../src/llamasettingspages.cpp" line="-88"/>
         <source>Default: chat model</source>
         <translation>Standard: Chat-Modell</translation>
     </message>
@@ -1727,7 +1742,7 @@
         <translation type="vanished">&quot;duckduckgo&quot; benötigt keinen API-Schlüssel</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+152"/>
+        <location filename="../src/llamasettingspages.cpp" line="+153"/>
         <source>Web Search</source>
         <translation>Websuche</translation>
     </message>
@@ -1739,7 +1754,7 @@
     <message>
         <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-225"/>
+        <location filename="../src/llamasettingspages.cpp" line="-226"/>
         <source>Default</source>
         <translation>Standard</translation>
     </message>
@@ -1888,19 +1903,19 @@
         <translation>Nachfragefragen:</translation>
     </message>
     <message>
-        <location line="+658"/>
+        <location line="+661"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>Denkstufe: %1 (gilt für neue Nachrichten)</translation>
     </message>
     <message>
-        <location line="-866"/>
-        <location line="+1008"/>
+        <location line="-869"/>
+        <location line="+1011"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>Human Editor</translation>
     </message>
     <message>
-        <location line="-2013"/>
+        <location line="-2016"/>
         <source>model</source>
         <translation>Modell</translation>
     </message>
@@ -2031,7 +2046,7 @@
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location line="+243"/>
+        <location line="+246"/>
         <source>Stop Task</source>
         <translation>Aufgabe stoppen</translation>
     </message>
@@ -2106,7 +2121,7 @@
         <translation type="vanished">Verarbeitung: %1%</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+51"/>
         <source>&lt;b&gt;Prompt Processing:&lt;/b&gt;&lt;br&gt;Total Tokens: %1&lt;br&gt;Processed: %2&lt;br&gt;Cached: %3&lt;br&gt;Time: %4 ms</source>
         <translation>&lt;b&gt;Prompt-Verarbeitung:&lt;/b&gt;&lt;br&gt;Tokens gesamt: %1&lt;br&gt;Verarbeitet: %2&lt;br&gt;Zwischengespeichert: %3&lt;br&gt;Zeit: %4 ms</translation>
     </message>
@@ -2229,7 +2244,7 @@
         <translation>Alle %1 gespeicherten Eingabe-Verlaufseinträge entfernen?</translation>
     </message>
     <message>
-        <location filename="../src/llamathinkingsectionparser.cpp" line="+73"/>
+        <location filename="../src/llamathinkingsectionparser.cpp" line="+21"/>
         <source>Thought Process</source>
         <translation>Denkprozess</translation>
     </message>
@@ -2305,7 +2320,7 @@
         <translation>Zum Quellcode in neuem geteiltem Fenster</translation>
     </message>
     <message>
-        <location line="+297"/>
+        <location line="+307"/>
         <source>Image</source>
         <translation>Bild</translation>
     </message>
@@ -2344,7 +2359,7 @@ Möchten Sie sie überschreiben?</translation>
         <translation type="vanished">Konversations-ID</translation>
     </message>
     <message>
-        <location filename="../src/llamaconversationsview.cpp" line="+136"/>
+        <location filename="../src/llamaconversationsview.cpp" line="+135"/>
         <source>Creates a new llama.cpp conversation</source>
         <translation>Erstellt eine neue Konversation mit llama.cpp</translation>
     </message>
@@ -2418,7 +2433,7 @@ Möchten Sie sie überschreiben?</translation>
         <translation>Konversationen löschen</translation>
     </message>
     <message>
-        <location line="+85"/>
+        <location line="+86"/>
         <location line="+40"/>
         <source>Cannot write file:
 %1</source>
@@ -2455,7 +2470,7 @@ Möchten Sie sie überschreiben?</translation>
         <translation>llama.cpp-Konversationen</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-951"/>
+        <location filename="../src/llamasettings.cpp" line="-961"/>
         <source>Create a summary of {selection}</source>
         <translation>Zusammenfassung von **„{selection}“** erstellen</translation>
     </message>
@@ -3306,7 +3321,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Kompaktierung</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1703"/>
+        <location filename="../src/llamachateditor.cpp" line="-1708"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>Titel</translation>
@@ -3365,7 +3380,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Name &quot;%1&quot; kollidiert mit %2 – der erste bleibt erhalten</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
         <source>Error:</source>
         <translation>Fehler:</translation>
     </message>
@@ -3410,7 +3425,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Konversation kompaktiert – frühere Nachrichten wurden zusammengefasst, um in das Kontextfenster zu passen.</translation>
     </message>
     <message>
-        <location line="+1243"/>
+        <location line="+1235"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Die Konversation passt nicht mehr in das Kontextfenster des Modells.</translation>
     </message>
@@ -3455,7 +3470,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">Die Übergabe-Anfrage hat ein leeres Dokument zurückgegeben.</translation>
     </message>
     <message>
-        <location line="-846"/>
+        <location line="-838"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Erstelle eine neue Konversation, um diese fortzusetzen...</translation>
     </message>
@@ -3474,7 +3489,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 </translation>
     </message>
     <message>
-        <location line="+787"/>
+        <location line="+779"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Die Konversation ist zu lang für eine Übergabe: Verlauf plus Übergabedokument passen nicht mehr in das Kontextfenster des Modells.</translation>
     </message>
@@ -3489,7 +3504,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Aktivieren Sie &quot;Automatisch in einer neuen Konversation fortsetzen&quot; in den Llama-Einstellungen, um die Arbeit zu übergeben, bevor das Kontextfenster voll ist.</translation>
     </message>
     <message>
-        <location line="+448"/>
+        <location line="+442"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Schleife erkannt: Dieser genaue Tool-Aufruf (%1) wurde in dieser Konversation jetzt %2 Mal mit identischen Argumenten ausgeführt. Sie scheinen festgefahren zu sein - es zu wiederholen ändert nichts am Ergebnis. Versuchen Sie einen anderen Ansatz oder geben Sie Ihre endgültige Antwort.</translation>
     </message>
@@ -3503,7 +3518,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">In einer neuen Konversation fortsetzen, um weiterzuarbeiten.</translation>
     </message>
     <message>
-        <location line="-438"/>
+        <location line="-437"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Hinweis:** Die Antwort wurde gekürzt: Das Modell hat die maximale Anzahl an Ausgabetokens erreicht.</translation>
     </message>
@@ -3575,7 +3590,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>Schreibgeschützte Verzeichnisse:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+607"/>
+        <location filename="../src/llamasettings.cpp" line="+617"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>Zusätzliche Verzeichnisse, die innerhalb der Sandbox lesbar sind. Nur der Windows-Prozesscontainer schränkt Lesevorgänge ein (die anderen Plattformen stellen das Dateisystem bereits schreibgeschützt dar), daher greift dies nur auf Windows.</translation>
@@ -5556,7 +5571,7 @@ Arbeitsverzeichnis: %2</translation>
         <translation type="vanished">Sie sind der &quot;explore&quot;-Subagent, der in einer separaten Konversation läuft, die von der Hauptkonversation isoliert ist. Erkunden Sie die Codebase und beantworten Sie die Aufgabe mit den für Sie verfügbaren schreibgeschützten Tools: Verwenden Sie &quot;find&quot;, um Dateien nach Name zu lokalisieren, &quot;search&quot;, um Dateiinhalte zu durchsuchen, und &quot;read_file&quot;, um die relevanten Abschnitte zu lesen. Ändern Sie keine Datei und führen Sie keine Befehle aus, die etwas verändern. Arbeiten Sie autonom; Sie können den Nutzer nicht Fragen stellen. Wenn Sie fertig sind, antworten Sie mit einem einzigen knappen Bericht, der die wichtigsten Erkenntnisse, relevante Dateipfade mit Zeilennummern und alles enthält, was die Hauptkonversation benötigt, um die Arbeit fortzusetzen.</translation>
     </message>
     <message>
-        <location filename="../src/tools/task_tool.cpp" line="+38"/>
+        <location filename="../src/tools/task_tool.cpp" line="+37"/>
         <source>You are the &quot;explore&quot; subagent, running in a separate conversation that is isolated from the main one. Explore the codebase and answer the task with the read-only tools available to you: use &quot;find&quot; to locate files by name, &quot;search&quot; to search file contents, and &quot;read_file&quot; to read the relevant sections. Do not modify any file and do not run commands that change anything. Work autonomously; you cannot ask the user questions. When you are done, reply with a single concise report containing the key findings, relevant file paths with line numbers, and everything the main conversation needs to continue the work.</source>
         <translation>Sie sind der &quot;explore&quot;-Subagent, der in einer separaten Konversation läuft, die von der Hauptkonversation isoliert ist. Erkunden Sie die Codebase und beantworten Sie die Aufgabe mit den für Sie verfügbaren schreibgeschützten Tools: Verwenden Sie &quot;find&quot;, um Dateien nach Name zu lokalisieren, &quot;search&quot;, um Dateiinhalte zu durchsuchen, und &quot;read_file&quot;, um die relevanten Abschnitte zu lesen. Ändern Sie keine Datei und führen Sie keine Befehle aus, die etwas verändern. Arbeiten Sie autonom; Sie können den Nutzer nicht Fragen stellen. Wenn Sie fertig sind, antworten Sie mit einem einzigen knappen Bericht, der die wichtigsten Erkenntnisse, relevante Dateipfade mit Zeilennummern und alles enthält, was die Hauptkonversation benötigt, um die Arbeit fortzusetzen.</translation>
     </message>

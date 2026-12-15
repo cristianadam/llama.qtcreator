@@ -133,19 +133,19 @@
         <translation>Întrebări de urmărire:</translation>
     </message>
     <message>
-        <location line="+658"/>
+        <location line="+661"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>Nivel de gândire: %1 (se aplică mesajelor noi)</translation>
     </message>
     <message>
-        <location line="-866"/>
-        <location line="+1008"/>
+        <location line="-869"/>
+        <location line="+1011"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>Human Editor</translation>
     </message>
     <message>
-        <location line="-2013"/>
+        <location line="-2016"/>
         <source>model</source>
         <translation>model</translation>
     </message>
@@ -296,7 +296,7 @@
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location line="+243"/>
+        <location line="+246"/>
         <source>Stop Task</source>
         <translation>Oprește sarcina</translation>
     </message>
@@ -371,7 +371,7 @@
         <translation type="vanished">Se procesează: %1%</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+51"/>
         <source>&lt;b&gt;Prompt Processing:&lt;/b&gt;&lt;br&gt;Total Tokens: %1&lt;br&gt;Processed: %2&lt;br&gt;Cached: %3&lt;br&gt;Time: %4 ms</source>
         <translation>&lt;b&gt;Procesare prompt:&lt;/b&gt;&lt;br&gt;Tokeni totali: %1&lt;br&gt;Procesate: %2&lt;br&gt;În cache: %3&lt;br&gt;Timp: %4 ms</translation>
     </message>
@@ -495,7 +495,7 @@
         <translation>Doriți să ștergeți toate cele %1 intrări salvate din istoricul de intrare?</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
         <source>Error:</source>
         <translation>Eroare:</translation>
     </message>
@@ -536,7 +536,7 @@
         <translation type="vanished">Conversația a fost compactată - mesajele anterioare au fost rezumate pentru a se încadra în fereastra de context.</translation>
     </message>
     <message>
-        <location line="+1243"/>
+        <location line="+1235"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>Conversația nu se mai încadrează în fereastra de context a modelului.</translation>
     </message>
@@ -581,7 +581,7 @@
         <translation type="vanished">Cererea de preluare a returnat un document gol.</translation>
     </message>
     <message>
-        <location line="-846"/>
+        <location line="-838"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>Se creează o conversație nouă pentru a continua aceasta...</translation>
     </message>
@@ -600,7 +600,7 @@
 </translation>
     </message>
     <message>
-        <location line="+787"/>
+        <location line="+779"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>Conversația este prea lungă pentru a fi preluată: istoricul plus documentul de preluare nu se mai încadrează în fereastra de context a modelului.</translation>
     </message>
@@ -615,7 +615,7 @@
         <translation>Activați „Automatically continue in a new conversation” (Continuare automată într-o conversație nouă) în setările Llama pentru a preda lucrul unei conversații noi înainte ca fereastra de context să se umple.</translation>
     </message>
     <message>
-        <location line="+448"/>
+        <location line="+442"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>Detectată buclă: acest apel de unealtă exact (%1) a fost acum emis de %2 ori cu aceiași parametri în această conversație. Se pare că sunteți blocat - repetarea lui nu va schimba rezultatul. Încercați o altă abordare sau furnizați răspunsul final.</translation>
     </message>
@@ -629,7 +629,7 @@
         <translation type="vanished">Continuați într-o conversație nouă pentru a continua lucrul.</translation>
     </message>
     <message>
-        <location line="-438"/>
+        <location line="-437"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**Notă:** Răspunsul a fost trunchiat: modelul a atins numărul maxim de tokeni de ieșire.</translation>
     </message>
@@ -701,12 +701,12 @@
         <translation>Mergi la sursă în divizare nouă</translation>
     </message>
     <message>
-        <location line="+297"/>
+        <location line="+307"/>
         <source>Image</source>
         <translation>Imagine</translation>
     </message>
     <message>
-        <location filename="../src/llamaconversationsview.cpp" line="+136"/>
+        <location filename="../src/llamaconversationsview.cpp" line="+135"/>
         <source>Creates a new llama.cpp conversation</source>
         <translation>Creează o conversație nouă în llama.cpp</translation>
     </message>
@@ -780,7 +780,7 @@
         <translation>Ștergere conversații</translation>
     </message>
     <message>
-        <location line="+72"/>
+        <location line="+73"/>
         <source>Save Conversation as Markdown</source>
         <translation>Salvare conversație ca Markdown</translation>
     </message>
@@ -1017,7 +1017,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+129"/>
+        <location filename="../src/llamasettingspages.cpp" line="+130"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -1102,7 +1102,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
 {diagnostics}</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-349"/>
+        <location filename="../src/llamasettingspages.cpp" line="-350"/>
         <source>Tools</source>
         <translation>Instrumente</translation>
     </message>
@@ -1122,7 +1122,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Dezactivat</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+81"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>&quot;duckduckgo&quot; nu necesită nicio cheie API; &quot;searxng&quot; necesită doar URL-ul instanței dvs.</translation>
     </message>
@@ -1135,7 +1135,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Activează integrarea cu llama.cpp.</translation>
     </message>
     <message>
-        <location line="-272"/>
+        <location line="-273"/>
         <location filename="../src/serversettingswidget.cpp" line="-382"/>
         <source>Server</source>
         <translation>Server</translation>
@@ -1787,7 +1787,22 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Nivel de gândire (raționament) pentru modele capabile de gândire. &quot;default&quot; folosește implicitul modelului, iar &quot;off&quot; dezactivează gândirea. Nivelurile concrete sunt cele respectate de șablonul de chat al modelului (trimise ca reasoning_effort) sau, dacă nu respectă niciunul, bugete de tokeni - low 512, medium 2048, high 8192, max nelimitat - ca în interfața web a llama.cpp.</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+7"/>
+        <source>Exclude Reasoning from Context</source>
+        <translation>Exclude raționamentul din context</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Exclude reasoning from context</source>
+        <translation>Exclude raționamentul din context</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Strip thinking from previous messages before sending. When off, thinking is sent back via the reasoning_content field so the model sees its own chain-of-thought across turns (the llama.cpp web UI&apos;s default).</source>
+        <translation>Elimină gândirea din mesajele anterioare înainte de trimitere. Când este dezactivat, gândirea este trimisă înapoi prin câmpul reasoning_content, astfel încât modelul să își vadă propriul lanț de gândire de-a lungul tururilor (implicitul interfeței web llama.cpp).</translation>
+    </message>
+    <message>
+        <location line="+19"/>
         <source>Chat Model</source>
         <translation>Model de chat</translation>
     </message>
@@ -1880,7 +1895,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Afișează tokenii pe secundă în interfața chatului.</translation>
     </message>
     <message>
-        <location line="-558"/>
+        <location line="-568"/>
         <source>Thinking Level</source>
         <translation>Nivel de gândire</translation>
     </message>
@@ -1889,7 +1904,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">Nivel de gândire (raționament) pentru modele capabile de gândire. &quot;default&quot; folosește implicitul modelului, &quot;off&quot; dezactivează gândirea, iar nivelurile concrete sunt cele raportate de server pentru șablonul de chat al modelului.</translation>
     </message>
     <message>
-        <location line="+41"/>
+        <location line="+51"/>
         <source>Model used for auxiliary requests such as conversation titles and follow-up suggestions; use a small model to keep the main chat model free. The entries are the models served by the server; a name can also be typed. Default uses the active chat model.</source>
         <translation>Modelul folosit pentru cereri auxiliare, cum ar fi titlurile conversațiilor și sugestiile de întrebări ulterioare; folosiți un model mic pentru a lăsa modelul principal de chat liber. Intrările sunt modelele servite de server; se poate tasta și un nume. Implicit se folosește modelul de chat activ.</translation>
     </message>
@@ -2515,7 +2530,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation type="vanished">&quot;duckduckgo&quot; nu necesită cheie API</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+152"/>
+        <location filename="../src/llamasettingspages.cpp" line="+153"/>
         <source>Web Search</source>
         <translation>Căutare web</translation>
     </message>
@@ -2525,7 +2540,7 @@ Puteți tasta orice alt prompt - ele sunt reținute pentru data viitoare.</trans
         <translation>Prompts</translation>
     </message>
     <message>
-        <location filename="../src/llamathinkingsectionparser.cpp" line="+73"/>
+        <location filename="../src/llamathinkingsectionparser.cpp" line="+21"/>
         <source>Thought Process</source>
         <translation>Proces de gândire</translation>
     </message>
@@ -5442,7 +5457,7 @@ Director de lucru: %2</translation>
         <translation type="vanished">Ești subagentul &quot;explore&quot;, care rulează într-o conversație separată, izolată de cea principală. Explorează codul și răspunde la task cu uneltele doar pentru citire disponibile: folosește &quot;find&quot; pentru a localiza fișiere după nume, &quot;search&quot; pentru a căuta în conținutul fișierelor și &quot;read_file&quot; pentru a citi secțiunile relevante. Nu modifica niciun fișier și nu rula comenzi care schimbă ceva. Lucrează autonom; nu poți pune întrebări utilizatorului. Când ești gata, răspunde cu un singur raport concis care conține principalele constatări, căile relevante ale fișierelor cu numere de linie și tot ce are nevoie conversația principală pentru a continua lucrul.</translation>
     </message>
     <message>
-        <location filename="../src/tools/task_tool.cpp" line="+38"/>
+        <location filename="../src/tools/task_tool.cpp" line="+37"/>
         <source>You are the &quot;explore&quot; subagent, running in a separate conversation that is isolated from the main one. Explore the codebase and answer the task with the read-only tools available to you: use &quot;find&quot; to locate files by name, &quot;search&quot; to search file contents, and &quot;read_file&quot; to read the relevant sections. Do not modify any file and do not run commands that change anything. Work autonomously; you cannot ask the user questions. When you are done, reply with a single concise report containing the key findings, relevant file paths with line numbers, and everything the main conversation needs to continue the work.</source>
         <translation>Ești subagentul &quot;explore&quot;, care rulează într-o conversație separată, izolată de cea principală. Explorează codul și răspunde la task cu uneltele doar pentru citire disponibile: folosește &quot;find&quot; pentru a localiza fișiere după nume, &quot;search&quot; pentru a căuta în conținutul fișierelor și &quot;read_file&quot; pentru a citi secțiunile relevante. Nu modifica niciun fișier și nu rula comenzi care schimbă ceva. Lucrează autonom; nu poți pune întrebări utilizatorului. Când ești gata, răspunde cu un singur raport concis care conține principalele constatări, căile relevante ale fișierelor cu numere de linie și tot ce are nevoie conversația principală pentru a continua lucrul.</translation>
     </message>

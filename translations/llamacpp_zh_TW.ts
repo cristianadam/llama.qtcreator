@@ -222,7 +222,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+363"/>
+        <location filename="../src/llamasettingspages.cpp" line="+364"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -245,7 +245,7 @@
         <translation>llama.cpp</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-349"/>
+        <location filename="../src/llamasettingspages.cpp" line="-350"/>
         <source>Tools</source>
         <translation>工具</translation>
     </message>
@@ -491,7 +491,7 @@
         <translation>已停用</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+81"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>&quot;duckduckgo&quot; 不需要 API 金鑰；&quot;searxng&quot; 只需要您執行個體的 URL</translation>
     </message>
@@ -975,7 +975,22 @@
         <translation>具備思考能力的模型的思考（推理）層級。&quot;default&quot; 使用模型的預設值，&quot;off&quot; 停用思考。具體的層級為該模型的聊天範本所支援的層級（以 reasoning_effort 傳送），若其不支援任何層級，則為 token 預算 - low 512、medium 2048、high 8192、max 無限制 - 與 llama.cpp 的 Web UI 相同。</translation>
     </message>
     <message>
-        <location line="+43"/>
+        <location line="+7"/>
+        <source>Exclude Reasoning from Context</source>
+        <translation>從上下文中排除推理</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Exclude reasoning from context</source>
+        <translation>從上下文中排除推理</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Strip thinking from previous messages before sending. When off, thinking is sent back via the reasoning_content field so the model sees its own chain-of-thought across turns (the llama.cpp web UI&apos;s default).</source>
+        <translation>傳送前從先前訊息中移除思考。關閉時，思考會透過 reasoning_content 欄位傳回，讓模型在各輪次中看到自己的思維鏈（llama.cpp Web UI 的預設值）。</translation>
+    </message>
+    <message>
+        <location line="+41"/>
         <source>Loop Judge Model</source>
         <translation>循環判定模型</translation>
     </message>
@@ -1098,7 +1113,7 @@
         <translation type="vanished">在聊天介面中顯示每秒代幣數。</translation>
     </message>
     <message>
-        <location line="-283"/>
+        <location line="-293"/>
         <source>Thinking Level</source>
         <translation>思考層級</translation>
     </message>
@@ -1107,7 +1122,7 @@
         <translation type="vanished">具備思考能力的模型的思考（推理）層級：&quot;default&quot; 使用模型的預設值，&quot;off&quot; 停用思考，具體的層級則由伺服器針對該模型的聊天範本回報。</translation>
     </message>
     <message>
-        <location line="+273"/>
+        <location line="+283"/>
         <source>ripgrep:</source>
         <translation>ripgrep：</translation>
     </message>
@@ -1164,7 +1179,7 @@
         <translation>工具模型：</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-87"/>
+        <location filename="../src/llamasettingspages.cpp" line="-88"/>
         <source>Default: chat model</source>
         <translation>預設：聊天模型</translation>
     </message>
@@ -1731,7 +1746,7 @@
         <translation type="vanished">&quot;duckduckgo&quot; 無需 API 金鑰</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="+152"/>
+        <location filename="../src/llamasettingspages.cpp" line="+153"/>
         <source>Web Search</source>
         <translation>網路搜尋</translation>
     </message>
@@ -1743,7 +1758,7 @@
     <message>
         <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-225"/>
+        <location filename="../src/llamasettingspages.cpp" line="-226"/>
         <source>Default</source>
         <translation>預設</translation>
     </message>
@@ -1892,19 +1907,19 @@
         <translation>後續問題：</translation>
     </message>
     <message>
-        <location line="+658"/>
+        <location line="+661"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>思考層級：%1（適用於新訊息）</translation>
     </message>
     <message>
-        <location line="-866"/>
-        <location line="+1008"/>
+        <location line="-869"/>
+        <location line="+1011"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>人工編輯器</translation>
     </message>
     <message>
-        <location line="-2013"/>
+        <location line="-2016"/>
         <source>model</source>
         <translation>模型</translation>
     </message>
@@ -2035,7 +2050,7 @@
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location line="+243"/>
+        <location line="+246"/>
         <source>Stop Task</source>
         <translation>停止任務</translation>
     </message>
@@ -2110,7 +2125,7 @@
         <translation type="vanished">處理中：%1%</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+51"/>
         <source>&lt;b&gt;Prompt Processing:&lt;/b&gt;&lt;br&gt;Total Tokens: %1&lt;br&gt;Processed: %2&lt;br&gt;Cached: %3&lt;br&gt;Time: %4 ms</source>
         <translation>&lt;b&gt;提示處理：&lt;/b&gt;&lt;br&gt;總代幣數：%1&lt;br&gt;已處理：%2&lt;br&gt;已快取：%3&lt;br&gt;時間：%4 毫秒</translation>
     </message>
@@ -2233,7 +2248,7 @@
         <translation>要移除全部 %1 個已儲存的輸入歷史記錄項目嗎？</translation>
     </message>
     <message>
-        <location filename="../src/llamathinkingsectionparser.cpp" line="+73"/>
+        <location filename="../src/llamathinkingsectionparser.cpp" line="+21"/>
         <source>Thought Process</source>
         <translation>思考過程</translation>
     </message>
@@ -2309,7 +2324,7 @@
         <translation>在新分割中前往原始碼</translation>
     </message>
     <message>
-        <location line="+297"/>
+        <location line="+307"/>
         <source>Image</source>
         <translation>圖片</translation>
     </message>
@@ -2349,7 +2364,7 @@ Do you want to overwrite it?</source>
         <translation type="vanished">對話 ID</translation>
     </message>
     <message>
-        <location filename="../src/llamaconversationsview.cpp" line="+136"/>
+        <location filename="../src/llamaconversationsview.cpp" line="+135"/>
         <source>Creates a new llama.cpp conversation</source>
         <translation>建立新的 llama.cpp 對話</translation>
     </message>
@@ -2423,7 +2438,7 @@ Do you want to overwrite it?</source>
         <translation>刪除對話</translation>
     </message>
     <message>
-        <location line="+72"/>
+        <location line="+73"/>
         <source>Save Conversation as Markdown</source>
         <translation>將對話儲存為 Markdown</translation>
     </message>
@@ -2452,7 +2467,7 @@ Do you want to overwrite it?</source>
         <translation>llama.cpp 對話</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-951"/>
+        <location filename="../src/llamasettings.cpp" line="-961"/>
         <source>Create a summary of {selection}</source>
         <translation>建立 {selection} 的摘要</translation>
     </message>
@@ -3311,7 +3326,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">壓縮</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1703"/>
+        <location filename="../src/llamachateditor.cpp" line="-1708"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>標題</translation>
@@ -3370,7 +3385,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">名稱「%1」與 %2 衝突 – 保留第一個</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
         <source>Error:</source>
         <translation>錯誤：</translation>
     </message>
@@ -3415,7 +3430,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">對話已壓縮 – 較早的訊息已被摘要以適配上下文窗口。</translation>
     </message>
     <message>
-        <location line="+1243"/>
+        <location line="+1235"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>對話已無法容納於模型的上下文窗口中。</translation>
     </message>
@@ -3460,7 +3475,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">交接請求返回了空文件。</translation>
     </message>
     <message>
-        <location line="-846"/>
+        <location line="-838"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>正在建立新對話以繼續此對話...</translation>
     </message>
@@ -3479,7 +3494,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 </translation>
     </message>
     <message>
-        <location line="+787"/>
+        <location line="+779"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>對話太長，無法交接：歷史加上交接文件已無法容納進模型的上下文窗口。</translation>
     </message>
@@ -3494,7 +3509,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>在 Llama 設定中啟用「自動在新對話中繼續」，以便在上下文窗口填滿前將工作交接給新對話。</translation>
     </message>
     <message>
-        <location line="+448"/>
+        <location line="+442"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>偵測到循環：在此對話中，完全相同的工具呼叫（%1）已使用相同參數發出 %2 次。您似乎卡住了——重複執行不會改變結果。請嘗試其他方法，或提供您的最終答案。</translation>
     </message>
@@ -3508,7 +3523,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">請在新對話中繼續工作。</translation>
     </message>
     <message>
-        <location line="-438"/>
+        <location line="-437"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**注意：**回覆已被截斷：模型達到了最大輸出代幣數量。</translation>
     </message>
@@ -3580,7 +3595,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>唯讀目錄：</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+607"/>
+        <location filename="../src/llamasettings.cpp" line="+617"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>沙箱內可讀取的其他目錄。只有 Windows 程序容器會限制讀取（其他平台已經以唯讀方式暴露檔案系統），所以這只在 Windows 上生效。</translation>
@@ -5561,7 +5576,7 @@ Working directory: %2</source>
         <translation type="vanished">你是「explore」子代理，在一個與主對話隔離的獨立對話中運行。探索程式碼庫並使用可用的唯讀工具回答任務：使用「find」按名稱定位檔案，「search」搜尋檔案內容，「read_file」讀取相關部分。不要修改任何檔案，也不要執行會變更內容的命令。自主工作；你無法向使用者提問。完成後，回覆一份簡潔的報告，包含關鍵發現、相關檔案路徑（含行號），以及主對話繼續工作所需的一切。</translation>
     </message>
     <message>
-        <location filename="../src/tools/task_tool.cpp" line="+38"/>
+        <location filename="../src/tools/task_tool.cpp" line="+37"/>
         <source>You are the &quot;explore&quot; subagent, running in a separate conversation that is isolated from the main one. Explore the codebase and answer the task with the read-only tools available to you: use &quot;find&quot; to locate files by name, &quot;search&quot; to search file contents, and &quot;read_file&quot; to read the relevant sections. Do not modify any file and do not run commands that change anything. Work autonomously; you cannot ask the user questions. When you are done, reply with a single concise report containing the key findings, relevant file paths with line numbers, and everything the main conversation needs to continue the work.</source>
         <translation>你是「explore」子代理，在一個與主對話隔離的獨立對話中運行。探索程式碼庫並使用可用的唯讀工具來回答任務：使用「find」按名稱定位檔案，使用「search」搜尋檔案內容，使用「read_file」讀取相關部分。不要修改任何檔案，也不要執行會變更內容的命令。自主工作；你無法向使用者提問。完成後，回覆一份簡潔的報告，包含關鍵發現、相關檔案路徑（含行號），以及主對話繼續工作所需的一切。</translation>
     </message>

@@ -237,7 +237,7 @@
     </message>
     <message>
         <location line="+11"/>
-        <location filename="../src/llamasettingspages.cpp" line="+363"/>
+        <location filename="../src/llamasettingspages.cpp" line="+364"/>
         <source>FIM</source>
         <translation>FIM</translation>
     </message>
@@ -305,7 +305,7 @@
         <translation type="vanished">カーソル位置の後に含めるコード行数を指定します。</translation>
     </message>
     <message>
-        <location filename="../src/llamasettingspages.cpp" line="-349"/>
+        <location filename="../src/llamasettingspages.cpp" line="-350"/>
         <source>Tools</source>
         <translation>ツール</translation>
     </message>
@@ -599,7 +599,7 @@
         <translation type="vanished">推論対応モデルの思考（reasoning）レベル: &quot;default&quot;、&quot;off&quot;、&quot;low&quot;、&quot;medium&quot;、&quot;high&quot; または &quot;max&quot;。</translation>
     </message>
     <message>
-        <location line="+35"/>
+        <location line="+45"/>
         <source>Utility Model</source>
         <translation>ユーティリティモデル</translation>
     </message>
@@ -668,7 +668,7 @@
         <translation>このチェックボックスにチェックが入っている場合、チャットはツールボタンが有効な状態で開始されます。</translation>
     </message>
     <message>
-        <location line="-339"/>
+        <location line="-349"/>
         <source>Temperature</source>
         <translation>温度</translation>
     </message>
@@ -726,7 +726,7 @@
         <translation>無効</translation>
     </message>
     <message>
-        <location line="+80"/>
+        <location line="+81"/>
         <source>&quot;duckduckgo&quot; needs no API key; &quot;searxng&quot; needs only your instance&apos;s URL</source>
         <translation>&quot;duckduckgo&quot; は API キーが不要です; &quot;searxng&quot; はインスタンスの URL だけが必要です</translation>
     </message>
@@ -1065,7 +1065,22 @@
         <translation>推論対応モデルの思考（reasoning）レベル。&quot;default&quot; はモデルのデフォルトを使用し、&quot;off&quot; は思考を無効にします。具体的なレベルは、モデルのチャットテンプレートがサポートするもの（reasoning_effort として送信）です。サポートしない場合は、トークン予算（low 512、medium 2048、high 8192、max 無制限）が適用され、llama.cpp の Web UI と同じです。</translation>
     </message>
     <message>
-        <location line="+21"/>
+        <location line="+7"/>
+        <source>Exclude Reasoning from Context</source>
+        <translation>コンテキストから推論を除外</translation>
+    </message>
+    <message>
+        <location line="+3"/>
+        <source>Exclude reasoning from context</source>
+        <translation>コンテキストから推論を除外</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Strip thinking from previous messages before sending. When off, thinking is sent back via the reasoning_content field so the model sees its own chain-of-thought across turns (the llama.cpp web UI&apos;s default).</source>
+        <translation>送信前に過去のメッセージから思考を取り除きます。オフの場合、思考は reasoning_content フィールド経由で再送信され、モデルがターンをまたいで自分の思考の連鎖を参照できるようにします（llama.cpp Web UI のデフォルト）。</translation>
+    </message>
+    <message>
+        <location line="+19"/>
         <source>Chat Model</source>
         <translation>チャットモデル</translation>
     </message>
@@ -1820,7 +1835,7 @@
         <translation>保存されている入力履歴 %1 件をすべて削除しますか?</translation>
     </message>
     <message>
-        <location filename="../src/llamathinkingsectionparser.cpp" line="+73"/>
+        <location filename="../src/llamathinkingsectionparser.cpp" line="+21"/>
         <source>Thought Process</source>
         <translation>思考プロセス</translation>
     </message>
@@ -1900,7 +1915,7 @@
         <translation>新しい分割ウィンドウでソースに移動</translation>
     </message>
     <message>
-        <location line="+297"/>
+        <location line="+307"/>
         <source>Image</source>
         <translation>イメージ</translation>
     </message>
@@ -1937,7 +1952,7 @@ Do you want to overwrite it?</source>
         <translation type="vanished">会話 ID</translation>
     </message>
     <message>
-        <location filename="../src/llamaconversationsview.cpp" line="+136"/>
+        <location filename="../src/llamaconversationsview.cpp" line="+135"/>
         <source>Creates a new llama.cpp conversation</source>
         <translation>新しい llama.cpp 会話を作成します</translation>
     </message>
@@ -2010,7 +2025,7 @@ Do you want to overwrite it?</source>
         <translation>会話を削除</translation>
     </message>
     <message>
-        <location line="+72"/>
+        <location line="+73"/>
         <source>Save Conversation as Markdown</source>
         <translation>会話を Markdown として保存</translation>
     </message>
@@ -2039,7 +2054,7 @@ Do you want to overwrite it?</source>
         <translation>llama.cpp 会話</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="-563"/>
+        <location filename="../src/llamasettings.cpp" line="-573"/>
         <source>Create a summary of {selection}</source>
         <translation>{selection} の要約を作成</translation>
     </message>
@@ -2142,7 +2157,7 @@ You can type any other prompt – they are remembered for next time.</source>
     <message>
         <location filename="../src/llamachateditor.cpp" line="+253"/>
         <location line="+14"/>
-        <location filename="../src/llamasettingspages.cpp" line="-225"/>
+        <location filename="../src/llamasettingspages.cpp" line="-226"/>
         <source>Default</source>
         <translation>デフォルト</translation>
     </message>
@@ -2257,7 +2272,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>なし</translation>
     </message>
     <message>
-        <location line="+1180"/>
+        <location line="+1185"/>
         <source>Time: %1</source>
         <translation>時間: %1</translation>
     </message>
@@ -2271,19 +2286,19 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">フォローアップ質問:</translation>
     </message>
     <message>
-        <location line="-473"/>
+        <location line="-475"/>
         <source>Thinking level: %1 (applies to new messages)</source>
         <translation>思考レベル: %1（新しいメッセージに適用）</translation>
     </message>
     <message>
-        <location line="-866"/>
-        <location line="+1008"/>
+        <location line="-869"/>
+        <location line="+1011"/>
         <location line="+89"/>
         <source>Human Editor</source>
         <translation>人間エディター</translation>
     </message>
     <message>
-        <location line="-2013"/>
+        <location line="-2016"/>
         <source>model</source>
         <translation>モデル</translation>
     </message>
@@ -2434,7 +2449,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation>Zoom: %1%</translation>
     </message>
     <message>
-        <location line="+243"/>
+        <location line="+246"/>
         <source>Stop Task</source>
         <translation>タスクを停止</translation>
     </message>
@@ -2509,7 +2524,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">処理中: %1%</translation>
     </message>
     <message>
-        <location line="+49"/>
+        <location line="+51"/>
         <source>&lt;b&gt;Prompt Processing:&lt;/b&gt;&lt;br&gt;Total Tokens: %1&lt;br&gt;Processed: %2&lt;br&gt;Cached: %3&lt;br&gt;Time: %4 ms</source>
         <translation>&lt;b&gt;プロンプト処理:&lt;/b&gt;&lt;br&gt;総トークン数: %1&lt;br&gt;処理済み: %2&lt;br&gt;キャッシュ: %3&lt;br&gt;時間: %4 ミリ秒</translation>
     </message>
@@ -2518,7 +2533,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">この会話を継続するために新しい会話を作成しています – 会話を要約しています...</translation>
     </message>
     <message>
-        <location line="-1009"/>
+        <location line="-1014"/>
         <source>Follow-up questions:</source>
         <translation>続きの質問:</translation>
     </message>
@@ -2532,7 +2547,7 @@ You can type any other prompt – they are remembered for next time.</source>
         <translation type="vanished">速度: %1 トークン/秒</translation>
     </message>
     <message>
-        <location line="+1606"/>
+        <location line="+1611"/>
         <source>&lt;b&gt;Prompt:&lt;/b&gt;&lt;br&gt;Tokens: %1&lt;br&gt;Time: %2 ms&lt;br&gt;Speed: %3 t/s&lt;br&gt;&lt;br&gt;&lt;b&gt;Generation:&lt;/b&gt;&lt;br&gt;Tokens: %4&lt;br&gt;Time: %5 ms&lt;br&gt;Speed: %6 t/s</source>
         <translation>&lt;b&gt;プロンプト:&lt;/b&gt;&lt;br&gt;トークン数: %1&lt;br&gt;処理時間: %2 ミリ秒&lt;br&gt;速度: %3 トークン/秒&lt;br&gt;&lt;br&gt;&lt;b&gt;生成:&lt;/b&gt;&lt;br&gt;トークン数: %4&lt;br&gt;処理時間: %5 ミリ秒&lt;br&gt;速度: %6 トークン/秒</translation>
     </message>
@@ -2659,7 +2674,7 @@ You can type any other prompt - they are remembered for next time.</source>
         <translation type="vanished">圧縮</translation>
     </message>
     <message>
-        <location filename="../src/llamachateditor.cpp" line="-1703"/>
+        <location filename="../src/llamachateditor.cpp" line="-1708"/>
         <location filename="../src/promptssettingswidget.cpp" line="+30"/>
         <source>Title</source>
         <translation>タイトル</translation>
@@ -2990,7 +3005,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">名前 &quot;%1&quot; が %2 と競合します – 最初に指定された方を保持します</translation>
     </message>
     <message>
-        <location filename="../src/llamachatmanager.cpp" line="+1579"/>
+        <location filename="../src/llamachatmanager.cpp" line="+1574"/>
         <source>Error:</source>
         <translation>エラー:</translation>
     </message>
@@ -3035,7 +3050,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">会話が圧縮されました – 以前のメッセージはコンテキストウィンドウに収まるよう要約されました。</translation>
     </message>
     <message>
-        <location line="+1243"/>
+        <location line="+1235"/>
         <source>The conversation no longer fits the model&apos;s context window.</source>
         <translation>会話はもはやモデルのコンテキストウィンドウに収まりません。</translation>
     </message>
@@ -3080,7 +3095,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">引き継ぎリクエストは空のドキュメントを返しました。</translation>
     </message>
     <message>
-        <location line="-846"/>
+        <location line="-838"/>
         <source>Creating a new conversation to continue this one...</source>
         <translation>この会話を継続するために新しい会話を作成しています...</translation>
     </message>
@@ -3099,7 +3114,7 @@ Authorization: Bearer &lt;token&gt;</translation>
 </translation>
     </message>
     <message>
-        <location line="+787"/>
+        <location line="+779"/>
         <source>The conversation is too long to hand off: the history plus the handoff document no longer fit the model&apos;s context window.</source>
         <translation>会話が引き継ぎに長すぎます: 履歴と引き継ぎドキュメントでモデルのコンテキストウィンドウに収まらなくなりました。</translation>
     </message>
@@ -3114,7 +3129,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>コンテキストウィンドウがいっぱいになる前に作業を新しい会話に引き継ぐには、Llama 設定で &quot;自動的に新しい会話で継続する&quot; を有効にしてください。</translation>
     </message>
     <message>
-        <location line="+448"/>
+        <location line="+442"/>
         <source>Loop detected: this exact tool call (%1) has now been issued %2 times with identical arguments in this conversation. You appear to be stuck - repeating it will not change the result. Try a different approach, or provide your final answer.</source>
         <translation>ループを検出しました: このツール呼び出し（%1）がこの会話で同じ引数により %2 回実行されています。立ち往生しているようです - 繰り返しても結果は変わりません。別の方法を試すか、最終的な回答を提示してください。</translation>
     </message>
@@ -3128,7 +3143,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation type="vanished">作業を続けるために、新しい会話で継続してください。</translation>
     </message>
     <message>
-        <location line="-438"/>
+        <location line="-437"/>
         <source>**Note:** The reply was truncated: the model reached the maximum number of output tokens.</source>
         <translation>**注意:** 返信は切り詰められました: モデルが出力トークンの最大数に達しました。</translation>
     </message>
@@ -3200,7 +3215,7 @@ Authorization: Bearer &lt;token&gt;</translation>
         <translation>読み取り専用ディレクトリ:</translation>
     </message>
     <message>
-        <location filename="../src/llamasettings.cpp" line="+607"/>
+        <location filename="../src/llamasettings.cpp" line="+617"/>
         <location filename="../src/sandboxsettingswidget.cpp" line="+1"/>
         <source>Additional directories readable inside the sandbox. Only the Windows process container restricts reads (the other platforms already expose the file system read-only), so this takes effect on Windows.</source>
         <translation>サンドボックス内で読み取り可能な追加ディレクトリ。読み取りを制限するのは Windows のプロセスコンテナのみ（他のプラットフォームはすでにファイルシステムを読み取り専用として公開している）ため、これは Windows で有効になります。</translation>
@@ -5281,7 +5296,7 @@ Working directory: %2</source>
         <translation type="vanished">あなたは &quot;explore&quot; サブエージェントです。メインの会話から分離された別会話を実行しています。コードベースを探索し、利用可能な読み取り専用ツールを使ってタスクに回答してください: ファイル名でファイルを特定するには &quot;find&quot;、ファイル内容を検索するには &quot;search&quot;、関連するセクションを読むには &quot;read_file&quot; を使用します。ファイルを修正せず、何らかの変更を行うコマンドを実行しないでください。自律的に作業してください。ユーザーに質問することはできません。完了したら、主な発見、行番号付きの関連ファイルパス、メインの会話が作業を続けるために必要なことをすべて含む、簡潔な報告1つで回答してください。</translation>
     </message>
     <message>
-        <location filename="../src/tools/task_tool.cpp" line="+38"/>
+        <location filename="../src/tools/task_tool.cpp" line="+37"/>
         <source>You are the &quot;explore&quot; subagent, running in a separate conversation that is isolated from the main one. Explore the codebase and answer the task with the read-only tools available to you: use &quot;find&quot; to locate files by name, &quot;search&quot; to search file contents, and &quot;read_file&quot; to read the relevant sections. Do not modify any file and do not run commands that change anything. Work autonomously; you cannot ask the user questions. When you are done, reply with a single concise report containing the key findings, relevant file paths with line numbers, and everything the main conversation needs to continue the work.</source>
         <translation>あなたは &quot;explore&quot; サブエージェントです。メインの会話から分離された別会話を実行しています。コードベースを探索し、利用可能な読み取り専用ツールを使ってタスクに回答してください: ファイル名でファイルを特定するには &quot;find&quot;、ファイル内容を検索するには &quot;search&quot;、関連するセクションを読むには &quot;read_file&quot; を使用します。ファイルを修正せず、何らかの変更を行うコマンドを実行しないでください。自律的に作業してください。ユーザーに質問することはできません。完了したら、主な発見、行番号付きの関連ファイルパス、メインの会話が作業を続けるために必要なことをすべて含む、簡潔な報告1つで回答してください。</translation>
     </message>
